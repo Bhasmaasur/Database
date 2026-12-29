@@ -92,28 +92,28 @@ Future<void> _runInForeground() async {
       return;
     }
     final Locale? locale = await getLocale(noFallback: true);
-    runApp(
-      OpeningAnimation(
-        child: ListenableBuilder(
-          listenable: AppColors.instance,
-          builder: (context, _) => AppLock(
-            builder: (args) =>
-                App(locale: locale, savedThemeMode: adaptiveThemeMode),
-            lockScreen: LockScreen(
-              Configuration.instance,
-              visible: OpeningAnimation.shown,
-            ),
-            locale: locale,
-            lightTheme: AppColors.instance.themeFor(Brightness.light),
-            darkTheme: AppColors.instance.themeFor(Brightness.dark),
-            savedThemeMode: savedThemeMode,
-            supportedLocales: appSupportedLocales,
-            localizationsDelegates: StringsLocalizations.localizationsDelegates,
-            localeListResolutionCallback: localResolutionCallBack,
-          ),
-        ),
+    // Android already covers initialization with its native splash screen.
+    // Keep authentication gated on a visible frame without a second intro.
+    final direct = Platform.isAndroid;
+    final visible = direct
+        ? WidgetsBinding.instance.waitUntilFirstFrameRasterized
+        : OpeningAnimation.shown;
+    final app = ListenableBuilder(
+      listenable: AppColors.instance,
+      builder: (context, _) => AppLock(
+        builder: (args) =>
+            App(locale: locale, savedThemeMode: adaptiveThemeMode),
+        lockScreen: LockScreen(Configuration.instance, visible: visible),
+        locale: locale,
+        lightTheme: AppColors.instance.themeFor(Brightness.light),
+        darkTheme: AppColors.instance.themeFor(Brightness.dark),
+        savedThemeMode: savedThemeMode,
+        supportedLocales: appSupportedLocales,
+        localizationsDelegates: StringsLocalizations.localizationsDelegates,
+        localeListResolutionCallback: localResolutionCallBack,
       ),
     );
+    runApp(direct ? app : OpeningAnimation(child: app));
   });
 }
 
@@ -231,7 +231,7 @@ Future<void> _init(void Function(String) stage) async {
   stage('settings');
   final SharedPreferences preferences = await SharedPreferences.getInstance();
   AppColors.instance.init(preferences);
-  await components.LiquidGlass.load();
+  if (!Platform.isAndroid) await components.LiquidGlass.load();
   final PackageInfo packageInfo = await PackageInfo.fromPlatform();
 
   stage('crypto');
