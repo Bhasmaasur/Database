@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.9.5-beta.1/Database-1.9.5.apk"><img src="docs/images/releases.svg?v=1.9.5-beta.1" width="352" alt="Download Database v1.9.5 Beta 1 APK for Android"></a>
+  <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.9.5-beta.1/Database-1.9.5.apk"><img src="https://raw.githubusercontent.com/Bhasmaasur/Database/e123b3898384cece0d62526d7b64c0fce658a3d9/docs/images/releases.svg" width="352" alt="Download Database v1.9.5 Beta 1 APK for Android"></a>
   <br>
   Android 8.0+ · ARM 32/64-bit · 168 MB
 </p>
