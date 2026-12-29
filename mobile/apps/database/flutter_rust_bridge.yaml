@@ -1,0 +1,10 @@
+rust_input: crate::api, vault-frb-lib
+rust_features: ["vault-frb-lib/collections,vault-frb-lib/contacts,vault-frb-lib/legacy,vault-frb-lib/vault,vault-frb-lib/ocr"]
+rust_root: ../../../rust/bindings/frb/database/
+dart_output: lib/src/rust
+dart_entrypoint_class_name: DatabaseRust
+
+dart_preamble: |
+  // ignore_for_file: require_trailing_commas
+
+web: false

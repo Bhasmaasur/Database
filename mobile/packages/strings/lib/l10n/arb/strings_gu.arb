@@ -1,0 +1,232 @@
+{
+  "about": "વિશે",
+  "account": "ખાતું",
+  "accountCredentials": "ગોપનીય",
+  "accountCredentialsDescription": "ખાતાના ઓળખપત્રો સાચવો.",
+  "actionNotSupportedOnFavouritesAlbum": "મનપસંદ આલ્બમ પર આ ક્રિયા સમર્થિત નથી",
+  "add": "ઉમેરો",
+  "addPage": "પૃષ્ઠ ઉમેરો",
+  "@addPage": {
+    "description": "Button to capture another page in the document scanner"
+  },
+  "all": "તમામ",
+  "analysis": "વિશ્લેષણ",
+  "androidBiometricHint": "ઓળખ ચકાસો",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "રદ કરો",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "પ્રમાણીકરણ જરૂરી છે",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appLockDescription": "તમારા ઉપકરણની ડિફોલ્ટ લૉક સ્ક્રીન અથવા પિન કે પાસવર્ડ ધરાવતી કસ્ટમ લૉક સ્ક્રીનમાંથી પસંદગી કરો.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "areYouSure": "શું તમને ખાતરી છે?",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "શું તમે ખરેખર લોગઆઉટ કરવા માંગો છો?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authToChangeLockscreenSetting": "લોકસ્ક્રીન સેટિંગ બદલવા માટે કૃપા કરીને પ્રમાણીકરણ કરો",
+  "authToChangeYourPassword": "તમારો પાસવર્ડ બદલવા માટે કૃપા કરીને પ્રમાણીકરણ કરો",
+  "authToInitiateAccountDeletion": "તમારું એકાઉન્ટ ડિલીટ કરવા માટે અનલોક કરો",
+  "black": "કાળું",
+  "cancel": "રદ કરો",
+  "back": "પાછું",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "changeEmail": "ઈ - મેઈલ બદલો",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "પાસવર્ડ બદલો",
+  "changePasswordTitle": "પાસવર્ડ બદલો",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "તપાસી રહ્યા છીએ...",
+  "close": "બંધ કરો",
+  "cloudOnly": "ઓફલાઇન દૂર કરો",
+  "collaborator": "સહયોગી",
+  "color": "રંગ",
+  "confirm": "પુષ્ટિ કરો",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "પાસવર્ડની પુષ્ટિ કરો",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contactName": "સંપર્કનું નામ",
+  "contactNotes": "સંપર્ક માટેનો સંદેશ",
+  "contacts": "સંપર્કો",
+  "continueLabel": "ચાલુ રાખો",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "નકલ કરેલ",
+  "darkTheme": "ઘેરું",
+  "data": "માહિતી",
+  "day": "દિવસ",
+  "delete": "કાઢી નાખો",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "એકાઉન્ટ ડિલીટ કરો",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "બધું કાઢી નાખો",
+  "deviceLockEnablePreSteps": "ડિવાઇસ લૉક સક્રિય કરવા માટે, કૃપા કરીને તમારી સિસ્ટમ સેટિંગ્સમાં ડિવાઇસ પાસકોડ અથવા સ્ક્રીન લૉક સેટ કરો.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "discardChanges": "રદ કરો",
+  "discardUploadMessage": "તમે પસંદ કરેલી વસ્તુઓ સચવાશે નહીં.",
+  "discardUploadTitle": "અપલોડ રદ કરવું છે?",
+  "documentSearchHint": "તમારા દસ્તાવેજો શોધો",
+  "documentsHint": "દસ્તાવેજો",
+  "done": "પૂર્ણ",
+  "download": "ડાઉનલોડ કરો",
+  "downloadApplicationUpdate": "અપડેટ ડાઉનલોડ કરો",
+  "downloadFailed": "ડાઉનલોડ નિષ્ફળ ગયું",
+  "downloading": "ડાઉનલોડ કરો...",
+  "downloadingProgress": "ડાઉનલોડ થઈ રહ્યું છે... {percentage}%",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "email": "ઇમેઇલ",
+  "@email": {
+    "description": "Email field label"
+  },
+  "encrypted": "એનક્રિપ્ટ થયેલ",
+  "enterAppLockPassword": "એપ લૉક પાસવર્ડ દાખલ કરો",
+  "@enterAppLockPassword": {
+    "description": "Enter App lock password prompt for lock screen"
+  },
+  "enterAppLockPin": "એપ લૉક પિન દાખલ કરો",
+  "@enterAppLockPin": {
+    "description": "Enter App lock PIN prompt for lock screen"
+  },
+  "enterPassword": "પાસવર્ડ દાખલ કરો",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "એવો પાસવર્ડ દાખલ કરો જેનો ઉપયોગ અમે તમારા ડેટાને એનક્રિપ્ટ કરવા માટે કરી શકીએ",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "export": "નિકાસ કરો",
+  "exportLogs": "લોગ નિકાસ કરો",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "family": "પરિવાર",
+  "featureSaveImportant": "તમારા મહત્વપૂર્ણ દસ્તાવેજો અને પ્રમાણપત્રો સાચવી રાખો",
+  "general": "સામાન્ય",
+  "generatingEncryptionKeysTitle": "એન્ક્રિપ્શન ચાવીઓ જનરેટ કરી રહ્યાં છીએ...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "મદદ",
+  "helpAndSupport": "મદદ અને સહાય",
+  "hidden": "છુપાયેલું",
+  "incorrectPasswordTitle": "ખોટો પાસવર્ડ",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "ખોટી રિકવરી કી",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "invalidRecoveryKey": "તમે દાખલ કરેલી રિકવરી કી માન્ય નથી. કૃપા કરીને ખાતરી કરો કે તેમાં ૨૪ શબ્દો છે, અને દરેક શબ્દના સ્પેલિંગ તપાસો.\n\nજો તમે જૂનો રિકવરી કોડ દાખલ કર્યો હોય, તો ખાતરી કરો કે તે ૬૪ અક્ષરો લાંબો છે, અને તે દરેક અક્ષરને તપાસો.",
+  "invite": "આમંત્રણ",
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "કંઈક ખોટું થયું હોય તેવું લાગે છે. કૃપા કરીને થોડા સમય પછી ફરી પ્રયાસ કરો.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "limit": "સીમા",
+  "loggingOut": "લૉગ આઉટ થઈ રહ્યું છે...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "map": "નકશો",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "no": "ના",
+  "noRecoveryKeyNoDecryption": "અમારા એન્ડ-ટુ-એન્ડ એન્ક્રિપ્શન પ્રોટોકોલની પ્રકૃતિને કારણે, તમારા પાસવર્ડ અથવા રિકવરી કી વિના તમારો ડેટા ડિક્રિપ્ટ કરી શકાતો નથી",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "personalNoteDescription": "વિચારો અને સૂચનાઓ લખી લો.",
+  "pleaseLoginAgain": "કૃપા કરીને ફરી લોગિન કરો",
+  "pleaseWait": "કૃપા કરીને રાહ જુવો...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "recoveryKey": "પુનઃપ્રાપ્તિ ચાવી",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyOnForgotPassword": "જો તમે તમારો પાસવર્ડ ભૂલી જાઓ, તો તમારો ડેટા પાછો મેળવવાનો એકમાત્ર રસ્તો આ કી છે.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recreatePasswordBody": "વર્તમાન ઉપકરણ તમારો પાસવર્ડ ચકાસવા માટે પૂરતું સક્ષમ નથી, પરંતુ અમે તેને એવી રીતે ફરીથી જનરેટ કરી શકીએ છીએ જે તમામ ઉપકરણો પર કામ કરે.\n\nકૃપા કરીને તમારી રિકવરી કી નો ઉપયોગ કરીને લોગિન કરો અને તમારો પાસવર્ડ ફરીથી જનરેટ કરો (જો તમે ઈચ્છો તો, તમે તે જ પાસવર્ડ ફરીથી વાપરી શકો છો).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "પાસવર્ડ ફરીથી બનાવો",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "save": "સાચવો",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveOnlyDescription": "શું તમે આને તમારા સ્ટોરેજમાં (ડિફોલ્ટ રૂપે ડાઉનલોડ્સ ફોલ્ડરમાં) સેવ કરવા માંગો છો?",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "શું તમે આને તમારા સ્ટોરેજમાં સાચવવા માંગો છો (ડિફૉલ્ટ રૂપે ફોલ્ડર ડાઉનલોડ કરે છે) અથવા તેને અન્ય એપ્સ પર મોકલવા માંગો છો?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "sessionExpired": "સત્ર સમાપ્ત થયુ",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "success": "સફળતા",
+  "support": "સહાય",
+  "tags": "ચિઠ્ઠી",
+  "unlock": "અનલોક કરો",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "useRecoveryKey": "પુનઃપ્રાપ્તિ કીનો ઉપયોગ કરો",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "verifyPassword": "પાસવર્ડ ચકાસો",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "yes": "હા",
+  "cameraPermissionSettings": "કેમેરા એક્સેસ બંધ છે. આગળ વધવા માટે તેને સેટિંગ્સમાં સક્ષમ કરો."
+}

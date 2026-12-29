@@ -1,0 +1,40 @@
+{
+  "cancel": "ரத்து செய்",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "confirmPassword": "கடவுச்சொல்லை உறுதிப்படுத்தவும்",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "deleteAccount": "கணக்கை நீக்கு",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "email": "மின்னஞ்சல்",
+  "@email": {
+    "description": "Email field label"
+  },
+  "ok": "சரி",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "ocrNoTextDetected": "எந்த உரையும் கண்டறியப்படவில்லை.",
+  "oops": "அச்சச்சோ",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "password": "கடவுச்சொல்",
+  "@password": {
+    "description": "Password field label"
+  },
+  "retry": "மீண்டும் முயற்சிக்கவும்",
+  "somethingWentWrongPleaseTryAgain": "ஏதோ தவறாகிவிட்டது, மீண்டும் முயற்சிக்கவும்.",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "verify": "சரிபார்க்கவும்",
+  "@verify": {
+    "description": "Verify button label"
+  }
+}

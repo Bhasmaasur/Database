@@ -1,0 +1,487 @@
+{
+  "about": "Haqqında",
+  "account": "Hesab",
+  "actionNotSupportedOnFavouritesAlbum": "Seçilmişlər albomunda bu əməliyyat dəstəklənmir",
+  "add": "Əlavə et",
+  "addToAlbum": "Alboma əlavə et",
+  "all": "Hamısı",
+  "analysis": "Analiz",
+  "appearance": "Görünüş",
+  "appLock": "Tətbiq kilidi",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "Cihazınızın standart kilid ekranı ilə PIN və ya şifrəli xüsusi kilid ekranı arasında seçim edin.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "Tətbiq et",
+  "appVersion": "Versiya {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "Arxivlə",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "Əminsiniz?",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "Çıxış etmək istədiyinizə əminsiniz?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authToChangeLockscreenSetting": "Kilid ekranı ayarını dəyişmək üçün kimliyinizi təsdiqləyin",
+  "authToChangeYourPassword": "Şifrənizi dəyişmək üçün kimliyinizi təsdiqləyin",
+  "authToViewYourRecoveryKey": "Bərpa açarınıza baxmaq üçün kimliyinizi təsdiqləyin",
+  "autoLockFeatureDescription": "Tətbiq arxa fona keçdikdən nə qədər vaxt sonra kilidlənsin",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "background": "Arxa plan",
+  "cancel": "Ləğv et",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "Yalnız sahibi olduğunuz faylları silə bilərsiniz",
+  "changeEmail": "E-poçtu dəyişdir",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "Şifrəni dəyiş",
+  "changePasswordTitle": "Şifrəni dəyişdir",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "Yoxlanılır...",
+  "clearSelection": "Seçimi təmizlə",
+  "close": "Bağla",
+  "collaborator": "Əməkdaş",
+  "color": "Rəng",
+  "confirm": "Təsdiqlə",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Şifrəni təsdiqləyin",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contacts": "Kontaktlar",
+  "continueLabel": "Davam et",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "count": "Say",
+  "create": "Yarat",
+  "criticalUpdateAvailable": "Kritik yenilənmə mövcuddur",
+  "custom": "Fərdi",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "Tünd",
+  "day": "Gün",
+  "delete": "Sil",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Hesabı sil",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "Hamısını sil",
+  "deselectAll": "Hamısını ləğv et",
+  "details": "Təfərrüatlar",
+  "deviceLock": "Cihaz kilidi",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "done": "Hazırdır",
+  "download": "Yüklə",
+  "downloadFailed": "Yükləmə uğursuz oldu",
+  "downloading": "Yüklənir...",
+  "edit": "Redaktə et",
+  "editLocation": "Məkanı redaktə et",
+  "eligible": "uyğun",
+  "email": "E-poçt",
+  "@email": {
+    "description": "Email field label"
+  },
+  "empty": "Boşalt",
+  "enable": "Aktivləşdir",
+  "enabled": "Aktivləşdirildi",
+  "encryptionKeys": "Şifrələmə açarları",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterFileName": "Fayl adını daxil edin",
+  "enterNewPasswordToEncrypt": "Məlumatlarınızı şifrələmək üçün yeni bir şifrə daxil edin",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterPassword": "Şifrəni daxil edin",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Məlumatlarınızı şifrələmək üçün istifadə edəcəyimiz şifrəni daxil edin",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "error": "Xəta",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "exportLogs": "Qeydləri ixrac et",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "favorite": "Seçilmiş",
+  "files": "Fayllar",
+  "@files": {
+    "description": "Section header for file-related search results"
+  },
+  "filter": "Filtr",
+  "flip": "Çevir",
+  "font": "Şrift",
+  "forgotPassword": "Şifrəni unutmusunuz",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "Ümumi",
+  "generatingEncryptionKeys": "Şifrələmə açarları yaradılır...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "help": "Kömək",
+  "hidden": "Gizli",
+  "hide": "Gizlə",
+  "hideContent": "Məzmunu gizlət",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "Tətbiq dəyişdiricisində tətbiq məzmununu gizlədir və ekran görüntüsü almağı söndürür",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "Tətbiq dəyişdiricisində tətbiq məzmununu gizlədir",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "Nəzərə alma",
+  "ignored": "rədd edildi",
+  "immediately": "Dərhal",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "incorrectPasswordTitle": "Şifrə yanlışdır",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "Yanlış bərpa açarı",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "info": "Məlumat",
+  "insecureDevice": "Təhlükəsiz olmayan cihaz",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "Daxil etdiyiniz bərpa açarı yanlışdır. Zəhmət olmasa, onun 24 sözdən ibarət olduğundan əmin olun və hər bir sözün yazılışını yoxlayın.\n\n​Əgər köhnə bərpa kodunu daxil etmisinizsə, onun 64 simvoldan ibarət olduğuna və hər birinin düzgünlüyünə əmin olun.",
+  "invite": "Dəvət et",
+  "ok": "Bəli",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{{count} element} other{{count} element}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "Görünür, nəsə yanlış getdi. Zəhmət olmasa, bir müddət sonra yenidən cəhd edin.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "join": "Qoşul",
+  "lastUpdated": "Son yenilənmə",
+  "layout": "Düzen",
+  "leave": "Ayrıl",
+  "left": "Sol",
+  "legacy": "Varislik",
+  "lightTheme": "Açıq",
+  "like": "Bəyən",
+  "location": "Məkan",
+  "loggingOut": "Çıxış edilir...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "Daxil ol",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "Çıxış",
+  "magic": "Sehrli",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "map": "Xəritə",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "me": "Mən",
+  "memories": "Xatirələr",
+  "merge": "Birləşdir",
+  "moderateStrength": "Orta",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "Anlar",
+  "month": "ay",
+  "name": "Ad",
+  "never": "Heç vaxt",
+  "newest": "Ən yeni",
+  "next": "Növbəti",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "Xeyr",
+  "noRecoveryKeyNoDecryption": "Ucdan-uca şifrələmə end-to-end protokolumuzun xüsusiyyətinə görə, məlumatlarınız şifrəniz və ya bərpa açarınız olmadan deşifrə edilə açıla bilməz",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noResultsFound": "Heç bir nəticə tapılmadı",
+  "noSystemLockFound": "Sistem kilidi tapılmadı",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "nothingToSeeHere": "Burada görunəcək bir şey yoxdur",
+  "ocrNoTextDetected": "Mətn tapılmadı",
+  "oops": "Vay",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "openFile": "Faylı aç",
+  "pair": "Cütləşdirin",
+  "passkey": "Giriş açarı",
+  "password": "Şifrə",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "Şifrə uğurla dəyişdirildi",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordStrength": "Şifrənin gücü: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "Biz bu şifrəni yadda saxlamırıq, buna görə də şifrənizi unutsanız, <underline>məlumatlarınızın şifrəsini aça bilmərik</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "permanentlyDelete": "Həmişəlik sil",
+  "photos": "Şəkillər",
+  "pin": "Sabitlə",
+  "pleaseLoginAgain": "Lütfən, yenidən daxil olun",
+  "pleaseTryAgain": "Zəhmət olmasa, yenidən cəhd edin",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "Xahiş olunur gözləyin...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "Önizləmə",
+  "previous": "Əvvəlki",
+  "processed": "Emal edildi",
+  "qrCode": "QR kodu",
+  "recent": "Sonuncular",
+  "recover": "Bərpa et",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Hesabı bərpa et",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Bərpa açarı",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Bərpa açarı müvəqqəti yaddaşa kopyalandı",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "Şifrənizi unutsanız, məlumatlarınızı bərpa etməyin yeganə yolu bu açardır.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recreatePasswordBody": "Mövcud cihaz şifrənizi təsdiqləmək üçün kifayət qədər güclü deyil, lakin biz onu bütün cihazlarda işləyəcək şəkildə yenidən yarada bilərik.\n\n​Xahiş olunur bərpa açarınızdan istifadə edərək daxil olun və şifrənizi yenidən təyin edin (istəsəniz, yenidən eyni şifrədən istifadə edə bilərsiniz).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "Şifrəni yenidən təyin edin",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "rejectRecovery": "Bərpanı rədd et",
+  "related": "Əlaqəli",
+  "remove": "Sil",
+  "rename": "Adı dəyiş",
+  "renameFile": "Faylın adını dəyiş",
+  "reply": "Cavabla",
+  "@reply": {
+    "description": "Reply action button label"
+  },
+  "resendCode": "Kodu yenidən göndər",
+  "reset": "Sıfırla",
+  "resetPasswordTitle": "Şifrəni sıfırla",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Bərpa et",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "review": "Baxış",
+  "revokeInvite": "Dəvəti geri alın",
+  "@revokeInvite": {
+    "description": "Button label to revoke a pending trusted contact invite"
+  },
+  "right": "Sağ",
+  "rotate": "Döndər",
+  "save": "Saxla",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "Açarı yadda saxla",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saving": "Saxlanılır...",
+  "search": "Axtarış",
+  "searchSettings": "Axtarış tənzimləmələri",
+  "security": "Təhlükəsizlik",
+  "selectAll": "Hamısını seç",
+  "selectDate": "Tarixi seçin",
+  "selectLanguage": "Dil seçin",
+  "selectTime": "Vaxtı seçin",
+  "send": "Göndər",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "Sessiyanın vaxtı bitdi",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setPasswordTitle": "Şifrəni təyin edin",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "share": "Paylaş",
+  "shareLink": "Linki paylaş",
+  "sharing": "Paylaşılır...",
+  "skip": "Ötür",
+  "somethingWentWrong": "Xəta baş verdi",
+  "somethingWentWrongPleaseTryAgain": "Xəta baş verdi, xahiş olunur yenidən cəhd edin",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "Bağışlayın",
+  "sorryTheCodeYouveEnteredIsIncorrect": "Bağışlayın, daxil etdiyiniz kod yanlışdır",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "Təəssüf ki, bu cihazda təhlükəsiz açarlar yaradıla bilmədi.\n\n​Lütfən, başqa bir cihazdan qeydiyyatdan keçin.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "sort": "Sırala",
+  "startRecovery": "Bərpanı başladın",
+  "storage": "Yaddaş",
+  "strongStrength": "Güclü",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "subscription": "Abunəlik",
+  "success": "Uğurlu",
+  "suggestions": "Təkliflər",
+  "support": "Dəstək",
+  "syncing": "Sinxronizasiya edilir...",
+  "systemTheme": "Sistem",
+  "theme": "Mövzu",
+  "theRecoveryKeyYouEnteredIsIncorrect": "Daxil etdiyiniz bərpa açarı yanlışdır",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "todaysLogs": "Bugünün qeydləri",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "Tətbiq kilidini aktivləşdirmək üçün zəhmət olmasa sistem parametrlərində cihaz şifrəsini və ya ekran kilidini quraşdırın.",
+  "tooManyIncorrectAttempts": "Çox sayda yanlış cəhd",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "Zibil qutusu",
+  "trim": "Kəs",
+  "unlock": "Kilidi aç",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "updateAvailable": "Yenilənmə mövcuddur",
+  "updated": "Yeniləndi",
+  "upgrade": "Yüksəlt",
+  "useRecoveryKey": "Bərpa açarından istifadə edin",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "validTill": "{endDate} tarixinədək keçərlidir",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verificationFailedPleaseTryAgain": "Doğrulama uğursuz oldu, zəhmət olmasa yenidən cəhd edin",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "Təsdiqlə",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "E-poçtu təsdiqləyin",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "Şifrəni təsdiqləyin",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "İzləyici",
+  "viewLogs": "Qeydlərə bax",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "Xəbərdarlıq",
+  "weakStrength": "Zəif",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "whatsNew": "Yeniliklər",
+  "widgets": "Vidjetlər",
+  "yes": "Bəli",
+  "yesDelete": "Bəli, sil",
+  "yesLogout": "Bəli, çıxış et",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "Sən"
+}

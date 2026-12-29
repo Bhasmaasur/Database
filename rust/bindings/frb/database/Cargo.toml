@@ -1,0 +1,25 @@
+[package]
+name = "database-frb"
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+chacha20 = { version = "0.10", default-features = false, features = ["cipher", "xchacha"] }
+vault-assets.workspace = true
+vault-core.workspace = true
+vault-frb-lib = { workspace = true, features = ["collections", "contacts", "legacy", "vault", "ocr"] }
+vault-frb-log.workspace = true
+vault-ml.workspace = true
+flutter_rust_bridge.workspace = true
+poly1305 = "0.9"
+subtle.workspace = true
+telegram-store.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+flutter = []

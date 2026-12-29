@@ -1,0 +1,567 @@
+{
+  "about": "Om os",
+  "account": "Konto",
+  "accountCredentials": "Hemmelighed",
+  "accountCredentialsDescription": "Bevar kontooplysninger.",
+  "add": "Tilføj",
+  "all": "Alt",
+  "allFilesAlreadyMarkedAsImportant": "Alle elementer er allerede markeret som vigtige",
+  "androidBiometricHint": "Bekræft identitet",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "Afbryd",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "Godkendelse påkrævet",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appLock": "Låsning af app",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "Vælg mellem din enheds standard skærmlås eller skærmlås med pinkode eller adgangskode.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "areYouSure": "Er du sikker?",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "Er du sikker på at du vil logge ud?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authToChangeLockscreenSetting": "Bekræft venligst din identitet for at ændre skærmlås indstillinger",
+  "authToChangeYourPassword": "Bekræft venligst din identitet for at ændre din adgangskode",
+  "authToViewSecrets": "Bekræft venligst din identitet for at se dine hemmeligheder",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "Bekræft venligst din identitet for at se din gendannelseskode.",
+  "autoLock": "Automatisk lås",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "Tid til låsning af app efter at være blevet placeret i baggrunden",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "Kan kun fjerne filer ejet af dig",
+  "changeEmail": "Skift email adresse",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "Skift adgangskode",
+  "changePasswordTitle": "Skift adgangskode",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "Tjekker...",
+  "clearingTrash": "Tømmer papirkurv...",
+  "close": "Luk",
+  "collaborator": "Samarbejdspartner",
+  "confirm": "Bekræft",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "contactDetails": "Kontaktoplysninger",
+  "contactDetailsHint": "Telefonnummer, e-mail eller andre kontaktoplysninger",
+  "contactName": "Kontaktnavn",
+  "contactNameHint": "Nødkontaktens fulde navn",
+  "contactNotes": "Besked til kontakt",
+  "contactNotesHint": "Vigtig information, der skal deles med denne person, når de kontaktes",
+  "continueLabel": "Fortsæt",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Kopieret",
+  "copiedToClipboard": "Kopieret til udklipsholderen",
+  "couldNotOpenFile": "Kunne ikke åbne element: {error}",
+  "@couldNotOpenFile": {
+    "description": "Error message when item cannot be opened",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "create": "Opret",
+  "credentialName": "Konto",
+  "credentialNameHint": "Navn på tjenesten",
+  "credentialNotes": "Yderligere noter",
+  "credentialNotesHint": "Gendannelsesmetoder, sikkerhedsspørgsmål, ...",
+  "criticalUpdateAvailable": "Kritisk opdatering er tilgængelig",
+  "custom": "Tilpasset",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "Mørk",
+  "delete": "Slet",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Slet konto",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deletingFile": "Sletter element...",
+  "deselectAll": "Fravælg alle",
+  "details": "Detaljer",
+  "deviceLock": "Enhedslås",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "For at aktivere enhedslås, indstil venligst kode eller skærmlås på din enhed i dine systemindstillinger.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "discardChanges": "Kassér",
+  "documentsHint": "Dokumenter",
+  "done": "Færdig",
+  "downloadFailed": "Download mislykkedes",
+  "downloading": "Downloader...",
+  "downloadingProgress": "Downloader... {percentage}%",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "edit": "Rediger",
+  "editItem": "Rediger element",
+  "editLocation": "Rediger placering",
+  "editSecret": "Rediger hemmelighed",
+  "@editSecret": {
+    "description": "Title shown when editing an existing secret"
+  },
+  "eligible": "kvalificeret",
+  "emergencyContact": "Nødkontakt",
+  "emptyTrash": "Tøm papirkurv",
+  "emptyTrashConfirmation": "Er du sikker på, at du vil slette alle elementer i papirkurven permanent? Denne handling kan ikke fortrydes.",
+  "encrypted": "Krypteret",
+  "encryptionKeys": "Krypteringsnøgler",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterNewPasswordToEncrypt": "Indtast en ny adgangskode vi kan bruge til at kryptere dine data",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterNewTitle": "Indtast en ny titel",
+  "enterPassword": "Indtast adgangskode",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Indtast en adgangskode vi kan bruge til at kryptere dine data",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "Indtast din gendannelsesnøgle",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "Indtast adgangskode",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Fejl",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "errorOpeningFile": "Fejl ved åbning af element",
+  "export": "Eksporter",
+  "exportLogs": "Eksporter logs",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "failedToDownloadOrDecrypt": "Kunne ikke downloade element",
+  "failedToUpdateFile": "Kunne ikke opdatere element: {error}",
+  "@failedToUpdateFile": {
+    "description": "Error message when item update fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "featureSaveImportant": "Gem dine vigtige dokumenter og legitimationsoplysninger",
+  "fieldCopiedToClipboard": "{fieldName} kopieret til udklipsholder",
+  "@fieldCopiedToClipboard": {
+    "description": "Message when a field is copied to clipboard",
+    "placeholders": {
+      "fieldName": {
+        "type": "String",
+        "example": "Password"
+      }
+    }
+  },
+  "fileDeletedSuccessfully": "Element slettet",
+  "fileMarkedAsImportant": "Element markeret som vigtig",
+  "fileRemovedFromImportant": "Element fjernet fra vigtige",
+  "fileUpdatedSuccessfully": "Element opdateret!",
+  "forgotPassword": "Glemt adgangskode",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "Generelt",
+  "generatingEncryptionKeys": "Genererer krypteringsnøgler...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "Genererer krypteringsnøgler...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "Hjælp",
+  "hideContent": "Skjul indhold",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "Skjul app indhold i app-vælger og deaktiver screenshots",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "Skjul app indhold i app-vælger",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "immediately": "Med det samme",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "Vigtig",
+  "incorrectPasswordTitle": "Forkert adgangskode",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "Forkert gendannelsesnøgle",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "insecureDevice": "Usikker enhed",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "Den indtastede gendannelsesnøgle er ikke gyldig. Sørg venligst for at den indeholder 24 ord, og tjek stavningen af hvert ord.\n\nHvis du indtastede en ældre gendannelseskode, sørg for at den er 64 tegn lang, og tjek hvert tegn.",
+  "invite": "Inviter",
+  "ok": "OK",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "items": "{count} elementer",
+  "@items": {
+    "description": "Number of items in a collection",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "Det ser ud til at noget gik galt. Forsøg venligst igen efter lidt tid.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "legacy": "Arv",
+  "lightTheme": "Lys",
+  "loggingOut": "Logger ud...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "Log ind",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "Log ud",
+  "markingAsImportant": "Markerer som vigtig...",
+  "moments": "Øjeblikke",
+  "name": "Navn",
+  "never": "Aldrig",
+  "next": "Næste",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "Nej",
+  "noChangesWereMade": "Ingen ændringer blev foretaget",
+  "noFilesFound": "Ingen elementer her",
+  "noRecoveryKeyTitle": "Ingen gendannelsesnøgle?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "Intet resultat",
+  "noSystemLockFound": "Ingen systemlås fundet",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "noteContent": "Indhold",
+  "noteContentHint": "Skriv vigtige tanker eller instruktioner ned",
+  "noteName": "Titel",
+  "noteNameHint": "Notetitel",
+  "notes": "Noter",
+  "nothingToSeeHere": "Intet at se her",
+  "ocrNoTextDetected": "Ingen tekst registreret",
+  "oops": "Ups",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "passwordChangedSuccessfully": "Adgangskoden er blevet ændret",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordHint": "Adgangskode",
+  "passwordStrength": "Kodeordets styrke: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "Vi gemmer ikke denne adgangskode, så hvis du glemmer den <underline>kan vi ikke dekryptere dine data</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "personalNoteDescription": "Skriv tanker og instruktioner ned.",
+  "physicalRecords": "Ting",
+  "physicalRecordsDescription": "Gem placeringer af fysiske genstande.",
+  "pinLock": "Låsning med pinkode",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "Log venligst på igen",
+  "pleaseWait": "Vent venligst...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "previous": "Forrige",
+  "recordLocation": "Placering",
+  "recordLocationHint": "Hvor opbevares denne genstand?",
+  "recordNameHint": "Navn på den fysiske genstand",
+  "recordNotes": "Noter",
+  "recordNotesHint": "Yderligere oplysninger om genstanden",
+  "recordSavedSuccessfully": "Post gemt",
+  "recover": "Gendan",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Gendan konto",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKeySaved": "Gendannelsesnøgle gemt i din Downloads mappe!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "Vi gemmer ikke denne nøgle, gem venligst denne 24-ords nøgle et sikkert sted.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "Denne enhed er ikke kraftfuld nok til at bekræfte adgangskoden, men vi kan gendanne den på en måde der fungerer for alle enheder.\n\nLog venligst ind med din gendannelsesnøgle og gendan din adgangskode (du kan bruge den samme adgangskode igen hvis du ønsker).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "reEnterPassword": "Indtast adgangskode igen",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "Indtast pinkode igen",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "remove": "Fjern",
+  "removingFromImportant": "Fjerner fra vigtige...",
+  "renameFile": "Omdøb fil",
+  "resetPasswordTitle": "Nulstil adgangskode",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Genopret",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "restoringItems": "Gendanner...",
+  "save": "Gem",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "Gem nøgle",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "Vil du gemme på din enhed (Downloads mappe som udgangspunkt)?",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "Vil du gemme på din enhed (Downloads mappe som udgangspunkt) eller sende til andre apps?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saveToDatabase": "Gem i Database",
+  "scan": "Skan",
+  "search": "Søg",
+  "searchEmptyDescription": "Prøv at søge efter noget andet.",
+  "searchEmptyTitle": "Ingen resultater fundet",
+  "searchEverywhereSubtitle": "Søg på tværs af alle samlinger og filer.",
+  "searchEverywhereTitle": "Søg overalt efter \"{query}\"",
+  "@searchEverywhereTitle": {
+    "description": "CTA title prompting the user to search globally",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "passport"
+      }
+    }
+  },
+  "secret": "Hemmelighed",
+  "security": "Sikkerhed",
+  "selectAll": "Vælg alle",
+  "selectDate": "Vælg dato",
+  "selectLanguage": "Vælg sprog",
+  "selectTime": "Vælg tid",
+  "sessionExpired": "Session udløbet",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "Indstil ny adgangskode",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "Indstil ny pinkode",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "Angiv adgangskode",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Indstillinger",
+  "share": "Del",
+  "shareLink": "Del link",
+  "sharing": "Deler...",
+  "skip": "Spring over",
+  "somethingWentWrong": "Noget gik galt",
+  "sorry": "Beklager",
+  "sorryTheCodeYouveEnteredIsIncorrect": "Beklager, den indtastede kode er forkert",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "Beklager, vi kunne ikke generere sikre krypteringsnøgler på denne enhed.\n\nForsøg venligst at oprette en konto fra en anden enhed.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "strongStrength": "Stærkt",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "success": "Succes",
+  "tapToUnlock": "Tryk for at låse op",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "Tema",
+  "theRecoveryKeyYouEnteredIsIncorrect": "Den indtastede gendannelsesnøgle er ikke korrekt",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "title": "Titel",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "For at indstille låsning af app, indstil venligst en kode eller skærmlås i dine systemindstillinger.",
+  "tooManyIncorrectAttempts": "For mange forkerte forsøg",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "Slet",
+  "trashClearedSuccessfully": "Papirkurv tømt",
+  "trashIsEmpty": "Papirkurven er tom",
+  "unimportant": "Ikke vigtig",
+  "unlock": "Lås op",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "unsavedNoteChangesDescription": "Du har ændringer, der ikke er gemt i denne note. Hvis du går tilbage nu, vil de gå tabt.",
+  "unsavedNoteChangesTitle": "Kassér ændringer?",
+  "untitled": "Unavngivet",
+  "updateAvailable": "Opdatering er tilgængelig",
+  "uploadedFilesProgress": "Uploadet {completed}/{total} elementer...",
+  "@uploadedFilesProgress": {
+    "description": "Progress message showing uploaded items",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "uploadError": "Uploadfejl",
+  "uploadFileCountLimitErrorTitle": "Filgrænse nået",
+  "@uploadFileCountLimitErrorTitle": {
+    "description": "Title shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorToast": "Handling mislykkedes. Du har nået din filgrænse.",
+  "@uploadFileCountLimitErrorToast": {
+    "description": "Toast shown when info items fail to save due to hitting the file count limit"
+  },
+  "uploadFiles": "Upload elementer",
+  "uploadFileTooLargeErrorBody": "Denne fil er større end den maksimalt understøttede uploadstørrelse på 10GB.",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "Fil for stor",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadStorageLimitErrorBody": "Du er løbet tør for lagerplads. Frigør plads for at fortsætte med at uploade.",
+  "@uploadStorageLimitErrorBody": {
+    "description": "Body shown when uploads fail due to running out of storage"
+  },
+  "uploadStorageLimitErrorTitle": "Lagergrænse nået",
+  "@uploadStorageLimitErrorTitle": {
+    "description": "Title shown when uploads fail due to running out of storage"
+  },
+  "useRecoveryKey": "Brug gendannelsesnøgle",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "username": "Brugernavn",
+  "usernameHint": "Login-ID eller e-mail",
+  "verificationFailedPleaseTryAgain": "Bekræftelse fejlede, forsøg venligst igen",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "Bekræft",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyPassword": "Bekræft adgangskode",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "Seer",
+  "warning": "Advarsel",
+  "weakStrength": "Svagt",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "yes": "Ja",
+  "yesLogout": "Ja, log ud",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "Dig",
+  "yourTrashIsEmpty": "Din papirkurv er tom"
+}

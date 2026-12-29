@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 158" width="420" height="158" font-family="Inter,Arial,sans-serif">
+<title>Text and OCR</title>
+<rect width="420" height="158" rx="24" fill="#ffebf3"/>
+<rect x="24" y="28" width="60" height="60" rx="17" fill="#b22f64"/>
+<path transform="translate(34 38) scale(.86)" d="M8 13V7h30v6 M23 7v31 M15 38h16 M5 23h4 M37 23h4" stroke="#fff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="104" y="57" font-size="25" font-weight="bold" letter-spacing="-.6" fill="#111f37">Text and OCR</text>
+<g font-size="19" fill="#35455c"><text x="104" y="92">Get text from a scanned page</text><text x="104" y="118">or export pages as images.</text></g>
+</svg>

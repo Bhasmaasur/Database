@@ -1,0 +1,95 @@
+{
+  "account": "Konts",
+  "androidCancelButton": "Atcelt",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "cancel": "Atcelt",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "close": "Aizvērt",
+  "confirmPassword": "Apstiprināt paroli",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "create": "Izveidot",
+  "delete": "Dzēst",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Dzēst kontu",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "email": "E-pasts",
+  "@email": {
+    "description": "Email field label"
+  },
+  "encrypted": "Šifrēts",
+  "enterPassword": "Ievadiet paroli",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterYourPasswordHint": "Ievadiet savu paroli",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Kļūda",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "hideContent": "Slēpt saturu",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "ok": "Labi",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "moderateStrength": "Vidēji spēcīga",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "no": "Nē",
+  "notes": "Piezīmes",
+  "password": "Parole",
+  "@password": {
+    "description": "Password field label"
+  },
+  "restore": "Atjaunot",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "save": "Saglabāt",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "Saglabāt atslēgu",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "search": "Meklēt",
+  "security": "Drošība",
+  "selectLanguage": "Atlasīt valodu",
+  "settings": "Iestatījumi",
+  "strongStrength": "Spēcīga",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "support": "Atbalsts",
+  "tag": "Birka",
+  "tags": "Birkas",
+  "unlock": "Atbloķēt",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "updateAvailable": "Pieejams atjauninājums",
+  "warning": "Brīdinājums",
+  "weakStrength": "Vāja",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "yes": "Jā"
+}

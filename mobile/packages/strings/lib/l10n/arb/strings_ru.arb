@@ -1,0 +1,1043 @@
+{
+  "about": "О программе",
+  "account": "Аккаунт",
+  "accountCredentials": "Секрет",
+  "accountCredentialsDescription": "Сохраняйте учётные данные аккаунтов.",
+  "actionNotSupportedForSharedFiles": "{count, plural, one{Действие не поддерживается для {count} общего файла} few {Действие не поддерживается для {count} общий файлов} many {Действие не поддерживается для {count} общий файлов} other{Действие не поддерживается для {count} общих файлов}}",
+  "@actionNotSupportedForSharedFiles": {
+    "description": "Message when action is not supported for shared files",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "actionNotSupportedOnFavouritesAlbum": "Это действие недоступно для альбома «Избранное»",
+  "add": "Добавить",
+  "addItem": "{count, plural, one{Добавить объект} few{Добавить объекты} many{Добавить объекты} other{Добавить объекты}}",
+  "@addItem": {
+    "description": "Page title while adding one or more items to album",
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "addItems": "Добавить элементы",
+  "addPage": "Добавить страницу",
+  "@addPage": {
+    "description": "Button to capture another page in the document scanner"
+  },
+  "moveItems": "Переместить",
+  "moveToFolder": "Переместить в папку",
+  "moveHere": "Переместить сюда",
+  "addToAlbum": "Добавить в альбом",
+  "addToFolder": "Добавить в папку",
+  "adjustCrop": "Настроить кадрирование",
+  "all": "Все",
+  "allFilesAlreadyMarkedAsImportant": "Все элементы уже отмечены как важные",
+  "analysis": "Анализ",
+  "androidBiometricHint": "Подтвердите личность",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "Отменить",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "Требуется аутентификация",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appearance": "Оформление",
+  "appLock": "Блокировка приложения",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "Выберите между экраном блокировки вашего устройства и пользовательским экраном блокировки с PIN-кодом или паролем.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "Применить",
+  "appVersion": "Версия {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "Архив",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "Вы уверены?",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "Вы уверены, что хотите выйти?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authenticatorCodesCount": "{count, plural, one{{formattedCount} код аутентификатора} other{{formattedCount} коды аутентификатора}}",
+  "@authenticatorCodesCount": {
+    "description": "Delete impact row for Auth data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "authToChangeLockscreenSetting": "Пожалуйста, авторизуйтесь для изменения настроек экрана блокировки",
+  "authToChangeYourPassword": "Пожалуйста, авторизуйтесь для смены пароля",
+  "authToInitiateAccountDeletion": "Разблокируйте, чтобы удалить свой аккаунт",
+  "authToViewSecrets": "Пожалуйста, авторизуйтесь для просмотра ваших секретов",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "Пожалуйста, авторизуйтесь для просмотра ключа восстановления",
+  "autoLock": "Автоблокировка",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "Время в фоне, после которого приложение блокируется",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "background": "Фон",
+  "black": "Черный",
+  "camera": "Камера",
+  "cancel": "Отмена",
+  "back": "Назад",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "Можно удалять только файлы, принадлежащие вам",
+  "changeEmail": "Изменить адрес электронной почты",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "Изменить пароль",
+  "changePasswordTitle": "Изменить пароль",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "Проверка...",
+  "clearingTrash": "Очистка корзины...",
+  "clearSelection": "Очистить выбранные",
+  "close": "Закрыть",
+  "cloudOnly": "Отключить автономный режим",
+  "collaborator": "Соавтор",
+  "folderLabel": "Папка",
+  "folders": "Папки",
+  "color": "Цвет",
+  "confirm": "Подтвердить",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Подтвердить пароль",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contactDetails": "Контактные данные",
+  "contactDetailsHint": "Номер телефона, email или другая контактная информация",
+  "contactName": "Имя контакта",
+  "contactNameHint": "Полное имя контакта для экстренных случаев",
+  "contactNotes": "Сообщение для контакта",
+  "contactNotesHint": "Важная информация, которой нужно поделиться с этим человеком, когда с ним свяжутся",
+  "contacts": "Контакты",
+  "continueLabel": "Продолжить",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Скопировано",
+  "copiedToClipboard": "Скопировано",
+  "couldNotOpenFile": "Не удалось открыть элемент: {error}",
+  "@couldNotOpenFile": {
+    "description": "Error message when item cannot be opened",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "count": "Количество",
+  "create": "Создать",
+  "createFolder": "Создать папку",
+  "createKit": "Создать набор",
+  "credentialName": "Аккаунт",
+  "credentialNameHint": "Название сервиса",
+  "credentialNotes": "Дополнительные заметки",
+  "credentialNotesHint": "Методы восстановления, секретные вопросы, ...",
+  "criticalUpdateAvailable": "Доступно критическое обновление",
+  "custom": "Пользовательский",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "Тёмная",
+  "data": "Данные",
+  "day": "Дню",
+  "delete": "Удалить",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Удалить аккаунт",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "Удалить всё",
+  "deleteItemCount": "{count, plural, one{Удалить {count} объект} few{Удалить {count} объекта} many{Удалить {count} объектов} other{Удалить {count} объекта}}",
+  "@deleteItemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "deleteNotSupportedForSharedFiles": "Нельзя удалять общие файлы",
+  "deletingFile": "Удаление элемента...",
+  "deletingFiles": "Удаление...",
+  "description": "Описание",
+  "deselectAll": "Отменить выделение",
+  "details": "Подробности",
+  "deviceLock": "Блокировка устройства",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "Чтобы включить блокировку устройства, пожалуйста, настройте пароль или блокировку экрана в настройках системы.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "discardChanges": "Отменить",
+  "discardUploadMessage": "Выбранные вами элементы не будут сохранены.",
+  "discardUploadTitle": "Отменить загрузку?",
+  "documentSearchHint": "Поиск документов",
+  "documentsHint": "Документы",
+  "done": "Готово",
+  "download": "Скачать",
+  "downloadApplicationUpdate": "Скачать обновление",
+  "downloadFailed": "Скачивание не удалось",
+  "downloading": "Скачивание...",
+  "downloadingProgress": "Загрузка... {percentage}%",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "edit": "Редактировать",
+  "editItem": "Редактировать элемент",
+  "editLocation": "Изменить местоположение",
+  "editNotSupportedForSharedFiles": "Нельзя редактировать общие файлы",
+  "editSecret": "Редактировать секрет",
+  "@editSecret": {
+    "description": "Title shown when editing an existing secret"
+  },
+  "eligible": "доступно",
+  "email": "Электронная почта",
+  "@email": {
+    "description": "Email field label"
+  },
+  "emailAddress": "Адрес электронной почты",
+  "emergencyContact": "Контакт для экстренных случаев",
+  "empty": "Очистить",
+  "emptyTrash": "Очистить корзину",
+  "emptyTrashConfirmation": "Вы уверены, что хотите навсегда удалить все элементы в корзине? Это действие нельзя отменить.",
+  "enable": "Включить",
+  "enabled": "Включено",
+  "encrypted": "Зашифрованный",
+  "encryptionKeys": "Ключи шифрования",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterAppLockPassword": "Введите пароль блокировки приложения",
+  "@enterAppLockPassword": {
+    "description": "Enter App lock password prompt for lock screen"
+  },
+  "enterAppLockPin": "Введите PIN-код блокировки приложения",
+  "@enterAppLockPin": {
+    "description": "Enter App lock PIN prompt for lock screen"
+  },
+  "folderName": "Название папки",
+  "enterFileName": "Введите название файла",
+  "enterNewPasswordToEncrypt": "Введите новый пароль, который мы сможем использовать для шифрования ваших данных",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterNewTitle": "Введите новый заголовок",
+  "enterPassword": "Введите пароль",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Введите пароль, который мы сможем использовать для шифрования ваших данных",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "Введите ключ восстановления",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "Введите пароль",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Ошибка",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "errorOpeningFile": "Ошибка при открытии элемента",
+  "export": "Экспорт",
+  "exportLogs": "Экспортировать логи",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "failed": "Ошибка",
+  "failedToDownloadOrDecrypt": "Не удалось загрузить элемент",
+  "failedToSaveFilesOffline": "{count, plural, one{Не удалось сохранить {count} файл в офлайн} other{Не удалось сохранить {count} файлов в офлайн}}",
+  "@failedToSaveFilesOffline": {
+    "description": "Failure message when files could not be saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "failedToUpdateFile": "Не удалось обновить элемент: {error}",
+  "@failedToUpdateFile": {
+    "description": "Error message when item update fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "family": "Семья",
+  "favorite": "В избранное",
+  "featureSaveImportant": "Сохраняйте важные документы и учётные данные",
+  "fieldCopiedToClipboard": "{fieldName} скопировано в буфер обмена",
+  "@fieldCopiedToClipboard": {
+    "description": "Message when a field is copied to clipboard",
+    "placeholders": {
+      "fieldName": {
+        "type": "String",
+        "example": "Password"
+      }
+    }
+  },
+  "fileDeletedSuccessfully": "Элемент успешно удалён",
+  "fileMarkedAsImportant": "Элемент отмечен как важный",
+  "fileNameTooLong": "Имя файла слишком длинное. Попробуйте назвать его короче.",
+  "@fileNameTooLong": {
+    "description": "Validation error when a renamed file exceeds the filesystem filename length limit"
+  },
+  "fileRemovedFromImportant": "Элемент удалён из важного",
+  "files": "Файлы",
+  "@files": {
+    "description": "Section header for file-related search results"
+  },
+  "filesAvailableOffline": "{count, plural, one{{count} файл сохранен в офлайн} other{{count} файлов сохранено в офлайн}}",
+  "@filesAvailableOffline": {
+    "description": "Success message when files are saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesAvailableOfflinePartial": "{successCount, plural, one{Сохранен {successCount} файл в офлайн} other{Сохранено {successCount} файлов в офлайн}}, {failureCount, plural, one{{failureCount} неудачно} other{{failureCount} неудачно}}",
+  "@filesAvailableOfflinePartial": {
+    "description": "Partial success message for offline save",
+    "placeholders": {
+      "failureCount": {
+        "type": "int",
+        "example": "1"
+      },
+      "successCount": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesDeletedPermanently": "{count, plural, one{{count} элемент удален навсегда} other{{count} элементов удалены безвозвратно}}",
+  "@filesDeletedPermanently": {
+    "description": "Success message when items are permanently deleted from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesMarkedAsImportant": "{count, plural, one{{count} элемент помечен как важный} other{{count} элементов помечено как важные}}",
+  "@filesMarkedAsImportant": {
+    "description": "Success message when items are marked as important",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesRemovedFromOffline": "{count, plural, one{{count} файл удален из оффлайн-режима} other{{count} файлов удалено из оффлайн-режима}}",
+  "@filesRemovedFromOffline": {
+    "description": "Success message when offline copies are removed",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesRestoredSuccessfully": "{count, plural, one{{count} элемент успешно восстановлен} other{{count} элементов успешно восстановлено}}",
+  "@filesRestoredSuccessfully": {
+    "description": "Success message when items are restored from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "fileUpdatedSuccessfully": "Элемент успешно обновлён!",
+  "filter": "Фильтр",
+  "flip": "Отразить",
+  "font": "Шрифт",
+  "forgotPassword": "Забыл пароль",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "free": "Бесплатно",
+  "general": "Общие",
+  "generatingEncryptionKeys": "Генерация ключей шифрования...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "Генерируем ключи шифрования...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "Помощь",
+  "helpAndSupport": "Помощь и поддержка",
+  "hidden": "Скрытые",
+  "hide": "Скрыть",
+  "hideContent": "Скрыть содержимое",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "Скрывает содержимое приложения в переключателе приложений и отключает создание скриншотов",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "Скрывает содержимое приложения в переключателе приложений",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "Игнорировать",
+  "ignored": "игнорируется",
+  "immediately": "Немедленно",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "Важное",
+  "importantNotSupportedForSharedFiles": "Общие файлы нельзя пометить как важные",
+  "incorrectPasswordTitle": "Неверный пароль",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "Неверный ключ восстановления",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "info": "Информация",
+  "insecureDevice": "Небезопасное устройство",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "Введенный вами ключ восстановления недействителен. Убедитесь, что он содержит 24 слова, и проверьте правильность написания каждого символа.\n\nЕсли вы ввели старый код восстановления, убедитесь, что он состоит из 64 символов, и проверьте каждый из них.",
+  "invite": "Пригласить",
+  "ok": "ОК",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{{count} элемент} other{{count} элементов}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "items": "{count} элементов",
+  "@items": {
+    "description": "Number of items in a collection",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "itemsLabel": "Элементы",
+  "itemsStored": "Сохранено элементов",
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "Похоже, что-то пошло не так. Пожалуйста, повторите попытку через некоторое время.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "join": "Присоединиться",
+  "keep": "Оставить",
+  "@keep": {
+    "description": "Tooltip for the button that keeps the current photo while reviewing old photos."
+  },
+  "keepOffline": "Оставаться в автономном режиме",
+  "lastUpdated": "Последнее обновление",
+  "layout": "Макет",
+  "leave": "Покинуть",
+  "left": "Влево",
+  "legacy": "Наследие",
+  "lightTheme": "Светлая",
+  "like": "Нравится",
+  "limit": "Лимит",
+  "list": "Список",
+  "location": "Местоположение",
+  "loggingOut": "Выход из системы...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "Войти",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "Выйти",
+  "logs": "Логи",
+  "magic": "Магия",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "map": "Карта",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "markingAsImportant": "Отметка как важное...",
+  "me": "Я",
+  "members": "Участники",
+  "memories": "Воспоминания",
+  "merge": "Объединить",
+  "message": "Сообщение",
+  "moderateStrength": "Средний",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "Моменты",
+  "month": "месяц",
+  "more": "Ещё",
+  "moveToTrashQuestion": "Переместить в корзину?",
+  "name": "Имя",
+  "never": "Никогда",
+  "newFolder": "Новая папка",
+  "newest": "Недавние",
+  "next": "Далее",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "Нет",
+  "noAppToOpenFileDownloadInstead": "Нет приложения для предварительного просмотра этого файла. Вы можете скачать его и открыть с помощью другого приложения.",
+  "@noAppToOpenFileDownloadInstead": {
+    "description": "Message shown when Android cannot find an app to open or preview a file"
+  },
+  "noChangesWereMade": "Изменения не были внесены",
+  "noFilesFound": "Здесь пусто",
+  "noRecoveryKeyNoDecryption": "Из-за особенностей нашего протокола сквозного шифрования ваши данные не могут быть расшифрованы без пароля или ключа восстановления",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "Нет ключа восстановления?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "Ничего не найдено",
+  "noResultsFound": "Ничего не найдено",
+  "noSystemLockFound": "Системная блокировка не найдена",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "Заметка",
+  "noteContent": "Содержимое",
+  "noteContentHint": "Запишите важные мысли или инструкции",
+  "noteName": "Заголовок",
+  "noteNameHint": "Название заметки",
+  "notes": "Заметки",
+  "nothingToSeeHere": "Здесь ничего нет",
+  "notifyMe": "Уведомить меня",
+  "ocrNoTextDetected": "Текст не обнаружен",
+  "oops": "Ой",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "openFile": "Открыть файл",
+  "openInAnotherApp": "Открыть в другом приложении",
+  "others": "Другие",
+  "pair": "Подключить",
+  "panorama": "Панорама",
+  "passkey": "Ключ доступа",
+  "password": "Пароль",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "Пароль успешно изменён",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordHint": "Пароль",
+  "passwordStrength": "Надёжность пароля: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "Мы не храним этот пароль, поэтому, если вы его забудете, <underline>мы не сможем расшифровать ваши данные</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "pdfNeedsPassword": "Для этого PDF требуется пароль",
+  "pdfPasswordNotSupportedOnDevice": "Это устройство не может разблокировать PDF-файлы, защищенные паролем. Откройте их в другом приложении.",
+  "pending": "Ожидание",
+  "period": "Период",
+  "permanentlyDelete": "Удалить безвозвратно",
+  "permanentlyDeleteFilesBody": "{count, plural, one{Этот элемент} other{Эти {count} элементы}} будет безвозвратно удалены и не подлежат восстановлению.",
+  "@permanentlyDeleteFilesBody": {
+    "description": "Confirmation body for permanent deletion from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "personalNote": "Заметка",
+  "personalNoteDescription": "Записывайте мысли и инструкции.",
+  "photos": "Фото",
+  "photosAndVideosCount": "{count, plural, one{{formattedCount} фото и видео} other{{formattedCount} фото и видео}}",
+  "@photosAndVideosCount": {
+    "description": "Delete impact row for Photos data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "physicalRecords": "Предмет",
+  "physicalRecordsDescription": "Сохраняйте местоположение реальных предметов.",
+  "pin": "Прикрепить",
+  "pinLock": "Pin блокировка",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "Пожалуйста, войдите снова",
+  "pleaseTryAgain": "Пожалуйста, попробуйте снова",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "Пожалуйста, подождите...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "Предварительный просмотр",
+  "previous": "Предыдущий",
+  "processed": "Обработано",
+  "qrCode": "QR-код",
+  "radius": "Радиус",
+  "recent": "Недавние",
+  "recordLocation": "Местоположение",
+  "recordLocationHint": "Где хранится этот предмет?",
+  "recordNameHint": "Название реального предмета",
+  "recordNotes": "Заметки",
+  "recordNotesHint": "Дополнительная информация о предмете",
+  "recordSavedSuccessfully": "Запись успешно сохранена",
+  "recover": "Восстановить",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Восстановить аккаунт",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Ключ восстановления",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Ключ восстановления скопирован в буфер обмена",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "Если вы забудете свой пароль, единственный способ восстановить данные — использовать этот ключ.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaved": "Ключ восстановления сохранён в папке Загрузки!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "Мы не храним этот ключ, пожалуйста, сохраните этот ключ в безопасном месте.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "Нынешнее устройство недостаточно мощное для проверки вашего пароля, но мы можем сгенерировать его заново таким образом, чтобы он работал на всех устройствах.\n\nПожалуйста, войдите в систему, используя свой ключ восстановления, и сгенерируйте новый пароль (при желании вы можете использовать тот же самый пароль снова).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "Пересоздать пароль",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "Подтвердите пароль",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "Введите PIN-код ещё раз",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "Отклонить восстановление",
+  "related": "Связанный",
+  "remove": "Удалить",
+  "removingFromImportant": "Удаление из важного...",
+  "rename": "Переименовать",
+  "renameFolder": "Переименовать папку",
+  "renameFile": "Переименовать файл",
+  "reply": "Ответить",
+  "@reply": {
+    "description": "Reply action button label"
+  },
+  "resendCode": "Отправить код еще раз",
+  "reset": "Сбросить",
+  "resetPasswordTitle": "Сбросить пароль",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Восстановить",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "restoringItems": "Восстановление...",
+  "retake": "Переснять",
+  "retry": "Повторить",
+  "review": "Предложения",
+  "revokeInvite": "Отозвать приглашение",
+  "@revokeInvite": {
+    "description": "Button label to revoke a pending trusted contact invite"
+  },
+  "right": "Вправо",
+  "rotate": "Повернуть",
+  "save": "Сохранить",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveFileDescription": "Загрузите важные файлы.",
+  "saveFileTitle": "Файл",
+  "saveKey": "Сохранить ключ",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "Вы хотите сохранить это в хранилище (по умолчанию папка загрузок)?",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "Вы хотите сохранить это в хранилище (папку загрузок по умолчанию) или отправить в другие приложения?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saveToVault": "Сохранить в Database",
+  "saveToDatabase": "Сохранить в Database",
+  "saving": "Сохранение...",
+  "savingOffline": "Сохранение не в сети...",
+  "scan": "Сканировать",
+  "scanDocumentDescription": "Просканируйте важные документы.",
+  "scanDocumentTitle": "Документ",
+  "scanFilenamePrefix": "Сканировать",
+  "@scanFilenamePrefix": {
+    "description": "Prefix of the default filename for a scanned document PDF, e.g. 'Scan 13 Aug 2026, 14.30.pdf'"
+  },
+  "scannerAutoCaptureOff": "Выключить автоматический захват",
+  "scannerAutoCaptureOn": "Включить автоматический захват",
+  "scannerCaptureModeAuto": "Авто",
+  "@scannerCaptureModeAuto": {
+    "description": "Label on the scanner capture-mode toggle while automatic capture is on"
+  },
+  "scannerCaptureModeManual": "Ручной режим",
+  "@scannerCaptureModeManual": {
+    "description": "Label on the scanner capture-mode toggle while capture is manual (automatic capture off)"
+  },
+  "scannerNotSupportedOnDevice": "Сканирование документов на этом устройстве не поддерживается",
+  "scannerTorchOff": "Выключить фонарик",
+  "scannerTorchOn": "Включить фонарик",
+  "scannerCapture": "Захват",
+  "scannerPreparing": "Подготовка сканирования...",
+  "scanProcessing": "Обрабатывается сканирование...",
+  "scanPageOfTotal": "Страница {current} из {total}",
+  "@scanPageOfTotal": {
+    "description": "Page position indicator in the document scanner review screen",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "scanSaved": "Сканирование сохранено",
+  "search": "Поиск",
+  "searchEmptyDescription": "Попробуйте поискать что-то другое.",
+  "searchEmptyTitle": "Совпадений не найдено",
+  "searchEverywhereSubtitle": "Поиск по всем коллекциям и файлам.",
+  "searchEverywhereTitle": "Искать везде \"{query}\"",
+  "@searchEverywhereTitle": {
+    "description": "CTA title prompting the user to search globally",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "passport"
+      }
+    }
+  },
+  "searchSettings": "Настройки поиска",
+  "secret": "Секрет",
+  "security": "Безопасность",
+  "selectAll": "Выбрать все",
+  "selectDate": "Выбрать дату",
+  "selected": "выбрано",
+  "selectedCount": "{count, plural, one{{count} выбран} few{{count} выбрано} many{{count} выбрано} other{{count} выбрано}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "Выберите язык",
+  "selectTime": "Выбрать время",
+  "send": "Отправить",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "Сессия истекла",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "Задать новый пароль",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "Установите новый PIN",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "Установить пароль",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Настройки",
+  "share": "Поделиться",
+  "shared": "Общий",
+  "shareLink": "Поделиться ссылкой",
+  "shareNotSupportedForSharedFiles": "Нельзя делиться общими файлами",
+  "sharing": "Отправка...",
+  "skip": "Пропустить",
+  "skippedFiles": "Пропущенные файлы",
+  "sharedFilesSkipped": "Некоторые общие файлы не могут быть прочитаны или имеют такое же имя. Они были пропущены.",
+  "slideshow": "Слайд-шоу",
+  "somethingWentWrong": "Что-то пошло не так",
+  "somethingWentWrongPleaseTryAgain": "Произошла ошибка, пожалуйста, попробуйте еще раз",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "Извините",
+  "sorryTheCodeYouveEnteredIsIncorrect": "Извините, введенный вами код неверный",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "К сожалению, мы не смогли сгенерировать безопасные ключи на этом устройстве.\n\nПожалуйста, зарегистрируйтесь с другого устройства.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "sort": "Сортировать",
+  "speed": "Скорость",
+  "startRecovery": "Начать восстановление",
+  "status": "Статус",
+  "storage": "Хранилище",
+  "storageLimit": "Лимит хранилища",
+  "strongStrength": "Сильный",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "subject": "Тема",
+  "submit": "Отправить",
+  "subscription": "Подписка",
+  "success": "Успех",
+  "suggestions": "Предложения",
+  "support": "Поддержка",
+  "syncing": "Синхронизация...",
+  "systemTheme": "Системная",
+  "tag": "Метка",
+  "tags": "Метки",
+  "tapToUnlock": "Нажмите для разблокировки",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "Тема",
+  "theRecoveryKeyYouEnteredIsIncorrect": "Введенный вами ключ восстановления неверен",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "title": "Заголовок",
+  "todaysLogs": "Сегодняшние логи",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "Чтобы включить блокировку приложений, установите пароль устройства или блокировку экрана в настройках системы.",
+  "tooManyIncorrectAttempts": "Слишком много неудачных попыток",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "Корзина",
+  "trashAutoDeleteNotice": "Элементы в корзине окончательно удаляются через 30 дней",
+  "trashClearedSuccessfully": "Корзина успешно очищена",
+  "trashIsEmpty": "Корзина пуста",
+  "trim": "Сократить",
+  "type": "Тип",
+  "unableToExtractFileInformation": "Не удалось извлечь информацию из этого файла",
+  "homeScreen": "Главная",
+  "stayOnHomeScreen": "Если пропустить, объекты останутся на главном экране",
+  "unimportant": "Неважное",
+  "unlock": "Разблокировать",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "unlockPdf": "Разблокировать",
+  "unsavedChangesDescription": "У вас есть несохраненные изменения. Если вы вернетесь назад, они будут потеряны.",
+  "unsavedNoteChangesDescription": "У вас есть несохранённые изменения в этой заметке. Если вы вернётесь сейчас, они будут потеряны.",
+  "unsavedNoteChangesTitle": "Отменить изменения?",
+  "untitled": "Без названия",
+  "updateAvailable": "Доступно обновление",
+  "updated": "Обновлено",
+  "upgrade": "Улучшить",
+  "uploadedFilesProgress": "Загружено {completed}/{total} элементов...",
+  "@uploadedFilesProgress": {
+    "description": "Progress message showing uploaded items",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "uploadError": "Ошибка загрузки",
+  "uploadFileCountLimitErrorTitle": "Достигнут лимит файлов",
+  "@uploadFileCountLimitErrorTitle": {
+    "description": "Title shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorToast": "Действие не выполнено. Вы достигли лимита файлов.",
+  "@uploadFileCountLimitErrorToast": {
+    "description": "Toast shown when info items fail to save due to hitting the file count limit"
+  },
+  "uploadFiles": "Загрузить элементы",
+  "uploadFileTooLargeErrorBody": "Этот файл превышает максимальный поддерживаемый размер загрузки в 10 ГБ.",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "Файл слишком большой",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadItemsRemoved": "Нет элементов для загрузки",
+  "uploadStorageLimitErrorBody": "У вас закончилось место для хранения. Освободите место, чтобы продолжить загрузку.",
+  "@uploadStorageLimitErrorBody": {
+    "description": "Body shown when uploads fail due to running out of storage"
+  },
+  "uploadStorageLimitErrorTitle": "Достигнут лимит хранилища",
+  "@uploadStorageLimitErrorTitle": {
+    "description": "Title shown when uploads fail due to running out of storage"
+  },
+  "@uploadSubscriptionExpiredErrorBody": {
+    "description": "Body shown when uploads fail because the Photos subscription is expired"
+  },
+  "useRecoveryKey": "Использовать ключ восстановления",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "username": "Имя пользователя",
+  "usernameHint": "Логин или email",
+  "validTill": "Действительно до {endDate}",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verificationFailedPleaseTryAgain": "Проверка не удалась, пожалуйста, попробуйте снова",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "Подтвердить",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Подтвердить адрес электронной почты",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "Подтвердить пароль",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "Зритель",
+  "viewLogs": "Просмотреть логи",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "Предупреждение",
+  "weakStrength": "Слабый",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "whatsNew": "Что нового",
+  "widgets": "Виджеты",
+  "year": "год",
+  "@year": {
+    "description": "Billing period suffix on the pricing page (/year)"
+  },
+  "yes": "Да",
+  "yesDelete": "Да, удалить",
+  "yesLogout": "Да, выйти",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "Вы",
+  "yourTrashIsEmpty": "Ваша корзина пуста",
+  "go": "Вперед",
+  "cameraPermissionSettings": "Доступ к камере отключен. Включите его в настройках, чтобы продолжить.",
+  "appColor": "Цвет приложения",
+  "textColor": "Цвет текста",
+  "appBackground": "Фон приложения",
+  "originalColor": "Исходный цвет",
+  "ownColor": "Свой цвет",
+  "colorMadeReadable": "Здесь он немного светлее или темнее, чтобы его было видно.",
+  "colorsPerTheme": "Текст и фон сохраняются отдельно для светлой и тёмной темы.",
+  "resetColors": "Вернуть исходные цвета"
+}

@@ -1,0 +1,1034 @@
+{
+  "about": "소개",
+  "account": "계정",
+  "accountCredentials": "비밀",
+  "accountCredentialsDescription": "계정 자격 증명을 보관하세요.",
+  "actionNotSupportedForSharedFiles": "{count, plural, one{{count}공유 파일에 대해서는 지원되지 않는 작업입니다} other{{count}공유 파일들에 대해서는 지원되지 않는 작업입니다}}",
+  "@actionNotSupportedForSharedFiles": {
+    "description": "Message when action is not supported for shared files",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "actionNotSupportedOnFavouritesAlbum": "즐겨 찾기 앨범에서는 이 작업을 수행할 수 없습니다",
+  "add": "추가",
+  "addItem": "{count, plural, one{항목 추가} other{항목 추가}}",
+  "@addItem": {
+    "description": "Page title while adding one or more items to album",
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "addPage": "페이지 추가",
+  "@addPage": {
+    "description": "Button to capture another page in the document scanner"
+  },
+  "moveItems": "이동",
+  "moveToFolder": "폴더로 이동",
+  "moveHere": "여기로 이동",
+  "addToAlbum": "앨범에 추가",
+  "adjustCrop": "구도 조정",
+  "all": "모든 항목",
+  "allFilesAlreadyMarkedAsImportant": "모든 항목이 이미 중요로 표시되어 있습니다",
+  "analysis": "분석",
+  "androidBiometricHint": "신원 확인",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "취소",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "인증 필요",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appearance": "외관",
+  "appLock": "잠금",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "기본 잠금 화면이나, PIN 번호나 암호를 사용한 사용자 설정 잠금 화면 중에 선택하세요.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "적용",
+  "appVersion": "버전 {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "보관",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "확실하십니까?",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "로그아웃 하시겠습니까?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authenticatorCodesCount": "{count, plural, one{{formattedCount}개 인증 코드} other{{formattedCount}개 인증 코드}}",
+  "@authenticatorCodesCount": {
+    "description": "Delete impact row for Auth data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "authToChangeLockscreenSetting": "화면 잠금 설정을 변경하시려면 인증 절차를 거쳐주세요",
+  "authToChangeYourPassword": "암호를 변경하려면 인증 절차를 거쳐주세요",
+  "authToInitiateAccountDeletion": "잠금을 해제하여 계정을 삭제하세요",
+  "authToViewSecrets": "비밀 부분을 확인하려면 인증 절차를 거쳐주세요",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "당신의 복구 키를 확인하려면 인증 절차를 거쳐주세요",
+  "autoLock": "자동 잠금",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "Background로 App 넘어가고 잠기기까지 걸리는 시간",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "background": "배경 화면",
+  "black": "검은색",
+  "camera": "카메라",
+  "cancel": "취소",
+  "back": "뒤로 가기",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "당신이 소유한 사진만 제거 할 수 있습니다",
+  "changeEmail": "이메일 변경",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "비밀번호 변경",
+  "changePasswordTitle": "암호 변경",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "확인 중...",
+  "clearingTrash": "휴지통 비우는 중...",
+  "clearSelection": "선택 해제",
+  "close": "닫기",
+  "cloudOnly": "오프라인 사본 제거",
+  "collaborator": "공동 작업자",
+  "folderLabel": "폴더",
+  "folders": "폴더",
+  "color": "색상",
+  "confirm": "확인",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "암호 확인",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contactDetails": "연락처 정보",
+  "contactDetailsHint": "전화번호, 이메일 또는 기타 연락처 정보",
+  "contactName": "연락처 이름",
+  "contactNameHint": "긴급 연락처의 전체 이름",
+  "contactNotes": "연락처에 대한 메시지",
+  "contactNotesHint": "이 사람에게 연락할 때 공유할 중요한 정보",
+  "contacts": "연락처",
+  "continueLabel": "계속",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "복사 됨",
+  "copiedToClipboard": "클립보드에 복사 됨",
+  "couldNotOpenFile": "항목을 열 수 없습니다: {error}",
+  "@couldNotOpenFile": {
+    "description": "Error message when item cannot be opened",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "count": "개수",
+  "create": "만들기",
+  "createFolder": "폴더 만들기",
+  "createKit": "키트 만들기",
+  "credentialName": "계정",
+  "credentialNameHint": "서비스 이름",
+  "credentialNotes": "추가 메모",
+  "credentialNotesHint": "복구 방법, 보안 질문, 등...",
+  "criticalUpdateAvailable": "중요 업데이트 있음",
+  "custom": "사용자 정의",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "어두운",
+  "data": "데이터",
+  "day": "일",
+  "delete": "삭제",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "계정 삭제",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "전체 삭제",
+  "deleteItemCount": "{count, plural, one{항목 {count}개 삭제} other{항목 {count}개 삭제}}",
+  "@deleteItemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "deleteNotSupportedForSharedFiles": "공유된 파일은 삭제할 수 없습니다",
+  "deletingFile": "항목 삭제 중...",
+  "deletingFiles": "삭제 중...",
+  "description": "설명",
+  "deselectAll": "모두 선택 해제",
+  "details": "세부 정보",
+  "deviceLock": "기기 잠금",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "기기 잠금을 활성화하시려면, 기기의 암호를 만들거나 시스템 설정에서 화면 잠금을 설정해주세요.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "discardChanges": "취소",
+  "documentSearchHint": "문서 검색",
+  "documentsHint": "문서",
+  "done": "완료",
+  "download": "다운로드",
+  "downloadApplicationUpdate": "업데이트 다운로드",
+  "downloadFailed": "다운로드 실패",
+  "downloading": "다운로드 중...",
+  "downloadingProgress": "다운로드 중... {percentage}%",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "edit": "수정",
+  "editItem": "항목 편집",
+  "editLocation": "위치 편집",
+  "editNotSupportedForSharedFiles": "공유된 파일은 편집할 수 없습니다",
+  "editSecret": "비밀 편집",
+  "@editSecret": {
+    "description": "Title shown when editing an existing secret"
+  },
+  "eligible": "가능하다",
+  "email": "이메일",
+  "@email": {
+    "description": "Email field label"
+  },
+  "emailAddress": "이메일 주소",
+  "emergencyContact": "긴급 연락처",
+  "empty": "비어 있음",
+  "emptyTrash": "휴지통 비우기",
+  "emptyTrashConfirmation": "휴지통의 모든 항목을 영구적으로 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.",
+  "enable": "활성화",
+  "enabled": "활성화됨",
+  "encrypted": "암호화됨",
+  "encryptionKeys": "암호화 키",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterAppLockPassword": "앱 잠금 비밀번호 입력",
+  "@enterAppLockPassword": {
+    "description": "Enter App lock password prompt for lock screen"
+  },
+  "enterAppLockPin": "앱 잠금 PIN 입력",
+  "@enterAppLockPin": {
+    "description": "Enter App lock PIN prompt for lock screen"
+  },
+  "folderName": "폴더 이름",
+  "enterFileName": "파일 이름 입력",
+  "enterNewPasswordToEncrypt": "데이터 암호화를 위한 새로운 암호 입력",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterNewTitle": "새 제목을 입력하세요",
+  "enterPassword": "암호 입력",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "데이터 암호화를 위한 암호 입력",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "복구 키를 입력하세요",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "암호 입력",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "에러",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "errorOpeningFile": "항목을 여는 중 오류 발생",
+  "export": "내보내기",
+  "exportLogs": "로그 내보내기",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "failedToDownloadOrDecrypt": "항목을 다운로드하지 못했습니다",
+  "failedToSaveFilesOffline": "{count, plural, one{파일 {count}개를 오프라인에 저장하지 못했습니다} other{파일 {count}개를 오프라인에 저장하지 못했습니다}}",
+  "@failedToSaveFilesOffline": {
+    "description": "Failure message when files could not be saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "failedToUpdateFile": "항목 업데이트 실패: {error}",
+  "@failedToUpdateFile": {
+    "description": "Error message when item update fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "family": "가족",
+  "favorite": "즐겨 찾기",
+  "featureSaveImportant": "중요한 문서와 자격 증명을 저장하세요",
+  "fieldCopiedToClipboard": "{fieldName}가 클립보드에 복사 되었습니다",
+  "@fieldCopiedToClipboard": {
+    "description": "Message when a field is copied to clipboard",
+    "placeholders": {
+      "fieldName": {
+        "type": "String",
+        "example": "Password"
+      }
+    }
+  },
+  "fileDeletedSuccessfully": "항목이 성공적으로 삭제되었습니다",
+  "fileMarkedAsImportant": "항목이 중요로 표시되었습니다",
+  "fileNameTooLong": "파일 이름이 너무 깁니다. 더 짧은 이름을 입력해 주세요.",
+  "@fileNameTooLong": {
+    "description": "Validation error when a renamed file exceeds the filesystem filename length limit"
+  },
+  "fileRemovedFromImportant": "항목이 중요에서 제거되었습니다",
+  "files": "파일",
+  "@files": {
+    "description": "Section header for file-related search results"
+  },
+  "filesAvailableOffline": "{count, plural, one{파일 {count}개를 오프라인에 저장했습니다} other{파일 {count}개를 오프라인에 저장했습니다}}",
+  "@filesAvailableOffline": {
+    "description": "Success message when files are saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesAvailableOfflinePartial": "{successCount, plural, one{파일 {successCount}개를 오프라인에 저장했습니다} other{파일 {successCount}개를 오프라인에 저장했습니다}}, {failureCount, plural, one{{failureCount}개 실패} other{{failureCount}개 실패}}",
+  "@filesAvailableOfflinePartial": {
+    "description": "Partial success message for offline save",
+    "placeholders": {
+      "failureCount": {
+        "type": "int",
+        "example": "1"
+      },
+      "successCount": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesDeletedPermanently": "{count, plural, one{항목 {count}개가 영구 삭제되었습니다} other{항목 {count}개가 영구 삭제되었습니다}}",
+  "@filesDeletedPermanently": {
+    "description": "Success message when items are permanently deleted from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesMarkedAsImportant": "{count, plural, one{항목 {count}개를 중요 항목으로 표시했습니다} other{항목 {count}개를 중요 항목으로 표시했습니다}}",
+  "@filesMarkedAsImportant": {
+    "description": "Success message when items are marked as important",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesRemovedFromOffline": "{count, plural, one{파일 {count}개를 오프라인에서 제거했습니다} other{파일 {count}개를 오프라인에서 제거했습니다}}",
+  "@filesRemovedFromOffline": {
+    "description": "Success message when offline copies are removed",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesRestoredSuccessfully": "{count, plural, one{항목 {count}개가 복원되었습니다} other{항목 {count}개가 복원되었습니다}}",
+  "@filesRestoredSuccessfully": {
+    "description": "Success message when items are restored from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "fileUpdatedSuccessfully": "항목이 성공적으로 업데이트 되었습니다!",
+  "filter": "필터",
+  "flip": "뒤집기",
+  "font": "글꼴",
+  "forgotPassword": "암호를 잊으셨나요",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "일반 설정",
+  "generatingEncryptionKeys": "암호화 키 생성 중...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "암호화 키를 생성하는 중...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "도움말",
+  "helpAndSupport": "도움말 및 지원",
+  "hidden": "숨김",
+  "hide": "숨기기",
+  "hideContent": "내용 숨기기",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "App 전환 화면에서 App의 내용을 숨기고 Screenshot 촬영을 막습니다",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "App 전환 화면에서 App의 내용을 숨깁니다",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "무시",
+  "ignored": "무시됨",
+  "immediately": "즉시",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "중요",
+  "importantNotSupportedForSharedFiles": "공유된 파일은 중요 항목으로 표시할 수 없습니다",
+  "incorrectPasswordTitle": "올바르지 않은 비밀번호",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "잘못 된 복구 키",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "info": "정보",
+  "insecureDevice": "보안이 허술한 기기",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "입력하신 복구 키가 유효하지 않습니다. 24 단어가 입력됐는지, 그리고 철자가 모두 정확한지 확인해주세요.\n\n구형 복구 코드를 입력하신 경우, 64 자가 맞는지, 그리고 문자가 각각 맞는지 확인해주세요.",
+  "invite": "초대",
+  "ok": "확인",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{항목 {count}개} other{항목 {count}개}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "items": "{count}개 항목",
+  "@items": {
+    "description": "Number of items in a collection",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "itemsStored": "저장된 항목",
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "뭔가 잘못된 것 같습니다. 잠시 후에 다시 시도해주세요.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "join": "참여",
+  "keepOffline": "오프라인으로 유지",
+  "lastUpdated": "마지막 업데이트",
+  "layout": "레이아웃",
+  "leave": "나가기",
+  "left": "나감",
+  "legacy": "레거시",
+  "lightTheme": "라이트",
+  "like": "좋아요",
+  "limit": "한도",
+  "list": "목록",
+  "location": "위치",
+  "lockerRecordsCount": "{count, plural, one{기록 {formattedCount}개} other{기록 {formattedCount}개}}",
+  "@lockerRecordsCount": {
+    "description": "Delete impact row for Database data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "loggingOut": "로그아웃하는 중...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "로그인",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "로그아웃",
+  "logs": "로그",
+  "magic": "마법",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "map": "지도",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "markingAsImportant": "중요로 표시 중...",
+  "me": "나",
+  "members": "멤버",
+  "memories": "추억",
+  "merge": "병합",
+  "message": "메시지",
+  "moderateStrength": "보통",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "순간",
+  "month": "월",
+  "more": "더보기",
+  "moveToTrashQuestion": "휴지통으로 이동하시겠습니까?",
+  "name": "이름",
+  "never": "안 함",
+  "newFolder": "새 폴더",
+  "newest": "최신순",
+  "next": "다음",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "아니오",
+  "noAppToOpenFileDownloadInstead": "이 파일을 미리 볼 수 있는 앱이 없습니다. 다운로드한 후 다른 앱으로 열 수 있습니다.",
+  "@noAppToOpenFileDownloadInstead": {
+    "description": "Message shown when Android cannot find an app to open or preview a file"
+  },
+  "noChangesWereMade": "변경 사항이 없습니다",
+  "noFilesFound": "항목이 없습니다",
+  "noRecoveryKeyNoDecryption": "종단간 암호화 프로토콜의 특성상 암호나 복구 키 없이는 데이터를 복호화할 수 없습니다",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "복구 키가 없으세요?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "결과 없음",
+  "noResultsFound": "결과가 없습니다",
+  "noSystemLockFound": "시스템 잠금 찾을 수 없음",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "메모",
+  "noteContent": "내용",
+  "noteContentHint": "중요한 생각이나 지침을 적어두세요",
+  "noteName": "제목",
+  "noteNameHint": "메모 제목",
+  "notes": "메모",
+  "nothingToSeeHere": "여기에는 아무것도 없습니다",
+  "notifyMe": "알림 받기",
+  "ocrNoTextDetected": "문자가 발견되지 않았습니다",
+  "oops": "이런",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "openFile": "파일 열기",
+  "others": "기타",
+  "pair": "페어링",
+  "panorama": "파노라마",
+  "passkey": "패스키",
+  "password": "암호",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "암호가 성공적으로 변경되었습니다",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordHint": "암호",
+  "passwordStrength": "암호 보안 강도: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "저희는 이 암호를 저장하지 않으니, 만약 잊어버리시게 되면, <underline>데이터를 복호화 해드릴 수 없습니다</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "pending": "대기 중",
+  "period": "기간",
+  "permanentlyDelete": "영구 삭제",
+  "permanentlyDeleteFilesBody": "{count, plural, one{이 항목은} other{이 항목 {count}개는}} 영구 삭제되며 복구할 수 없습니다.",
+  "@permanentlyDeleteFilesBody": {
+    "description": "Confirmation body for permanent deletion from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "personalNote": "메모",
+  "personalNoteDescription": "생각과 지침을 적어두세요.",
+  "photos": "사진",
+  "photosAndVideosCount": "{count, plural, one{사진 및 동영상 {formattedCount}개} other{사진 및 동영상 {formattedCount}개}}",
+  "@photosAndVideosCount": {
+    "description": "Delete impact row for Photos data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "physicalRecords": "물건",
+  "physicalRecordsDescription": "실물 항목의 위치를 저장하세요.",
+  "pin": "고정",
+  "pinLock": "Pin 잠금",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "다시 로그인하세요",
+  "pleaseTryAgain": "다시 시도해주세요",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "잠시만 기다려주세요...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "미리 보기",
+  "previous": "이전",
+  "processed": "처리됨",
+  "qrCode": "QR 코드",
+  "radius": "반경",
+  "recent": "최근",
+  "recordLocation": "위치",
+  "recordLocationHint": "이 항목은 어디에 보관되어 있습니까?",
+  "recordNameHint": "실물 항목의 이름",
+  "recordNotes": "메모",
+  "recordNotesHint": "항목에 대한 추가 정보",
+  "recordSavedSuccessfully": "기록이 성공적으로 저장되었습니다",
+  "recover": "복구",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "계정 복구",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "복구 키",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "클립보드에 복구 키 복사 됨",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "암호를 잊어버린 경우, 데이터를 복구하려면 이 키를 이용하는 방법 뿐입니다.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaved": "다운로드 폴더에 복구 키가 저장되었습니다!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "저희는 이 키를 보관하지 않으니, 여기에 있는 24 단어로 구성된 키를 안전하게 보관해주세요.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "현재 사용 중인 기기는 암호를 확인하기에 적합하지 않으나, 모든 기기에서 작동하는 방식으로 비밀번호를 다시 생성할 수 있습니다.\n\n복구 키를 사용하여 로그인하고 암호를 다시 생성해주세요. (원하시면 현재 사용 중인 암호와 같은 암호를 다시 사용하실 수 있습니다).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "암호 다시 생성",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "암호 다시 입력",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "PIN 다시 입력",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "복구 거부",
+  "related": "관련 항목",
+  "remove": "제거",
+  "removingFromImportant": "중요에서 제거 중...",
+  "rename": "이름 변경",
+  "renameFolder": "폴더 이름 변경",
+  "renameFile": "파일 이름 변경",
+  "reply": "답글",
+  "@reply": {
+    "description": "Reply action button label"
+  },
+  "resendCode": "코드 재전송",
+  "reset": "초기화",
+  "resetPasswordTitle": "암호 초기화",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "복구",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "restoringItems": "복원 중...",
+  "retake": "다시 찍기",
+  "retry": "다시 시도",
+  "review": "검토",
+  "revokeInvite": "초대 취소",
+  "@revokeInvite": {
+    "description": "Button label to revoke a pending trusted contact invite"
+  },
+  "right": "오른쪽",
+  "rotate": "회전",
+  "save": "저장",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveFileDescription": "중요한 파일을 업로드하세요.",
+  "saveFileTitle": "파일",
+  "saveKey": "키 저장하기",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "이것을 당신의 스토리지 (일반적으로 다운로드 폴더) 에 저장하시겠습니까?",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "이것을 당신의 스토리지 (일반적으로 다운로드 폴더) 에 저장하시겠습니까, 아니면 다른 App으로 전송하시겠습니까?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saveToVault": "Database에 저장",
+  "saveToDatabase": "Database에 저장",
+  "saving": "저장 중...",
+  "savingOffline": "오프라인에 저장 중...",
+  "scan": "촬영",
+  "scanDocumentDescription": "중요한 문서를 스캔하세요.",
+  "scanDocumentTitle": "문서",
+  "scanFilenamePrefix": "스캔",
+  "@scanFilenamePrefix": {
+    "description": "Prefix of the default filename for a scanned document PDF, e.g. 'Scan 13 Aug 2026, 14.30.pdf'"
+  },
+  "scannerAutoCaptureOff": "자동 촬영 끄기",
+  "scannerAutoCaptureOn": "자동 촬영 켜기",
+  "scannerCaptureModeAuto": "자동",
+  "@scannerCaptureModeAuto": {
+    "description": "Label on the scanner capture-mode toggle while automatic capture is on"
+  },
+  "scannerCaptureModeManual": "수동",
+  "@scannerCaptureModeManual": {
+    "description": "Label on the scanner capture-mode toggle while capture is manual (automatic capture off)"
+  },
+  "scannerNotSupportedOnDevice": "이 기기에서는 문서 스캔을 지원하지 않습니다",
+  "scannerTorchOff": "플래시 끄기",
+  "scannerTorchOn": "플래시 켜기",
+  "scannerCapture": "촬영",
+  "scannerPreparing": "스캐너 준비 중...",
+  "scanProcessing": "스캔 처리 중...",
+  "scanPageOfTotal": "{total}페이지 중 {current}페이지",
+  "@scanPageOfTotal": {
+    "description": "Page position indicator in the document scanner review screen",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "scanSaved": "스캔이 저장되었습니다",
+  "search": "찾기",
+  "searchEmptyDescription": "다른 검색어를 시도해 보세요.",
+  "searchEmptyTitle": "일치하는 항목이 없습니다",
+  "searchEverywhereSubtitle": "모든 컬렉션과 파일에서 검색합니다.",
+  "searchEverywhereTitle": "\"{query}\" 전체 검색",
+  "@searchEverywhereTitle": {
+    "description": "CTA title prompting the user to search globally",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "passport"
+      }
+    }
+  },
+  "searchSettings": "검색 설정",
+  "secret": "비밀",
+  "security": "보안",
+  "selectAll": "모두 선택",
+  "selectDate": "날짜 선택",
+  "selected": "선택됨",
+  "selectedCount": "{count, plural, one{{count}개 선택함} other{{count}개 선택함}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "언어 선택",
+  "selectTime": "시간 선택",
+  "send": "보내기",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "Session 만료",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "새 비밀번호 설정",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "새 PIN 번호 설정",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "암호 지정",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "설정",
+  "share": "공유",
+  "shared": "공유됨",
+  "shareLink": "링크 공유",
+  "shareNotSupportedForSharedFiles": "공유된 파일은 공유할 수 없습니다",
+  "sharing": "공유 중...",
+  "skip": "건너뛰기",
+  "skippedFiles": "건너뛴 파일",
+  "sharedFilesSkipped": "일부 공유 파일을 읽을 수 없거나 이름이 같아서 건너뛰었습니다.",
+  "slideshow": "슬라이드쇼",
+  "somethingWentWrong": "문제가 발생했습니다",
+  "somethingWentWrongPleaseTryAgain": "문제가 발생했습니다. 다시 시도해 주세요",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "죄송합니다",
+  "sorryTheCodeYouveEnteredIsIncorrect": "죄송합니다, 입력하신 코드가 맞지 않습니다",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "죄송합니다, 이 기기에서 보안 키를 생성할 수 없습니다.\n\n다른 기기에서 계정을 생성해주세요.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "sort": "정렬",
+  "speed": "속도",
+  "startRecovery": "복구 시작",
+  "status": "상태",
+  "storage": "저장 공간",
+  "storageLimit": "저장 공간 한도",
+  "strongStrength": "강함",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "subject": "제목",
+  "submit": "제출",
+  "subscription": "구독",
+  "success": "성공",
+  "suggestions": "제안",
+  "support": "지원",
+  "syncing": "동기화 중...",
+  "systemTheme": "시스템",
+  "tag": "태그",
+  "tags": "태그",
+  "tapToUnlock": "잠금을 해제하려면 누르세요",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "테마",
+  "theRecoveryKeyYouEnteredIsIncorrect": "입력하신 복구 키가 맞지 않습니다",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "title": "제목",
+  "todaysLogs": "오늘의 로그",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "잠금을 활성화하시려면, 기기의 암호를 만들거나 시스템 설정에서 화면 잠금을 설정해주세요.",
+  "tooManyIncorrectAttempts": "잘못된 시도 횟수가 너무 많습니다",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "휴지통",
+  "trashClearedSuccessfully": "휴지통이 성공적으로 비워졌습니다",
+  "trashIsEmpty": "휴지통이 비어 있습니다",
+  "trim": "자르기",
+  "type": "유형",
+  "unableToExtractFileInformation": "이 파일에서 정보를 추출할 수 없습니다",
+  "homeScreen": "홈",
+  "stayOnHomeScreen": "건너뛰면 항목은 홈 화면에 남습니다",
+  "unimportant": "중요하지 않음",
+  "unlock": "잠금 해제",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "unsavedChangesDescription": "저장하지 않은 변경 사항이 있습니다. 지금 돌아가면 변경 사항이 사라집니다.",
+  "unsavedNoteChangesDescription": "이 메모에 저장되지 않은 변경 사항이 있습니다. 지금 뒤로 가면 변경 사항을 잃습니다.",
+  "unsavedNoteChangesTitle": "변경 사항을 취소하시겠습니까?",
+  "untitled": "제목 없음",
+  "updateAvailable": "업데이트 가능",
+  "updated": "업데이트됨",
+  "upgrade": "업그레이드",
+  "uploadedFilesProgress": "{completed}/{total}개 항목 업로드 됨...",
+  "@uploadedFilesProgress": {
+    "description": "Progress message showing uploaded items",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "uploadError": "업로드 오류",
+  "uploadFileCountLimitErrorTitle": "파일 한도 도달",
+  "@uploadFileCountLimitErrorTitle": {
+    "description": "Title shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorToast": "작업 실패. 파일 한도에 도달했습니다.",
+  "@uploadFileCountLimitErrorToast": {
+    "description": "Toast shown when info items fail to save due to hitting the file count limit"
+  },
+  "uploadFiles": "항목 업로드",
+  "uploadFileTooLargeErrorBody": "이 파일은 최대 지원 업로드 크기인 10GB를 초과합니다.",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "파일이 너무 큽니다",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadStorageLimitErrorBody": "저장 공간이 부족합니다. 계속 업로드하려면 공간을 확보해 주세요.",
+  "@uploadStorageLimitErrorBody": {
+    "description": "Body shown when uploads fail due to running out of storage"
+  },
+  "uploadStorageLimitErrorTitle": "저장 공간 한도 도달",
+  "@uploadStorageLimitErrorTitle": {
+    "description": "Title shown when uploads fail due to running out of storage"
+  },
+  "@uploadSubscriptionExpiredErrorBody": {
+    "description": "Body shown when uploads fail because the Photos subscription is expired"
+  },
+  "useRecoveryKey": "복구 키 사용",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "username": "사용자 이름",
+  "usernameHint": "로그인 ID 또는 이메일",
+  "validTill": "{endDate}까지 유효",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verificationFailedPleaseTryAgain": "검증 실패, 다시 시도해주세요",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "인증",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "이메일 인증하기",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "비밀번호 확인",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "뷰어",
+  "viewLogs": "로그 보기",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "경고",
+  "weakStrength": "약함",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "whatsNew": "새로운 기능",
+  "widgets": "위젯",
+  "yes": "네",
+  "yesDelete": "예, 삭제합니다",
+  "yesLogout": "네, 로그아웃하기",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "나",
+  "yourTrashIsEmpty": "휴지통이 비어 있습니다",
+  "cameraPermissionSettings": "카메라 접근이 꺼져 있습니다. 계속하려면 설정에서 허용해 주세요.",
+  "addToFolder": "폴더에 추가",
+  "appColor": "앱 색상",
+  "textColor": "글자 색상",
+  "appBackground": "앱 배경",
+  "originalColor": "원래 색상",
+  "ownColor": "나만의 색상",
+  "colorMadeReadable": "잘 보이도록 조금 더 밝거나 어둡게 표시됩니다.",
+  "colorsPerTheme": "글자와 배경은 라이트 테마와 다크 테마에 따로 저장됩니다.",
+  "resetColors": "원래 색상 사용"
+}

@@ -1,0 +1,1063 @@
+{
+  "about": "Giới thiệu",
+  "account": "Tài khoản",
+  "accountCredentials": "Khóa bí mật",
+  "accountCredentialsDescription": "Lưu trữ thông tin đăng nhập tài khoản.",
+  "actionNotSupportedForSharedFiles": "{count, plural, other{Hành động không áp dụng với {count} tệp đã chia sẻ}}",
+  "@actionNotSupportedForSharedFiles": {
+    "description": "Message when action is not supported for shared files",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "actionNotSupportedOnFavouritesAlbum": "Hành động không áp dụng trong album Đã thích",
+  "add": "Thêm",
+  "addItem": "{count, plural, other{Thêm các mục}}",
+  "@addItem": {
+    "description": "Page title while adding one or more items to album",
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "addItems": "Thêm mục",
+  "addPage": "Thêm trang",
+  "@addPage": {
+    "description": "Button to capture another page in the document scanner"
+  },
+  "moveItems": "Di chuyển",
+  "moveToFolder": "Di chuyển vào thư mục",
+  "moveHere": "Di chuyển vào đây",
+  "addToAlbum": "Thêm vào album",
+  "addToFolder": "Thêm vào thư mục",
+  "adjustCrop": "Điều chỉnh khung hình",
+  "all": "Tất cả",
+  "allFilesAlreadyMarkedAsImportant": "Tat ca muc da duoc danh dau quan trong",
+  "analysis": "Phân tích",
+  "androidBiometricHint": "Xác minh danh tính",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "Hủy bỏ",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "Yêu cầu xác thực",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appearance": "Giao diện",
+  "appLock": "Khóa ứng dụng",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "Chọn giữa màn hình khóa mặc định của thiết bị và màn hình khóa tùy chỉnh với PIN hoặc mật khẩu.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "Áp dụng",
+  "appVersion": "Phiên bản {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "Lưu trữ",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "Bạn chắc chứ?",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "Bạn có chắc muốn đăng xuất không?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authenticatorCodesCount": "{count, plural, other{{formattedCount} mã xác thực}}",
+  "@authenticatorCodesCount": {
+    "description": "Delete impact row for Auth data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "authToChangeLockscreenSetting": "Vui lòng xác thực để thay đổi cài đặt khóa màn hình",
+  "authToChangeYourPassword": "Vui lòng xác thực để đổi mật khẩu",
+  "authToInitiateAccountDeletion": "Mở khóa để xóa tài khoản của bạn",
+  "authToViewSecrets": "Vui lòng xác thực để xem bí mật của bạn",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "Vui lòng xác thực để xem mã khôi phục",
+  "autoLock": "Tự động khóa",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "Sau thời gian này, ứng dụng sẽ khóa sau khi được chạy ở chế độ nền",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "background": "Nền",
+  "black": "Đen",
+  "camera": "Máy ảnh",
+  "cancel": "Hủy",
+  "back": "Quay lại",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "Chỉ có thể xóa các tệp thuộc sở hữu của bạn",
+  "changeEmail": "Đổi email",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "Đổi mật khẩu",
+  "changePasswordTitle": "Đổi mật khẩu",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "Đang kiểm tra...",
+  "clearingTrash": "Dang xoa thung rac...",
+  "clearSelection": "Bỏ chọn",
+  "close": "Đóng",
+  "cloudOnly": "Xóa bản trên thiết bị",
+  "collaborator": "Cộng tác viên",
+  "folderLabel": "Thư mục",
+  "folders": "Thư mục",
+  "color": "Màu sắc",
+  "confirm": "Xác nhận",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Xác nhận mật khẩu",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contactDetails": "Chi tiết liên hệ",
+  "contactDetailsHint": "Số điện thoại, email hoặc thông tin liên hệ khác",
+  "contactName": "Tên liên hệ",
+  "contactNameHint": "Họ tên đầy đủ của người liên hệ khẩn cấp",
+  "contactNotes": "Tin nhan cho nguoi lien he",
+  "contactNotesHint": "Thông tin quan trọng cần chia sẻ với người này khi họ được liên hệ",
+  "contacts": "Liên hệ",
+  "continueLabel": "Tiếp tục",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Đã sao chép",
+  "copiedToClipboard": "Đã sao chép vào bộ nhớ tạm",
+  "couldNotOpenFile": "Không thể mở mục: {error}",
+  "@couldNotOpenFile": {
+    "description": "Error message when item cannot be opened",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "count": "Số lượng",
+  "create": "Tạo",
+  "createFolder": "Tạo thư mục",
+  "createKit": "Tạo kit",
+  "credentialName": "Tài khoản",
+  "credentialNameHint": "Ten dich vu",
+  "credentialNotes": "Ghi chu bo sung",
+  "credentialNotesHint": "Phương thức khôi phục, câu hỏi bảo mật...",
+  "criticalUpdateAvailable": "Có bản cập nhật quan trọng",
+  "custom": "Tùy chỉnh",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "Tối",
+  "data": "Dữ liệu",
+  "day": "Ngày",
+  "delete": "Xóa",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Xóa tài khoản",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "Xóa tất cả",
+  "deleteItemCount": "{count, plural, other{Xóa {count} mục}}",
+  "@deleteItemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "deleteNotSupportedForSharedFiles": "Không hỗ trợ xóa đối với các tệp được chia sẻ",
+  "deletingFile": "Dang xoa muc...",
+  "deletingFiles": "Đang xóa...",
+  "description": "Mô tả",
+  "deselectAll": "Bỏ chọn tất cả",
+  "details": "Chi tiết",
+  "deviceLock": "Khóa thiết bị",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "Để bật khoá thiết bị, vui lòng thiết lập mật khẩu thiết bị hoặc khóa màn hình trong cài đặt hệ thống của bạn.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "discardChanges": "Huy bo",
+  "discardUploadMessage": "Không thể lưu những mục bạn đã chọn.",
+  "discardUploadTitle": "Hủy việc tải lên?",
+  "documentSearchHint": "Tìm tài liệu của bạn",
+  "documentsHint": "Tai lieu",
+  "done": "Xong",
+  "download": "Tải xuống",
+  "downloadApplicationUpdate": "Tải xuống bản cập nhật",
+  "downloadFailed": "Tải xuống thất bại",
+  "downloading": "Đang tải xuống...",
+  "downloadingProgress": "Đang tải xuống... {percentage}%",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "edit": "Sửa",
+  "editItem": "Chinh sua muc",
+  "editLocation": "Chỉnh sửa vị trí",
+  "editNotSupportedForSharedFiles": "Không hỗ trợ chỉnh sửa đối với các tệp được chia sẻ",
+  "editSecret": "Chinh sua bi mat",
+  "@editSecret": {
+    "description": "Title shown when editing an existing secret"
+  },
+  "eligible": "đủ điều kiện",
+  "email": "Email",
+  "@email": {
+    "description": "Email field label"
+  },
+  "emailAddress": "Địa chỉ email",
+  "emergencyContact": "Lien he khan cap",
+  "empty": "Xóa sạch",
+  "emptyTrash": "Xoa sach thung rac",
+  "emptyTrashConfirmation": "Ban co chac chan muon xoa vinh vien tat ca cac muc trong thung rac khong? Hanh dong nay khong the hoan tac.",
+  "enable": "Bật",
+  "enabled": "Bật",
+  "encrypted": "Được mã hóa",
+  "encryptionKeys": "Khóa mã hóa",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterAppLockPassword": "Nhập mật khẩu khóa ứng dụng",
+  "@enterAppLockPassword": {
+    "description": "Enter App lock password prompt for lock screen"
+  },
+  "enterAppLockPin": "Nhập mã PIN",
+  "@enterAppLockPin": {
+    "description": "Enter App lock PIN prompt for lock screen"
+  },
+  "folderName": "Tên thư mục",
+  "enterFileName": "Nhập tên tệp",
+  "enterNewPasswordToEncrypt": "Vui lòng nhập một mật khẩu mới để mã hóa dữ liệu của bạn",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterNewTitle": "Nhap tieu de moi",
+  "enterPassword": "Nhập mật khẩu",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Vui lòng nhập một mật khẩu dùng để mã hóa dữ liệu của bạn",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "Nhập khóa khôi phục của bạn",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "Nhập mật khẩu của bạn",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Lỗi",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "errorOpeningFile": "Lỗi khi mở mục",
+  "export": "Xuất",
+  "exportLogs": "Xuất nhật ký",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "failed": "Thất bại",
+  "failedToDownloadOrDecrypt": "Không thể tải xuống mục",
+  "failedToSaveFilesOffline": "{count, plural, other{Không thể lưu {count} tệp ngoại tuyến}}",
+  "@failedToSaveFilesOffline": {
+    "description": "Failure message when files could not be saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "failedToUpdateFile": "Khong the cap nhat muc: {error}",
+  "@failedToUpdateFile": {
+    "description": "Error message when item update fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "family": "Gia đình",
+  "favorite": "Thích",
+  "featureSaveImportant": "Luu tai lieu va thong tin dang nhap quan trong cua ban",
+  "fieldCopiedToClipboard": "Da sao chep {fieldName} vao clipboard",
+  "@fieldCopiedToClipboard": {
+    "description": "Message when a field is copied to clipboard",
+    "placeholders": {
+      "fieldName": {
+        "type": "String",
+        "example": "Password"
+      }
+    }
+  },
+  "fileDeletedSuccessfully": "Xoa muc thanh cong",
+  "fileMarkedAsImportant": "Muc da duoc danh dau quan trong",
+  "fileNameTooLong": "Tên tệp quá dài. Thử giảm bớt.",
+  "@fileNameTooLong": {
+    "description": "Validation error when a renamed file exceeds the filesystem filename length limit"
+  },
+  "fileRemovedFromImportant": "Muc da duoc xoa khoi quan trong",
+  "files": "Tệp",
+  "@files": {
+    "description": "Section header for file-related search results"
+  },
+  "filesAvailableOffline": "{count, plural, other{{count} tệp đã lưu ngoại tuyến}}",
+  "@filesAvailableOffline": {
+    "description": "Success message when files are saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesAvailableOfflinePartial": "{successCount, plural, other{Đã lưu {successCount} tệp ngoại tuyến}}, {failureCount, plural, other{{failureCount} không thành công}}",
+  "@filesAvailableOfflinePartial": {
+    "description": "Partial success message for offline save",
+    "placeholders": {
+      "failureCount": {
+        "type": "int",
+        "example": "1"
+      },
+      "successCount": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesDeletedPermanently": "{count, plural, other{{count} mục đã được xóa vĩnh viễn}}",
+  "@filesDeletedPermanently": {
+    "description": "Success message when items are permanently deleted from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesMarkedAsImportant": "{count, plural, other{{count} mục đã được đánh dấu là quan trọng}}",
+  "@filesMarkedAsImportant": {
+    "description": "Success message when items are marked as important",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesRemovedFromOffline": "{count, plural, other{{count} mục đã được xóa khỏi ngoại tuyến}}",
+  "@filesRemovedFromOffline": {
+    "description": "Success message when offline copies are removed",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesRestoredSuccessfully": "{count, plural, other{{count} mục đã được khôi phục thành công}}",
+  "@filesRestoredSuccessfully": {
+    "description": "Success message when items are restored from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "fileUpdatedSuccessfully": "Cap nhat muc thanh cong!",
+  "filter": "Bộ lọc",
+  "flip": "Lật",
+  "font": "Phông chữ",
+  "forgotPassword": "Quên mật khẩu",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "free": "Miễn phí",
+  "general": "Chung",
+  "generatingEncryptionKeys": "Đang tạo khóa mã hóa...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "Đang tạo khóa mã hóa...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "Trợ giúp",
+  "helpAndSupport": "Trợ giúp & Hỗ trợ",
+  "hidden": "Đã ẩn",
+  "hide": "Ẩn",
+  "hideContent": "Ẩn nội dung",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "Ẩn nội dung ứng dụng trong trình chuyển đổi ứng dụng và vô hiệu hóa chụp màn hình",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "Ẩn nội dung ứng dụng trong trình chuyển đổi ứng dụng",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "Bỏ qua",
+  "ignored": "bỏ qua",
+  "immediately": "Lập tức",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "Quan trong",
+  "importantNotSupportedForSharedFiles": "Quan trọng không được hỗ trợ cho các tệp được chia sẻ",
+  "incorrectPasswordTitle": "Mật khẩu không đúng",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "Mã khôi phục không chính xác",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "info": "Thông tin",
+  "insecureDevice": "Thiết bị không an toàn",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "Mã khôi phục không hợp lệ. Vui lòng đảm bảo nó chứa 24 từ, và đúng chính tả từng từ.\n\nNếu bạn nhập loại mã khôi phục cũ, hãy đảm bảo nó dài 64 ký tự, và kiểm tra từng ký tự.",
+  "invite": "Mời",
+  "ok": "OK",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, other{{count} mục}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "items": "{count} muc",
+  "@items": {
+    "description": "Number of items in a collection",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "itemsLabel": "Mục",
+  "itemsStored": "Những mục đã lưu trữ",
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "Có vẻ đã xảy ra sự cố. Vui lòng thử lại sau ít phút.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "join": "Tham gia",
+  "keep": "Giữ",
+  "@keep": {
+    "description": "Tooltip for the button that keeps the current photo while reviewing old photos."
+  },
+  "keepOffline": "Giữ ngoại tuyến",
+  "lastUpdated": "Mới cập nhật",
+  "layout": "Bố cục",
+  "leave": "Rời",
+  "left": "Trái",
+  "legacy": "Thừa kế",
+  "lightTheme": "Sáng",
+  "like": "Thích",
+  "limit": "Giới hạn",
+  "list": "Danh sách",
+  "location": "Vị trí",
+  "lockerRecordsCount": "{count, plural, other{{formattedCount} giá trị}}",
+  "@lockerRecordsCount": {
+    "description": "Delete impact row for Database data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "loggingOut": "Đang đăng xuất...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "Đăng nhập",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "Đăng xuất",
+  "logs": "Log",
+  "magic": "Phép màu",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "map": "Bản đồ",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "markingAsImportant": "Dang danh dau quan trong...",
+  "me": "Tôi",
+  "members": "Các thành viên",
+  "memories": "Kỷ niệm",
+  "merge": "Hợp nhất",
+  "message": "Nội dung tin nhắn",
+  "moderateStrength": "Trung bình",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "Khoảnh khắc",
+  "month": "tháng",
+  "more": "Thêm",
+  "moveToTrashQuestion": "Chuyển vào thùng rác?",
+  "name": "Tên",
+  "never": "Không bao giờ",
+  "newFolder": "Thư mục mới",
+  "newest": "Mới nhất",
+  "next": "Tiếp theo",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "Không",
+  "noAppToOpenFileDownloadInstead": "Hiện không có ứng dụng nào cho phép xem trước tệp này. Bạn có thể tải xuống và mở tệp bằng ứng dụng khác.",
+  "@noAppToOpenFileDownloadInstead": {
+    "description": "Message shown when Android cannot find an app to open or preview a file"
+  },
+  "noChangesWereMade": "Khong co thay doi nao duoc thuc hien",
+  "noFilesFound": "Không có mục nào ở đây",
+  "noRecoveryKeyNoDecryption": "Do tính chất của giao thức mã hóa đầu cuối, không thể giải mã dữ liệu của bạn mà không có mật khẩu hoặc mã khôi phục",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "Không có khóa khôi phục?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "Không có kết quả",
+  "noResultsFound": "Không tìm thấy kết quả",
+  "noSystemLockFound": "Không tìm thấy khóa hệ thống",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "Ghi chú",
+  "noteContent": "Noi dung",
+  "noteContentHint": "Ghi lai nhung suy nghi hoac huong dan quan trong",
+  "noteName": "Tieu de",
+  "noteNameHint": "Tieu de ghi chu",
+  "notes": "Ghi chú",
+  "nothingToSeeHere": "Ở đây không có gì để xem",
+  "notifyMe": "Thông báo cho tôi",
+  "ocrNoTextDetected": "Không phát hiện văn bản",
+  "oops": "Ốii!",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "openFile": "Mở tệp",
+  "openInAnotherApp": "Mở bằng ứng dụng khác",
+  "others": "Khác",
+  "pair": "Kết nối",
+  "panorama": "Panorama",
+  "passkey": "Khóa truy cập",
+  "password": "Mật khẩu",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "Đã thay đổi mật khẩu thành công",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordHint": "Mật khẩu",
+  "passwordStrength": "Độ mạnh mật khẩu: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "Chúng tôi không lưu trữ mật khẩu này, nên nếu bạn quên, <underline>chúng tôi không thể giải mã dữ liệu của bạn</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "pdfNeedsPassword": "Tệp PDF này cần mật khẩu",
+  "pdfPasswordNotSupportedOnDevice": "Thiết bị này không thể mở khóa những tệp PDF được bảo vệ mật khẩu. Mở bằng một ứng dụng khác.",
+  "pending": "Đang chờ",
+  "period": "Thời hạn",
+  "permanentlyDelete": "Xóa vĩnh viễn",
+  "permanentlyDeleteFilesBody": "{count, plural, other{{count} mục này}} sẽ bị xóa vĩnh viễn và không thể khôi phục.",
+  "@permanentlyDeleteFilesBody": {
+    "description": "Confirmation body for permanent deletion from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "personalNote": "Ghi chu",
+  "personalNoteDescription": "Ghi lai suy nghi va huong dan.",
+  "photos": "Ảnh",
+  "photosAndVideosCount": "{count, plural, other{{formattedCount} ảnh & video}}",
+  "@photosAndVideosCount": {
+    "description": "Delete impact row for Photos data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "physicalRecords": "Do vat",
+  "physicalRecordsDescription": "Luu vi tri cac do vat thuc te.",
+  "pin": "Ghim",
+  "pinLock": "Khóa PIN",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "Vui lòng đăng nhập lại",
+  "pleaseTryAgain": "Vui lòng thử lại",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "Vui lòng chờ...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "Xem trước",
+  "previous": "Trước",
+  "processed": "Đã xử lý",
+  "qrCode": "Mã QR",
+  "radius": "Bán kính",
+  "recent": "Gần đây",
+  "recordLocation": "Vị trí",
+  "recordLocationHint": "Do vat nay duoc giu o dau?",
+  "recordNameHint": "Ten cua do vat thuc te",
+  "recordNotes": "Ghi chú",
+  "recordNotesHint": "Thong tin bo sung ve do vat",
+  "recordSavedSuccessfully": "Luu ban ghi thanh cong",
+  "recover": "Khôi phục",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Khôi phục tài khoản",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Mã khôi phục",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Đã sao chép mã khôi phục vào bộ nhớ tạm",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "Nếu bạn quên mật khẩu, cách duy nhất để khôi phục dữ liệu của bạn là dùng mã này.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaved": "Đã lưu mã khôi phục vào thư mục Tải xuống!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "Chúng tôi không lưu trữ khóa này, vui lòng lưu khóa 24 từ này ở nơi an toàn.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "Thiết bị hiện tại không đủ mạnh để xác minh mật khẩu của bạn, nhưng chúng tôi có thể tạo lại để nó hoạt động với tất cả thiết bị.\n\nVui lòng đăng nhập bằng mã khôi phục và tạo lại mật khẩu (bạn có thể dùng lại mật khẩu cũ nếu muốn).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "Tạo lại mật khẩu",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "Nhập lại mật khẩu",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "Nhập lại PIN",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "Từ chối khôi phục",
+  "related": "Có liên quan",
+  "remove": "Xóa",
+  "removingFromImportant": "Dang xoa khoi quan trong...",
+  "rename": "Đổi tên",
+  "renameFolder": "Đổi tên thư mục",
+  "renameFile": "Đổi tên tệp",
+  "reply": "Trả lời",
+  "@reply": {
+    "description": "Reply action button label"
+  },
+  "resendCodeInSeconds": "Gửi lại sau {seconds}s",
+  "@resendCodeInSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "resendCode": "Gửi lại mã",
+  "reset": "Đặt lại",
+  "resetPasswordTitle": "Đặt lại mật khẩu",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Khôi phục",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "restoringItems": "Đang khôi phục...",
+  "retake": "Làm lại",
+  "retry": "Thử lại",
+  "review": "Xem lại",
+  "revokeInvite": "Gỡ lời mời",
+  "@revokeInvite": {
+    "description": "Button label to revoke a pending trusted contact invite"
+  },
+  "right": "Phải",
+  "rotate": "Xoay",
+  "save": "Lưu",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveFileDescription": "Tải lên những tài liệu quan trọng.",
+  "saveFileTitle": "Tệp",
+  "saveKey": "Lưu mã",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "Bạn muốn lưu vào bộ nhớ (Mặc định là thư mục Tải xuống)?",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "Bạn muốn lưu vào bộ nhớ (Mặc định là thư mục Tải xuống) hay gửi qua ứng dụng khác?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saveToVault": "Lưu vào Database",
+  "saveToDatabase": "Luu vao Database",
+  "saving": "Đang lưu...",
+  "savingOffline": "Đang lưu ngoại tuyến...",
+  "scan": "Quét",
+  "scanDocumentDescription": "Quét các tài liệu quan trọng.",
+  "scanDocumentTitle": "Tài liệu",
+  "scanFilenamePrefix": "Quét",
+  "@scanFilenamePrefix": {
+    "description": "Prefix of the default filename for a scanned document PDF, e.g. 'Scan 13 Aug 2026, 14.30.pdf'"
+  },
+  "scannerAutoCaptureOff": "Tắt chế độ quét tự động",
+  "scannerAutoCaptureOn": "Bật chế độ quét tự động",
+  "scannerCaptureModeAuto": "Tự động",
+  "@scannerCaptureModeAuto": {
+    "description": "Label on the scanner capture-mode toggle while automatic capture is on"
+  },
+  "scannerCaptureModeManual": "Thủ công",
+  "@scannerCaptureModeManual": {
+    "description": "Label on the scanner capture-mode toggle while capture is manual (automatic capture off)"
+  },
+  "scannerNotSupportedOnDevice": "Không hỗ trợ quét tài liệu trên thiết bị này",
+  "scannerTorchOff": "Tắt đèn flash",
+  "scannerTorchOn": "Bật đèn flash",
+  "scannerCapture": "Chụp",
+  "scannerPreparing": "Chuẩn bị quét...",
+  "scanProcessing": "Tiến hành quét...",
+  "scanPageOfTotal": "Trang {current} trong {total}",
+  "@scanPageOfTotal": {
+    "description": "Page position indicator in the document scanner review screen",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "scanSaved": "Đã lưu lượt quét",
+  "search": "Tìm kiếm",
+  "searchEmptyDescription": "Thu tim kiem noi dung khac.",
+  "searchEmptyTitle": "Khong tim thay ket qua",
+  "searchEverywhereSubtitle": "Tim kiem trong tat ca bo suu tap va tap tin.",
+  "searchEverywhereTitle": "Tim kiem moi noi cho \"{query}\"",
+  "@searchEverywhereTitle": {
+    "description": "CTA title prompting the user to search globally",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "passport"
+      }
+    }
+  },
+  "searchSettings": "Tìm kiếm cài đặt",
+  "secret": "Khóa bí mật",
+  "security": "Bảo mật",
+  "selectAll": "Chọn tất cả",
+  "selectDate": "Chọn ngày",
+  "selected": "đã chọn",
+  "selectedCount": "{count, plural, other{Đã chọn {count}}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "Chọn ngôn ngữ",
+  "selectTime": "Chọn thời gian",
+  "send": "Gửi",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "Phiên đã hết hạn",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "Đặt mật khẩu mới",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "Đặt PIN mới",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "Đặt mật khẩu",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Cài đặt",
+  "share": "Chia sẻ",
+  "shared": "Đã chia sẻ",
+  "shareLink": "Chia sẻ liên kết",
+  "shareNotSupportedForSharedFiles": "Không hỗ trợ chia sẻ đối với các tệp được chia sẻ",
+  "sharing": "Đang chia sẻ...",
+  "skip": "Bỏ qua",
+  "skippedFiles": "Những tệp bị bỏ qua",
+  "sharedFilesSkipped": "Một số tệp được chia sẻ không thể đọc được hoặc bị trùng tên. Chúng đã bị bỏ qua.",
+  "slideshow": "Trình chiếu",
+  "somethingWentWrong": "Có gì đó không ổn",
+  "somethingWentWrongPleaseTryAgain": "Có gì đó không ổn, vui lòng thử lại",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "Rất tiếc",
+  "sorryTheCodeYouveEnteredIsIncorrect": "Rất tiếc, mã bạn nhập không chính xác",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "Rất tiếc, chúng tôi không thể tạo khóa an toàn trên thiết bị này.\n\nVui lòng đăng ký từ một thiết bị khác.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "sort": "Sắp xếp",
+  "speed": "Tốc độ",
+  "startRecovery": "Bắt đầu khôi phục",
+  "status": "Trạng thái",
+  "storage": "Dung lượng",
+  "storageLimit": "Giới hạn dung lượng",
+  "strongStrength": "Mạnh",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "subject": "Tiêu đề",
+  "submit": "Áp dụng",
+  "subscription": "Gói đăng ký",
+  "success": "Thành công",
+  "suggestions": "Gợi ý",
+  "support": "Hỗ trợ",
+  "syncing": "Đang đồng bộ...",
+  "systemTheme": "Giống hệ thống",
+  "tag": "Thẻ",
+  "tags": "Thẻ",
+  "tapToUnlock": "Nhấn để mở khóa",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "Chủ đề",
+  "theRecoveryKeyYouEnteredIsIncorrect": "Mã khôi phục bạn nhập không chính xác",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "title": "Tieu de",
+  "todaysLogs": "Nhật ký hôm nay",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "Để bật khóa ứng dụng, vui lòng thiết lập mã khóa thiết bị hoặc khóa màn hình trong cài đặt hệ thống của bạn.",
+  "tooManyIncorrectAttempts": "Thử sai nhiều lần",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "Thùng rác",
+  "trashAutoDeleteNotice": "Những mục trong Thùng rác sẽ bị xóa vĩnh viễn sau 30 ngày",
+  "trashClearedSuccessfully": "Da xoa sach thung rac",
+  "trashIsEmpty": "Thung rac trong",
+  "trim": "Cắt",
+  "type": "Loại",
+  "unableToExtractFileInformation": "Không thể trích xuất thông tin từ tệp này",
+  "homeScreen": "Trang chủ",
+  "stayOnHomeScreen": "Nếu bỏ qua, các mục sẽ ở lại trang chủ",
+  "unimportant": "Khong quan trong",
+  "unlock": "Mở khóa",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "unlockPdf": "Mở khóa",
+  "unsavedChangesDescription": "Bạn có thay đổi chưa lưu. Nếu quay lại bây giờ, chúng sẽ bị mất.",
+  "unsavedNoteChangesDescription": "Ban co thay doi chua luu trong ghi chu nay. Neu quay lai bay gio, chung se bi mat.",
+  "unsavedNoteChangesTitle": "Huy bo thay doi?",
+  "untitled": "Chua dat ten",
+  "updateAvailable": "Có bản cập nhật mới",
+  "updated": "Đã cập nhật",
+  "upgrade": "Nâng cấp",
+  "uploadedFilesProgress": "Da tai len {completed}/{total} muc...",
+  "@uploadedFilesProgress": {
+    "description": "Progress message showing uploaded items",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "uploadError": "Loi tai len",
+  "uploadFileCountLimitErrorTitle": "Da dat gioi han tap tin",
+  "@uploadFileCountLimitErrorTitle": {
+    "description": "Title shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorToast": "Hanh dong that bai. Ban da dat gioi han tap tin.",
+  "@uploadFileCountLimitErrorToast": {
+    "description": "Toast shown when info items fail to save due to hitting the file count limit"
+  },
+  "uploadFiles": "Tai len muc",
+  "uploadFileTooLargeErrorBody": "Tap tin nay lon hon kich thuoc tai len toi da duoc ho tro la 10GB.",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "Tap tin qua lon",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadItemsRemoved": "Không còn mục nào để tải lên",
+  "uploadStorageLimitErrorBody": "Ban da het dung luong luu tru. Giai phong dung luong de tiep tuc tai len.",
+  "@uploadStorageLimitErrorBody": {
+    "description": "Body shown when uploads fail due to running out of storage"
+  },
+  "uploadStorageLimitErrorTitle": "Da dat gioi han luu tru",
+  "@uploadStorageLimitErrorTitle": {
+    "description": "Title shown when uploads fail due to running out of storage"
+  },
+  "@uploadSubscriptionExpiredErrorBody": {
+    "description": "Body shown when uploads fail because the Photos subscription is expired"
+  },
+  "useRecoveryKey": "Dùng mã khôi phục",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "username": "Ten nguoi dung",
+  "usernameHint": "ID dang nhap hoac email",
+  "validTill": "Áp dụng đến {endDate}",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verificationFailedPleaseTryAgain": "Xác minh không thành công, vui lòng thử lại",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "Xác minh",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Xác minh email",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "Xác minh mật khẩu",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "Người xem",
+  "viewLogs": "Xem nhật ký",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "Cảnh báo",
+  "weakStrength": "Yếu",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "whatsNew": "Có gì mới",
+  "widgets": "Widget màn hình",
+  "year": "năm",
+  "@year": {
+    "description": "Billing period suffix on the pricing page (/year)"
+  },
+  "yes": "Có",
+  "yesDelete": "Có, xóa",
+  "yesLogout": "Có, đăng xuất",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "Bạn",
+  "yourTrashIsEmpty": "Thung rac cua ban trong",
+  "go": "Đi",
+  "cameraPermissionSettings": "Truy cập camera bị tắt. Bật nó trong Cài đặt để tiếp tục.",
+  "appColor": "Màu ứng dụng",
+  "textColor": "Màu chữ",
+  "appBackground": "Nền ứng dụng",
+  "originalColor": "Màu gốc",
+  "ownColor": "Màu của bạn",
+  "colorMadeReadable": "Ở đây màu sáng hơn hoặc tối hơn một chút để vẫn nhìn thấy được.",
+  "colorsPerTheme": "Chữ và nền được lưu riêng cho chủ đề sáng và tối.",
+  "resetColors": "Dùng màu gốc"
+}

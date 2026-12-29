@@ -1,0 +1,1387 @@
+{
+  "folderCount": "{count, plural, one{{count} folder} other{{count} folders}}",
+  "@folderCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "about": "About",
+  "account": "Account",
+  "accountCredentials": "Secret",
+  "accountCredentialsDescription": "Preserve account credentials.",
+  "actionNotSupportedForSharedFiles": "{count, plural, one{Action is not supported for {count} shared file} other{Action is not supported for {count} shared files}}",
+  "@actionNotSupportedForSharedFiles": {
+    "description": "Message when action is not supported for shared files",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "actionNotSupportedOnFavouritesAlbum": "Action not supported on Favourites album",
+  "add": "Add",
+  "addItem": "{count, plural, one{Add item} other{Add items}}",
+  "@addItem": {
+    "description": "Page title while adding one or more items to album",
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "addItems": "Add items",
+  "addPage": "Add page",
+  "@addPage": {
+    "description": "Button to capture another page in the document scanner"
+  },
+  "moveItems": "Move",
+  "moveToFolder": "Move to folder",
+  "moveHere": "Move here",
+  "movedTo": "Moved to {folder}",
+  "@movedTo": {
+    "placeholders": {
+      "folder": {
+        "type": "String",
+        "example": "Documents"
+      }
+    }
+  },
+  "foldersMoved": "{count, plural, one{Folder moved} other{{count} folders moved}}",
+  "@foldersMoved": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "addToAlbum": "Add to album",
+  "addToFolder": "Add to folder",
+  "adjustCrop": "Adjust crop",
+  "all": "All",
+  "allFilesAlreadyMarkedAsImportant": "All items are already marked as important",
+  "analysis": "Analysis",
+  "androidBiometricHint": "Verify identity",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "Cancel",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "Authentication required",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appearance": "Appearance",
+  "appLock": "App lock",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "Choose between your device's default lock screen and a custom lock screen with a PIN or password.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "Apply",
+  "appVersion": "Version {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "Archive",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "Are you sure?",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "Are you sure you want to logout?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authenticatorCodesCount": "{count, plural, one{{formattedCount} authenticator code} other{{formattedCount} authenticator codes}}",
+  "@authenticatorCodesCount": {
+    "description": "Delete impact row for Auth data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "authToChangeLockscreenSetting": "Please authenticate to change lockscreen setting",
+  "authToChangeYourPassword": "Please authenticate to change your password",
+  "authToInitiateAccountDeletion": "Unlock to delete your account",
+  "authToViewSecrets": "Please authenticate to view your secrets",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "Please authenticate to view your recovery key",
+  "autoLock": "Auto lock",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "Time after which the app locks after being put in the background",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "background": "Background",
+  "backup": "Backup",
+  "backupFailed": "The last backup failed. It will be tried again soon.",
+  "black": "Black",
+  "camera": "Camera",
+  "cancel": "Cancel",
+  "back": "Back",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "Can only remove files owned by you",
+  "changeEmail": "Change email",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "Change password",
+  "changePasswordTitle": "Change password",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "Checking...",
+  "clearingTrash": "Clearing trash...",
+  "clearSelection": "Clear selection",
+  "close": "Close",
+  "cloudOnly": "Remove offline",
+  "collaborator": "Collaborator",
+  "folderCannotBeChanged": "This folder cannot be changed",
+  "folderIsEmpty": "This folder is empty",
+  "folderIsEmptyDetails": "Tap + to add files or another folder.",
+  "folderLabel": "Folder",
+  "folderRenamed": "Folder renamed",
+  "folders": "Folders",
+  "foldersDeleted": "{count, plural, one{Folder deleted} other{{count} folders deleted}}",
+  "@foldersDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "color": "Color",
+  "confirm": "Confirm",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Confirm password",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contactDetails": "Contact details",
+  "contactDetailsHint": "Phone number, email, or other contact information",
+  "contactName": "Contact name",
+  "contactNameHint": "Full name of the emergency contact",
+  "contactNotes": "Message for contact",
+  "contactNotesHint": "Important information to share with this person when they are contacted",
+  "contacts": "Contacts",
+  "continueLabel": "Continue",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Copied",
+  "copiedToClipboard": "Copied to clipboard",
+  "copyPageText": "Copy page text",
+  "copyText": "Copy text",
+  "couldNotOpenFile": "Could not open item: {error}",
+  "@couldNotOpenFile": {
+    "description": "Error message when item cannot be opened",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "count": "Count",
+  "create": "Create",
+  "createFolder": "Create folder",
+  "createKit": "Create kit",
+  "credentialName": "Account",
+  "credentialNameHint": "Name of the service",
+  "credentialNotes": "Additional notes",
+  "credentialNotesHint": "Recovery methods, security questions, ...",
+  "criticalUpdateAvailable": "Critical update available",
+  "custom": "Custom",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "Dark",
+  "data": "Data",
+  "day": "Day",
+  "delete": "Delete",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Delete account",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "Delete all",
+  "deleteFolderBody": "“{folder}” will be deleted.",
+  "@deleteFolderBody": {
+    "placeholders": {
+      "folder": {
+        "type": "String",
+        "example": "Documents"
+      }
+    }
+  },
+  "deleteFolderKeepsItems": "Items in there move to the home screen, unless you delete them as well.",
+  "deleteFolderItemsToo": "Also move the items to Trash",
+  "deleteItemCount": "{count, plural, one{Delete {count} item} other{Delete {count} items}}",
+  "@deleteItemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "deleteFoldersBody": "{count} folders will be deleted.",
+  "@deleteFoldersBody": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "deleteFoldersInside": "{count, plural, one{The folder inside is deleted too.} other{The {count} folders inside are deleted too.}}",
+  "@deleteFoldersInside": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "deleteNotSupportedForSharedFiles": "Delete is not supported for shared files",
+  "deletingFile": "Deleting item...",
+  "deletingFiles": "Deleting...",
+  "description": "Description",
+  "deselectAll": "Deselect all",
+  "details": "Details",
+  "deviceLock": "Device lock",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "To enable device lock, please setup device passcode or screen lock in your system settings.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "discardChanges": "Discard",
+  "discardUploadMessage": "The items you picked won't be saved.",
+  "discardUploadTitle": "Discard upload?",
+  "documentSearchHint": "Search your documents",
+  "documentsHint": "Documents",
+  "done": "Done",
+  "download": "Download",
+  "downloadApplicationUpdate": "Download update",
+  "downloadFailed": "Download failed",
+  "downloading": "Downloading...",
+  "downloadingProgress": "Downloading... {percentage}%",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "edit": "Edit",
+  "editItem": "Edit item",
+  "editLocation": "Edit location",
+  "editNotSupportedForSharedFiles": "Edit is not supported for shared files",
+  "editSecret": "Edit secret",
+  "@editSecret": {
+    "description": "Title shown when editing an existing secret"
+  },
+  "eligible": "eligible",
+  "email": "Email",
+  "@email": {
+    "description": "Email field label"
+  },
+  "emailAddress": "Email address",
+  "emergencyContact": "Emergency contact",
+  "empty": "Empty",
+  "emptyTrash": "Empty trash",
+  "emptyTrashConfirmation": "Are you sure you want to permanently delete all items in trash? This action cannot be undone.",
+  "enable": "Enable",
+  "enabled": "Enabled",
+  "encrypted": "Encrypted",
+  "encryptionKeys": "Encryption keys",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterAppLockPassword": "Enter app lock password",
+  "@enterAppLockPassword": {
+    "description": "Enter App lock password prompt for lock screen"
+  },
+  "enterAppLockPin": "Enter app lock PIN",
+  "@enterAppLockPin": {
+    "description": "Enter App lock PIN prompt for lock screen"
+  },
+  "folderName": "Folder name",
+  "enterFileName": "Enter file name",
+  "enterNewPasswordToEncrypt": "Enter a new password we can use to encrypt your data",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterNewTitle": "Enter a new title",
+  "enterPassword": "Enter password",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Choose a password for your documents. It locks them before they are backed up.",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "Enter your recovery key",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "Enter your password",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Error",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "errorOpeningFile": "Error opening item",
+  "export": "Export",
+  "exportLogs": "Export logs",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "failed": "Failed",
+  "failedToDownloadOrDecrypt": "Failed to download item",
+  "failedToLoadFolders": "Your folders could not be loaded",
+  "failedToSaveFilesOffline": "{count, plural, one{Failed to save {count} file offline} other{Failed to save {count} files offline}}",
+  "@failedToSaveFilesOffline": {
+    "description": "Failure message when files could not be saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "failedToUpdateFile": "Failed to update item: {error}",
+  "@failedToUpdateFile": {
+    "description": "Error message when item update fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "family": "Family",
+  "favorite": "Favorite",
+  "featureSaveImportant": "Save your important documents and credentials",
+  "fieldCopiedToClipboard": "{fieldName} copied to clipboard",
+  "@fieldCopiedToClipboard": {
+    "description": "Message when a field is copied to clipboard",
+    "placeholders": {
+      "fieldName": {
+        "type": "String",
+        "example": "Password"
+      }
+    }
+  },
+  "fileDeletedSuccessfully": "Item deleted successfully",
+  "fileMarkedAsImportant": "Item marked as important",
+  "fileNameTooLong": "File name is too long. Try a shorter name.",
+  "@fileNameTooLong": {
+    "description": "Validation error when a renamed file exceeds the filesystem filename length limit"
+  },
+  "fileRemovedFromImportant": "Item removed from important",
+  "files": "Files",
+  "@files": {
+    "description": "Section header for file-related search results"
+  },
+  "filesAvailableOffline": "{count, plural, one{{count} file saved offline} other{{count} files saved offline}}",
+  "@filesAvailableOffline": {
+    "description": "Success message when files are saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesAvailableOfflinePartial": "{successCount, plural, one{Saved {successCount} file offline} other{Saved {successCount} files offline}}, {failureCount, plural, one{{failureCount} failed} other{{failureCount} failed}}",
+  "@filesAvailableOfflinePartial": {
+    "description": "Partial success message for offline save",
+    "placeholders": {
+      "failureCount": {
+        "type": "int",
+        "example": "1"
+      },
+      "successCount": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesDeletedPermanently": "{count, plural, one{{count} item deleted permanently} other{{count} items deleted permanently}}",
+  "@filesDeletedPermanently": {
+    "description": "Success message when items are permanently deleted from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesMarkedAsImportant": "{count, plural, one{{count} item marked as important} other{{count} items marked as important}}",
+  "@filesMarkedAsImportant": {
+    "description": "Success message when items are marked as important",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesRemovedFromOffline": "{count, plural, one{{count} file removed from offline} other{{count} files removed from offline}}",
+  "@filesRemovedFromOffline": {
+    "description": "Success message when offline copies are removed",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesRestoredSuccessfully": "{count, plural, one{{count} item restored successfully} other{{count} items restored successfully}}",
+  "@filesRestoredSuccessfully": {
+    "description": "Success message when items are restored from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "fileUpdatedSuccessfully": "Item updated successfully!",
+  "filter": "Filter",
+  "flip": "Flip",
+  "font": "Font",
+  "forgotPassword": "Forgot password",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "free": "Free",
+  "general": "General",
+  "generatingEncryptionKeys": "Generating encryption keys...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "Generating encryption keys...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "Help",
+  "helpAndSupport": "Help & Support",
+  "hidden": "Hidden",
+  "hide": "Hide",
+  "hideContent": "Hide content",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "Hides app content in the app switcher and disables screenshots",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "Hides app content in the app switcher",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "Ignore",
+  "ignored": "ignored",
+  "immediately": "Immediately",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "Important",
+  "importantNotSupportedForSharedFiles": "Important is not supported for shared files",
+  "incorrectPasswordTitle": "Incorrect password",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "Incorrect recovery key",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "info": "Info",
+  "informationDescription": "Encrypted on your phone, kept in your own cloud.",
+  "insecureDevice": "Insecure device",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "The recovery key you entered is not valid. Please make sure it contains 24 words, and check the spelling of each.\n\nIf you entered an older recovery code, make sure it is 64 characters long, and check each of them.",
+  "invite": "Invite",
+  "ok": "OK",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{{count} item} other{{count} items}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "items": "{count} items",
+  "@items": {
+    "description": "Number of items in a folder",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "itemsLabel": "Items",
+  "itemsStored": "Items stored",
+  "itemsWillBeMovedToTrash": "{count, plural, one{This item will be moved to Trash. You can restore it from there.} other{These items will be moved to Trash. You can restore them from there.}}",
+  "@itemsWillBeMovedToTrash": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "It looks like something went wrong. Please retry after some time.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "join": "Join",
+  "keep": "Keep",
+  "@keep": {
+    "description": "Tooltip for the button that keeps the current photo while reviewing old photos."
+  },
+  "keepOffline": "Keep offline",
+  "lastUpdated": "Last updated",
+  "layout": "Layout",
+  "leave": "Leave",
+  "left": "Left",
+  "legacy": "Legacy",
+  "lightTheme": "Light",
+  "like": "Like",
+  "limit": "Limit",
+  "list": "List",
+  "location": "Location",
+  "lockerRecordsCount": "{count, plural, one{{formattedCount} record} other{{formattedCount} records}}",
+  "@lockerRecordsCount": {
+    "description": "Delete impact row for Database data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "loggingOut": "Logging out...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "Log in",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "Logout",
+  "logs": "Logs",
+  "magic": "Magic",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "map": "Map",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "markingAsImportant": "Marking as important...",
+  "me": "Me",
+  "members": "Members",
+  "memories": "Memories",
+  "merge": "Merge",
+  "message": "Message",
+  "moderateStrength": "Moderate",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "Moments",
+  "month": "month",
+  "more": "More",
+  "moveToTrashQuestion": "Move to Trash?",
+  "name": "Name",
+  "networkConnectionRefusedErr": "Could not connect. Check your internet connection and try again.",
+  "@networkConnectionRefusedErr": {
+    "description": "Error message shown when the app cannot connect to the server due to connection refused"
+  },
+  "networkHostLookUpErr": "Could not connect. Check your internet connection and try again.",
+  "@networkHostLookUpErr": {
+    "description": "Error message shown when the app cannot connect to the server due to network host lookup failure"
+  },
+  "never": "Never",
+  "newFolder": "New folder",
+  "newFolderDetails": "Keep related things together.",
+  "newFolderIn": "New folder in “{folder}”",
+  "@newFolderIn": {
+    "placeholders": {
+      "folder": {
+        "type": "String",
+        "example": "Documents"
+      }
+    }
+  },
+  "newest": "Newest",
+  "next": "Next",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "No",
+  "noAppToOpenFileDownloadInstead": "No app is available to preview this file. You can download it and open it with another app.",
+  "@noAppToOpenFileDownloadInstead": {
+    "description": "Message shown when Android cannot find an app to open or preview a file"
+  },
+  "noChangesWereMade": "No changes were made",
+  "noFoldersYet": "No folders yet",
+  "noFoldersYetDetails": "Tap + to create one. Folders can hold files and other folders.",
+  "noFilesFound": "No items here",
+  "noRecoveryKeyNoDecryption": "Due to the nature of our end-to-end encryption protocol, your data cannot be decrypted without your password or recovery key",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "No recovery key?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "No result",
+  "noResultsFound": "No results found",
+  "noSystemLockFound": "No system lock found",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "Note",
+  "noteContent": "Content",
+  "noteContentHint": "Write down important thoughts or instructions",
+  "noteName": "Title",
+  "noteNameHint": "Note title",
+  "notes": "Notes",
+  "nothingToSeeHere": "Nothing to see here",
+  "notifyMe": "Notify me",
+  "ocrModelsNetworkRequiredError": "Text recognition is not ready",
+  "ocrNoTextDetected": "No text detected",
+  "ocrRecognizingText": "Recognizing text…",
+  "oops": "Oops",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "openFile": "Open file",
+  "openInAnotherApp": "Open in another app",
+  "others": "Others",
+  "pair": "Pair",
+  "panorama": "Panorama",
+  "passkey": "Passkey",
+  "password": "Password",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "Password changed successfully",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordHint": "Password",
+  "passwordStrength": "Password strength: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "We don't store this password, so if you forget, <underline>we cannot decrypt your data</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "pdfNeedsPassword": "This PDF needs a password",
+  "pdfPasswordNotSupportedOnDevice": "This device cannot unlock password-protected PDFs. Open it in another app.",
+  "pending": "Pending",
+  "period": "Period",
+  "permanentlyDelete": "Permanently delete",
+  "permanentlyDeleteFilesBody": "{count, plural, one{This item} other{These {count} items}} will be permanently deleted and cannot be recovered.",
+  "@permanentlyDeleteFilesBody": {
+    "description": "Confirmation body for permanent deletion from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "personalNote": "Note",
+  "personalNoteDescription": "Write down thoughts and instructions.",
+  "photos": "Photos",
+  "photosAndVideosCount": "{count, plural, one{{formattedCount} photo & video} other{{formattedCount} photos & videos}}",
+  "@photosAndVideosCount": {
+    "description": "Delete impact row for Photos data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "physicalRecords": "Thing",
+  "physicalRecordsDescription": "Save locations of real-world items.",
+  "pin": "Pin",
+  "pinLock": "PIN lock",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "Please login again",
+  "pleaseTryAgain": "Please try again",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "Please wait...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "Preview",
+  "previous": "Previous",
+  "processed": "Processed",
+  "qrCode": "QR code",
+  "radius": "Radius",
+  "recent": "Recent",
+  "recordLocation": "Location",
+  "recordLocationHint": "Where is this item kept?",
+  "recordNameHint": "Name of the real-world item",
+  "recordNotes": "Notes",
+  "recordNotesHint": "Additional information about the item",
+  "recordSavedSuccessfully": "Record saved successfully",
+  "recordSavedToFolders": "Record saved to {count} folders",
+  "@recordSavedToFolders": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "recover": "Recover",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Recover account",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Recovery key",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Recovery key copied to clipboard",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "If you forget your password, the only way you can recover your data is with this key.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaved": "Recovery key saved in Downloads folder!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "We don't store this key, please save this 24 word key in a safe place.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "The current device is not powerful enough to verify your password, but we can regenerate in a way that works with all devices.\n\nPlease login using your recovery key and regenerate your password (you can use the same one again if you wish).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "Recreate password",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "Re-enter password",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "Re-enter PIN",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "Reject recovery",
+  "related": "Related",
+  "remove": "Remove",
+  "removingFromImportant": "Removing from important...",
+  "rename": "Rename",
+  "renameFolder": "Rename folder",
+  "renameFile": "Rename file",
+  "reply": "Reply",
+  "@reply": {
+    "description": "Reply action button label"
+  },
+  "resendCodeInSeconds": "Resend in {seconds}s",
+  "@resendCodeInSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "resendCode": "Resend code",
+  "reset": "Reset",
+  "resetPasswordTitle": "Reset password",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Restore",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "restoringItems": "Restoring...",
+  "retake": "Retake",
+  "retry": "Retry",
+  "review": "Review",
+  "revokeInvite": "Revoke invite",
+  "@revokeInvite": {
+    "description": "Button label to revoke a pending trusted contact invite"
+  },
+  "right": "Right",
+  "rotate": "Rotate",
+  "save": "Save",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveFileDescription": "Upload important files.",
+  "saveFileTitle": "File",
+  "saveKey": "Save key",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "Do you want to save this to your storage (Downloads folder by default)?",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "Do you want to save this to your storage (Downloads folder by default) or send it to other apps?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saveToVault": "Save to Database",
+  "saveToDatabase": "Save to Database",
+  "saving": "Saving...",
+  "savingOffline": "Saving offline...",
+  "scan": "Scan",
+  "scanDocumentDescription": "Scan important docs.",
+  "scanDocumentTitle": "Document",
+  "scanFilenamePrefix": "Scan",
+  "@scanFilenamePrefix": {
+    "description": "Prefix of the default filename for a scanned document PDF, e.g. 'Scan 13 Aug 2026, 14.30.pdf'"
+  },
+  "scannerAutoCaptureOff": "Turn off automatic capture",
+  "scannerAutoCaptureOn": "Turn on automatic capture",
+  "scannerCaptureModeAuto": "Auto",
+  "@scannerCaptureModeAuto": {
+    "description": "Label on the scanner capture-mode toggle while automatic capture is on"
+  },
+  "scannerCaptureModeManual": "Manual",
+  "@scannerCaptureModeManual": {
+    "description": "Label on the scanner capture-mode toggle while capture is manual (automatic capture off)"
+  },
+  "scannerNotSupportedOnDevice": "Document scanning is not supported on this device",
+  "scannerTorchOff": "Turn off torch",
+  "scannerTorchOn": "Turn on torch",
+  "scannerCapture": "Capture",
+  "scannerPreparing": "Preparing scanner...",
+  "scanProcessing": "Processing your scan...",
+  "scanPageOfTotal": "Page {current} of {total}",
+  "@scanPageOfTotal": {
+    "description": "Page position indicator in the document scanner review screen",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "scanSaved": "Scan saved",
+  "search": "Search",
+  "searchEmptyDescription": "Try searching for something else.",
+  "searchEmptyTitle": "No matches found",
+  "searchEverywhereSubtitle": "Search all folders and files.",
+  "searchEverywhereTitle": "Search everywhere for \"{query}\"",
+  "@searchEverywhereTitle": {
+    "description": "CTA title prompting the user to search globally",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "passport"
+      }
+    }
+  },
+  "searchSettings": "Search settings",
+  "secret": "Secret",
+  "security": "Security",
+  "selectAll": "Select all",
+  "selectDate": "Select date",
+  "selected": "selected",
+  "selectedCount": "{count, plural, one{{count} selected} other{{count} selected}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "Select language",
+  "selectTime": "Select time",
+  "send": "Send",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "Session expired",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "Set new password",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "Set new PIN",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "Set password",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Settings",
+  "share": "Share",
+  "shared": "Shared",
+  "shareLink": "Share link",
+  "shareNotSupportedForSharedFiles": "Share is not supported for shared files",
+  "sharing": "Sharing...",
+  "skip": "Skip",
+  "skippedFiles": "Skipped files",
+  "sharedFilesSkipped": "Some shared files could not be read or had the same name. They were skipped.",
+  "slideshow": "Slideshow",
+  "somethingWentWrong": "Something went wrong",
+  "somethingWentWrongPleaseTryAgain": "Something went wrong, please try again",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "Sorry",
+  "sorryTheCodeYouveEnteredIsIncorrect": "Sorry, the code you've entered is incorrect",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "Sorry, we could not generate secure keys on this device.\n\nPlease sign up from a different device.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "sort": "Sort",
+  "speed": "Speed",
+  "startRecovery": "Start recovery",
+  "status": "Status",
+  "storage": "Storage",
+  "storageLimit": "Storage limit",
+  "strongStrength": "Strong",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "subject": "Subject",
+  "submit": "Submit",
+  "subscription": "Subscription",
+  "success": "Success",
+  "suggestions": "Suggestions",
+  "support": "Support",
+  "syncing": "Syncing...",
+  "systemTheme": "System",
+  "tag": "Tag",
+  "tags": "Tags",
+  "tapToUnlock": "Tap to unlock",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "Theme",
+  "theRecoveryKeyYouEnteredIsIncorrect": "The recovery key you entered is incorrect",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "title": "Title",
+  "todaysLogs": "Today's logs",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "To enable app lock, please setup device passcode or screen lock in your system settings.",
+  "tooManyIncorrectAttempts": "Too many incorrect attempts",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "Trash",
+  "trashAutoDeleteNotice": "Items in Trash are permanently deleted after 30 days",
+  "trashClearedSuccessfully": "Trash cleared successfully",
+  "trashIsEmpty": "Trash is empty",
+  "trim": "Trim",
+  "type": "Type",
+  "unableToExtractFileInformation": "Unable to extract information from this file",
+  "homeScreen": "Home",
+  "stayOnHomeScreen": "If you skip this, items stay on the home screen",
+  "unimportant": "Unimportant",
+  "unlock": "unlock",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "unlockPdf": "Unlock",
+  "unnamedFolder": "Unnamed folder",
+  "unsavedChangesDescription": "You have unsaved changes. If you go back now, they will be lost.",
+  "unsavedNoteChangesDescription": "You have unsaved changes in this note. If you go back now, they will be lost.",
+  "unsavedNoteChangesTitle": "Discard changes?",
+  "untitled": "Untitled",
+  "updateAvailable": "Update available",
+  "updated": "Updated",
+  "upgrade": "Upgrade",
+  "uploadedFilesProgress": "Uploaded {completed}/{total} items...",
+  "@uploadedFilesProgress": {
+    "description": "Progress message showing uploaded items",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "uploadError": "Upload error",
+  "uploadFileCountLimitErrorBody": "Too many files. Remove some and try again.",
+  "@uploadFileCountLimitErrorBody": {
+    "description": "Body shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorTitle": "File limit reached",
+  "@uploadFileCountLimitErrorTitle": {
+    "description": "Title shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorToast": "Action failed. You've reached your file limit.",
+  "@uploadFileCountLimitErrorToast": {
+    "description": "Toast shown when info items fail to save due to hitting the file count limit"
+  },
+  "uploadFiles": "Upload items",
+  "uploadFileTooLargeErrorBody": "This file is larger than the maximum supported upload size of 10GB.",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "File too large",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadItemsRemoved": "No items left to upload",
+  "uploadStorageLimitErrorBody": "You've run out of storage space. Free up space to continue uploading.",
+  "@uploadStorageLimitErrorBody": {
+    "description": "Body shown when uploads fail due to running out of storage"
+  },
+  "uploadStorageLimitErrorTitle": "Storage limit reached",
+  "@uploadStorageLimitErrorTitle": {
+    "description": "Title shown when uploads fail due to running out of storage"
+  },
+  "uploadSubscriptionExpiredErrorBody": "Saving is not possible at the moment. Try again later.",
+  "@uploadSubscriptionExpiredErrorBody": {
+    "description": "Body shown when uploads fail because the Photos subscription is expired"
+  },
+  "uploadSubscriptionExpiredErrorTitle": "Could not save",
+  "@uploadSubscriptionExpiredErrorTitle": {
+    "description": "Title shown when uploads fail because the Photos subscription is expired"
+  },
+  "useRecoveryKey": "Use recovery key",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "username": "Username",
+  "usernameHint": "Login ID or email",
+  "validTill": "Valid till {endDate}",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verificationFailedPleaseTryAgain": "Verification failed, please try again",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "Verify",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Verify email",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "Verify password",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "Viewer",
+  "viewLogs": "View logs",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "Warning",
+  "weakStrength": "Weak",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "whatsNew": "What's new",
+  "widgets": "Widgets",
+  "year": "year",
+  "@year": {
+    "description": "Billing period suffix on the pricing page (/year)"
+  },
+  "yes": "Yes",
+  "yesDelete": "Yes, delete",
+  "yesDeleteFolders": "{count, plural, one{Yes, delete folder} other{Yes, delete folders}}",
+  "@yesDeleteFolders": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "yesLogout": "Yes, logout",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "You",
+  "yourTrashIsEmpty": "Your trash is empty",
+  "go": "Go",
+  "cameraPermissionSettings": "Camera access is turned off. Enable it in Settings to continue.",
+  "connectTelegram": "Connect Telegram",
+  "connectGoogleDrive": "Connect Google Drive",
+  "useGoogleDriveInstead": "Use Google Drive instead",
+  "featureEncryptedOnPhone": "Locked on your phone before anything leaves it",
+  "featureYourOwnCloud": "Backed up to your own Telegram or Google Drive",
+  "telegramApiId": "API ID",
+  "telegramApiIdHint": "Numbers only, like 1234567",
+  "telegramApiHash": "API hash",
+  "telegramApiHashHint": "32 letters and numbers",
+  "telegramPhone": "Phone number",
+  "telegramPhoneHint": "+1 555 555 0100",
+  "telegramApiHelp": "You need to do this only once. Open <link>my.telegram.org</link>, sign in, tap “API development tools”, and copy both values here. Keep them private.",
+  "telegramCodeSentInApp": "Your login code is in the Telegram app, in the chat named “Telegram”",
+  "telegramCodeSentBySms": "Telegram sent a login code to {phone}",
+  "@telegramCodeSentBySms": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "telegramCodeSentByEmail": "Telegram sent a login code to {email}",
+  "@telegramCodeSentByEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "telegramCodeWarning": "Enter it only here. Never give it to anyone.",
+  "telegramResendCode": "Send it another way",
+  "telegramPassword": "Telegram password",
+  "telegramPasswordDescription": "Your Telegram account has two-step verification. Enter that password to finish connecting.",
+  "telegramPasswordHint": "Hint: {hint}",
+  "@telegramPasswordHint": {
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "telegramErrorCredentials": "The API ID or API hash is not right. Copy both again from my.telegram.org.",
+  "telegramErrorPhone": "Check the phone number. It must start with + and the country code.",
+  "telegramErrorBanned": "Telegram has blocked this phone number.",
+  "telegramErrorNotRegistered": "This number has no Telegram account yet. Create one in the Telegram app first.",
+  "telegramErrorCodeExpired": "This code has expired. Go back and ask for a new one.",
+  "telegramErrorPassword": "This password is not right. Please try again.",
+  "telegramErrorEmailSetup": "Telegram wants you to add a login email first. Open the Telegram app, follow the steps there, then come back.",
+  "telegramErrorWait": "Telegram asks you to wait {time} before you try again.",
+  "@telegramErrorWait": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "telegramErrorNetwork": "Could not reach Telegram. Check your internet connection. If Telegram is blocked where you are, turn on a VPN.",
+  "lookingForBackup": "Looking for your backup",
+  "vaultKeysMissing": "Your backed up files are here, but the file that unlocks them was deleted. Its name starts with “db1-k”. If your cloud keeps deleted files, restore it there and try again.",
+  "vaultExists": "Another phone just set up a backup in this account. Go back and connect again.",
+  "wrongAccount": "Your backup is in another account. Connect that account, or log out first.",
+  "useAnotherAccount": "Use another account",
+  "useWithoutAccount": "Use without an account",
+  "thisPhone": "This phone",
+  "phoneOnlyTitle": "Keep everything on this phone?",
+  "phoneOnlyMessage": "You need no account and no password. Your documents are encrypted, but only on this phone: if you lose it, reset it, or remove the app, they are gone. You can add a backup at any time.",
+  "phoneOnlyContinue": "Use without backup",
+  "phoneOnlyState": "Only on this phone",
+  "phoneOnlyDetails": "There is no backup. If you lose this phone or remove the app, everything is gone. Connect Telegram or Google Drive, and all you have saved so far moves there too.",
+  "phoneOnlyDelete": "Everything is only on this phone, without a backup. This deletes all of it for good.",
+  "logoutLosesChanges": "{count, plural, =1{1 change is not backed up yet and will be lost.} other{{count} changes are not backed up yet and will be lost.}} Log out anyway?",
+  "@logoutLosesChanges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "accountInUse": "That account or folder already holds a backup of other documents. Use another one. Or, to open that backup, delete everything on this phone first and connect from the start.",
+  "setUpGoogleDrive": "Set up Google Drive",
+  "driveSetupIntro": "You only need this if choosing a folder does not work on your phone. Google lets only registered apps sign in to Drive, so you register this app once, in your own free Google account. A computer makes it easier.",
+  "driveSetupRefused": "Google refused the sign-in",
+  "driveSetupRefusedDetails": "This app is not registered yet, or a value does not match. After registering, it can take from five minutes to a few hours to work.",
+  "driveSetupStep1": "Create a project. Any name is fine.",
+  "driveSetupStep2": "Press Enable to switch on the Google Drive API.",
+  "driveSetupStep3": "Press Get started, enter any app name and your email, and choose External.",
+  "driveSetupStep4": "Press Publish app, so that Google lets you in.",
+  "driveSetupStep5": "Press Create client, choose Android, and paste the two values below.",
+  "driveSetupStep6": "Wait five minutes, come back here, and connect.",
+  "openThisPage": "Open this page",
+  "driveFolderIntro": "Choose a folder in your Google Drive. Database keeps its locked files there, and cannot see anything else in your Drive.",
+  "driveFolderStep1": "Tap the button below. Your phone’s file picker opens.",
+  "driveFolderStep2": "Tap the three lines in its top left corner and choose Drive.",
+  "driveFolderStep3": "Open a folder or create one, for example “Database”. Then tap “Use this folder” and “Allow”.",
+  "driveFolderNewPhone": "Already have a backup? Choose the same folder again.",
+  "driveFolderButton": "Choose folder",
+  "driveFolderMissing": "Is Drive not in that list?",
+  "driveErrorNotDrive": "That folder is not in Google Drive. In the file picker, tap the three lines and choose Drive first.",
+  "driveErrorReadOnly": "Database cannot save in that folder. Choose a folder of your own, or create a new one.",
+  "driveErrorSignInBackup": "That folder holds a backup made with Google sign-in. Choose another folder, or connect with Google sign-in.",
+  "driveErrorAppMissing": "Install the Google Drive app and sign in to it. Then come back and choose a folder.",
+  "driveErrorTest": "Google Drive did not save a test file. Check that the Drive app is signed in and online, and try again.",
+  "openingFile": "Opening…",
+  "openingFileProgress": "Opening… {percentage}%",
+  "@openingFileProgress": {
+    "placeholders": {
+      "percentage": {
+        "type": "int"
+      }
+    }
+  },
+  "cannotPlayFile": "This phone cannot play this file.",
+  "playMedia": "Play",
+  "pauseMedia": "Pause",
+  "fullScreen": "Full screen",
+  "onlyBeginningShown": "This is only the beginning of the file. Download it to see all of it.",
+  "allowScreenshots": "Allow screenshots",
+  "allowScreenshotsDetails": "Also shows the app in screen recordings and in the list of recent apps.",
+  "filesOnlyInCloud": "Your files are only in {cloud} and take up no space on this phone. A file that you open is downloaded for the moment, and removed again afterwards. The list of your files, your notes and your secrets stay here too, so that you can always see them.",
+  "@filesOnlyInCloud": {
+    "placeholders": {
+      "cloud": {
+        "type": "String"
+      }
+    }
+  },
+  "driveFolderDelay": "The Google Drive app sends the files. Offline, they wait on this phone until it is online again.",
+  "packageName": "Package name",
+  "certificateFingerprint": "SHA-1 certificate fingerprint",
+  "openGoogleCloud": "Open Google Cloud",
+  "backupUpToDate": "Everything is backed up",
+  "backupRunning": "Backing up",
+  "backupOffline": "Waiting for a connection",
+  "backupSignedOut": "Your cloud is disconnected",
+  "backupStorageFull": "Your cloud storage is full",
+  "backupPending": "{count, plural, one{1 change is only on this phone} other{{count} changes are only on this phone}}",
+  "@backupPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lastBackedUp": "Last backed up: {time}",
+  "@lastBackedUp": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "neverBackedUp": "Not backed up yet",
+  "backUpNow": "Back up now",
+  "connectAgain": "Connect again",
+  "telegramSavedMessages": "Telegram Saved Messages",
+  "googleDrive": "Google Drive",
+  "howBackupWorks": "How backup works",
+  "howBackupWorksLock": "Every document is locked on this phone with your password before it is sent. Telegram or Google only ever stores scrambled files.",
+  "howBackupWorksTelegram": "In Telegram, they are in Saved Messages. Their names start with “db1-”. Do not delete them: deleting them deletes your backup.",
+  "howBackupWorksDrive": "In Google Drive, they are in the folder you chose, or in one named “Database”. Do not delete it: deleting it deletes your backup.",
+  "howBackupWorksRestore": "On a new phone, connect the same account and enter your password. Everything comes back.",
+  "howBackupWorksPassword": "If you lose both your password and your recovery key, nobody can open your documents, not even you.",
+  "deleteEverything": "Delete everything",
+  "deleteEverythingWarning": "This deletes all your documents, on this phone and in {cloud}. It cannot be undone.",
+  "@deleteEverythingWarning": {
+    "placeholders": {
+      "cloud": {
+        "type": "String"
+      }
+    }
+  },
+  "deletingEverything": "Deleting everything",
+  "version": "Version {version}",
+  "@version": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "noOtherFolder": "There is no other folder yet. Create one to move things into it.",
+  "appColor": "App colour",
+  "textColor": "Text colour",
+  "appBackground": "App background",
+  "originalColor": "Original colour",
+  "ownColor": "Your own colour",
+  "colorMadeReadable": "Shown a little lighter or darker here, so that it can still be seen.",
+  "automaticTheme": "Automatic",
+  "colorsTitle": "Colours",
+  "colorOfApp": "App",
+  "colorOfText": "Text",
+  "colorOfBackground": "Background",
+  "glass": "Glass",
+  "glassClear": "Clear",
+  "glassTinted": "Tinted",
+  "glassDetails": "Clear glass shows what is behind it. Tinted glass is easier to read.",
+  "colorsPerTheme": "Text and background are kept separately for the light and the dark theme.",
+  "resetColors": "Use the original colours"
+}

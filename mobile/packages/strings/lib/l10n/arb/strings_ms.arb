@@ -1,0 +1,48 @@
+{
+  "account": "Akaun",
+  "all": "Semua",
+  "exportLogs": "Eksport log",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "generatingEncryptionKeysTitle": "Menjana kunci penyulitan...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "loggingOut": "Log keluar...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "notes": "Nota",
+  "pleaseLoginAgain": "Sila log masuk semula",
+  "pleaseWait": "Sila tunggu...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "recoveryKey": "Kunci pemulihan",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recreatePasswordTitle": "Cipta semula kata laluan",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "save": "Simpan",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "secret": "Rahsia",
+  "sessionExpired": "Sesi tamat tempoh",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "trash": "Padam",
+  "unlock": "Buka kunci",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "verifyPassword": "Sahkan kata laluan",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  }
+}

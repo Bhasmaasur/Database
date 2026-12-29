@@ -1,0 +1,252 @@
+{
+  "about": "Tietoa",
+  "account": "Tili",
+  "accountCredentials": "Salaisuus",
+  "accountCredentialsDescription": "Säilytä tilin kirjautumistiedot.",
+  "actionNotSupportedForSharedFiles": "{count, plural, one{Toimintoa ei tueta {count} jaetulle tiedostolle} other{Toimintoa ei tueta {count} jaetuille tiedostoille}}",
+  "@actionNotSupportedForSharedFiles": {
+    "description": "Message when action is not supported for shared files",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "actionNotSupportedOnFavouritesAlbum": "Toimintoa ei tueta Suosikit albumilla",
+  "add": "Lisää",
+  "all": "Kaikki",
+  "androidCancelButton": "Peruuta",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "cancel": "Keskeytä",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "changeEmail": "Vaihda sähköpostiosoite",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "Vaihda salasana",
+  "changePasswordTitle": "Vaihda salasana",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "close": "Sulje",
+  "confirmPassword": "Vahvista salasana",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "continueLabel": "Jatka",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Kopioitu",
+  "copiedToClipboard": "Kopioitu leikepöydälle",
+  "credentialName": "Tili",
+  "data": "Tiedot",
+  "delete": "Poista",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Poista tili",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "edit": "Muokkaa",
+  "email": "Sähköposti",
+  "@email": {
+    "description": "Email field label"
+  },
+  "encryptionKeys": "Salausavaimet",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterPassword": "Syötä salasana",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterRecoveryKeyHint": "Syötä palautusavaimesi",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "Syötä salasanasi",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Virhe",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "exportLogs": "Vie lokikirjaukset",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "forgotPassword": "Olen unohtanut salasanani",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "Yleiset",
+  "generatingEncryptionKeys": "Luodaan salausavaimia...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "Luodaan salausavaimia...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "incorrectPasswordTitle": "Salasana on väärin",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "ok": "Selvä",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "loggingOut": "Kirjaudutaan ulos...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "Kirjaudu sisään",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "Kirjaudu ulos",
+  "moderateStrength": "Kohtalainen salasana",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "no": "Ei",
+  "noRecoveryKeyTitle": "Ei palautusavainta?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "Ei tuloksia",
+  "notes": "Muistiinpanot",
+  "oops": "Hupsista",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "password": "Salasana",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "Salasana vaihdettu onnistuneesti",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordHint": "Salasana",
+  "pleaseLoginAgain": "Sisäänkirjaudu uudestaan",
+  "pleaseTryAgain": "Yritä uudestaan",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "Odota hetki...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "qrCode": "QR-koodi",
+  "recordNotes": "Muistiinpanot",
+  "recover": "Palauta",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Palauta tilisi",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Palautusavain",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Palautusavain kopioitu leikepöydälle",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "Jos unohdat salasanasi, ainoa tapa palauttaa tietosi on tällä avaimella.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaveDescription": "Emme tallenna tätä avainta, ole hyvä ja tallenna tämä 24 sanan avain turvalliseen paikkaan.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordTitle": "Luo salasana uudelleen",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "resetPasswordTitle": "Nollaa salasana",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Palauta",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "save": "Tallenna",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "Tallenna avain",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "scan": "Lue",
+  "search": "Etsi",
+  "secret": "Salaisuus",
+  "security": "Turvallisuus",
+  "selectLanguage": "Valitse kieli",
+  "send": "Lähetä",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "Istunto on vanheutunut",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setPasswordTitle": "Luo salasana",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Asetukset",
+  "share": "Jaa",
+  "strongStrength": "Vahva salasana",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "support": "Tuki",
+  "trash": "Roskakori",
+  "unlock": "Avaa lukitus",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "updateAvailable": "Päivitys saatavilla",
+  "useRecoveryKey": "Käytä palautusavainta",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "verify": "Vahvista",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Vahvista sähköpostiosoite",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "Vahvista salasana",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "warning": "Varoitus",
+  "weakStrength": "Heikko salasana",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "yes": "Kyllä",
+  "yesLogout": "Kyllä, kirjaudu ulos",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  }
+}

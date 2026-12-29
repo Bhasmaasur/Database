@@ -1,0 +1,100 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            ivy {
+                name = 'vaultOnnxRuntimePackaging'
+                url = 'https://github.com/ente/ort-packaging/releases/download'
+                patternLayout {
+                    artifact 'ort-[revision]/[artifact]-[revision].[ext]'
+                }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeGroup 'io.ente.onnxruntime' }
+    }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'mupdf'
+                url = 'https://maven.ghostscript.com'
+            }
+        }
+        filter { includeGroup 'com.artifex.mupdf' }
+    }
+}
+
+android {
+    namespace = "app.database.vault"
+
+    defaultConfig {
+        applicationId = "app.database.vault"
+        minSdk = 26
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    signingConfigs {
+       release {
+           storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : System.getenv("SIGNING_KEY_PATH") ? file(System.getenv("SIGNING_KEY_PATH")) : null
+           keyAlias keystoreProperties['keyAlias'] ? keystoreProperties['keyAlias'] : System.getenv("SIGNING_KEY_ALIAS")
+           keyPassword keystoreProperties['keyPassword'] ? keystoreProperties['keyPassword'] : System.getenv("SIGNING_KEY_PASSWORD")
+           storePassword keystoreProperties['storePassword'] ? keystoreProperties['storePassword'] : System.getenv("SIGNING_STORE_PASSWORD")
+       }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    packagingOptions {
+        jniLibs {
+            // Compressed, which makes the APK less than half as large.
+            useLegacyPackaging = true
+            // Some libraries bring code for processors that Flutter was not asked to build for.
+            def platforms = (project.findProperty('target-platform') ?: 'android-arm,android-arm64,android-x64').split(',')
+            [
+                'android-arm'  : 'armeabi-v7a',
+                'android-arm64': 'arm64-v8a',
+                'android-x64'  : 'x86_64',
+            ].each { platform, abi -> if (!platforms.contains(platform)) excludes += "lib/$abi/**" }
+            excludes += 'lib/x86/**'
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+dependencies {
+    // Google account access for backing up to Google Drive.
+    implementation 'com.google.android.gms:play-services-auth:22.0.0'
+    // Needed at runtime for Tink since R8 strips these annotations otherwise.
+    implementation 'com.google.errorprone:error_prone_annotations:2.24.0'
+    // Loaded at runtime via dlopen by the Rust document scanner.
+    implementation 'io.ente.onnxruntime:onnxruntime-webgpu-android:1.31.0-r1@aar'
+    // Reads, changes and draws PDF files. AGPL, like this app.
+    implementation files('libs/tesseract4android-4.8.jar')
+    implementation 'com.artifex.mupdf:fitz:1.28.5'
+
+    testImplementation 'junit:junit:4.13.2'
+}

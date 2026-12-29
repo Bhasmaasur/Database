@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; background: white; }
+  section.docx { box-shadow: none !important; margin: 0 !important; box-sizing: border-box; overflow: hidden; }
+  section.docx:not(:last-child) { break-after: page; }
+  .flowing section.docx { padding-top: 0 !important; padding-bottom: 0 !important; width: auto !important; min-height: 0 !important; overflow: visible; }
+  .flowing header, .flowing footer { display: none; }
+  .flowing p[class*="eading"] { break-after: avoid; }
+  .flowing tr, .flowing img, .flowing svg { break-inside: avoid; }
+</style>
+<script>
+  // A page that is not on the screen is never told to draw.
+  window.requestAnimationFrame = (draw) => setTimeout(() => draw(performance.now()), 0);
+  // For phones whose browser was not updated in years
+  if (!Promise.allSettled) {
+    Promise.allSettled = (all) => Promise.all([...all].map((one) => Promise.resolve(one).then(
+      (value) => ({ status: 'fulfilled', value }), (reason) => ({ status: 'rejected', reason }))));
+  }
+  const isOld = !CSS.supports('margin-inline-start', '1px');
+  if (isOld) {
+    for (const side of ['start', 'end']) {
+      Object.defineProperty(CSSStyleDeclaration.prototype, 'margin-inline-' + side, {
+        set(value) { this.setProperty('-webkit-margin-' + side, value); },
+      });
+    }
+  }
+  if (!Object.fromEntries) {
+    Object.fromEntries = (entries) => [...entries].reduce((all, [key, value]) => Object.assign(all, { [key]: value }), {});
+  }
+  if (!Array.prototype.flat) {
+    const define = (kind, name, value) => Object.defineProperty(kind.prototype, name, { value, writable: true, configurable: true });
+    define(Array, 'flat', function (depth = 1) {
+      return this.reduce((all, one) => all.concat(Array.isArray(one) && depth > 0 ? one.flat(depth - 1) : one), []);
+    });
+    define(Array, 'flatMap', function (change) { return this.map(change).flat(); });
+  }
+  if (!String.prototype.replaceAll) {
+    String.prototype.replaceAll = function (from, to) { return this.split(from).join(to); };
+  }
+</script>
+<script src="asset/jszip.min.js"></script>
+<script src="asset/docx-preview.min.js"></script>
+</head>
+<body>
+<div id="page"></div>
+<script>
+// A page that is not on the screen may wait for these forever.
+const soon = (promise) => Promise.race([promise, new Promise((done) => setTimeout(done, 1200))]);
+(async () => {
+  try {
+    const data = await (await fetch('file/document')).blob();
+    const page = document.getElementById('page');
+    await docx.renderAsync(data, page, null, {
+      inWrapper: false, breakPages: true, ignoreLastRenderedPageBreak: false,
+      experimental: true, useBase64URL: true,
+    });
+    // Word's bullets are letters of its own fonts, which phones do not have.
+    const bullets = {'\uf0b7': '•', '\uf0a7': '▪', '\uf0d8': '➤', '\uf0fc': '✓', '\uf076': '❖', '\uf02d': '–'};
+    for (const style of document.querySelectorAll('style')) {
+      const text = style.textContent;
+      const changed = (isOld ? text.replace(/margin-inline-(start|end)/g, '-webkit-margin-$1') : text).replace(/[\uf0b7\uf0a7\uf0d8\uf0fc\uf076\uf02d]/g, (sign) => bullets[sign]);
+      if (changed !== text) style.textContent = changed.replace(/font-family:\s*["']?(Symbol|Wingdings)["']?/gi, 'font-family: sans-serif');
+    }
+    await soon(document.fonts.ready);
+    await soon(Promise.all([...document.images].map((image) => image.decode().catch(() => {}))));
+    const sections = [...document.querySelectorAll('section.docx')];
+    if (!sections.length) throw new Error('empty');
+    // Sizes are in CSS pixels, 96 to an inch, and points are 72.
+    const points = (value) => parseFloat(value) * 0.75;
+    const style = getComputedStyle(sections[0]);
+    const width = points(style.width);
+    const height = points(style.minHeight) || width * 1.414;
+    // Word notes where its pages ended. If a page is higher than the paper, it did not.
+    const isPaged = sections.every((one) => one.scrollHeight * 0.75 <= height * 1.03);
+    if (isPaged) {
+      for (const one of sections) one.style.height = height / 0.75 - 1 + 'px';
+      Phone.ready(width, height, 0, 0, 0, 0);
+    } else {
+      // The sides stay part of the page, as tables and lists may reach into them.
+      const top = points(style.paddingTop);
+      const bottom = points(style.paddingBottom);
+      page.className = 'flowing';
+      Phone.ready(width, height, top, 0, bottom, 0);
+    }
+  } catch (error) {
+    Phone.failed(String(error && error.stack || error));
+  }
+})();
+</script>
+</body>
+</html>

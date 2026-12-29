@@ -1,0 +1,670 @@
+{
+  "about": "حول",
+  "account": "الحساب",
+  "accountCredentials": "سري",
+  "accountCredentialsDescription": "احتفظ ببيانات اعتماد الحساب.",
+  "actionNotSupportedForSharedFiles": "{count, plural, zero{الإجراء غير مدعوم لـ {count} ملفات مشتركة} one{الإجراء غير مدعوم لملف مشترك واحد} two{الإجراء غير مدعوم لملفين مشتركين} few{الإجراء غير مدعوم لـ {count} ملفات مشتركة} many{الإجراء غير مدعوم لـ {count} ملفًا مشتركًا} other{الإجراء غير مدعوم لـ {count} ملف مشترك}}",
+  "@actionNotSupportedForSharedFiles": {
+    "description": "Message when action is not supported for shared files",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "actionNotSupportedOnFavouritesAlbum": "الإجراء غير مدعوم في ألبوم المفضلة",
+  "add": "إضافة",
+  "addItem": "{count, plural, one{إضافة عنصر} other{إضافة عناصر}}",
+  "@addItem": {
+    "description": "Page title while adding one or more items to album",
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "addItems": "إضافة عناصر",
+  "addPage": "إضافة صفحة",
+  "@addPage": {
+    "description": "Button to capture another page in the document scanner"
+  },
+  "addToAlbum": "إضافة إلى الألبوم",
+  "adjustCrop": "تحديد القص",
+  "all": "الكل",
+  "allFilesAlreadyMarkedAsImportant": "جميع العناصر محددة كمهمة بالفعل",
+  "analysis": "تحليل",
+  "androidBiometricHint": "التحقق من الهوية",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "إلغاء",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "المصادقة مطلوبة",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appearance": "إعدادات المظهر",
+  "appLock": "قفل التطبيق",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "اختر نوع قُفْل الشاشة: افتراضي أو مخصص.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "تطبيق",
+  "appVersion": "الإصدار {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "الأرشيف",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "هل أنت متأكد؟",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "هل أنت متأكد انك تريد تسجيل الخروج؟",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authenticatorCodesCount": "{count, plural, zero {لا يوجد رمز المصادقة} one{رمز مصادقة واحد} two {رمزي مصادقة} few {{formattedCount} رموز مصادقة} many {{formattedCount} رمز مصادقة} other{{formattedCount} رمز مصادقة}}",
+  "@authenticatorCodesCount": {
+    "description": "Delete impact row for Auth data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "authToChangeLockscreenSetting": "يرجى المصادقة لتغيير إعدادات قفل الشاشة",
+  "authToChangeYourPassword": "يرجى المصادقة لتغيير كلمة المرور",
+  "authToInitiateAccountDeletion": "إفتح لحذف حسابك",
+  "authToViewSecrets": "الرجاء المصادقة لعرض أسرارك",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "يرجى المصادقة لترى مفتاح الإسترداد",
+  "autoLock": "قفل تلقائي",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "الزمن الذي يقضيه التطبيق ليقفل عند نقله إلى الخلفية",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "background": "خلفية",
+  "black": "أسود",
+  "camera": "كاميرا",
+  "cancel": "إلغاء",
+  "back": "عودة",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "يمكنك فقط إزالة الملفات التي تملكها.",
+  "changeEmail": "غير البريد الإلكتروني",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "غير كلمة المرور",
+  "changePasswordTitle": "تغيير كلمة المرور",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "جارٍ التحقق...",
+  "clearingTrash": "جارٍ إفراغ سلة المهملات...",
+  "clearSelection": "إلغاء التحديد",
+  "close": "إغلاق",
+  "cloudOnly": "حذف المحلي",
+  "collaborator": "متعاون",
+  "color": "اللون",
+  "confirm": "تأكيد",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "تأكيد كلمة المرور",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contactDetails": "تفاصيل الاتصال",
+  "contactDetailsHint": "رقم الهاتف أو البريد الإلكتروني أو معلومات اتصال أخرى",
+  "contactName": "اسم جهة الاتصال",
+  "contactNameHint": "الاسم الكامل لجهة اتصال الطوارئ",
+  "contactNotes": "رسالة لجهة الاتصال",
+  "contactNotesHint": "معلومات مهمة لمشاركتها مع هذا الشخص عند الاتصال به",
+  "contacts": "جهات الاتصال",
+  "continueLabel": "أكمل",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "تم النسخ",
+  "copiedToClipboard": "تم النسخ إلى الحافظة",
+  "couldNotOpenFile": "تعذر فتح العنصر: {error}",
+  "@couldNotOpenFile": {
+    "description": "Error message when item cannot be opened",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "count": "العدد",
+  "create": "إنشاء",
+  "createKit": "إنشاء حزمة",
+  "credentialName": "الحساب",
+  "credentialNameHint": "اسم الخدمة",
+  "credentialNotes": "ملاحظات إضافية",
+  "credentialNotesHint": "طرق الاسترداد، أسئلة الأمان، ...",
+  "criticalUpdateAvailable": "تحديث حساس متوفر",
+  "custom": "مخصص",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "داكن",
+  "data": "البيانات",
+  "day": "اليوم",
+  "delete": "حذف",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "حذف الحساب",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "حذف الكل",
+  "deletingFile": "جارٍ حذف العنصر...",
+  "details": "التفاصيل",
+  "deviceLock": "قفل الجهاز",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "لتفعيل قُفْل الجهاز، اضبط رمز مرور أو قُفْل الشاشة من الإعدادات",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "discardChanges": "تجاهل",
+  "documentsHint": "المستندات",
+  "done": "تم",
+  "download": "تنزيل",
+  "downloadFailed": "فشل التنزيل",
+  "downloading": "جارٍ التنزيل...",
+  "downloadingProgress": "جارٍ التنزيل... {percentage}%",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "edit": "تعديل",
+  "editItem": "تعديل العنصر",
+  "editLocation": "تعديل الموقع",
+  "editSecret": "تعديل السر",
+  "@editSecret": {
+    "description": "Title shown when editing an existing secret"
+  },
+  "eligible": "مؤهل",
+  "email": "البريد الإلكتروني",
+  "@email": {
+    "description": "Email field label"
+  },
+  "emergencyContact": "جهة اتصال الطوارئ",
+  "empty": "إفراغ",
+  "emptyTrash": "إفراغ سلة المهملات",
+  "emptyTrashConfirmation": "هل أنت متأكد من أنك تريد حذف جميع العناصر في سلة المهملات نهائياً؟ لا يمكن التراجع عن هذا الإجراء.",
+  "enable": "تمكين",
+  "enabled": "مُمكّن",
+  "encrypted": "مشفَّرة",
+  "encryptionKeys": "مفاتيح التشفير",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterFileName": "أدخل اسم الملف",
+  "enterNewPasswordToEncrypt": "أدخل كلمة مرور جديدة يمكننا استخدامها لتشفير بياناتك",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterNewTitle": "أدخل عنواناً جديداً",
+  "enterPassword": "أدخل كلمة المرور",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterRecoveryKeyHint": "أدخل رمز الاسترداد",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "أدخل كلمة المرور الخاصة بك",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "خطأ",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "errorOpeningFile": "خطأ في فتح العنصر",
+  "export": "تصدير",
+  "exportLogs": "تصدير السجلات",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "failedToDownloadOrDecrypt": "فشل تنزيل العنصر",
+  "failedToUpdateFile": "فشل في تحديث العنصر: {error}",
+  "@failedToUpdateFile": {
+    "description": "Error message when item update fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "favorite": "المفضلة",
+  "featureSaveImportant": "احفظ مستنداتك وبيانات اعتمادك المهمة",
+  "fieldCopiedToClipboard": "تم نسخ {fieldName} إلى الحافظة",
+  "@fieldCopiedToClipboard": {
+    "description": "Message when a field is copied to clipboard",
+    "placeholders": {
+      "fieldName": {
+        "type": "String",
+        "example": "Password"
+      }
+    }
+  },
+  "fileDeletedSuccessfully": "تم حذف العنصر بنجاح",
+  "fileMarkedAsImportant": "تم تحديد العنصر كمهم",
+  "fileRemovedFromImportant": "تمت إزالة العنصر من المهم",
+  "fileUpdatedSuccessfully": "تم تحديث العنصر بنجاح!",
+  "filter": "فلتر",
+  "flip": "قلب",
+  "font": "الخط",
+  "generatingEncryptionKeysTitle": "توليد مفاتيح التشفير...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "المساعدة",
+  "hidden": "المخفية",
+  "hide": "إخفاء",
+  "hideContentDescriptioniOS": "يخفي محتوى التطبيق في مبدل التطبيقات",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "تجاهل",
+  "ignored": "تم التجاهل",
+  "immediately": "فورًا",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "مهم",
+  "incorrectPasswordTitle": "كلمة المرور غير صحيحة",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "مفتاح الاسترداد غير صحيح",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "info": "معلومات",
+  "insecureDevice": "جهاز غير آمن",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invite": "دعوة",
+  "ok": "حسنًا",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{{count} عُنْصُر} other{{count} عَنَاصِر}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "items": "{count} عناصر",
+  "@items": {
+    "description": "Number of items in a collection",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "join": "انضمام",
+  "lastUpdated": "آخر تحديث",
+  "layout": "التخطيط",
+  "leave": "مغادرة",
+  "left": "يسار",
+  "legacy": "جهات الاتصال الموثوقة",
+  "lightTheme": "فاتح",
+  "location": "الموقع",
+  "logInLabel": "تسجيل الدخول",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "تسجيل الخروج",
+  "map": "الخريطة",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "markingAsImportant": "جارٍ التحديد كمهم...",
+  "me": "أنا",
+  "memories": "ذكريات",
+  "merge": "دمج",
+  "moments": "اللحظات",
+  "month": "شهر",
+  "name": "الاسم",
+  "never": "أبدًا",
+  "newest": "الأحدث",
+  "next": "التالي",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "لا",
+  "noChangesWereMade": "لم يتم إجراء أي تغييرات",
+  "noFilesFound": "لا توجد عناصر هنا",
+  "noRecoveryKeyNoDecryption": "نظرًا لطبيعة التشفير الكامل من طرف إلى طرف، لا يمكن فك تشفير بياناتك دون كلمة المرور أو مفتاح الاسترداد الخاص بك",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "لا يوجد مفتاح استرجاع؟",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "لا توجد نتيجة",
+  "noResultsFound": "لم يتم العثور على نتائج.",
+  "note": "ملاحظة",
+  "noteContent": "المحتوى",
+  "noteContentHint": "اكتب الأفكار أو التعليمات المهمة",
+  "noteName": "العنوان",
+  "noteNameHint": "عنوان الملاحظة",
+  "notes": "ملاحظات",
+  "nothingToSeeHere": "لا شيء لعرضه هنا",
+  "openFile": "فتح الملف",
+  "pair": "إقران",
+  "panorama": "بانوراما",
+  "passkey": "مفتاح المرور",
+  "password": "كلمة المرور",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "تم تغيير كلمة المرور بنجاح",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordHint": "كلمة المرور",
+  "passwordStrength": "قوة كلمة المرور: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "نحن لا نقوم بتخزين كلمة المرور هذه، لذا إذا نسيتها، <underline>لا يمكننا فك تشفير بياناتك</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "period": "المدّة",
+  "permanentlyDelete": "حذف نهائي",
+  "personalNote": "ملاحظة",
+  "personalNoteDescription": "اكتب الأفكار والتعليمات.",
+  "photos": "الصور",
+  "physicalRecords": "شيء",
+  "physicalRecordsDescription": "احفظ مواقع الأشياء في العالم الحقيقي.",
+  "pinLock": "قفل رقم التعريف الشخصي",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseTryAgain": "يرجى المحاولة مرة أخرى",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "previous": "السابق",
+  "processed": "تمت المعالجة",
+  "qrCode": "رمز QR",
+  "radius": "نصف القطر",
+  "recordLocation": "الموقع",
+  "recordLocationHint": "أين يتم الاحتفاظ بهذا الشيء؟",
+  "recordNameHint": "اسم الشيء في العالم الحقيقي",
+  "recordNotes": "الملاحظات",
+  "recordNotesHint": "معلومات إضافية عن الشيء",
+  "recordSavedSuccessfully": "تم حفظ السجل بنجاح",
+  "recoveryKey": "مفتاح الاسترداد",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "تم نسخ مفتاح الاسترداد إلى الحافظة",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeySaved": "حُفِظ مفتاح الاستعادة في مجلد التنزيلات!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "نحن لا نخزن هذا المفتاح، يرجى حفظ مفتاح الـ 24 كلمة هذا في مكان آمن.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "reEnterPassword": "أعد إدخال كلمة المرور",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "أعد إدخال رقم التعريف الشخصي",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "رفض الاسترداد",
+  "remove": "إزالة",
+  "removingFromImportant": "جارٍ الإزالة من المهم...",
+  "rename": "إعادة تسمية",
+  "renameFile": "إعادة تسمية الملف",
+  "reset": "إعادة تعيين",
+  "resetPasswordTitle": "إعادة تعيين كلمة المرور",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "استعادة",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "restoringItems": "جارٍ الاستعادة...",
+  "retry": "إعادة المحاولة",
+  "review": "مراجعة",
+  "right": "يمين",
+  "rotate": "تدوير",
+  "save": "حفظ",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "حفظ المفتاح",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "هل تريد حفظه إلى السعة التخزينية الخاصة بك (مجلد التنزيلات افتراضيا)؟",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "هل تريد حفظه إلى السعة التخزينية الخاصة بك (مجلد التنزيلات افتراضيا) أم إرساله إلى تطبيقات أخرى؟",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saveToDatabase": "حفظ في Database",
+  "saving": "جارٍ الحفظ...",
+  "scan": "مسح",
+  "scannerTorchOff": "إيقاف تشغيل الفلاش",
+  "scannerTorchOn": "تشغيل الفلاش",
+  "search": "بحث",
+  "searchEmptyDescription": "حاول البحث عن شيء آخر.",
+  "searchEmptyTitle": "لم يتم العثور على نتائج",
+  "searchEverywhereSubtitle": "البحث في جميع المجموعات والملفات.",
+  "searchEverywhereTitle": "البحث في كل مكان عن \"{query}\"",
+  "@searchEverywhereTitle": {
+    "description": "CTA title prompting the user to search globally",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "passport"
+      }
+    }
+  },
+  "secret": "سري",
+  "security": "الأمان",
+  "selectDate": "تحديد التاريخ",
+  "selected": "محدّد",
+  "selectLanguage": "اختر اللغة",
+  "selectTime": "تحديد الوقت",
+  "send": "إرسال",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "انتهت صلاحية الجلسة",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "عين كلمة مرور جديدة",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "عين رقم تعريف شخصي جديد",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "تعيين كلمة المرور",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "الإعدادات",
+  "share": "مشاركة",
+  "shareLink": "مشاركة الرابط",
+  "sharing": "جارٍ المشاركة...",
+  "skip": "تخط",
+  "somethingWentWrong": "حدث خطأ ما",
+  "somethingWentWrongPleaseTryAgain": "حدث خطأ ما، يرجى المحاولة مرة أخرى",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "عذرًا، لم نتمكن من إنشاء مفاتيح آمنة على هذا الجهاز.\n\nيرجى التسجيل من جهاز مختلف.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "sort": "فرز",
+  "startRecovery": "بدء الاسترداد",
+  "status": "الحالة",
+  "storage": "التخزين",
+  "subscription": "الاشتراك",
+  "support": "الدعم",
+  "syncing": "جارٍ المزامنة...",
+  "systemTheme": "النظام",
+  "tag": "وسم",
+  "tags": "الأوسمة",
+  "tapToUnlock": "المس لإلغاء القفل",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theRecoveryKeyYouEnteredIsIncorrect": "مفتاح الاسترداد الذي أدخلته غير صحيح",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "title": "العنوان",
+  "todaysLogs": "سجلات اليوم",
+  "trash": "سلة المهملات",
+  "trashClearedSuccessfully": "تم إفراغ سلة المهملات بنجاح",
+  "trashIsEmpty": "سلة المهملات فارغة",
+  "trim": "قص",
+  "type": "النوع",
+  "unimportant": "غير مهم",
+  "unlock": "فتح القفل",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "unsavedNoteChangesDescription": "لديك تغييرات غير محفوظة في هذه الملاحظة. إذا عدت الآن، ستفقدها.",
+  "unsavedNoteChangesTitle": "تجاهل التغييرات؟",
+  "untitled": "بدون عنوان",
+  "upgrade": "ترقية",
+  "uploadedFilesProgress": "تم رفع {completed}/{total} عناصر...",
+  "@uploadedFilesProgress": {
+    "description": "Progress message showing uploaded items",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "uploadError": "خطأ في الرفع",
+  "uploadFileCountLimitErrorTitle": "تم الوصول إلى حد الملفات",
+  "@uploadFileCountLimitErrorTitle": {
+    "description": "Title shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorToast": "فشل الإجراء. لقد وصلت إلى حد الملفات الخاص بك.",
+  "@uploadFileCountLimitErrorToast": {
+    "description": "Toast shown when info items fail to save due to hitting the file count limit"
+  },
+  "uploadFiles": "رفع عناصر",
+  "uploadFileTooLargeErrorBody": "هذا الملف أكبر من الحد الأقصى المدعوم للرفع وهو 10 جيجابايت.",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "الملف كبير جداً",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadStorageLimitErrorBody": "لقد نفدت مساحة التخزين لديك. حرر مساحة لمواصلة الرفع.",
+  "@uploadStorageLimitErrorBody": {
+    "description": "Body shown when uploads fail due to running out of storage"
+  },
+  "uploadStorageLimitErrorTitle": "تم الوصول إلى حد التخزين",
+  "@uploadStorageLimitErrorTitle": {
+    "description": "Title shown when uploads fail due to running out of storage"
+  },
+  "username": "اسم المستخدم",
+  "usernameHint": "معرّف تسجيل الدخول أو البريد الإلكتروني",
+  "validTill": "صالح حتى {endDate}",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verify": "التحقق",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyPassword": "التحقق من كلمة المرور",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "مشاهد",
+  "viewLogs": "عرض السجلات",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "تحذير",
+  "whatsNew": "ما الجديد",
+  "widgets": "عناصر واجهة",
+  "yes": "نعم",
+  "yesDelete": "نعم، حذف",
+  "yesLogout": "نعم، تسجيل الخروج",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "أنت",
+  "yourTrashIsEmpty": "سلة المهملات فارغة"
+}

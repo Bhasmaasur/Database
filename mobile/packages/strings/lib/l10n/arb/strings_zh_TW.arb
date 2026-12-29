@@ -1,0 +1,544 @@
+{
+  "about": "關於",
+  "account": "帳號",
+  "accountCredentials": "金鑰",
+  "actionNotSupportedOnFavouritesAlbum": "不支援在「最愛」相簿上執行此操作",
+  "add": "新增",
+  "addItem": "{count, plural, one{新增項目} other{新增項目}}",
+  "@addItem": {
+    "description": "Page title while adding one or more items to album",
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "addToAlbum": "加入到相簿",
+  "analysis": "分析",
+  "androidBiometricHint": "驗證身份",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "取消",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "appearance": "外觀",
+  "appLockDescription": "在您的裝置預設鎖定畫面與需 PIN 或密碼的自訂鎖定畫面之間選擇。",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "套用",
+  "appVersion": "版本 {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "封存",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "您確定嗎？",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "您確定要登出嗎？",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authToChangeLockscreenSetting": "請驗證身份以更改鎖定畫面設定",
+  "authToViewYourRecoveryKey": "請驗證身份以查看您的復原金鑰",
+  "autoLock": "自動鎖定",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "應用程式進入背景後經過多久時間會自動鎖定",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "background": "背景",
+  "camera": "相機",
+  "cancel": "取消",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "只能移除您擁有的檔案",
+  "checking": "正在檢查……",
+  "clearSelection": "清除選取",
+  "close": "關閉",
+  "color": "色彩",
+  "confirm": "確認",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "contacts": "聯絡人",
+  "continueLabel": "繼續",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "已複製",
+  "copiedToClipboard": "已複製到剪貼簿",
+  "count": "數量",
+  "create": "建立",
+  "custom": "自訂",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "深色",
+  "data": "資料",
+  "day": "一天",
+  "delete": "刪除",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "刪除帳號",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "全部刪除",
+  "deleteItemCount": "{count, plural, one{刪除 {count} 個項目} other{刪除 {count} 個項目}}",
+  "@deleteItemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "description": "描述",
+  "deselectAll": "取消全選",
+  "details": "詳細資料",
+  "deviceLock": "裝置鎖定",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "done": "完成",
+  "download": "下載",
+  "downloadFailed": "下載失敗",
+  "downloading": "正在下載……",
+  "edit": "編輯",
+  "editLocation": "編輯位置",
+  "eligible": "適用",
+  "email": "電子信箱位址",
+  "@email": {
+    "description": "Email field label"
+  },
+  "emailAddress": "電子信箱信箱",
+  "empty": "清空",
+  "enable": "啟用",
+  "enabled": "已啟用",
+  "encrypted": "加密",
+  "encryptionKeys": "加密金鑰",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterFileName": "輸入檔案名稱",
+  "enterNewPasswordToEncrypt": "輸入我們可以用來加密您的資料的新密碼",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterPassword": "輸入密碼",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterRecoveryKeyHint": "輸入您的復原金鑰",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "輸入您的密碼",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "錯誤",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "export": "匯出",
+  "exportLogs": "匯出日誌",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "family": "家庭",
+  "favorite": "加入最愛",
+  "files": "檔案",
+  "@files": {
+    "description": "Section header for file-related search results"
+  },
+  "filter": "篩選條件",
+  "flip": "翻轉",
+  "font": "字型",
+  "forgotPassword": "忘記密碼",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "一般",
+  "generatingEncryptionKeys": "正在產生加密金鑰……",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "正在產生加密金鑰...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "說明",
+  "helpAndSupport": "說明與支援",
+  "hidden": "已隱藏",
+  "hide": "隱藏",
+  "hideContent": "隱藏內容",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptioniOS": "在App切換器中隱藏App內容",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "忽略",
+  "ignored": "已忽略",
+  "immediately": "立即",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "重要",
+  "incorrectRecoveryKey": "復原金鑰不正確",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "info": "資訊",
+  "insecureDevice": "裝置不安全",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "您輸入的復原金鑰無效。請確認它包含 24 個單字，並檢查每個單字的拼字。\n\n如果您輸入的是較舊的復原碼，請確認它為 64 個字元，並逐一檢查。",
+  "invite": "邀請",
+  "ok": "確定",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{{count} 個項目} other{{count} 個項目}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "join": "加入",
+  "lastUpdated": "最後更新",
+  "layout": "版面配置",
+  "leave": "離開",
+  "left": "左",
+  "lightTheme": "淺色",
+  "like": "讚",
+  "limit": "上限",
+  "list": "列表",
+  "location": "位置",
+  "loggingOut": "正在登出……",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "登入",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "登出",
+  "logs": "紀錄日誌",
+  "magic": "智慧搜尋",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "map": "地圖",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "me": "自己",
+  "members": "成員",
+  "memories": "回憶",
+  "merge": "合併",
+  "message": "訊息",
+  "moderateStrength": "中",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "動態",
+  "month": "月",
+  "more": "更多",
+  "name": "名稱",
+  "never": "永不",
+  "newest": "最新",
+  "no": "否",
+  "noRecoveryKeyNoDecryption": "由於我們端對端加密協定的特性，沒有您的密碼或復原金鑰就無法解密您的資料",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noResult": "沒有結果",
+  "noResultsFound": "找不到結果",
+  "noSystemLockFound": "找不到系統鎖定",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "注意",
+  "notes": "備註",
+  "nothingToSeeHere": "這裡什麼都沒有",
+  "ocrNoTextDetected": "未偵測到任何文字",
+  "oops": "哎呀",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "openFile": "開啟檔案",
+  "others": "其他",
+  "pair": "配對",
+  "panorama": "全景照片",
+  "passkey": "通行金鑰",
+  "password": "密碼",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "密碼修改成功",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordHint": "密碼",
+  "passwordStrength": "密碼強度： {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "我們不會儲存這個密碼，如果您遺忘了， <underline>我們無法解密您的資料</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "pending": "待處理",
+  "period": "期間",
+  "permanentlyDelete": "永久刪除",
+  "photos": "照片",
+  "physicalRecords": "物品",
+  "pin": "釘選",
+  "pinLock": "Pin 鎖定",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "請重新登入",
+  "pleaseWait": "請稍候……",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "預覽",
+  "processed": "已處理",
+  "radius": "半徑",
+  "recent": "最近",
+  "recordLocation": "位置",
+  "recordNotes": "備註",
+  "recover": "復原",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "復原帳號",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "復原金鑰",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "復原金鑰已複製到剪貼簿",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeySaved": "復原金鑰已儲存在下載資料夾中！",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "我們不會儲存此金鑰，請將這組 24 個單字的金鑰保存在安全的地方。",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordTitle": "重新建立密碼",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "再次輸入密碼",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "再次輸入 PIN 碼",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "拒絕復原",
+  "related": "相關的",
+  "remove": "移除",
+  "rename": "重新命名",
+  "renameFile": "重新命名檔案",
+  "reply": "回覆",
+  "@reply": {
+    "description": "Reply action button label"
+  },
+  "resendCode": "重新寄送驗證碼",
+  "reset": "重設",
+  "resetPasswordTitle": "重設密碼",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "還原",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "retry": "重試",
+  "review": "檢視",
+  "revokeInvite": "取消邀請",
+  "@revokeInvite": {
+    "description": "Button label to revoke a pending trusted contact invite"
+  },
+  "right": "右",
+  "rotate": "旋轉",
+  "save": "儲存",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "儲存金鑰",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saving": "正在儲存……",
+  "scan": "掃描",
+  "scannerTorchOff": "關閉手電筒",
+  "scannerTorchOn": "打開手電筒",
+  "search": "搜尋",
+  "searchSettings": "搜尋設定",
+  "secret": "金鑰",
+  "selectAll": "全選",
+  "selectDate": "選擇日期",
+  "selected": "已選擇",
+  "selectedCount": "{count, plural, one{已選擇 {count} 個} other{已選擇 {count} 個}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "選擇語言",
+  "selectTime": "選擇時間",
+  "send": "傳送",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "工作階段已過期",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "設定新密碼",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "設定新 PIN 碼",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "設定密碼",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "設定",
+  "share": "分享",
+  "shared": "已分享",
+  "shareLink": "分享連結",
+  "sharing": "正在分享……",
+  "skip": "跳過",
+  "skippedFiles": "已略過檔案",
+  "somethingWentWrong": "發生錯誤",
+  "sorry": "抱歉",
+  "sorryTheCodeYouveEnteredIsIncorrect": "抱歉，您輸入的驗證碼不正確",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "抱歉，我們無法在此裝置上產生安全金鑰。\n\n請使用其他裝置註冊。",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "sort": "排序",
+  "startRecovery": "開始復原",
+  "status": "狀態",
+  "storage": "儲存空間",
+  "storageLimit": "儲存空間上限",
+  "strongStrength": "強",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "subject": "主題",
+  "submit": "送出",
+  "subscription": "訂閱",
+  "success": "成功",
+  "suggestions": "建議",
+  "support": "支援",
+  "syncing": "同步中……",
+  "systemTheme": "系統",
+  "tag": "標籤",
+  "tags": "標籤",
+  "tapToUnlock": "點選解鎖",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "主題",
+  "theRecoveryKeyYouEnteredIsIncorrect": "您輸入的復原金鑰不正確",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "todaysLogs": "今天的日誌",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "若要啟用 App 鎖定，請在系統設定中設定裝置密碼或螢幕鎖定。",
+  "trash": "垃圾桶",
+  "trim": "裁剪",
+  "type": "類型",
+  "unimportant": "不重要",
+  "unlock": "解鎖",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "untitled": "未命名",
+  "updated": "更新時間",
+  "upgrade": "升級",
+  "useRecoveryKey": "使用復原金鑰",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "validTill": "有效至 {endDate}",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verificationFailedPleaseTryAgain": "驗證失敗，請再試一次",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "驗證",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "驗證電子信箱",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "驗證密碼",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "檢視者",
+  "viewLogs": "檢視記錄",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "警告",
+  "weakStrength": "弱",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "whatsNew": "最新消息",
+  "widgets": "小工具",
+  "yes": "是",
+  "yesDelete": "是，刪除",
+  "you": "您"
+}

@@ -1,0 +1,18 @@
+name: vault_crypto_dart_adapter
+description: CryptoApi implementation backed by vault_crypto_dart.
+
+resolution: workspace
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+
+dependencies:
+  vault_crypto_api:
+    path: ../vault_crypto_api
+  vault_crypto_dart:
+    path: ../vault_crypto_dart
+  meta: 1.19.0
+
+dev_dependencies:
+  flutter_lints: 6.0.0
+  flutter_test:
+    sdk: flutter

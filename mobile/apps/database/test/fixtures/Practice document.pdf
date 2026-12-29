@@ -1,0 +1,226 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/Contents 10 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+5 0 obj
+<<
+/Contents 11 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/Contents 12 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+7 0 obj
+<<
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
+>>
+endobj
+8 0 obj
+<<
+/Author (Database test suite) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (Synthetic text only. No personal records.) /Title (Practice document) /Trapped /False
+>>
+endobj
+9 0 obj
+<<
+/Count 3 /Kids [ 4 0 R 5 0 R 6 0 R ] /Type /Pages
+>>
+endobj
+10 0 obj
+<<
+/Length 1284
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+0 .372549 .717647 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 48 777 Tm (DATABASE    /    SYNTHETIC TEST FILE) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F2 30 Tf 36 TL ET
+BT 1 0 0 1 48 705 Tm (Practice document) Tj T* ET
+.784314 .831373 .890196 RG
+n 48 645 m 547 645 l S
+.094118 .160784 .247059 rg
+BT /F2 16 Tf 19.2 TL ET
+BT 1 0 0 1 48 610 Tm (Text extraction) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 48 582 Tm (Sample Orchard is a fictional place used to test PDF tools.) Tj T* ET
+.784314 .831373 .890196 RG
+n 48 506 m 547 506 l S
+.094118 .160784 .247059 rg
+BT /F2 16 Tf 19.2 TL ET
+BT 1 0 0 1 48 471 Tm (Find and redact) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 48 443 Tm (SAMPLE-RED-31415) Tj T* ET
+.784314 .831373 .890196 RG
+n 48 367 m 547 367 l S
+.094118 .160784 .247059 rg
+BT /F2 16 Tf 19.2 TL ET
+BT 1 0 0 1 48 332 Tm (Markup) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 48 304 Tm (Highlight this line, then draw an arrow in the space below.) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 48 50 Tm (Fictional example for software testing) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 480 50 Tm (1 of 3) Tj T* ET
+ 
+endstream
+endobj
+11 0 obj
+<<
+/Length 1307
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+0 .372549 .717647 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 48 777 Tm (DATABASE    /    SYNTHETIC TEST FILE) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F2 30 Tf 36 TL ET
+BT 1 0 0 1 48 705 Tm (Page operations) Tj T* ET
+.784314 .831373 .890196 RG
+n 48 645 m 547 645 l S
+.094118 .160784 .247059 rg
+BT /F2 16 Tf 19.2 TL ET
+BT 1 0 0 1 48 610 Tm (Rotation) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 48 582 Tm (Turn this page to the right to test the orientation control.) Tj T* ET
+.784314 .831373 .890196 RG
+n 48 506 m 547 506 l S
+.094118 .160784 .247059 rg
+BT /F2 16 Tf 19.2 TL ET
+BT 1 0 0 1 48 471 Tm (Ordering) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 48 443 Tm (Move this page after the last page and check the page labels.) Tj T* ET
+.784314 .831373 .890196 RG
+n 48 367 m 547 367 l S
+.094118 .160784 .247059 rg
+BT /F2 16 Tf 19.2 TL ET
+BT 1 0 0 1 48 332 Tm (Deletion) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 48 304 Tm (Removing one practice page should leave two pages.) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 48 50 Tm (Fictional example for software testing) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 480 50 Tm (2 of 3) Tj T* ET
+ 
+endstream
+endobj
+12 0 obj
+<<
+/Length 1305
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+0 .372549 .717647 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 48 777 Tm (DATABASE    /    SYNTHETIC TEST FILE) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F2 30 Tf 36 TL ET
+BT 1 0 0 1 48 705 Tm (Export checks) Tj T* ET
+.784314 .831373 .890196 RG
+n 48 645 m 547 645 l S
+.094118 .160784 .247059 rg
+BT /F2 16 Tf 19.2 TL ET
+BT 1 0 0 1 48 610 Tm (Splitting) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 48 582 Tm (Splitting the original file should give three single-page copies.) Tj T* ET
+.784314 .831373 .890196 RG
+n 48 506 m 547 506 l S
+.094118 .160784 .247059 rg
+BT /F2 16 Tf 19.2 TL ET
+BT 1 0 0 1 48 471 Tm (Merging) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 48 443 Tm (Appending a photo to the original should give four pages.) Tj T* ET
+.784314 .831373 .890196 RG
+n 48 367 m 547 367 l S
+.094118 .160784 .247059 rg
+BT /F2 16 Tf 19.2 TL ET
+BT 1 0 0 1 48 332 Tm (Search) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 48 304 Tm (Sample Orchard appears on the first and last pages.) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 48 50 Tm (Fictional example for software testing) Tj T* ET
+.094118 .160784 .247059 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 480 50 Tm (3 of 3) Tj T* ET
+ 
+endstream
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000525 00000 n 
+0000000729 00000 n 
+0000000933 00000 n 
+0000001001 00000 n 
+0000001311 00000 n 
+0000001382 00000 n 
+0000002718 00000 n 
+0000004077 00000 n 
+trailer
+<<
+/ID 
+[<c50461d184f0101c4adb3e72b7afd436><c50461d184f0101c4adb3e72b7afd436>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 8 0 R
+/Root 7 0 R
+/Size 13
+>>
+startxref
+5434
+%%EOF

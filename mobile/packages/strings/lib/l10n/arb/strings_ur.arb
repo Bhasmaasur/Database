@@ -1,0 +1,518 @@
+{
+  "account": "اکاؤنٹ",
+  "actionNotSupportedOnFavouritesAlbum": "پسندیدہ البم پر عمل سپورٹڈ نہیں ہے",
+  "add": "شامل کریں",
+  "addItem": "{count, plural, one{آئٹم شامل کریں} other{آئٹمز شامل کریں}}",
+  "@addItem": {
+    "description": "Page title while adding one or more items to album",
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "addToAlbum": "البم میں شامل کریں",
+  "analysis": "تجزیہ",
+  "androidBiometricHint": "شناخت کی تصدیق کریں",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "منسوخ کریں",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "توثیق درکار ہے",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appearance": "ظاہری شکل",
+  "appLock": "ایپ لاک",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "اپنی ڈیوائس کی ڈیفالٹ لاک اسکرین اور پن یا پاس ورڈ کے ساتھ کسٹم لاک اسکرین کے درمیان انتخاب کریں۔",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "لگائیں",
+  "appVersion": "ورژن {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "آرکائیو",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "کیا آپ کو یقین ہے؟",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "کیا آپ واقعی لاگ آؤٹ کرنا چاہتے ہیں؟",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authToViewSecrets": "اپنے راز (Secrets) دیکھنے کے لیے براہ کرم توثیق کریں",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "autoLock": "آٹو لاک",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "background": "پس منظر",
+  "cancel": "منسوخ کریں",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "صرف آپ کی ملکیتی فائلیں ہٹا سکتے ہیں",
+  "changeEmail": "ای میل تبدیل کریں",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "پاس ورڈ تبدیل کریں",
+  "changePasswordTitle": "پاس ورڈ تبدیل کریں",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "چیک کیا جا رہا ہے...",
+  "clearSelection": "انتخاب صاف کریں",
+  "close": "بند کریں",
+  "collaborator": "معاون",
+  "color": "رنگ",
+  "confirm": "تصدیق کریں",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "پاس ورڈ کی تصدیق کریں",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contacts": "رابطے",
+  "continueLabel": "جاری رکھیں",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copiedToClipboard": "کلپ بورڈ پر کاپی کر لیا گیا",
+  "count": "تعداد",
+  "create": "بنائیں",
+  "criticalUpdateAvailable": "اہم اپ ڈیٹ دستیاب ہے",
+  "custom": "حسب ضرورت",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "ڈارک",
+  "data": "ڈیٹا",
+  "day": "دن",
+  "deleteAll": "سبھی ڈیلیٹ کریں",
+  "deleteItemCount": "{count, plural, one{{count} آئٹم حذف کریں} other{{count} آئٹمز حذف کریں}}",
+  "@deleteItemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "description": "تفصیل",
+  "details": "تفصیلات",
+  "deviceLock": "ڈیوائس لاک",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "ڈیوائس لاک کو فعال کرنے کے لیے، براہ کرم اپنی سسٹم سیٹنگز میں ڈیوائس پاس کوڈ یا اسکرین لاک سیٹ کریں۔",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "done": "ہو گیا",
+  "download": "ڈاؤن لوڈ",
+  "downloadFailed": "ڈاؤن لوڈ ناکام",
+  "downloading": "ڈاؤن لوڈ ہو رہا ہے...",
+  "edit": "ترمیم کریں",
+  "editLocation": "مقام میں ترمیم کریں",
+  "eligible": "اہل",
+  "email": "ای میل",
+  "@email": {
+    "description": "Email field label"
+  },
+  "emailAddress": "ای میل ایڈریس",
+  "empty": "خالی کریں",
+  "enable": "فعال کریں",
+  "enabled": "فعال",
+  "encrypted": "انکرپٹڈ",
+  "enterFileName": "فائل کا نام درج کریں",
+  "enterNewPasswordToEncrypt": "ایک نیا پاس ورڈ درج کریں جسے ہم آپ کے ڈیٹا کو انکرپٹ کرنے کے لیے استعمال کر سکیں",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterPassword": "پاس ورڈ درج کریں",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "ایک پاس ورڈ درج کریں جسے ہم آپ کے ڈیٹا کو انکرپٹ کرنے کے لیے استعمال کر سکیں",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "اپنی ریکوری کی (Key) درج کریں",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "اپنا پاس ورڈ درج کریں",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "exportLogs": "لاگز ایکسپورٹ کریں",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "family": "فیملی",
+  "favorite": "پسندیدہ",
+  "files": "فائلیں",
+  "@files": {
+    "description": "Section header for file-related search results"
+  },
+  "filter": "فلٹر",
+  "flip": "پلٹائیں",
+  "font": "فونٹ",
+  "forgotPassword": "پاس ورڈ بھول گئے",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "عمومی",
+  "generatingEncryptionKeysTitle": "انکرپشن کیز تیار کی جا رہی ہیں...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "مدد",
+  "helpAndSupport": "مدد و سپورٹ",
+  "hidden": "پوشیدہ",
+  "hide": "چھپائیں",
+  "hideContent": "مواد چھپائیں",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "ایپ سوئچر میں ایپ کا مواد چھپاتا ہے اور اسکرین شاٹس کو غیر فعال کرتا ہے",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "ایپ سوئچر میں ایپ کا مواد چھپاتا ہے",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "نظر انداز کریں",
+  "ignored": "نظر انداز کردہ",
+  "immediately": "فوری طور پر",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "incorrectPasswordTitle": "غلط پاس ورڈ",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "info": "معلومات",
+  "insecureDevice": "غیر محفوظ ڈیوائس",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invite": "دعوت دیں",
+  "ok": "ٹھیک ہے",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{{count} آئٹم} other{{count} آئٹمز}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "join": "شامل ہوں",
+  "lastUpdated": "آخری بار اپ ڈیٹ کیا گیا",
+  "layout": "خاکہ",
+  "leave": "چھوڑیں",
+  "left": "بائیں",
+  "legacy": "ورثہ",
+  "lightTheme": "لائٹ",
+  "like": "لائک",
+  "limit": "حد",
+  "list": "فہرست",
+  "location": "مقام",
+  "logout": "لاگ آؤٹ",
+  "logs": "لاگس",
+  "magic": "میجک",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "map": "نقشہ",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "me": "میں",
+  "members": "اراکین",
+  "memories": "یادیں",
+  "merge": "ضم کریں",
+  "message": "پیغام",
+  "moderateStrength": "درمیانہ",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "لمحات",
+  "month": "مہینہ",
+  "name": "نام",
+  "never": "کبھی نہیں",
+  "newest": "تازہ ترین",
+  "next": "اگلا",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "نہیں",
+  "noRecoveryKeyNoDecryption": "ہمارے اینڈ ٹو اینڈ انکرپشن پروٹوکول کی نوعیت کی وجہ سے، آپ کا ڈیٹا آپ کے پاس ورڈ یا ریکوری کی کے بغیر ڈکرپٹ نہیں کیا جا سکتا",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "کوئی ریکوری کی (Key) نہیں ہے؟",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "کوئی نتیجہ نہیں",
+  "noResultsFound": "کوئی نتائج نہیں ملے",
+  "noSystemLockFound": "کوئی سسٹم لاک نہیں ملا",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "نوٹ",
+  "notes": "نوٹس",
+  "nothingToSeeHere": "یہاں دیکھنے کے لیے کچھ نہیں",
+  "ocrNoTextDetected": "کوئی متن دریافت نہیں ہوا",
+  "oops": "اوہ",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "openFile": "فائل کھولیں",
+  "pair": "جوڑا بنائیں",
+  "panorama": "پینوراما",
+  "password": "پاس ورڈ",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "پاس ورڈ کامیابی سے تبدیل ہو گیا",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordStrength": "پاس ورڈ کی مضبوطی: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "pending": "زیر التواء",
+  "period": "مدت",
+  "permanentlyDelete": "مستقل طور پر ڈیلیٹ کریں",
+  "photos": "تصاویر",
+  "pin": "پن کریں",
+  "pinLock": "پن لاک",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "براہ کرم دوبارہ لاگ ان کریں",
+  "pleaseTryAgain": "براہ کرم دوبارہ کوشش کریں",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "براہ کرم انتظار کریں...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "پیش نظارہ",
+  "previous": "پچھلا",
+  "processed": "پروسیس شدہ",
+  "qrCode": "QR کوڈ",
+  "radius": "رداس",
+  "recent": "حالیہ",
+  "recoveryKeyOnForgotPassword": "اگر آپ اپنا پاس ورڈ بھول جاتے ہیں، تو اپنا ڈیٹا بازیافت کرنے کا واحد طریقہ اس کلید (Key) کے ذریعے ہے۔",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaved": "ریکوری کی (Key) ڈاؤن لوڈز فولڈر میں محفوظ کر لی گئی!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "ہم اس کلید کو اسٹور نہیں کرتے، براہ کرم اس ۲۴ الفاظ کی کلید کو کسی محفوظ جگہ پر محفوظ رکھیں۔",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordTitle": "پاس ورڈ دوبارہ بنائیں",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "پاس ورڈ دوبارہ درج کریں",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "پن (PIN) دوبارہ درج کریں",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "ریکوری مسترد کریں",
+  "related": "متعلقہ",
+  "remove": "ہٹائیں",
+  "rename": "نام تبدیل کریں",
+  "renameFile": "فائل کا نام تبدیل کریں",
+  "reply": "جواب دیں",
+  "@reply": {
+    "description": "Reply action button label"
+  },
+  "resendCode": "کوڈ دوبارہ بھیجیں",
+  "reset": "ری سیٹ کریں",
+  "resetPasswordTitle": "پاس ورڈ ری سیٹ کریں",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "retry": "دوبارہ کوشش کریں",
+  "review": "جائزہ لیں",
+  "revokeInvite": "دعوت منسوخ کریں",
+  "@revokeInvite": {
+    "description": "Button label to revoke a pending trusted contact invite"
+  },
+  "right": "دائیں",
+  "rotate": "گھمائیں",
+  "save": "محفوظ کریں",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "کلید محفوظ کریں",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "کیا آپ اسے اپنی اسٹوریج (پہلے سے طے شدہ ڈاؤن لوڈز فولڈر) میں محفوظ کرنا چاہتے ہیں؟",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "کیا آپ اسے اپنی اسٹوریج (پہلے سے طے شدہ ڈاؤن لوڈز فولڈر) میں محفوظ کرنا چاہتے ہیں یا اسے دیگر ایپس پر بھیجنا چاہتے ہیں؟",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saving": "محفوظ ہو رہا ہے...",
+  "scan": "اسکین کریں",
+  "searchSettings": "تلاش کی ترتیبات",
+  "secret": "خفیہ (Secret)",
+  "security": "سیکیورٹی",
+  "selectDate": "تاریخ منتخب کریں",
+  "selected": "منتخب شدہ",
+  "selectedCount": "{count, plural, one{{count} منتخب} other{{count} منتخب}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "زبان منتخب کریں",
+  "selectTime": "وقت منتخب کریں",
+  "send": "بھیجیں",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "setNewPassword": "نیا پاس ورڈ سیٹ کریں",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "نیا پن (PIN) سیٹ کریں",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "پاس ورڈ سیٹ کریں",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "سیٹنگز",
+  "share": "شیئر کریں",
+  "shareLink": "لنک شیئر کریں",
+  "sharing": "شیئر کیا جا رہا ہے...",
+  "skip": "چھوڑ دیں",
+  "somethingWentWrong": "کچھ غلط ہو گیا",
+  "somethingWentWrongPleaseTryAgain": "کچھ غلط ہو گیا، براہ کرم دوبارہ کوشش کریں",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "معذرت",
+  "sorryTheCodeYouveEnteredIsIncorrect": "معذرت، آپ کا درج کردہ کوڈ غلط ہے",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sort": "ترتیب دیں",
+  "startRecovery": "بحالی شروع کریں",
+  "status": "اسٹیٹس",
+  "storage": "اسٹوریج",
+  "storageLimit": "سٹوریج کی حد",
+  "strongStrength": "مضبوط",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "subject": "موضوع",
+  "submit": "جمع کرائیں",
+  "subscription": "سبسکرپشن",
+  "success": "کامیاب",
+  "suggestions": "تجاویز",
+  "support": "سپورٹ",
+  "syncing": "Sync ہو رہا ہے...",
+  "systemTheme": "سسٹم",
+  "tag": "ٹیگ",
+  "tags": "ٹیگز",
+  "tapToUnlock": "ان لاک کرنے کے لیے ٹیپ کریں",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "تھیم",
+  "theRecoveryKeyYouEnteredIsIncorrect": "آپ کی درج کردہ ریکوری کی غلط ہے",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "todaysLogs": "آج کے لاگز",
+  "tooManyIncorrectAttempts": "بہت زیادہ غلط کوششیں",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trim": "تراشیں",
+  "type": "قسم",
+  "unlock": "ان لاک کریں",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "updateAvailable": "اپ ڈیٹ دستیاب ہے",
+  "updated": "اپ ڈیٹ شدہ",
+  "upgrade": "اپ گریڈ کریں",
+  "validTill": "{endDate} تک کارآمد",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verify": "تصدیق کریں",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "ای میل کی تصدیق کریں",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "پاس ورڈ کی تصدیق کریں",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "ناظر",
+  "viewLogs": "لاگز دیکھیں",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "weakStrength": "کمزور",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "whatsNew": "نیا کیا ہے",
+  "widgets": "ویجٹ",
+  "yesDelete": "ہاں، ڈیلیٹ کریں",
+  "you": "آپ"
+}

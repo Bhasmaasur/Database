@@ -1,0 +1,23 @@
+{
+  "@@locale": "pt",
+  "folders": "Pastas",
+  "folderLabel": "Pasta",
+  "newFolder": "Nova pasta",
+  "createFolder": "Criar pasta",
+  "folderName": "Nome da pasta",
+  "renameFolder": "Renomear pasta",
+  "moveItems": "Mover",
+  "moveToFolder": "Mover para pasta",
+  "moveHere": "Mover para aqui",
+  "addToFolder": "Adicionar à pasta",
+  "homeScreen": "Início",
+  "stayOnHomeScreen": "Se ignorar isto, os itens ficam no ecrã inicial",
+  "appColor": "Cor da app",
+  "textColor": "Cor do texto",
+  "appBackground": "Fundo da app",
+  "originalColor": "Cor original",
+  "ownColor": "A sua própria cor",
+  "colorMadeReadable": "Aqui aparece um pouco mais clara ou escura para se poder ver.",
+  "colorsPerTheme": "O texto e o fundo são guardados em separado para o tema claro e o escuro.",
+  "resetColors": "Usar as cores originais"
+}

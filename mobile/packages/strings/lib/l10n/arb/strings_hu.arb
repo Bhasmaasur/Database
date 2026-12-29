@@ -1,0 +1,526 @@
+{
+  "about": "Rólunk",
+  "account": "Fiók",
+  "accountCredentials": "Titkos kód",
+  "accountCredentialsDescription": "Orizze meg fiokja hitelesito adatait.",
+  "add": "Hozzaadas",
+  "addToAlbum": "Hozzáadás albumhoz",
+  "all": "Összes",
+  "allFilesAlreadyMarkedAsImportant": "Minden elem mar meg van jelolve fontoskent",
+  "androidBiometricHint": "Személyazonosság ellenőrzése",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "Mégse",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "Hitelesítés szükséges",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appearance": "Megjelenés",
+  "appLock": "Alkalmazás zárolása",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "apply": "Alkalmaz",
+  "archive": "Archívum",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "Biztos benne?",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "authToChangeLockscreenSetting": "A záróképernyő beállításainak módosításához hitelesítsd magad",
+  "authToInitiateAccountDeletion": "Oldd fel, hogy törölhesd a fiókod",
+  "authToViewSecrets": "A titkos kulcsok megtekintéséhez hitelesítse magát",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "A helyreállítási kulcs megtekintéséhez hitelesítse magát",
+  "autoLockFeatureDescription": "Az az idő, amely elteltével az alkalmazás zárolásra kerül, miután a háttérbe került",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "cancel": "Mégse",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "Csak a saját tulajdonú fájlokat távolíthatja el",
+  "changeEmail": "E-mail cím módosítása",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "checking": "Ellenőrzés...",
+  "clearingTrash": "Kuka uritese...",
+  "close": "Bezárás",
+  "collaborator": "Együttműködő",
+  "confirm": "Megerősítés",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Jelszó megerősítése",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contactDetails": "Kapcsolati adatok",
+  "contactDetailsHint": "Telefonszam, e-mail vagy egyeb elerhetoseg",
+  "contactName": "Kapcsolat neve",
+  "contactNameHint": "A veszhelyzeti kapcsolat teljes neve",
+  "contactNotes": "Uzenet a kapcsolatnak",
+  "contactNotesHint": "Fontos informaciok, amelyeket meg kell osztani ezzel a szemellyel, amikor felveszik vele a kapcsolatot",
+  "continueLabel": "Folytatás",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Másolva",
+  "copiedToClipboard": "Vágólapra másolva",
+  "couldNotOpenFile": "Az elem nem nythato meg: {error}",
+  "@couldNotOpenFile": {
+    "description": "Error message when item cannot be opened",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "create": "Létrehozás",
+  "credentialName": "Fiók",
+  "credentialNameHint": "A szolgaltatas neve",
+  "credentialNotes": "Tovabbi megjegyzesek",
+  "credentialNotesHint": "Helyreallitasi modszerek, biztonsagi kerdesek, ...",
+  "custom": "Egyéni",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "Sötét",
+  "data": "Adatok",
+  "delete": "Törlés",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Fiók törlése",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteItemCount": "{count, plural, one{Törölsz {count} elemet} other{Törölsz {count} elemet}}",
+  "@deleteItemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "deletingFile": "Elem torlese...",
+  "description": "Leírás",
+  "deselectAll": "Összes kijelölés megszüntetése",
+  "details": "Részletek",
+  "discardChanges": "Elvetes",
+  "documentsHint": "Dokumentumok",
+  "done": "Kész",
+  "downloadFailed": "Letoltes sikertelen",
+  "downloading": "Letöltés...",
+  "downloadingProgress": "Letoltes... {percentage}%",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "edit": "Szerkesztés",
+  "editItem": "Elem szerkesztese",
+  "editSecret": "Titok szerkesztese",
+  "@editSecret": {
+    "description": "Title shown when editing an existing secret"
+  },
+  "eligible": "jogosult",
+  "email": "E-mail",
+  "@email": {
+    "description": "Email field label"
+  },
+  "emailAddress": "Email cím",
+  "emergencyContact": "Veszhelyzeti kapcsolat",
+  "emptyTrash": "Kuka uritese",
+  "emptyTrashConfirmation": "Biztosan veglegesen torolni szeretne az osszes elemet a kukabol? Ez a muvelet nem vonhato vissza.",
+  "encrypted": "Titkosított",
+  "encryptionKeys": "Titkosító kulcsok",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterNewTitle": "Adjon meg egy uj cimet",
+  "enterRecoveryKeyHint": "Adja meg helyreállítási kulcsát",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "errorOpeningFile": "Hiba az elem megnyitasakor",
+  "export": "Exportálás",
+  "exportLogs": "Naplófájlok exportálása",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "failedToDownloadOrDecrypt": "Az elem letoltese sikertelen",
+  "failedToUpdateFile": "Elem frissitese sikertelen: {error}",
+  "@failedToUpdateFile": {
+    "description": "Error message when item update fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "family": "Család",
+  "favorite": "Kedvenc",
+  "featureSaveImportant": "Mentse el fontos dokumentumait es hitelesito adatait",
+  "fieldCopiedToClipboard": "{fieldName} vagolapra masolva",
+  "@fieldCopiedToClipboard": {
+    "description": "Message when a field is copied to clipboard",
+    "placeholders": {
+      "fieldName": {
+        "type": "String",
+        "example": "Password"
+      }
+    }
+  },
+  "fileDeletedSuccessfully": "Elem sikeresen torolve",
+  "fileMarkedAsImportant": "Elem megjelolve fontoskent",
+  "fileRemovedFromImportant": "Elem eltavolitva a fontosbol",
+  "fileUpdatedSuccessfully": "Elem sikeresen frissitve!",
+  "forgotPassword": "Elfelejtett jelszó",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "Általános",
+  "help": "Segítség",
+  "helpAndSupport": "Súgó és támogatás",
+  "hidden": "Rejtett",
+  "hide": "Elrejtés",
+  "hideContent": "Tartalom elrejtése",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "Elrejti az alkalmazás tartalmát az alkalmazásváltóban, és letiltja a képernyőképeket",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "Elrejti az alkalmazás tartalmát az alkalmazásváltóban",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "immediately": "Azonnal",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "Fontos",
+  "incorrectRecoveryKey": "Helytelen helyreállítási kulcs",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "insecureDevice": "Nem biztonságos eszköz",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "ok": "OK",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{{count} elem} other{{count} elem}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "items": "{count} elem",
+  "@items": {
+    "description": "Number of items in a collection",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "lastUpdated": "Utoljára frissítve",
+  "leave": "Távozás",
+  "legacy": "Orokossag",
+  "lightTheme": "Világos",
+  "limit": "Korlát",
+  "loggingOut": "Kijelentkezés...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "Bejelentkezés",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "Kijelentkezés",
+  "logs": "Naplók",
+  "magic": "Varázslat",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "markingAsImportant": "Megjeloles fontoskent...",
+  "members": "Tagok",
+  "message": "Üzenet",
+  "moderateStrength": "Közepes",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "name": "Név",
+  "never": "Soha",
+  "newest": "Legújabb",
+  "next": "Következő",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "Nem",
+  "noChangesWereMade": "Nem tortent valtozas",
+  "noFilesFound": "Nincsenek elemek",
+  "noRecoveryKeyNoDecryption": "Az általunk használt végpontok közötti titkosítás miatt, az adatait nem lehet dekódolni a jelszava, vagy visszaállítási kulcsa nélkül",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "Nincs helyreállítási kulcs?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "Nincs találat",
+  "noSystemLockFound": "Nem található rendszerzár",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "Jegyzet",
+  "noteContent": "Tartalom",
+  "noteContentHint": "Irja le fontos gondolatait vagy utasitasait",
+  "noteName": "Cim",
+  "noteNameHint": "Jegyzet cime",
+  "notes": "Megjegyzések",
+  "nothingToSeeHere": "Itt nincs semmi",
+  "ocrNoTextDetected": "Nem található szöveg",
+  "oops": "Hoppá",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "password": "Jelszó",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordHint": "Jelszó",
+  "pending": "Függőben levő",
+  "period": "Időszak",
+  "permanentlyDelete": "Végleges törlés",
+  "personalNote": "Jegyzet",
+  "personalNoteDescription": "Irja le gondolatait es utasitasait.",
+  "physicalRecords": "Targy",
+  "physicalRecordsDescription": "Mentse el valos targyak helyet.",
+  "pinLock": "PIN zár",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "Kérjük, jelentkezzen be újra",
+  "pleaseWait": "Kérem várjon...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "Előnézet",
+  "previous": "Elozo",
+  "qrCode": "QR-kód",
+  "recordLocation": "Hely",
+  "recordLocationHint": "Hol talalhato ez a targy?",
+  "recordNameHint": "A valos targy neve",
+  "recordNotes": "Jegyzetek",
+  "recordNotesHint": "Tovabbi informaciok a targyrol",
+  "recordSavedSuccessfully": "Rekord sikeresen mentve",
+  "recoveryKey": "Visszaállítási kulcs",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "A helyreállítási kulcs a vágólapra másolva",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeySaved": "A helyreállítási kulcs a Letöltések mappába mentve!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recreatePasswordTitle": "Új jelszó létrehozása",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPin": "Írja be újra a PIN-kódot",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "remove": "Eltávolítás",
+  "removingFromImportant": "Eltavolitas a fontosbol...",
+  "resendCode": "Kód újraküldése",
+  "restore": "Visszaállítás",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "save": "Mentés",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "Kulcs mentése",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveToDatabase": "Mentes a Database-be",
+  "scan": "Beolvasás",
+  "scannerTorchOff": "Zseblámpa kikapcsolása",
+  "scannerTorchOn": "Zseblámpa bekapcsolása",
+  "search": "Keresés",
+  "searchEmptyDescription": "Probaljon mas keresest.",
+  "searchEmptyTitle": "Nincs talalat",
+  "searchEverywhereSubtitle": "Kereses az osszes gyujtemenyben es fajlban.",
+  "searchEverywhereTitle": "Kereses mindenhol: \"{query}\"",
+  "@searchEverywhereTitle": {
+    "description": "CTA title prompting the user to search globally",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "passport"
+      }
+    }
+  },
+  "secret": "Titok",
+  "security": "Biztonság",
+  "selectAll": "Összes kijelölése",
+  "selectDate": "Datum kivalasztasa",
+  "selected": "kiválasztva",
+  "selectedCount": "{count, plural, one{{count} kiválasztva} other{{count} kiválasztva}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "Nyelv kiválasztása",
+  "selectTime": "Ido kivalasztasa",
+  "send": "Küldés",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "setNewPassword": "Új jelszó beállítása",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "Új PIN kód beállítása",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "Jelszó beállítás",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Beállítások",
+  "share": "Megosztás",
+  "shareLink": "Link megosztása",
+  "sharing": "Megosztás...",
+  "skip": "Kihagyás",
+  "somethingWentWrong": "Valami hiba történt",
+  "sorryTheCodeYouveEnteredIsIncorrect": "Sajnáljuk, a megadott kód helytelen",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "status": "Állapot",
+  "storageLimit": "Tárhelykorlát",
+  "strongStrength": "Erős",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "submit": "Küldés",
+  "success": "Sikeres",
+  "systemTheme": "Rendszer",
+  "tag": "Címke",
+  "tags": "Címkék",
+  "theme": "Téma",
+  "theRecoveryKeyYouEnteredIsIncorrect": "A megadott helyreállítási kulcs helytelen",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "title": "Cim",
+  "todaysLogs": "Mai naplók",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "Az alkalmazászár engedélyezéséhez állíts be eszközjelszót vagy a képernyőzárat a rendszerbeállításokban.",
+  "tooManyIncorrectAttempts": "Túl sok helytelen próbálkozás",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trashClearedSuccessfully": "Kuka sikeresen uriteve",
+  "trashIsEmpty": "A kuka ures",
+  "type": "Típus",
+  "unimportant": "Nem fontos",
+  "unlock": "Feloldás",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "unsavedNoteChangesDescription": "Nem mentett valtozasok vannak ebben a jegyzetben. Ha most visszalep, elvesznek.",
+  "unsavedNoteChangesTitle": "Elveti a valtozasokat?",
+  "untitled": "Cim nelkul",
+  "updated": "Frissítve",
+  "uploadedFilesProgress": "{completed}/{total} elem feltoltve...",
+  "@uploadedFilesProgress": {
+    "description": "Progress message showing uploaded items",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "uploadError": "Feltoltesi hiba",
+  "uploadFileCountLimitErrorTitle": "Fajllimit elerve",
+  "@uploadFileCountLimitErrorTitle": {
+    "description": "Title shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorToast": "A muvelet sikertelen. Elertte a fajllimitet.",
+  "@uploadFileCountLimitErrorToast": {
+    "description": "Toast shown when info items fail to save due to hitting the file count limit"
+  },
+  "uploadFiles": "Elemek feltoltese",
+  "uploadFileTooLargeErrorBody": "Ez a fajl meghaladja a maximalis 10 GB-os feltoltesi merethatart.",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "Tul nagy fajl",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadStorageLimitErrorBody": "Elfogyott a tarhely. Szabaditson fel helyet a feltoltes folytatasahoz.",
+  "@uploadStorageLimitErrorBody": {
+    "description": "Body shown when uploads fail due to running out of storage"
+  },
+  "uploadStorageLimitErrorTitle": "Tarhelylimit elertve",
+  "@uploadStorageLimitErrorTitle": {
+    "description": "Title shown when uploads fail due to running out of storage"
+  },
+  "username": "Felhasznalonev",
+  "usernameHint": "Bejelentkezesi azonosito vagy e-mail",
+  "verifyPassword": "Jelszó megerősítése",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "Néző",
+  "warning": "Figyelmeztetés",
+  "weakStrength": "Gyenge",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "yes": "Igen",
+  "yesDelete": "Igen, törlés",
+  "you": "Te",
+  "yourTrashIsEmpty": "A kukaja ures"
+}

@@ -1,0 +1,12 @@
+[package]
+name = "vault-lock"
+edition.workspace = true
+
+[dependencies]
+vault-core = { workspace = true, default-features = false }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

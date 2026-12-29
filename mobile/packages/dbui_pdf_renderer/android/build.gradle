@@ -1,0 +1,14 @@
+plugins {
+    id 'com.android.library'
+}
+
+group 'io.dbui.pdf_renderer'
+version '1.0'
+
+android {
+    namespace 'io.dbui.pdf_renderer'
+
+    defaultConfig {
+        minSdkVersion 21
+    }
+}

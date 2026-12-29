@@ -1,0 +1,426 @@
+{
+  "about": "O nas",
+  "account": "Račun",
+  "addToAlbum": "Dodaj v album",
+  "all": "Vsi",
+  "androidBiometricHint": "Potrdite identiteto",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "Prekliči",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "Potrebna je overitev",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appLock": "Zaklep aplikacije",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "Izbirate lahko med privzetim zaklenjenim zaslonom naprave in zaklenjenim zaslonom po meri s kodo PIN ali geslom.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "areYouSureYouWantToLogout": "Ali ste prepričani, da se želite odjaviti?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authToChangeLockscreenSetting": "Za spremembo nastavitev zaklenjenega zaslona, se overite",
+  "authToChangeYourPassword": "Za spremembo gesla, se overite",
+  "authToViewSecrets": "Če si želite ogledati svoje skrivne ključe, se overite",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "Če si želite ogledati svoje ključ za obnovo, se overite",
+  "autoLock": "Samodejno zaklepanje",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "Čas po katerem se aplikacije zaklene, ko jo enkrat zapustite.",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "cancel": "Prekliči",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "changeEmail": "Sprememba e-poštnega naslova",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "Sprememba gesla",
+  "changePasswordTitle": "Sprememba gesla",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "Preverjanje...",
+  "close": "Zapri",
+  "confirm": "Potrdi",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Potrdi geslo",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "continueLabel": "Nadaljuj",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Kopirano",
+  "copiedToClipboard": "Kopirano v odložišče",
+  "create": "Ustvari",
+  "criticalUpdateAvailable": "Nujna posodobitev je na voljo",
+  "darkTheme": "Temna",
+  "data": "Podatki",
+  "deleteAccount": "Izbriši račun",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "Izbriši vse",
+  "deselectAll": "Prekliči celoten izbor",
+  "deviceLock": "Zaklepanje naprave",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "Da omogočite zaklepanje naprave, prosimo nastavite kodo ali zaklepanje zaslona v sistemskih nastavitvah.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "download": "Prenesi",
+  "edit": "Uredi",
+  "editLocation": "Uredi lokacijo",
+  "email": "E-pošta",
+  "@email": {
+    "description": "Email field label"
+  },
+  "encrypted": "Šifrirano",
+  "encryptionKeys": "Šifrirni ključi",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterNewPasswordToEncrypt": "Vnesite novo geslo, ki ga lahko uporabimo za šifriranje vaših podatkov",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterPassword": "Vnesite geslo",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Vnesite geslo, ki ga lahko uporabimo za šifriranje vaših podatkov",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "Vnesite vaš ključ za obnovitev",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "Vnesite svoje geslo",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Napaka",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "export": "Izvoz",
+  "exportLogs": "Izvozi loge",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "forgotPassword": "Pozabljeno geslo",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "Splošno",
+  "generatingEncryptionKeys": "Ustvarjanje ključe za šifriranje",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "Generiramo ključe za šifriranje",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "hide": "Skrij",
+  "hideContent": "Skrij vsebino",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "Skrije vsebino aplikacije v menjalniku opravil in onemogoči posnetke zaslona",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "Skrije vsebino aplikacije v menjalniku opravil",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "immediately": "Takoj",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "incorrectPasswordTitle": "Nepravilno geslo",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "Nepravilen ključ za obnovitev",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "insecureDevice": "Nezanesljiva naprava",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "Vneseni obnovitveni ključ ni veljaven. Prepričajte se, da vsebuje 24 besed, in preverite črkovanje vsake od njih.\n\nČe ste vnesli starejšo obnovitveno kodo, se prepričajte, da je dolga 64 znakov, in preverite vsakega od njih.",
+  "invite": "Povabi",
+  "ok": "V redu",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "Zdi se, da je šlo nekaj narobe. Po določenem času poskusite znova.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "lightTheme": "Svetla",
+  "loggingOut": "Odjavljanje...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "Prijava",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "Odjava",
+  "moderateStrength": "Zmerno",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "Trenutki",
+  "next": "Naprej",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "Ne",
+  "noRecoveryKeyTitle": "Nimate ključa za obnovo?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "Ni rezultatov",
+  "noSystemLockFound": "Nobeno zaklepanje sistema ni bilo najdeno",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "notes": "Opombe",
+  "oops": "Ups",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "password": "Geslo",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "Geslo je bilo uspešno spremenjeno",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordStrength": "Moč gesla: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "Tega gesla ne shranjujemo, zato v primeru, da ga pozabite, <underline>ne moremo dešifrirati vaših podatkov</underline>.",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "pinLock": "Zaklepanje s PIN",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "Prosimo, ponovno se prijavite",
+  "pleaseTryAgain": "Prosimo, poskusite ponovno",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "Prosim počakajte...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "Predogled",
+  "recover": "Obnovi",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Obnovi račun",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Ključ za obnovitev",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Ključ za obnovo kopiran v odložišče",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "Če pozabite svoje geslo, je edini način da obnovite svoje podatke s tem ključem",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaved": "Ključ za obnovitev je shranjen v mapi Prenosi!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "Tega ključa ne hranimo, prosimo shranite teh 24 besed na varnem",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "Trenutna naprava, ni dovolj zmogljiva za preverjanje vašega gesla, a ga lahko generiramo na način, ki deluje z vsemi napravami.\n\nProsimo, prijavite se z vašim ključem za obnovo in ponovno ustvarite geslo (če želite lahko uporabite enako kot prej).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "Ponovno ustvarite geslo",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "Ponovno vnesite geslo",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "Ponovno vnesite PIN",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rename": "Preimenuj",
+  "renameFile": "Preimenuj datoteko",
+  "resetPasswordTitle": "Ponastavitev gesla",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Povrni",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "save": "Shrani",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "Shrani ključ",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "Želite to shraniti v shrambo (privzeto: mapa Prenosi)?",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "Želite to shraniti v shrambo (privzeto: mapa Prenosi) ali poslati drugim aplikacijam?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saving": "Shranjevanje...",
+  "scan": "Skeniraj",
+  "search": "Iskanje",
+  "secret": "Skrivni ključ",
+  "security": "Varnost",
+  "selectAll": "Izberi vse",
+  "selectLanguage": "Izberi jezik",
+  "send": "Pošlji",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "Seja je potekla",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "Nastavi novo geslo",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "Nastavi nov PIN",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "Nastavite geslo",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Nastavitve",
+  "share": "Deli",
+  "shareLink": "Deli povezavo",
+  "somethingWentWrongPleaseTryAgain": "Nekaj je šlo narobe, prosimo poizkusite znova.",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "Oprostite",
+  "sorryTheCodeYouveEnteredIsIncorrect": "Oprostite, koda ki ste jo vnesli ni pravilna",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sort": "Razvrsti",
+  "strongStrength": "Močno",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "success": "Uspešno",
+  "support": "Podpora",
+  "systemTheme": "Sistemska",
+  "tag": "Oznaka",
+  "tags": "Oznake",
+  "tapToUnlock": "Kliknite za odklepanje",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "Tema",
+  "theRecoveryKeyYouEnteredIsIncorrect": "Ključ za obnovitev, ki ste ga vnesli ni pravilen",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "Da omogočite zaklepanje aplikacije, prosimo nastavite kodo ali zaklepanje zaslona v sistemskih nastavitvah.",
+  "tooManyIncorrectAttempts": "Preveč nepravilnih poskusov",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "V smetnjak",
+  "unlock": "Odkleni",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "updateAvailable": "Posodobitev je na voljo",
+  "useRecoveryKey": "Uporabi ključ za obnovo",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "verificationFailedPleaseTryAgain": "Potrjevanje ni bilo uspešno, prosimo poskusite znova.",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "Preveri",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Potrdite e-pošto",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "Potrdite geslo",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "warning": "Opozorilo",
+  "weakStrength": "Šibko",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "yes": "Da",
+  "yesLogout": "Ja, odjavi se",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  }
+}

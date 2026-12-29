@@ -1,0 +1,218 @@
+{
+  "apply": "Aplikatu",
+  "archive": "Artxiboa",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "authToChangeLockscreenSetting": "Mesedez, autentifikatu pantaila blokeatzeko ezarpenak aldatzeko",
+  "authToChangeYourPassword": "Mesedez, autentifikatu zure pasahitza aldatzeko",
+  "authToViewYourRecoveryKey": "Mesedez, autentifikatu zure berreskuratze giltza ikusteko",
+  "cancel": "Utzi",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "Zure fitxategiak baino ezin dituzu kendu",
+  "changeEmail": "Aldatu e-maila",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePasswordTitle": "Aldatu pasahitza",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "collaborator": "Laguntzailea",
+  "confirm": "Baieztatu",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Egiaztatu pasahitza",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "continueLabel": "Jarraitu",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "custom": "Aukeran",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "deleteAccount": "Ezabatu zure kontua",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "details": "Detaileak",
+  "done": "Eginda",
+  "eligible": "aukerakoak",
+  "email": "E-maila",
+  "@email": {
+    "description": "Email field label"
+  },
+  "encryptionKeys": "Zifratze giltzak",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterNewPasswordToEncrypt": "Sartu pasahitz berri bat, zure datuak zifratu ahal izateko",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterPassword": "Sartu pasahitza",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Sartu pasahitz bat, zure datuak zifratu ahal izateko",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "forgotPassword": "Ahaztu pasahitza",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "generatingEncryptionKeys": "Zifratze giltzak sortzen...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "help": "Laguntza",
+  "hidden": "Ezkutatuta",
+  "incorrectPasswordTitle": "Pasahitz okerra",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "insecureDevice": "Gailua ez da segurua",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "Sartu duzun berreskuratze kodea ez da zuzena. Mesedez, ziurtatu 24 hitz duela, eta egiaztatu hitz bakoitzaren idazkera. \n\nBerreskuratze kode zaharren bat sartu baduzu, ziurtatu 64 karaktere duela, eta egiaztatu horietako bakoitza.",
+  "ok": "Ondo",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "logInLabel": "Sartu",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "moderateStrength": "Ertaina",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "never": "Inoiz ez",
+  "noRecoveryKeyNoDecryption": "Gure puntutik-puntura zifratze protokoloa dela eta, zure datuak ezin dira deszifratu zure pasahitza edo berreskuratze giltzarik gabe",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "oops": "Ai!",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "password": "Pasahitza",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "Pasahitza zuzenki aldatuta",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordStrength": "Pasahitzaren indarra: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "Ezin dugu zure pasahitza gorde, beraz, ahazten baduzu, <underline>ezin ditugu zure datuak deszifratu</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "pleaseTryAgain": "Saiatu berriro, mesedez",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "Mesedez, itxaron...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "recover": "Berreskuratu",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Berreskuratu kontua",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Berreskuratze giltza",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Berreskuratze giltza arbelean kopiatu da",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "Zure pasahitza ahazten baduzu, zure datuak berreskuratzeko modu bakarra giltza honen bidez izango da.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recreatePasswordBody": "Gailu hau ez da zure pasahitza egiaztatzeko bezain indartsua, baina gailu guztietan funtzionatzen duen modu batean birsortu ahal dugu. \n\nMesedez sartu zure berreskuratze giltza erabiliz eta birsortu zure pasahitza (aurreko berbera erabili ahal duzu nahi izanez gero).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "Berrezarri pasahitza",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "remove": "Kendu",
+  "resetPasswordTitle": "Berrezarri pasahitza",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "saveKey": "Gorde giltza",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "setPasswordTitle": "Ezarri pasahitza",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "sharing": "Partekatzen...",
+  "somethingWentWrong": "Zerbait oker joan da",
+  "somethingWentWrongPleaseTryAgain": "Zerbait ez da ondo joan, mesedez, saiatu berriro",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "Barkatu",
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "Tamalez, ezin dugu giltza segururik sortu gailu honetan. \n\nMesedez, eman izena beste gailu batetik.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "strongStrength": "Gogorra",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "trash": "Zarama",
+  "useRecoveryKey": "Erabili berreskuratze giltza",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "verify": "Egiaztatu",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Egiaztatu e-maila",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "Egiaztatu pasahitza",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "Ikuslea",
+  "weakStrength": "Ahula",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "yesDelete": "Bai, ezabatu",
+  "you": "Zu"
+}

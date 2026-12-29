@@ -1,0 +1,262 @@
+{
+  "about": "รายละเอียด",
+  "account": "บัญชี",
+  "addToAlbum": "เพิ่มไปยังอัลบั้ม",
+  "apply": "นำไปใช้",
+  "authToChangeYourPassword": "โปรดยืนยันตัวตนเพื่อเปลี่ยนรหัสผ่าน",
+  "authToViewYourRecoveryKey": "โปรดตรวจสอบสิทธิ์เพื่อดูคีย์การกู้คืนของคุณ",
+  "cancel": "ยกเลิก",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "changeEmail": "เปลี่ยนอีเมล",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "เปลี่ยนรหัสผ่าน",
+  "changePasswordTitle": "เปลี่ยนรหัสผ่าน",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "กำลังตรวจสอบ...",
+  "color": "สี",
+  "confirm": "ยืนยัน",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "ยืนยันรหัสผ่าน",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "continueLabel": "ดำเนินการต่อ",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "custom": "กำหนดเอง",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "มืด",
+  "delete": "ลบ",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "ลบบัญชี",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "details": "รายละเอียด",
+  "done": "เสร็จ",
+  "downloading": "กำลังดาวน์โหลด...",
+  "edit": "แก้ไข",
+  "editLocation": "แก้ไขตำแหน่ง",
+  "eligible": "มีสิทธิ์",
+  "email": "อีเมล",
+  "@email": {
+    "description": "Email field label"
+  },
+  "enterNewPasswordToEncrypt": "ใส่รหัสผ่านใหม่ที่เราสามารถใช้เพื่อเข้ารหัสข้อมูลของคุณ",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterPassword": "ป้อนรหัสผ่าน",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "ใส่รหัสผ่านที่เราสามารถใช้เพื่อเข้ารหัสข้อมูลของคุณ",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "favorite": "ชื่นชอบ",
+  "forgotPassword": "ลืมรหัสผ่าน",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "ทั่วไป",
+  "help": "ความช่วยเหลืแ",
+  "hide": "ซ่อน",
+  "incorrectPasswordTitle": "รหัสผ่านไม่ถูกต้อง",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "คีย์การกู้คืนไม่ถูกต้อง",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "insecureDevice": "อุปกรณ์ไม่ปลอดภัย",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "คีย์การกู้คืนที่คุณป้อนไม่ถูกต้อง โปรดตรวจสอบให้แน่ใจว่ามี 24 คำ และตรวจสอบการสะกดของแต่ละคำ\n\nหากคุณป้อนรหัสกู้คืนที่เก่ากว่า ตรวจสอบให้แน่ใจว่ามีความยาว 64 ตัวอักษร และตรวจสอบแต่ละตัวอักษร",
+  "ok": "ตกลง",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, other{{count} รายการ}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "lastUpdated": "อัปเดตล่าสุด",
+  "lightTheme": "สว่าง",
+  "logInLabel": "เข้าสู่ระบบ",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "map": "แผนที่",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "moderateStrength": "ปานกลาง",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "name": "ชื่อ",
+  "newest": "ใหม่สุด",
+  "noRecoveryKeyNoDecryption": "เนื่องจากลักษณะของโปรโตคอลการเข้ารหัสตั้งแต่ต้นทางถึงปลายทางของเรา ข้อมูลของคุณจึงไม่สามารถถอดรหัสได้หากไม่มีรหัสผ่านหรือคีย์การกู้คืน",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "ocrNoTextDetected": "ไม่พบข้อความ",
+  "oops": "อ๊ะ",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "password": "รหัสผ่าน",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "เปลี่ยนรหัสผ่านสำเร็จ",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordStrength": "ความแข็งแรงของรหัสผ่าน: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "เราไม่จัดเก็บรหัสผ่านนี้ ดังนั้นหากคุณลืม <underline>เราจะไม่สามารถถอดรหัสข้อมูลของคุณ</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "permanentlyDelete": "ลบอย่างถาวร",
+  "pleaseTryAgain": "กรุณาลองอีกครั้ง",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "กรุณารอสักครู่...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "qrCode": "รหัส QR",
+  "recover": "กู้คืน",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "กู้คืนบัญชี",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "คีย์การกู้คืน",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "คัดลอกคีย์การกู้คืนไปยังคลิปบอร์ดแล้ว",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "หากคุณลืมรหัสผ่าน วิธีเดียวที่คุณสามารถกู้คืนข้อมูลของคุณได้คือการใช้คีย์นี้",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recreatePasswordBody": "อุปกรณ์ปัจจุบันไม่ทรงพลังพอที่จะยืนยันรหัสผ่านของคุณ แต่เราสามารถสร้างใหม่ในลักษณะที่ใช้ได้กับอุปกรณ์ทั้งหมดได้\n\nกรุณาเข้าสู่ระบบโดยใช้คีย์การกู้คืนของคุณและสร้างรหัสผ่านใหม่ (คุณสามารถใช้รหัสเดิมอีกครั้งได้หากต้องการ)",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "สร้างรหัสผ่านใหม่",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "resendCode": "ส่งรหัสอีกครั้ง",
+  "resetPasswordTitle": "รีเซ็ตรหัสผ่าน",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": " กู้คืน",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "save": "บันทึก",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "บันทึกคีย์",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "security": "ความปลอดภัย",
+  "selectAll": "เลือกทั้งหมด",
+  "send": "ส่ง",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "setPasswordTitle": "ตั้งรหัสผ่าน",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "share": "แชร์",
+  "shareLink": "แชร์​ลิงก์",
+  "sharing": "กำลังแชร์...",
+  "skip": "ข้าม",
+  "somethingWentWrong": "เกิดข้อผิดพลาดขึ้น",
+  "somethingWentWrongPleaseTryAgain": "มีบางอย่างผิดพลาด โปรดลองอีกครั้ง",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "ขออภัย",
+  "status": "สถานะ",
+  "strongStrength": "แข็งแรง",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "success": "สำเร็จ",
+  "syncing": "กำลังซิงค์...",
+  "systemTheme": "ระบบ",
+  "theme": "ธีม",
+  "theRecoveryKeyYouEnteredIsIncorrect": "คีย์การกู้คืนที่คุณป้อนไม่ถูกต้อง",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "trash": "ถังขยะ",
+  "useRecoveryKey": "ใช้คีย์การกู้คืน",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "verify": "ยืนยัน",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "ยืนยันอีเมล",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "ยืนยันรหัสผ่าน",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "ผู้ชม",
+  "weakStrength": "อ่อน",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "yesDelete": "ยืนยันการลบ",
+  "you": "คุณ"
+}

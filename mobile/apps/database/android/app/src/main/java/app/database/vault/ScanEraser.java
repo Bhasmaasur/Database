@@ -1,0 +1,266 @@
+package app.database.vault;
+
+import com.artifex.mupdf.fitz.*;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.*;
+import java.util.zip.Deflater;
+
+/** Visual edits to the page artwork, including image-only documents.
+ * Positions are normalized in displayed (cropped and rotated) coordinates. */
+final class ScanEraser {
+    private static final int COLOUR=0, FAINT=1, FILL=2;
+    static final class Area {
+        final int page,mode;
+        final float l,t,r,b;
+        final double angle;
+        float cx,cy,dx,dy,band,red,green,blue,shade;
+        Area(List<?> a) throws IOException {
+            page=((Number)a.get(0)).intValue();
+            mode=((Number)a.get(1)).intValue();
+            // Interactive regions use centre, dimensions, clockwise degrees.
+            // Automatic and legacy boxes retain their four edge coordinates.
+            if (a.size()==7 && mode>=0 && mode<=FILL) {
+                float x=coord(a,2),y=coord(a,3);
+                float hw=((Number)a.get(4)).floatValue()/2;
+                float hh=((Number)a.get(5)).floatValue()/2;
+                angle=Math.toRadians(((Number)a.get(6)).doubleValue()%360);
+                if (!Double.isFinite(angle)||!Float.isFinite(hw)||!Float.isFinite(hh))
+                    throw new IOException("Invalid box geometry");
+                l=x-hw; t=y-hh; r=x+hw; b=y+hh;
+            } else {
+                angle=0;
+                l=coord(a,2); t=coord(a,3); r=coord(a,4); b=coord(a,5);
+            }
+            if(mode==6 || mode==7){
+                cx=coord(a,6);cy=coord(a,7);dx=((Number)a.get(8)).floatValue();
+                dy=((Number)a.get(9)).floatValue();band=coord(a,10);
+            }
+            if(mode==7){
+                red=coord(a,11);green=coord(a,12);blue=coord(a,13);
+                shade=((Number)a.get(14)).floatValue();
+            }
+            if(page < -1 || mode<0 || mode>8 || !(l<r && t<b))
+                throw new IOException("Invalid selection");
+        }
+        static float coord(List<?> a,int i) {
+            return Math.max(0,Math.min(1,((Number)a.get(i)).floatValue()));
+        }
+    }
+
+    static void run(LocalPdf owner,PDFDocument pdf, Map<?,?> args,BitSet changed,int links,int marks,BitSet layers,BitSet wide,long bytes) throws IOException {
+        List<Area> repeat=new ArrayList<>();
+        Map<Integer,List<Area>> singles=new HashMap<>();
+        for(Object row:(List<?>)args.get("regions")){
+            Area area=new Area((List<?>)row);
+            if(area.page==-1) repeat.add(area);
+            else singles.computeIfAbsent(area.page,k->new ArrayList<>()).add(area);
+        }
+        boolean auto=Boolean.TRUE.equals(args.get("auto"));
+        int visual=0;
+        boolean banners=auto&&!Boolean.FALSE.equals(args.get("banners"));
+        List<String> cleared=new ArrayList<>();
+
+        int pages=pdf.countPages();
+        for(int i=0;i<pages;i++){
+            owner.progress(60+(int)(34L*i/pages));
+            if(i>0 && i%32==0)Context.emptyStore();
+            if(bytes>=LocalPdf.BATCH){
+                pdf=owner.checkpoint(pages);
+                bytes=0;
+            }
+            // A separate banner can be removed without changing page order.
+            // Only clear when the rest of the page is empty and OCR confirms an ad.
+            if(banners&&wide.get(i)&&pages>1&&BannerReader.matches(pdf,i)){
+                PDFObject sheet=pdf.findPage(i);
+                sheet.put("Contents",pdf.addStream("q Q\n"));
+                sheet.put("Resources",pdf.newDictionary());
+                sheet.delete("Thumb");
+                cleared.add(Integer.toString(i+1));
+                changed.set(i);
+                continue;
+            }
+            if(auto && (!layers.get(i) || banners)){
+                Page page=pdf.loadPage(i);
+                try{
+                    for(List<Number> row:InkDetector.detect(page,i,banners,layers.get(i)))
+                        singles.computeIfAbsent(i,k->new ArrayList<>()).add(new Area(row));
+                }finally{page.destroy();}
+            }
+            if(repeat.isEmpty()&&!singles.containsKey(i))continue;
+            List<Area> regions=new ArrayList<>(repeat);
+            if(singles.containsKey(i))regions.addAll(singles.get(i));
+            int added=edit(pdf,i,regions);
+            if(added>0){visual++;changed.set(i);}
+            singles.remove(i);
+            bytes+=added;
+
+        }
+        owner.progress(95);
+        if(!changed.isEmpty())pdf.save((String)args.get("out"),"garbage=compact,compress");
+        try(PrintWriter w=new PrintWriter((String)args.get("report"),"UTF-8")){
+            w.println(changed.cardinality());w.println(changed.nextSetBit(0));
+            w.println(links);w.println(marks);w.println(visual);
+            if(!cleared.isEmpty())w.println(String.join(", ",cleared.subList(0,Math.min(8,cleared.size())))+
+                    (cleared.size()>8?" …":""));
+        }
+    }
+
+    private static int edit(PDFDocument doc,int index,List<Area> regions) throws IOException {
+        PDFPage page=(PDFPage)doc.loadPage(index);
+        Rect bounds;
+        Matrix view;
+        int w,h;
+        byte[] data;
+        try{
+            bounds=page.getBounds();
+            view=page.getTransform();
+            float width=bounds.x1-bounds.x0,height=bounds.y1-bounds.y0;
+            if(!(width>0 && height>0))throw new IOException("Invalid page size");
+            long heap=Runtime.getRuntime().maxMemory();
+            double pixels=heap<192L*1024*1024 ? 1800000 : doc.countPages()>150 ? 2900000 : 5200000;
+            float scale=Math.min(2.75f,Math.min(3000/Math.max(width,height),
+                (float)Math.sqrt(pixels/(width*height))));
+            // Keep existing widgets and notes separate from the rendered artwork.
+            Pixmap pix=page.toPixmap(new Matrix(scale),ColorSpace.DeviceRGB,false,false);
+            try{
+                w=pix.getWidth(); h=pix.getHeight();
+                if(pix.getStride()!=3*w)throw new IOException("Unsupported page colour format");
+                data=pix.getSamples();
+            }finally{pix.destroy();}
+        }finally{page.destroy();}
+        boolean changed=false;
+        BitSet keep=new BitSet();
+        for(Area a:regions)if(a.mode==5){
+            int left=(int)(a.l*w),right=Math.min(w,(int)Math.ceil(a.r*w));
+            for(int y=(int)(a.t*h);y<h && y<a.b*h;y++)keep.set(y*w+left,y*w+right);
+        }
+        for(Area a:regions)if(a.mode!=5)changed|=filter(data,w,h,a,keep);
+        if(!changed)return 0;
+
+        // Store monochrome pages as a single channel when it is lossless.
+        boolean grey=true;
+        for(int k=0;k<data.length;k+=3){
+            if(data[k]!=data[k+1]||data[k]!=data[k+2]){grey=false;break;}
+        }
+        if(grey)for(int k=0;k<w*h;k++)data[k]=data[k*3];
+        PDFObject image=doc.newDictionary();
+        image.put("Type",doc.newName("XObject"));
+        image.put("Subtype",doc.newName("Image"));
+        image.put("ColorSpace",doc.newName(grey?"DeviceGray":"DeviceRGB"));
+        image.put("Width",w); image.put("Height",h);
+        image.put("BitsPerComponent",8);
+        image.put("Filter",doc.newName("FlateDecode"));
+        PDFObject res=doc.newDictionary(),objects=doc.newDictionary();
+        Buffer buffer=new Buffer();
+        Deflater zip=new Deflater(3);
+        int size=0;
+        try{
+            zip.setInput(data,0,w*h*(grey?1:3));
+            zip.finish();
+            byte[] block=new byte[32768];
+            while(!zip.finished()){
+                int n=zip.deflate(block);
+                buffer.writeBytesFrom(block,0,n);
+                size+=n;
+            }
+            objects.put("Clean",doc.addRawStream(buffer,image));
+        }finally{zip.end();buffer.destroy();}
+        res.put("XObject",objects);
+        PDFObject p=doc.findPage(index);
+        p.put("Resources",res);
+        p.delete("Thumb");
+        p.delete("Group");
+        // LocalPdf removes link annotations before rendering and verifies the saved copy.
+        // Transform the upright image back into original PDF coordinates.
+        Matrix m=new Matrix(bounds.x1-bounds.x0,0,0,bounds.y0-bounds.y1,
+            bounds.x0,bounds.y1).concat(view.invert());
+        String content=String.format(Locale.ROOT,
+            "q %.6f %.6f %.6f %.6f %.6f %.6f cm /Clean Do Q\n",m.a,m.b,m.c,m.d,m.e,m.f);
+        p.put("Contents",doc.addStream(content));
+        return size;
+    }
+
+    static boolean filter(byte[] data,int width,int height,Area a,BitSet keep){
+        // Rotate in physical pixels. Normalized PDF space changes angles on
+        // non-square pages. The bounding rectangle only limits iteration.
+        double cx=(a.l+a.r)*.5*width,cy=(a.t+a.b)*.5*height;
+        double hw=(a.r-a.l)*.5*width,hh=(a.b-a.t)*.5*height;
+        double c=Math.cos(a.angle),s=Math.sin(a.angle);
+        double ex=Math.abs(c)*hw+Math.abs(s)*hh,ey=Math.abs(s)*hw+Math.abs(c)*hh;
+        int x0=(int)Math.max(0,Math.floor(cx-ex)),x1=(int)Math.min(width,Math.ceil(cx+ex));
+        int y0=(int)Math.max(0,Math.floor(cy-ey)),y1=(int)Math.min(height,Math.ceil(cy+ey));
+        boolean manual=a.mode<=FILL;
+        int[] paper={255,255,255};
+        if(a.mode==FILL){
+            // Sample just outside the actual box, including when a URL or
+            // underline touches its edge. A median rejects isolated dark ink.
+            int[][] hist=new int[3][256];
+            int total=0;
+            for(int side=0;side<4;side++){
+                boolean horizontal=side<2;
+                double length=horizontal?hw:hh;
+                double edge=(side%2==0?1:-1)*((horizontal?hh:hw)+1);
+                int n=(int)Math.min(8192,Math.ceil(length*2));
+                for(int i=0;i<n;i++){
+                    double along=((i+.5)*2/n-1)*length;
+                    double u=horizontal?along:edge,v=horizontal?edge:along;
+                    int x=(int)Math.floor(cx+c*u-s*v),y=(int)Math.floor(cy+s*u+c*v);
+                    if(x<0||x>=width||y<0||y>=height)continue;
+                    for(int j=0;j<3;j++)hist[j][data[3*(y*width+x)+j]&255]++;
+                    total++;
+                }
+            }
+            for(int j=0;j<3;j++){
+                int count=0;
+                for(int v=0;v<256;v++)if((count+=hist[j][v])>total/2){paper[j]=v;break;}
+            }
+        }
+        boolean changed=false;
+        for(int y=y0;y<y1;y++)for(int x=x0;x<x1;x++){
+            if(manual){
+                double dx=x+.5-cx,dy=y+.5-cy;
+                if(Math.abs(dx*c+dy*s)>hw||Math.abs(dy*c-dx*s)>hh)continue;
+            }
+            int k=3*(y*width+x);
+            int red=data[k]&255, green=data[k+1]&255, blue=data[k+2]&255;
+            int high=Math.max(red,Math.max(green,blue)), low=Math.min(red,Math.min(green,blue));
+            int r,g,b;
+            if(a.mode==FILL){
+                r=paper[0];g=paper[1];b=paper[2];
+            }else if(a.mode==8){
+                r=g=b=255;
+            }else if(a.mode==7){
+                if(keep.get(k/3)||high-low<4||high-low>115||
+                   Math.abs((x-a.cx*width)*a.dy-(y-a.cy*height)*a.dx)>width*a.band||
+                   !DiagonalInk.sameHue(red-low,green-low,blue-low,a.red,a.green,a.blue))continue;
+                // Estimate paper from the mode of the coloured strokes. Dark
+                // foreground type stays dark where the watermark crosses it.
+                int value=low>=a.shade-5?255:Math.min(255,Math.round(low*255f/a.shade));
+                r=g=b=value;
+            }else if(a.mode==6){
+                if(low<156 || high-low>6 || keep.get(k/3) ||
+                   Math.abs((x-a.cx*width)*a.dy-(y-a.cy*height)*a.dx)>width*a.band)continue;
+                r=g=b=255;
+            }else if(a.mode==COLOUR || a.mode>FILL){
+                if(a.mode>FILL && (keep.get(k/3) || ((a.mode==3)!=(red>blue))))continue;
+                // A translucent coloured stamp creates channel separation.
+                // Keep neutral text and restore light paper; where it crosses
+                // dark type use the least tinted channel as an ink estimate.
+                int chroma=high-low;
+                if(chroma<3 || chroma>115 || (low<92 && chroma>56))continue;
+                int value=(high>=176 && low>=104)?255:low;
+                r=g=b=value;
+            }else if(a.mode==FAINT){
+                // Brighten light gray while retaining dense black letterforms.
+                if(low<105 || high-low>130)continue;
+                int value=Math.min(255,105+(low-105)*150/52);
+                r=g=b=value;
+            }else continue;
+            if(red==r && green==g && blue==b)continue;
+            changed=true;
+            data[k]=(byte)r;data[k+1]=(byte)g;data[k+2]=(byte)b;
+        }
+        return changed;
+    }
+}

@@ -1,0 +1,793 @@
+import 'dart:async';
+
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoActivityIndicator;
+import "package:dbui_components/dbui_components.dart";
+import "package:dbui_components/hugeicons.dart";
+import 'package:vault_events/event_bus.dart';
+import "package:vault_events/models/trigger_logout_event.dart";
+import 'package:vault_strings/vault_strings.dart';
+import 'package:database/events/collections_updated_event.dart';
+import 'package:database/events/opened_settings_event.dart';
+import 'package:database/models/selected_collections.dart';
+import 'package:database/models/selected_files.dart';
+import 'package:database/pages/page_store.dart';
+import 'package:database/pages/ui/new_page_sheet.dart';
+import 'package:database/pages/ui/pages_tab.dart';
+import 'package:database/services/collections/collections_service.dart';
+import 'package:database/services/collections/models/collection.dart';
+import 'package:database/services/configuration.dart';
+import 'package:database/services/documents/preview_service.dart';
+import 'package:database/services/files/phone_files.dart';
+import 'package:database/services/files/sync/models/file.dart';
+import "package:database/states/user_details_state.dart";
+import "package:database/ui/components/empty_state_widget.dart";
+import 'package:database/ui/components/item_list_view.dart';
+import "package:database/ui/components/database_progress_dialog.dart";
+import "package:database/ui/components/save_to_database_empty_state_widget.dart";
+import 'package:database/ui/components/search_result_view.dart';
+import 'package:database/ui/components/selection_bar.dart';
+import 'package:database/ui/mixins/search_mixin.dart';
+import 'package:database/ui/pages/folders_page.dart';
+import 'package:database/ui/pages/save_page.dart';
+import 'package:database/ui/pages/uploader_page.dart';
+import 'package:database/ui/settings/settings_tab.dart';
+import 'package:database/ui/tools/tools_tab.dart';
+import 'package:database/ui/viewer/actions/collection_selection_overlay_bar.dart';
+import "package:database/ui/viewer/actions/file_selection_overlay_bar.dart";
+import "package:database/utils/bottom_sheet_illustration.dart";
+import 'package:database/utils/collection_actions.dart';
+import 'package:database/utils/collection_sort_util.dart';
+import 'package:database/utils/error_sheet.dart';
+import 'package:database/utils/folder_tree.dart';
+import 'package:database/utils/refresh_queue.dart';
+import 'package:database/vault/ui/backup_page.dart';
+import 'package:database/vault/vault.dart';
+import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
+
+class HomePage extends UploaderPage {
+  final String? initialSearchQuery;
+
+  const HomePage({super.key, this.initialSearchQuery});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends UploaderPageState<HomePage>
+    with TickerProviderStateMixin, SearchMixin {
+  final _selectedFiles = SelectedFiles();
+  final _selectedCollections = SelectedCollections();
+
+  /// On the page of all folders.
+  final _selectedFolders = SelectedCollections();
+
+  /// The search field moves to the top when it is used, with what is in it.
+  final _searchFieldKey = GlobalKey();
+  _MainPage _page = _MainPage.home;
+  final _scrollController = ScrollController();
+  final _searchScrollController = ScrollController();
+  final _keyboardFocusNode = FocusNode();
+  bool _isLoading = true;
+  bool _hasCompletedInitialLoad = false;
+  bool get _isSyncing => !_hasCompletedInitialLoad || _isLoading;
+  bool get _isHomeEmptyState =>
+      _error == null && _recentFiles.isEmpty && _folders.isEmpty;
+
+  List<Collection> _collections = [];
+  List<Collection> _filteredCollections = [];
+  FolderTree _tree = FolderTree(const []);
+
+  /// The folders that somebody made, without those that are in another one.
+  List<Collection> _folders = const [];
+  List<DatabaseFile> _recentFiles = [];
+
+  /// Those that are in no folder.
+  List<DatabaseFile> _looseFiles = [];
+  List<DatabaseFile> _filteredFiles = [];
+
+  String? _error;
+  final _logger = Logger('HomePage');
+  StreamSubscription<TriggerLogoutEvent>? _triggerLogoutSubscription;
+  StreamSubscription<CollectionsUpdatedEvent>? _collectionsUpdatedSubscription;
+
+  @override
+  void onFileUploadComplete() {
+    _loadCollections();
+  }
+
+  @override
+  List<Collection> get allCollections => _collections;
+
+  @override
+  List<DatabaseFile> get allFiles => _recentFiles;
+
+  @override
+  void onSearchResultsChanged(
+    List<Collection> collections,
+    List<DatabaseFile> files,
+  ) {
+    if (mounted) {
+      setState(() {
+        _filteredCollections = _filterOutUncategorized(collections);
+        _filteredFiles = files;
+      });
+      _selectedFiles.retainSelection(files);
+      _selectedCollections.retainSelection(collections);
+    }
+  }
+
+  @override
+  void onSearchStateChanged(bool isActive) {
+    onSearchFilterChanged();
+    if (!isActive && mounted) {
+      setState(() {
+        _filteredCollections = _filterOutUncategorized(_collections);
+        _filteredFiles = _recentFiles;
+      });
+    }
+  }
+
+  @override
+  void onSearchFilterChanged() {
+    if (_selectedFiles.hasSelections) _selectedFiles.clearAll();
+    _selectedCollections.clearAll();
+  }
+
+  void _startSearchSelection(SearchScope scope) {
+    searchFocusNode.unfocus();
+    updateSearchScope(scope);
+  }
+
+  List<Collection> _filterOutUncategorized(List<Collection> collections) {
+    return CollectionSortUtil.filterAndSortCollections(
+      collections,
+      Configuration.instance.getUserID()!,
+    );
+  }
+
+  void _handleMissingRecoveryKey() {
+    final config = Configuration.instance;
+    if (!config.hasConfiguredAccount()) {
+      return;
+    }
+    final keyAttributes = config.getKeyAttributes();
+    if (keyAttributes == null) {
+      return;
+    }
+    if (keyAttributes.recoveryKeyEncryptedWithMasterKey.isEmpty ||
+        keyAttributes.recoveryKeyDecryptionNonce.isEmpty) {
+      Bus.instance.fire(TriggerLogoutEvent());
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    _loadCollections();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        Future.delayed(const Duration(milliseconds: 1000), () {
+          if (mounted) {
+            initializeSharing();
+          }
+        });
+      }
+    });
+
+    if (widget.initialSearchQuery != null &&
+        widget.initialSearchQuery!.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        Future.delayed(const Duration(milliseconds: 100), () {
+          if (mounted) {
+            activateSearchWithQuery(widget.initialSearchQuery!);
+          }
+        });
+      });
+    }
+
+    _collectionsUpdatedSubscription = Bus.instance
+        .on<CollectionsUpdatedEvent>()
+        .listen((event) async {
+          await _loadCollections();
+        });
+
+    _triggerLogoutSubscription = Bus.instance.on<TriggerLogoutEvent>().listen((
+      event,
+    ) async {
+      await _autoLogoutAlert();
+    });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _handleMissingRecoveryKey();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _keyboardFocusNode.dispose();
+    _scrollController.dispose();
+    _searchScrollController.dispose();
+    _selectedFiles.dispose();
+    _selectedCollections.dispose();
+    _selectedFolders.dispose();
+    _triggerLogoutSubscription?.cancel();
+    _collectionsUpdatedSubscription?.cancel();
+    disposeSharing();
+    super.dispose();
+  }
+
+  Future<void> _autoLogoutAlert() async {
+    if (!mounted) return;
+
+    final navigator = Navigator.of(context);
+    final l10n = context.strings;
+
+    await showBottomSheetComponent(
+      context: context,
+      isDismissible: false,
+      enableDrag: false,
+      builder: (_) => BottomSheetComponent(
+        title: l10n.sessionExpired,
+        message: l10n.pleaseLoginAgain,
+        illustration: DatabaseBottomSheetIllustration.notice(),
+        actions: [
+          ButtonComponent(
+            label: context.strings.ok,
+            onTap: () async {
+              navigator.pop();
+              final dialog = await showDatabaseProgressDialog(
+                context,
+                l10n.pleaseWait,
+              );
+              await Configuration.instance.logout();
+              await dialog.hide();
+              navigator.popUntil((route) => route.isFirst);
+            },
+          ),
+        ],
+        showCloseButton: false,
+      ),
+    );
+  }
+
+  /// Other apps can share files with this one, also before it is open.
+  void initializeSharing() {
+    PhoneFiles.instance.listen(() => unawaited(_uploadSharedFiles()));
+    unawaited(_uploadSharedFiles());
+  }
+
+  Future<void> _uploadSharedFiles() async {
+    try {
+      final files = await PhoneFiles.instance.takeShared();
+      if (files.isNotEmpty && mounted) await uploadFiles(files);
+    } catch (e, s) {
+      _logger.severe('Could not take shared files', e, s);
+      if (mounted) await showDatabaseErrorSheet(context, e);
+    }
+  }
+
+  void disposeSharing() => PhoneFiles.instance.stopListening();
+
+  final _reads = RefreshQueue();
+  Future<void> _loadCollections() => _reads.run(_readHome);
+
+  Future<void> _readHome() async {
+    if (!mounted) return;
+    final shouldShowLoading =
+        _collections.isEmpty && _recentFiles.isEmpty && !_isLoading;
+
+    try {
+      if (mounted && (shouldShowLoading || _error != null)) {
+        setState(() {
+          if (shouldShowLoading) {
+            _isLoading = true;
+          }
+          _error = null;
+        });
+      }
+
+      var collections = await CollectionService.instance.getCollections();
+
+      // Create defaults if initialization ran before the master key was ready.
+      final hasCompletedFirstSync = CollectionService.instance
+          .hasCompletedFirstSync();
+      if (collections.isEmpty && hasCompletedFirstSync) {
+        _logger.info("No collections found after sync, setting up defaults");
+        await CollectionService.instance.ensureDefaultCollections();
+        collections = await CollectionService.instance.getCollections();
+      }
+
+      if (!mounted) return;
+      final (recent, loose) = await _loadRecentFiles(collections);
+      if (!mounted) return;
+      final sortedCollections = CollectionSortUtil.getSortedCollections(
+        collections,
+      );
+      final tree = FolderTree(collections);
+      final folders = [
+        for (final folder in tree.childrenOf(null))
+          if (folder.type.canNest) folder,
+      ];
+
+      if (mounted) {
+        setState(() {
+          _recentFiles = recent;
+          _looseFiles = loose;
+          _collections = sortedCollections;
+          _tree = tree;
+          _folders = folders;
+          if (!isSearchActive) {
+            _filteredCollections = _filterOutUncategorized(sortedCollections);
+            _filteredFiles = _recentFiles;
+          }
+          _isLoading = false;
+          _hasCompletedInitialLoad = hasCompletedFirstSync;
+        });
+        unawaited(PreviewService.instance.fillIn(recent));
+        if (isSearchActive) {
+          refreshSearch();
+        } else {
+          _selectedCollections.retainSelection(folders);
+        }
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(() {
+          _error = context.strings.failedToLoadFolders;
+          _isLoading = false;
+          _hasCompletedInitialLoad = CollectionService.instance
+              .hasCompletedFirstSync();
+        });
+      }
+    }
+  }
+
+  Future<(List<DatabaseFile>, List<DatabaseFile>)> _loadRecentFiles(
+    List<Collection> collections,
+  ) async {
+    final allFiles = <DatabaseFile>[];
+    final inFolders = <int?>{};
+
+    for (final collection in collections) {
+      if (!mounted) return (<DatabaseFile>[], <DatabaseFile>[]);
+      final files = await CollectionService.instance.getFilesInCollection(
+        collection,
+      );
+      allFiles.addAll(files);
+      if (collection.type.canNest) {
+        inFolders.addAll(files.map((file) => file.uploadedFileID));
+      }
+    }
+
+    // For the search. Pictures in pages are found with their page.
+    final recent = _newestFirst(allFiles.where((file) => !file.isPagePart));
+    final loose = _newestFirst(
+      PageStore.instance
+          .withoutInner(allFiles)
+          .where((file) => !inFolders.contains(file.uploadedFileID)),
+    );
+    return (recent, loose);
+  }
+
+  /// Without those that are there more than once.
+  static List<DatabaseFile> _newestFirst(Iterable<DatabaseFile> allFiles) {
+    final uniqueFiles = <DatabaseFile>[];
+    final seenHashes = <String>{};
+    final seenIds = <int>{};
+
+    for (final file in allFiles) {
+      bool isDuplicate = false;
+
+      if (file.hash != null && seenHashes.contains(file.hash)) {
+        isDuplicate = true;
+      } else if (file.uploadedFileID != null &&
+          seenIds.contains(file.uploadedFileID)) {
+        isDuplicate = true;
+      }
+
+      if (!isDuplicate) {
+        uniqueFiles.add(file);
+        if (file.hash != null) seenHashes.add(file.hash!);
+        if (file.uploadedFileID != null) seenIds.add(file.uploadedFileID!);
+      }
+    }
+
+    uniqueFiles.sort((a, b) {
+      final timeA = a.changedTime ?? a.modificationTime ?? 0;
+      final timeB = b.changedTime ?? b.modificationTime ?? 0;
+      return timeB.compareTo(timeA);
+    });
+
+    return uniqueFiles;
+  }
+
+  void _handleSearchChange(String query) {
+    updateSearchQuery(query);
+  }
+
+  void _handleClearSearch() {
+    searchController.clear();
+    searchFocusNode.unfocus();
+
+    dismissSearch();
+  }
+
+  final _visited = {_MainPage.home};
+  late final _tools = ToolsTab(onUploadFiles: uploadFiles);
+  late final _folderTab = FoldersPage(selectedFolders: _selectedFolders);
+
+  Widget _tab(_MainPage page, Widget child) => TickerMode(
+    enabled: page == _page,
+    child: _visited.contains(page) ? child : const SizedBox.shrink(),
+  );
+
+  void _open(_MainPage page) {
+    if (page == _page) return;
+    FocusScope.of(context).unfocus();
+    dismissSearch();
+    _clearSelections();
+    _visited.add(page);
+    setState(() => _page = page);
+    if (page == _MainPage.settings) Bus.instance.fire(OpenedSettingsEvent());
+  }
+
+  void _clearSelections() {
+    onSearchFilterChanged();
+    _selectedFolders.clearAll();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.componentColors;
+    return UserDetailsStateWidget(
+      child: ListenableBuilder(
+        listenable: Listenable.merge([
+          _selectedFiles,
+          _selectedCollections,
+          _selectedFolders,
+        ]),
+        builder: (context, _) {
+          final hasSelection =
+              _selectedFiles.hasSelections ||
+              _selectedCollections.hasSelections ||
+              _selectedFolders.hasSelections;
+          return PopScope(
+            canPop: !isSearchActive && !hasSelection && _page == _MainPage.home,
+            onPopInvokedWithResult: (didPop, _) {
+              if (didPop) return;
+              if (hasSelection) {
+                _clearSelections();
+              } else if (_page != _MainPage.home) {
+                _open(_MainPage.home);
+              } else {
+                _handleClearSearch();
+              }
+            },
+            child: KeyboardListener(
+              focusNode: _keyboardFocusNode,
+              onKeyEvent: handleKeyEvent,
+              child: Scaffold(
+                backgroundColor: colors.backgroundBase,
+                // The bar stays where it is when a sheet over it is typed in.
+                resizeToAvoidBottomInset: isSearchActive,
+                body: Stack(
+                  children: [
+                    IndexedStack(
+                      index: _page.index,
+                      sizing: StackFit.expand,
+                      children: [
+                        _tab(
+                          _MainPage.home,
+                          isSearchActive ? _searchPage() : _homePage(),
+                        ),
+                        _tab(_MainPage.folders, _folderTab),
+                        _tab(_MainPage.pages, const PagesTab()),
+                        _tab(_MainPage.tools, _tools),
+                        _tab(_MainPage.settings, const SettingsTab()),
+                      ],
+                    ),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      child: _bar(isShown: !hasSelection && !isSearchActive),
+                    ),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      child: CollectionSelectionOverlayBar(
+                        selectedCollections: _selectedCollections,
+                      ),
+                    ),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      child: FileSelectionOverlayBar(
+                        selectedFiles: _selectedFiles,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _bar({required bool isShown}) {
+    final l10n = context.strings;
+    return IgnorePointer(
+      ignoring: !isShown,
+      child: AnimatedSlide(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOutCubic,
+        offset: isShown ? Offset.zero : const Offset(0, 1.1),
+        child: FloatingBarComponent(
+          selected: _page.index,
+          onSelected: (index) => _open(_MainPage.values[index]),
+          items: [
+            FloatingBarItem(
+              icon: HugeIcons.strokeRoundedHome09,
+              label: l10n.homeScreen,
+            ),
+            FloatingBarItem(
+              icon: HugeIcons.strokeRoundedFolder01,
+              label: l10n.folders,
+            ),
+            const FloatingBarItem(
+              icon: HugeIcons.strokeRoundedNote01,
+              label: 'Pages',
+            ),
+            const FloatingBarItem(
+              icon: HugeIcons.strokeRoundedTools,
+              label: 'Tools',
+            ),
+            FloatingBarItem(
+              icon: HugeIcons.strokeRoundedSettings01,
+              label: l10n.settings,
+            ),
+          ],
+          action: RoundButtonComponent(
+            size: FloatingBarComponent.height,
+            isFilled: true,
+            tooltip: switch (_page) {
+              _MainPage.folders => l10n.createFolder,
+              _MainPage.pages => 'New page',
+              _ => l10n.addItem(count: 1),
+            },
+            icon: HugeIcon(
+              icon: switch (_page) {
+                _MainPage.folders => HugeIcons.strokeRoundedFolderAdd,
+                _MainPage.pages => HugeIcons.strokeRoundedNoteEdit,
+                _ => HugeIcons.strokeRoundedPlusSign,
+              },
+              color: context.componentColors.onPrimary,
+              size: 28,
+              strokeWidth: 2.1,
+            ),
+            onTap: switch (_page) {
+              _MainPage.folders => () => CollectionActions.createCollection(
+                context,
+              ),
+              _MainPage.pages => () => showNewPageSheet(context),
+              _ => _openSavePage,
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _homePage() => AppBarComponent(
+    title: "Database",
+    isMainPage: true,
+    controller: _scrollController,
+    selection: _selectionTitle(),
+    actions: [_backupButton()],
+    slivers: [
+      SliverToBoxAdapter(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Spacing.lg),
+          child: _searchField(),
+        ),
+      ),
+      ..._homeContent(),
+      SliverToBoxAdapter(
+        child: SizedBox(height: FloatingBarComponent.spaceFor(context) + 8),
+      ),
+    ],
+  );
+
+  List<Widget> _homeContent() {
+    if (_error case final error?) {
+      return [
+        SliverToBoxAdapter(
+          child: EmptyStateWidget(
+            icon: HugeIcons.strokeRoundedAlert02,
+            title: context.strings.somethingWentWrong,
+            subtitle: error,
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 40),
+          sliver: SliverToBoxAdapter(
+            child: ButtonComponent(
+              label: context.strings.retry,
+              onTap: _loadCollections,
+            ),
+          ),
+        ),
+      ];
+    }
+    if (_isHomeEmptyState) {
+      return [
+        if (_isSyncing)
+          const SliverFillRemaining(
+            hasScrollBody: false,
+            child: Center(child: CupertinoActivityIndicator(radius: 14)),
+          )
+        else
+          SliverToBoxAdapter(
+            child: SaveToDatabaseEmptyStateWidget(
+              onUploadDocument: addFile,
+              onUploadFiles: uploadFiles,
+            ),
+          ),
+      ];
+    }
+    return [
+      if (_folders.isEmpty)
+        const SliverToBoxAdapter(child: SizedBox(height: Spacing.lg)),
+      SliverPadding(
+        padding: const EdgeInsets.symmetric(horizontal: Spacing.lg),
+        sliver: ItemListView(
+          collections: _folders,
+          files: _looseFiles,
+          folderTree: _tree,
+          showSectionHeaders: _folders.isNotEmpty,
+          selectedCollections: _selectedCollections,
+          selectedFiles: _selectedFiles,
+          onCollectionSelectionStarted: _selectedFiles.clearAll,
+          onFileSelectionStarted: _selectedCollections.clearAll,
+        ),
+      ),
+    ];
+  }
+
+  Widget _backupButton() => ValueListenableBuilder(
+    valueListenable: Vault.instance.status,
+    builder: (context, status, _) => RoundButtonComponent(
+      tooltip: _isSyncing
+          ? context.strings.syncing
+          : backupStateText(context, status),
+      onTap: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => const BackupPage())),
+      icon: _isSyncing
+          ? const CupertinoActivityIndicator(radius: 9)
+          : const BackupStatusIcon(),
+    ),
+  );
+
+  SelectionTitle? _selectionTitle() => selectionTitle(
+    context,
+    selectedFiles: _selectedFiles,
+    files: isSearchActive ? _filteredFiles : _looseFiles,
+    selectedFolders: _selectedCollections,
+    folders: isSearchActive ? _filteredCollections : _folders,
+  );
+
+  Widget _searchPage() => PageGlow(
+    child: Column(
+      children: [
+        SafeArea(
+          bottom: false,
+          child: _selectionTitle() is SelectionTitle
+              ? SelectionTitleBar(_selectionTitle()!)
+              : Padding(
+                  padding: const EdgeInsets.fromLTRB(Spacing.lg, 8, 6, 8),
+                  child: Row(
+                    children: [
+                      Expanded(child: _searchField()),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: RoundButtonComponent(
+                          tooltip: context.strings.cancel,
+                          onTap: _handleClearSearch,
+                          icon: const HugeIcon(
+                            icon: HugeIcons.strokeRoundedCancel01,
+                            strokeWidth: 2.2,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+        ),
+        Expanded(
+          child: CustomScrollView(
+            controller: _searchScrollController,
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            slivers: [
+              SearchResultView(
+                collections: _filteredCollections,
+                files: _filteredFiles,
+                searchQuery: searchQuery,
+                isHomePage: true,
+                selectedFiles: _selectedFiles,
+                selectedCollections: _selectedCollections,
+                onFileSelectionStarted: () =>
+                    _startSearchSelection(SearchScope.items),
+                onCollectionSelectionStarted: () =>
+                    _startSearchSelection(SearchScope.collections),
+                searchScope: searchScope,
+                onScopeChanged: updateSearchScope,
+                folderTree: _tree,
+              ),
+              SliverToBoxAdapter(
+                child: SizedBox(height: FloatingBarComponent.spaceFor(context)),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+
+  Widget _searchField() {
+    final colors = context.componentColors;
+    final hasText = searchController.text.trim().isNotEmpty;
+    return Listener(
+      key: _searchFieldKey,
+      behavior: HitTestBehavior.translucent,
+      onPointerDown: (_) {
+        if (!isSearchActive) activateSearchWithQuery('');
+      },
+      child: GlassSurface(
+        hasShadow: false,
+        child: TextInputComponent(
+          controller: searchController,
+          focusNode: searchFocusNode,
+          hintText: context.strings.documentSearchHint,
+          onChanged: _handleSearchChange,
+          autocorrect: false,
+          enableSuggestions: false,
+          shouldUnfocusOnClearOrSubmit: true,
+          fillColor: Colors.transparent,
+          radius: 22,
+          height: 44,
+          prefix: HugeIcon(
+            icon: HugeIcons.strokeRoundedSearch01,
+            color: colors.textLight,
+            size: 20,
+            strokeWidth: 2,
+          ),
+          suffix: hasText
+              ? Icon(Icons.cancel, color: colors.textLighter, size: 20)
+              : null,
+          onSuffixTap: hasText ? searchController.clear : null,
+        ),
+      ),
+    );
+  }
+
+  void _openSavePage() {
+    showSaveBottomSheet(
+      context,
+      onUploadDocument: addFile,
+      onUploadFiles: uploadFiles,
+      onNewFolder: () => CollectionActions.createCollection(context),
+    );
+  }
+}
+
+enum _MainPage { home, folders, pages, tools, settings }

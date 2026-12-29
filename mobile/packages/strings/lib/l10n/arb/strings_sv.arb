@@ -1,0 +1,1049 @@
+{
+  "about": "Om",
+  "account": "Konto",
+  "accountCredentials": "Säkerhetsnyckel",
+  "accountCredentialsDescription": "Bevara kontouppgifter.",
+  "actionNotSupportedForSharedFiles": "{count, plural, one{Åtgärd är inte stödd för {count} delad fil} other{Åtgärd är inte stödd för {count} delade filer}}",
+  "@actionNotSupportedForSharedFiles": {
+    "description": "Message when action is not supported for shared files",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "actionNotSupportedOnFavouritesAlbum": "Åtgärden stöds inte i Favoriter-albumet",
+  "add": "Lägg till",
+  "addItem": "{count, plural, one{Lägg till objekt} other{Lägg till objekt}}",
+  "@addItem": {
+    "description": "Page title while adding one or more items to album",
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "addItems": "Lägg till objekt",
+  "addPage": "Lägg till sida",
+  "@addPage": {
+    "description": "Button to capture another page in the document scanner"
+  },
+  "moveItems": "Flytta",
+  "moveToFolder": "Flytta till mapp",
+  "moveHere": "Flytta hit",
+  "addToAlbum": "Lägg till i album",
+  "addToFolder": "Lägg till i mapp",
+  "adjustCrop": "Justera beskärning",
+  "all": "Alla",
+  "allFilesAlreadyMarkedAsImportant": "Alla objekt är redan markerade som viktiga",
+  "analysis": "Analys",
+  "androidBiometricHint": "Verifiera identitet",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "Avbryt",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "Obligatorisk autentisering",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appearance": "Utseende",
+  "appLock": "Applås",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "Välj mellan din enhets standard låsskärm och en anpassad låsskärm med en PIN-kod eller lösenord.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "Tillämpa",
+  "appVersion": "Version {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "Arkiv",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "Är du säker?",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "Är du säker på att du vill logga ut?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authenticatorCodesCount": "{count, plural, one{{formattedCount} autentiseringskod} other{{formattedCount} autentiseringskoder}}",
+  "@authenticatorCodesCount": {
+    "description": "Delete impact row for Auth data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "authToChangeLockscreenSetting": "Autentisera dig för att ändra låsskärmsinställningen",
+  "authToChangeYourPassword": "Autentisera för att ändra ditt lösenord",
+  "authToInitiateAccountDeletion": "Lås upp för att radera ditt konto",
+  "authToViewSecrets": "Autentisera dig för att visa dina hemligheter",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "Autentisera dig för att visa din återställningsnyckel",
+  "autoLock": "Automatisk låsning",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "Tid efter vilken appen låses efter att ha satts i bakgrunden",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "background": "Bakgrund",
+  "black": "Svart",
+  "camera": "Kamera",
+  "cancel": "Avbryt",
+  "back": "Tillbaka",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "Kan endast ta bort filer som ägs av dig",
+  "changeEmail": "Ändra e-postadress",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "Ändra lösenord",
+  "changePasswordTitle": "Ändra lösenord",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "Kontrollerar...",
+  "clearingTrash": "Tömmer papperskorgen...",
+  "clearSelection": "Rensa markering",
+  "close": "Stäng",
+  "cloudOnly": "Ta bort från enheten",
+  "collaborator": "Samarbetspartner",
+  "folderLabel": "Mapp",
+  "folders": "Mappar",
+  "color": "Färg",
+  "confirm": "Bekräfta",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Bekräfta lösenord",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contactDetails": "Kontaktuppgifter",
+  "contactDetailsHint": "Telefonnummer, e-post eller annan kontaktinformation",
+  "contactName": "Kontaktnamn",
+  "contactNameHint": "Noedkontaktens fullstaendiga namn",
+  "contactNotes": "Meddelande till kontakt",
+  "contactNotesHint": "Viktig information att dela med denna person naer de kontaktas",
+  "contacts": "Kontakter",
+  "continueLabel": "Fortsätt",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Kopierat",
+  "copiedToClipboard": "Kopierat till urklipp",
+  "couldNotOpenFile": "Kunde inte oeppna objektet: {error}",
+  "@couldNotOpenFile": {
+    "description": "Error message when item cannot be opened",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "count": "Antal",
+  "create": "Skapa",
+  "createFolder": "Skapa mapp",
+  "createKit": "Skapa återställningsuppsättning",
+  "credentialName": "Konto",
+  "credentialNameHint": "Tjaenstens namn",
+  "credentialNotes": "Ytterligare anteckningar",
+  "credentialNotesHint": "Aaterstaellningsmetoder, saekerhetsfraagar, ...",
+  "criticalUpdateAvailable": "Kritisk uppdatering tillgänglig",
+  "custom": "Anpassad",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "Mörkt",
+  "data": "Data",
+  "day": "Dag",
+  "delete": "Radera",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Radera konto",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "Radera alla",
+  "deleteItemCount": "{count, plural, one{Radera {count} objekt} other{Radera {count} objekt}}",
+  "@deleteItemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "deleteNotSupportedForSharedFiles": "Det går inte att ta bort delade filer",
+  "deletingFile": "Tar bort objekt...",
+  "deletingFiles": "Raderar...",
+  "description": "Beskrivning",
+  "deselectAll": "Avmarkera alla",
+  "details": "Uppgifter",
+  "deviceLock": "Enhetslås",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "För att aktivera enhetslås, vänligen ställ in enhetens lösenord eller skärmlås i dina systeminställningar.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "discardChanges": "Kassera",
+  "discardUploadMessage": "Objekten du markerat kommer inte att sparas.",
+  "discardUploadTitle": "Kasta uppladdning?",
+  "documentSearchHint": "Sök i dina dokument",
+  "documentsHint": "Dokument",
+  "done": "Klar",
+  "download": "Ladda ner",
+  "downloadApplicationUpdate": "Ladda ner uppdatering",
+  "downloadFailed": "Nedladdning misslyckades",
+  "downloading": "Laddar ner...",
+  "downloadingProgress": "Laddar ner... {percentage} %",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "edit": "Redigera",
+  "editItem": "Redigera objekt",
+  "editLocation": "Redigera plats",
+  "editNotSupportedForSharedFiles": "Det går inte att redigera delade filer",
+  "editSecret": "Redigera hemlighet",
+  "@editSecret": {
+    "description": "Title shown when editing an existing secret"
+  },
+  "eligible": "berättigad",
+  "email": "E-post",
+  "@email": {
+    "description": "Email field label"
+  },
+  "emailAddress": "E-postadress",
+  "emergencyContact": "Noedkontakt",
+  "empty": "Tom",
+  "emptyTrash": "Töm papperskorgen",
+  "emptyTrashConfirmation": "Är du säker på att du vill permanent radera alla objekt i papperskorgen? Den här åtgärden kan inte ångras.",
+  "enable": "Aktivera",
+  "enabled": "Aktiverad",
+  "encrypted": "Krypterad",
+  "encryptionKeys": "Krypteringsnycklar",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterAppLockPassword": "Ange lösenordet för applåset",
+  "@enterAppLockPassword": {
+    "description": "Enter App lock password prompt for lock screen"
+  },
+  "enterAppLockPin": "Ange PIN-koden för applåset",
+  "@enterAppLockPin": {
+    "description": "Enter App lock PIN prompt for lock screen"
+  },
+  "folderName": "Mappnamn",
+  "enterFileName": "Ange filnamn",
+  "enterNewPasswordToEncrypt": "Ange ett nytt lösenord som vi kan använda för att kryptera din data",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterNewTitle": "Ange en ny titel",
+  "enterPassword": "Ange lösenord",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Ange ett lösenord som vi kan använda för att kryptera din data",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "Ange din återställningsnyckel",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "Ange ditt lösenord",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Fel",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "errorOpeningFile": "Fel vid oeppning av objekt",
+  "export": "Exportera",
+  "exportLogs": "Exportera loggar",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "failedToDownloadOrDecrypt": "Kunde inte ladda ner objektet",
+  "failedToSaveFilesOffline": "{count, plural, one{Kunde inte spara {count} fil offline} other{Kunde inte spara {count} filer offline}}",
+  "@failedToSaveFilesOffline": {
+    "description": "Failure message when files could not be saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "failedToUpdateFile": "Kunde inte uppdatera objektet: {error}",
+  "@failedToUpdateFile": {
+    "description": "Error message when item update fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "family": "Familj",
+  "favorite": "Favorit",
+  "featureSaveImportant": "Spara dina viktiga dokument och inloggningsuppgifter",
+  "fieldCopiedToClipboard": "{fieldName} kopierades till urklipp",
+  "@fieldCopiedToClipboard": {
+    "description": "Message when a field is copied to clipboard",
+    "placeholders": {
+      "fieldName": {
+        "type": "String",
+        "example": "Password"
+      }
+    }
+  },
+  "fileDeletedSuccessfully": "Objektet togs bort",
+  "fileMarkedAsImportant": "Objektet markerades som viktigt",
+  "fileNameTooLong": "Filnamnet är för långt. Prova ett kortare namn.",
+  "@fileNameTooLong": {
+    "description": "Validation error when a renamed file exceeds the filesystem filename length limit"
+  },
+  "fileRemovedFromImportant": "Objektet togs bort fraan viktigt",
+  "files": "Filer",
+  "@files": {
+    "description": "Section header for file-related search results"
+  },
+  "filesAvailableOffline": "{count, plural, one{{count} fil är sparad offline} other{{count} filer är sparade offline}}",
+  "@filesAvailableOffline": {
+    "description": "Success message when files are saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesAvailableOfflinePartial": "{successCount, plural, one{Sparade {successCount} fil offline} other{Sparade {successCount} filer offline}}, {failureCount, plural, one{{failureCount} misslyckades} other{{failureCount} misslyckades}}",
+  "@filesAvailableOfflinePartial": {
+    "description": "Partial success message for offline save",
+    "placeholders": {
+      "failureCount": {
+        "type": "int",
+        "example": "1"
+      },
+      "successCount": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesDeletedPermanently": "{count, plural, one{{count} objekt har tagits bort permanent} other{{count} objekt har tagits bort permanent}}",
+  "@filesDeletedPermanently": {
+    "description": "Success message when items are permanently deleted from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesMarkedAsImportant": "{count, plural, one{{count} objekt markerades som viktigt} other{{count} objekt markerades som viktiga}}",
+  "@filesMarkedAsImportant": {
+    "description": "Success message when items are marked as important",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesRemovedFromOffline": "{count, plural, one{{count} fil har tagits bort från offline-lagringen} other{{count} filer har tagits bort från offline-lagringen}}",
+  "@filesRemovedFromOffline": {
+    "description": "Success message when offline copies are removed",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesRestoredSuccessfully": "{count, plural, one{{count} objekt har återställts} other{{count} objekt har återställts}}",
+  "@filesRestoredSuccessfully": {
+    "description": "Success message when items are restored from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "fileUpdatedSuccessfully": "Objektet uppdaterades!",
+  "filter": "Filter",
+  "flip": "Vänd",
+  "font": "Teckensnitt",
+  "forgotPassword": "Glömt lösenord",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "free": "Gratis",
+  "general": "Allmänt",
+  "generatingEncryptionKeys": "Skapar krypteringsnycklar...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "Skapar krypteringsnycklar...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "Hjälp",
+  "helpAndSupport": "Hjälp och support",
+  "hidden": "Dold",
+  "hide": "Dölj",
+  "hideContent": "Dölj innehåll",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "Döljer appinnehåll i app-växlaren och inaktiverar skärmdumpar",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "Döljer appinnehåll i app-växlaren",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "Ignorera",
+  "ignored": "ignorerad",
+  "immediately": "Omedelbart",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "Viktig",
+  "importantNotSupportedForSharedFiles": "Det går inte att markera delade filer som viktiga",
+  "incorrectPasswordTitle": "Felaktigt lösenord",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "Felaktig återställningsnyckel",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "info": "Info",
+  "insecureDevice": "Osäker enhet",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "Återställningsnyckeln du angav är inte giltig. Kontrollera att den innehåller 24 ord och kontrollera stavningen av varje ord.\n\nOm du har angett en äldre återställningskod, se till att den är 64 tecken lång, och kontrollera var och en av bokstäverna.",
+  "invite": "Bjud in",
+  "ok": "OK",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{{count} objekt} other{{count} objekt}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "items": "{count} objekt",
+  "@items": {
+    "description": "Number of items in a collection",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "itemsLabel": "Objekt",
+  "itemsStored": "Objekt lagrade",
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "Det ser ut som om något gick fel. Försök igen efter en stund.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "join": "Gå med",
+  "keepOffline": "Behåll offline",
+  "lastUpdated": "Senast uppdaterad",
+  "layout": "Layout",
+  "leave": "Lämna",
+  "left": "Vänster",
+  "legacy": "Arv",
+  "lightTheme": "Ljust",
+  "like": "Gilla",
+  "limit": "Gräns",
+  "list": "Lista",
+  "location": "Plats",
+  "lockerRecordsCount": "{count, plural, one{{formattedCount} post} other{{formattedCount} poster}}",
+  "@lockerRecordsCount": {
+    "description": "Delete impact row for Database data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "loggingOut": "Loggar ut...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "Logga in",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "Logga ut",
+  "logs": "Loggar",
+  "magic": "Magisk",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "map": "Karta",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "markingAsImportant": "Markerar som viktig...",
+  "me": "Jag",
+  "members": "Medlemmar",
+  "memories": "Minnen",
+  "merge": "Slå ihop",
+  "message": "Meddelande",
+  "moderateStrength": "Måttligt",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "Ögonblick",
+  "month": "månad",
+  "more": "Mer",
+  "moveToTrashQuestion": "Flytta till papperskorgen?",
+  "name": "Namn",
+  "never": "Aldrig",
+  "newFolder": "Ny mapp",
+  "newest": "Nyaste",
+  "next": "Nästa",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "Nej",
+  "noAppToOpenFileDownloadInstead": "Ingen app kan förhandsvisa den här filen. Du kan ladda ner den och öppna den i en annan app.",
+  "@noAppToOpenFileDownloadInstead": {
+    "description": "Message shown when Android cannot find an app to open or preview a file"
+  },
+  "noChangesWereMade": "Inga aendringar gjordes",
+  "noFilesFound": "Inga objekt haer",
+  "noRecoveryKeyNoDecryption": "På grund av vårt punkt-till-punkt-krypteringssystem så kan dina data inte avkrypteras utan ditt lösenord eller återställningsnyckel",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "Ingen återställningsnyckel?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "Inga resultat",
+  "noResultsFound": "Inga resultat hittades",
+  "noSystemLockFound": "Inget systemlås hittades",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "Anteckning",
+  "noteContent": "Innehaall",
+  "noteContentHint": "Skriv ner viktiga tankar eller instruktioner",
+  "noteName": "Titel",
+  "noteNameHint": "Anteckningstitel",
+  "notes": "Anteckningar",
+  "nothingToSeeHere": "Inget att se här",
+  "notifyMe": "Meddela mig",
+  "ocrNoTextDetected": "Ingen text upptäckt",
+  "oops": "Hoppsan",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "openFile": "Öppna fil",
+  "openInAnotherApp": "Öppna i en annan app",
+  "others": "Övriga",
+  "pair": "Parkoppla",
+  "panorama": "Panorama",
+  "passkey": "Nyckel",
+  "password": "Lösenord",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "Lösenordet har ändrats",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordHint": "Lösenord",
+  "passwordStrength": "Lösenordsstyrka: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "Vi lagrar inte detta lösenord, så om du glömmer bort det, <underline>kan vi inte dekryptera dina data</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "pdfNeedsPassword": "Den här PDF:en behöver ett lösenord",
+  "pdfPasswordNotSupportedOnDevice": "Den här enheten kan inte låsa upp lösenordsskyddade PDF:er. Öppna den i en annan app.",
+  "pending": "Väntar",
+  "period": "Tidsperiod",
+  "permanentlyDelete": "Radera permanent",
+  "permanentlyDeleteFilesBody": "{count, plural, one{Det här objektet} other{Dessa {count} objekt}} tas bort permanent och kan inte återställas.",
+  "@permanentlyDeleteFilesBody": {
+    "description": "Confirmation body for permanent deletion from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "personalNote": "Anteckning",
+  "personalNoteDescription": "Skriv ner tankar och instruktioner.",
+  "photos": "Foton",
+  "photosAndVideosCount": "{count, plural, one{{formattedCount} foto och video} other{{formattedCount} foton och videor}}",
+  "@photosAndVideosCount": {
+    "description": "Delete impact row for Photos data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "physicalRecords": "Sak",
+  "physicalRecordsDescription": "Spara platser foer fysiska foeremaal.",
+  "pin": "Fäst",
+  "pinLock": "Pinkodslås",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "Vänligen logga in igen",
+  "pleaseTryAgain": "Försök igen",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "Vänligen vänta...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "Förhandsgranska",
+  "previous": "Föregående",
+  "processed": "Bearbetade",
+  "qrCode": "QR-kod",
+  "radius": "Radie",
+  "recent": "Senaste",
+  "recordLocation": "Plats",
+  "recordLocationHint": "Var foervaras detta foeremaal?",
+  "recordNameHint": "Namn paa det fysiska foeremaaalet",
+  "recordNotes": "Anteckningar",
+  "recordNotesHint": "Ytterligare information om foeremaaalet",
+  "recordSavedSuccessfully": "Posten sparades",
+  "recover": "Återställ",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Återställ konto",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Återställningsnyckel",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Återställningsnyckel kopierad till urklipp",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "Om du glömmer ditt lösenord är det enda sättet du kan återställa dina data med denna nyckel.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaved": "Återställningsnyckel sparad i nedladdningsmappen!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "Vi lagrar inte den här nyckeln. Spara nyckeln med 24 ord på en säker plats.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "Denna enhet är inte tillräckligt kraftfull för att verifiera ditt lösenord, men vi kan återskapa det på ett sätt som fungerar med alla enheter.\n\nLogga in med din återställningsnyckel och återskapa ditt lösenord (du kan använda samma igen om du vill).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "Återskapa lösenord",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "Ange lösenord igen",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "Ange PIN-kod igen",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "Avvisa återställning",
+  "related": "Relaterat",
+  "remove": "Ta bort",
+  "removingFromImportant": "Tar bort fraan viktigt...",
+  "rename": "Döp om",
+  "renameFolder": "Byt namn på mapp",
+  "renameFile": "Döp om fil",
+  "reply": "Svara",
+  "@reply": {
+    "description": "Reply action button label"
+  },
+  "resendCode": "Skicka koden igen",
+  "reset": "Återställ",
+  "resetPasswordTitle": "Återställ lösenord",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Återställ",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "restoringItems": "Återställer...",
+  "retake": "Ta om",
+  "retry": "Försök igen",
+  "review": "Granska",
+  "revokeInvite": "Återkalla inbjudan",
+  "@revokeInvite": {
+    "description": "Button label to revoke a pending trusted contact invite"
+  },
+  "right": "Höger",
+  "rotate": "Rotera",
+  "save": "Spara",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveFileDescription": "Ladda upp viktiga filer.",
+  "saveFileTitle": "Fil",
+  "saveKey": "Spara nyckel",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "Vill du spara detta till din lagringsmapp (Nedladdningsmappen som standard)?",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "Vill du spara detta till din lagringsmapp (Nedladdningsmappen som standard) eller skicka den till andra appar?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saveToVault": "Spara i Database",
+  "saveToDatabase": "Spara till Database",
+  "saving": "Sparar...",
+  "savingOffline": "Sparar offline...",
+  "scan": "Skanna",
+  "scanDocumentDescription": "Skanna viktiga dokument.",
+  "scanDocumentTitle": "Dokument",
+  "scanFilenamePrefix": "Skanna",
+  "@scanFilenamePrefix": {
+    "description": "Prefix of the default filename for a scanned document PDF, e.g. 'Scan 13 Aug 2026, 14.30.pdf'"
+  },
+  "scannerAutoCaptureOff": "Stäng av automatisk avbildning",
+  "scannerAutoCaptureOn": "Slå på automatisk avbildning",
+  "scannerCaptureModeAuto": "Automatisk",
+  "@scannerCaptureModeAuto": {
+    "description": "Label on the scanner capture-mode toggle while automatic capture is on"
+  },
+  "scannerCaptureModeManual": "Manuell",
+  "@scannerCaptureModeManual": {
+    "description": "Label on the scanner capture-mode toggle while capture is manual (automatic capture off)"
+  },
+  "scannerNotSupportedOnDevice": "Dokumentskanning stöds inte på den här enheten",
+  "scannerTorchOff": "Stäng av ficklampan",
+  "scannerTorchOn": "Slå på ficklampan",
+  "scannerCapture": "Avbilda",
+  "scannerPreparing": "Förbereder skannern...",
+  "scanProcessing": "Bearbetar skanningen...",
+  "scanPageOfTotal": "Sida {current} av {total}",
+  "@scanPageOfTotal": {
+    "description": "Page position indicator in the document scanner review screen",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "scanSaved": "Skanningen har sparats",
+  "search": "Sök",
+  "searchEmptyDescription": "Försök att söka efter något annat.",
+  "searchEmptyTitle": "Inga träffar hittades",
+  "searchEverywhereSubtitle": "Soek i alla samlingar och filer.",
+  "searchEverywhereTitle": "Soek oeoerallt efter \"{query}\"",
+  "@searchEverywhereTitle": {
+    "description": "CTA title prompting the user to search globally",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "passport"
+      }
+    }
+  },
+  "searchSettings": "Sök inställningar",
+  "secret": "Säkerhetsnyckel",
+  "security": "Säkerhet",
+  "selectAll": "Markera alla",
+  "selectDate": "Välj datum",
+  "selected": "markerad",
+  "selectedCount": "{count, plural, one{{count} markerad} other{{count} markerade}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "Välj språk",
+  "selectTime": "Välj tid",
+  "send": "Skicka",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "Sessionen har gått ut",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "Ställ in nytt lösenord",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "Ställ in ny PIN-kod",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "Ställ in lösenord",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Inställningar",
+  "share": "Dela",
+  "shared": "Delad",
+  "shareLink": "Dela länk",
+  "shareNotSupportedForSharedFiles": "Det går inte att dela delade filer",
+  "sharing": "Delar...",
+  "skip": "Hoppa över",
+  "skippedFiles": "Överhoppade filer",
+  "sharedFilesSkipped": "Vissa delade filer kunde inte läsas eller hade samma namn. De hoppades över.",
+  "slideshow": "Bildspel",
+  "somethingWentWrong": "Något gick fel",
+  "somethingWentWrongPleaseTryAgain": "Något gick fel, vänligen försök igen",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "Förlåt",
+  "sorryTheCodeYouveEnteredIsIncorrect": "Tyvärr, den kod som du har angett är felaktig",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "Tyvärr kunde vi inte skapa säkra nycklar på den här enheten.\n\nRegistrera dig från en annan enhet.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "sort": "Sortera",
+  "speed": "Hastighet",
+  "startRecovery": "Starta återställning",
+  "status": "Status",
+  "storage": "Lagring",
+  "storageLimit": "Lagringsgräns",
+  "strongStrength": "Starkt",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "subject": "Ämne",
+  "submit": "Skicka",
+  "subscription": "Abonnemang",
+  "success": "Lyckades",
+  "suggestions": "Förslag",
+  "support": "Support",
+  "syncing": "Synkar...",
+  "systemTheme": "System",
+  "tag": "Tagg",
+  "tags": "Taggar",
+  "tapToUnlock": "Tryck för att låsa upp",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "Tema",
+  "theRecoveryKeyYouEnteredIsIncorrect": "Återställningsnyckeln du angav är felaktig",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "title": "Titel",
+  "todaysLogs": "Dagens loggar",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "För att aktivera applås, vänligen ställ in enhetens lösenord eller skärmlås i systeminställningarna.",
+  "tooManyIncorrectAttempts": "För många felaktiga försök",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "Papperskorg",
+  "trashAutoDeleteNotice": "Objekt i papperskorgen raderas permanent efter 30 dagar",
+  "trashClearedSuccessfully": "Papperskorgen tömdes",
+  "trashIsEmpty": "Papperskorgen är tom",
+  "trim": "Beskär",
+  "type": "Typ",
+  "unableToExtractFileInformation": "Det gick inte att hämta information från filen",
+  "homeScreen": "Hem",
+  "stayOnHomeScreen": "Om du hoppar över detta stannar objekten på startskärmen",
+  "unimportant": "Oviktig",
+  "unlock": "lås upp",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "unlockPdf": "Lås upp",
+  "unsavedChangesDescription": "Du har osparade ändringar. Om du går tillbaka nu går de förlorade.",
+  "unsavedNoteChangesDescription": "Du har osparade ändringar i den här anteckningen. Om du går tillbaka nu kommer de att gå förlorade.",
+  "unsavedNoteChangesTitle": "Kasta ändringar?",
+  "untitled": "Namnlös",
+  "updateAvailable": "Uppdatering tillgänglig",
+  "updated": "Uppdaterad",
+  "upgrade": "Uppgradera",
+  "uploadedFilesProgress": "Laddade upp {completed}/{total} objekt...",
+  "@uploadedFilesProgress": {
+    "description": "Progress message showing uploaded items",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "uploadError": "Uppladdningsfel",
+  "uploadFileCountLimitErrorTitle": "Filgräns nådd",
+  "@uploadFileCountLimitErrorTitle": {
+    "description": "Title shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorToast": "Åtgärd misslyckades. Du har nått din filgräns.",
+  "@uploadFileCountLimitErrorToast": {
+    "description": "Toast shown when info items fail to save due to hitting the file count limit"
+  },
+  "uploadFiles": "Ladda upp objekt",
+  "uploadFileTooLargeErrorBody": "Den här filen är större än den maximala uppladdningsstorleken på 10 GB.",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "Filen är för stor",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadItemsRemoved": "Inga objekt kvar att ladda upp",
+  "uploadStorageLimitErrorBody": "Du har slut på lagringsutrymme. Frigör lagringsutrymme för att fortsätta ladda upp.",
+  "@uploadStorageLimitErrorBody": {
+    "description": "Body shown when uploads fail due to running out of storage"
+  },
+  "uploadStorageLimitErrorTitle": "Lagringsgiraensen naedd",
+  "@uploadStorageLimitErrorTitle": {
+    "description": "Title shown when uploads fail due to running out of storage"
+  },
+  "@uploadSubscriptionExpiredErrorBody": {
+    "description": "Body shown when uploads fail because the Photos subscription is expired"
+  },
+  "useRecoveryKey": "Använd återställningsnyckel",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "username": "Användarnamn",
+  "usernameHint": "Inloggnings-ID eller e-post",
+  "validTill": "Giltig till {endDate}",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verificationFailedPleaseTryAgain": "Verifiering misslyckades. Vänligen försök igen",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "Verifiera",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Verifiera e-postadress",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "Verifiera lösenord",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "Visare",
+  "viewLogs": "Visa loggar",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "Varning",
+  "weakStrength": "Svagt",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "whatsNew": "Nyheter",
+  "widgets": "Widgetar",
+  "year": "år",
+  "@year": {
+    "description": "Billing period suffix on the pricing page (/year)"
+  },
+  "yes": "Ja",
+  "yesDelete": "Ja, radera",
+  "yesLogout": "Ja, logga ut",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "Du",
+  "yourTrashIsEmpty": "Din papperskorg är tom",
+  "cameraPermissionSettings": "Kameraåtkomst är avstängd. Aktivera den i Inställningar för att fortsätta.",
+  "appColor": "Appens färg",
+  "textColor": "Textfärg",
+  "appBackground": "Appens bakgrund",
+  "originalColor": "Ursprunglig färg",
+  "ownColor": "Egen färg",
+  "colorMadeReadable": "Visas lite ljusare eller mörkare här så att den syns.",
+  "colorsPerTheme": "Text och bakgrund sparas var för sig för det ljusa och det mörka temat.",
+  "resetColors": "Använd de ursprungliga färgerna"
+}

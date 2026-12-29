@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Password managers, settings and launchers remember the picture of an app by the name or the
+        number of its icon. So a new logo needs both of its own: it is called after what is on it,
+        and this entry comes before it and keeps the number that all older logos had. Both show the
+        logo of today.
+    -->
+    <item name="icon_older" type="mipmap">@mipmap/icon_sheets</item>
+</resources>

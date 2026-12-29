@@ -1,0 +1,20 @@
+plugins {
+    id 'com.android.library'
+}
+
+group 'com.flutter_rust_bridge.database_frb'
+version '1.0'
+
+android {
+    namespace 'com.flutter_rust_bridge.database_frb'
+
+    defaultConfig {
+        minSdkVersion 19
+    }
+}
+
+apply from: "../../../../cargokit/gradle/plugin.gradle"
+cargokit {
+    manifestDir = "../../../../../rust/bindings/frb/database"
+    libname = "database_frb"
+}

@@ -1,0 +1,666 @@
+{
+  "about": "Apie",
+  "account": "Paskyra",
+  "accountCredentials": "Paslaptis",
+  "accountCredentialsDescription": "Išsaugokite paskyros kredencialus.",
+  "actionNotSupportedForSharedFiles": "{count, plural, one {Veiksmas nepalaikomas {count} bendrintam failui} few {Veiksmas nepalaikomas {count} bendrintiems failams} many {Veiksmas nepalaikomas {count} bendrintam failui} other {Veiksmas nepalaikomas {count} bendrintiems failams}}",
+  "@actionNotSupportedForSharedFiles": {
+    "description": "Message when action is not supported for shared files",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "actionNotSupportedOnFavouritesAlbum": "Veiksmas nepalaikomas Mėgstamų albume.",
+  "add": "Pridėti",
+  "addItem": "{count, plural, one {Pridėti elementą} few {Pridėti elementus} many {Pridėti elemento} other {Pridėti elementų}}",
+  "@addItem": {
+    "description": "Page title while adding one or more items to album",
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "addPage": "Pridėti puslapį",
+  "@addPage": {
+    "description": "Button to capture another page in the document scanner"
+  },
+  "addToAlbum": "Įtraukti į albumą",
+  "adjustCrop": "Koreguoti apkirpimą",
+  "allFilesAlreadyMarkedAsImportant": "Visi elementai jau pažymėti kaip svarbūs.",
+  "analysis": "Analizė",
+  "androidBiometricHint": "Patvirtinkite tapatybę",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "Atšaukti",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "Tapatybės nustatymas privalomas",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appLock": "Programos užraktas",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "Pasirinkite tarp numatytojo įrenginio užrakto ekrano ir pasirinktinio užrakto ekrano su PIN kodu arba slaptažodžiu.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "Taikyti",
+  "appVersion": "Versija {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "Archyvas",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "Ar esate tikri?",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "Ar tikrai norite atsijungti?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authenticatorCodesCount": "{count, plural, one {{formattedCount} nustatymo kodas} few {{formattedCount} nustatymo kodai} many {{formattedCount} nustatymo kodo} other {{formattedCount} nustatymo kodų}}",
+  "@authenticatorCodesCount": {
+    "description": "Delete impact row for Auth data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "authToChangeLockscreenSetting": "Nustatykite tapatybę, kad pakeistumėte užrakto ekrano nustatymą.",
+  "authToChangeYourPassword": "Nustatykite tapatybę, kad pakeistumėte slaptažodį.",
+  "authToInitiateAccountDeletion": "Atrakinkite, kad ištrintumėte savo paskyrą",
+  "authToViewSecrets": "Nustatykite tapatybę, kad peržiūrėtumėte savo paslaptis.",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "Nustatykite tapatybę, kad peržiūrėtumėte savo atkūrimo raktą.",
+  "autoLockFeatureDescription": "Laikas, po kurio programa užrakinama perkėlus ją į foną",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "background": "Fonas",
+  "camera": "Fotoaparatas",
+  "cancel": "Atšaukti",
+  "back": "Atgal",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "Galima pašalinti tik jums priklausančius failus",
+  "changeEmail": "Keisti el. paštą",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "Keisti slaptažodį",
+  "changePasswordTitle": "Keisti slaptažodį",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "Tikrinama...",
+  "close": "Uždaryti",
+  "collaborator": "Bendradarbis",
+  "color": "Spalva",
+  "confirm": "Patvirtinti",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Patvirtinkite slaptažodį",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contacts": "Kontaktai",
+  "continueLabel": "Tęsti",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Nukopijuota",
+  "copiedToClipboard": "Nukopijuota į iškarpinę",
+  "count": "Skaičių",
+  "create": "Kurti",
+  "criticalUpdateAvailable": "Yra kritinis naujinimas",
+  "custom": "Pasirinktinis",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "Tamsi",
+  "data": "Duomenys",
+  "day": "Diena",
+  "delete": "Ištrinti",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Ištrinti paskyrą",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "Ištrinti viską",
+  "deselectAll": "Naikinti visų pasirinkimą",
+  "details": "Išsami informacija",
+  "deviceLock": "Įrenginio užraktas",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "Kad įjungtumėte įrenginio užraktą, sistemos nustatymuose nustatykite įrenginio prieigos kodą arba ekrano užraktą.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "documentSearchHint": "Ieškokite savo dokumentų",
+  "done": "Atlikta",
+  "download": "Atsisiųsti",
+  "downloadFailed": "Atsisiuntimas nepavyko.",
+  "downloading": "Atsisiunčiama...",
+  "edit": "Redaguoti",
+  "editLocation": "Redaguoti vietovę",
+  "eligible": "tinkamas",
+  "email": "El. paštas",
+  "@email": {
+    "description": "Email field label"
+  },
+  "emailAddress": "El. pašto adresas",
+  "empty": "Ištuštinti",
+  "enable": "Įjungti",
+  "enabled": "Įjungta",
+  "encrypted": "Užšifruota",
+  "encryptionKeys": "Šifravimo raktai",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterFileName": "Įveskite failo pavadinimą",
+  "enterPassword": "Įveskite slaptažodį",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterRecoveryKeyHint": "Įveskite atkūrimo raktą",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "Įveskite savo slaptažodį",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Klaida",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "export": "Eksportuoti",
+  "exportLogs": "Eksportuoti žurnalus",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "family": "Šeima",
+  "favorite": "Pamėgti",
+  "files": "Failai",
+  "@files": {
+    "description": "Section header for file-related search results"
+  },
+  "filter": "Filtruoti",
+  "flip": "Apversti",
+  "font": "Šriftas",
+  "forgotPassword": "Pamiršau slaptažodį",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "Bendrieji",
+  "generatingEncryptionKeys": "Generuojami šifravimo raktai...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "Generuojami šifravimo raktai...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "Pagalba",
+  "helpAndSupport": "Pagalba ir palaikymas",
+  "hidden": "Paslėpti",
+  "hide": "Slėpti",
+  "hideContent": "Slėpti turinį",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "Paslepia programų turinį programų perjungiklyje ir išjungia ekrano kopijas",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "Paslepia programos turinį programos perjungiklyje.",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "Ignoruoti",
+  "ignored": "ignoruota",
+  "immediately": "Iš karto",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "Svarbūs",
+  "incorrectPasswordTitle": "Neteisingas slaptažodis",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "Neteisingas atkūrimo raktas",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "info": "Informacija",
+  "insecureDevice": "Nesaugus įrenginys",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "Įvestas atkūrimo raktas yra netinkamas. Įsitikinkite, kad jame yra 24 žodžiai, ir patikrinkite kiekvieno iš jų rašybą.\n\nJei įvedėte senesnį atkūrimo kodą, įsitikinkite, kad jis yra 64 simbolių ilgio, ir patikrinkite kiekvieną iš jų.",
+  "invite": "Kviesti",
+  "ok": "Gerai",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{{count} elementas} other{{count} elementų}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "itemsStored": "Saugomi elementai",
+  "join": "Jungtis",
+  "lastUpdated": "Paskutinį kartą atnaujintą",
+  "layout": "Išdėstymas",
+  "leave": "Palikti",
+  "left": "Kairė",
+  "legacy": "Palikimas",
+  "lightTheme": "Šviesi",
+  "like": "Patinka",
+  "limit": "Riba",
+  "location": "Vietovė",
+  "loggingOut": "Atsijungiama...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "Prisijungti",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "Atsijungti",
+  "magic": "Magiška",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "map": "Žemėlapis",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "me": "Aš",
+  "members": "Nariai",
+  "memories": "Prisiminimai",
+  "merge": "Sujungti",
+  "moderateStrength": "Vidutinė",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "Akimirkos",
+  "month": "mėnesis",
+  "more": "Daugiau",
+  "name": "Pavadinimą",
+  "never": "Niekada",
+  "newest": "Naujausią",
+  "next": "Toliau",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "Ne",
+  "noRecoveryKeyNoDecryption": "Dėl mūsų visapusio šifravimo protokolo pobūdžio jūsų duomenų negalima iššifruoti be slaptažodžio arba atkūrimo rakto.",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "Neturite atkūrimo rakto?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "Nėra rezultatų",
+  "noResultsFound": "Rezultatų nerasta.",
+  "noSystemLockFound": "Nerastas sistemos užraktas",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "Pastaba",
+  "notes": "Pastabos",
+  "nothingToSeeHere": "Čia nėra ko matyti.",
+  "notifyMe": "Pranešti man",
+  "ocrNoTextDetected": "Tekstas neaptiktas",
+  "oops": "Ups",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "openFile": "Atverti failą",
+  "others": "Kiti",
+  "pair": "Susieti",
+  "passkey": "Slaptaraktis",
+  "password": "Slaptažodis",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "Slaptažodis sėkmingai pakeistas",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordStrength": "Slaptažodžio stiprumas: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "Šio slaptažodžio nesaugome, todėl jei jį pamiršite, <underline>negalėsime iššifruoti jūsų duomenų</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "pending": "Laukiama",
+  "period": "Laikotarpis",
+  "permanentlyDelete": "Ištrinti negrįžtamai",
+  "photos": "Nuotraukos",
+  "pin": "Prisegti",
+  "pinLock": "PIN užraktas",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "Prisijunkite iš naujo.",
+  "pleaseTryAgain": "Bandykite dar kartą.",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "Palaukite...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "Peržiūrėti",
+  "previous": "Ankstesnis",
+  "processed": "Apdorota",
+  "qrCode": "QR kodas",
+  "radius": "Spindulys",
+  "recent": "Naujausią",
+  "recover": "Atkurti",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Atkurti paskyrą",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Atkūrimo raktas",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Nukopijuotas atkūrimo raktas į iškarpinę",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "Jei pamiršote slaptažodį, vienintelis būdas atkurti duomenis – naudoti šį raktą.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaved": "Atkūrimo raktas išsaugotas atsisiuntimų aplanke.",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "Šio rakto nesaugome, todėl išsaugokite šį 24 žodžių raktą saugioje vietoje.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "Dabartinis įrenginys nėra pakankamai galingas, kad patvirtintų jūsų slaptažodį, bet mes galime iš naujo sugeneruoti taip, kad jis veiktų su visais įrenginiais.\n\nPrisijunkite naudojant atkūrimo raktą ir sugeneruokite iš naujo slaptažodį (jei norite, galite vėl naudoti tą patį).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "Iš naujo sukurti slaptažodį",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "Įveskite slaptažodį iš naujo",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "Įveskite PIN iš naujo",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "Atmesti atkūrimą",
+  "related": "Susiję",
+  "remove": "Šalinti",
+  "rename": "Pervadinti",
+  "renameFile": "Pervadinti failą",
+  "reply": "Atsakyti",
+  "@reply": {
+    "description": "Reply action button label"
+  },
+  "resendCode": "Siųsti kodą iš naujo",
+  "reset": "Atkurti",
+  "resetPasswordTitle": "Nustatyti slaptažodį iš naujo",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Atkurti",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "retry": "Kartoti",
+  "review": "Peržiūrėti",
+  "right": "Dešinė",
+  "rotate": "Sukti",
+  "save": "Išsaugoti",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveFileDescription": "Įkelkite svarbius failus.",
+  "saveFileTitle": "Failas",
+  "saveKey": "Išsaugoti raktą",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "Ar norite tai išsaugoti savo saugykloje (pagal numatytuosius – atsisiuntimų aplanke)?",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "Ar norite tai išsaugoti saugykloje (pagal numatytuosius – atsisiuntimų aplanke), ar siųsti į kitas programas?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saveToVault": "Išsaugoti į „Database“",
+  "saving": "Išsaugoma...",
+  "scan": "Skenuoti",
+  "scanDocumentDescription": "Skanuokite svarbius dokumentus.",
+  "scanDocumentTitle": "Dokumentas",
+  "scanFilenamePrefix": "Skenavimas",
+  "@scanFilenamePrefix": {
+    "description": "Prefix of the default filename for a scanned document PDF, e.g. 'Scan 13 Aug 2026, 14.30.pdf'"
+  },
+  "scannerTorchOff": "Išjungti žibintuvėlį",
+  "scannerTorchOn": "Įjungti žibintuvėlį",
+  "scannerCapture": "Užfiksuoti",
+  "scannerPreparing": "Rengiamas skeneris...",
+  "scanProcessing": "Apdorojamas jūsų skenavimas...",
+  "scanPageOfTotal": "{current} puslapis iš {total}",
+  "@scanPageOfTotal": {
+    "description": "Page position indicator in the document scanner review screen",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "scanSaved": "Skenavimas išsaugotas",
+  "search": "Paieška",
+  "searchSettings": "Paieškos nustatymai",
+  "secret": "Paslaptis",
+  "security": "Saugumas",
+  "selectAll": "Pasirinkti viską",
+  "selectDate": "Pasirinkti datą",
+  "selected": "pasirinkta",
+  "selectedCount": "{count, plural, one{{count} pasirinktas} few{{count} pasirinkti} many{{count} pasirinkta} other{{count} pasirinkta}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "Pasirinkite kalbą",
+  "selectTime": "Pasirinkti laiką",
+  "send": "Siųsti",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "Seansas baigėsi",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "Nustatykite naują slaptažodį",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "Nustatykite naują PIN",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "Nustatyti slaptažodį",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Nustatymai",
+  "share": "Bendrinti",
+  "shared": "Bendrinta",
+  "shareLink": "Bendrinti nuorodą",
+  "sharing": "Bendrinima...",
+  "skip": "Praleisti",
+  "skippedFiles": "Praleisti failai",
+  "somethingWentWrong": "Kažkas nutiko ne taip",
+  "somethingWentWrongPleaseTryAgain": "Kažkas nutiko ne taip. Bandykite dar kartą.",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "Atsiprašome",
+  "sorryTheCodeYouveEnteredIsIncorrect": "Atsiprašome, įvestas kodas yra neteisingas.",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "Atsiprašome, šiame įrenginyje nepavyko sugeneruoti saugių raktų.\n\nRegistruokitės iš kito įrenginio.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "sort": "Rikiuoti",
+  "startRecovery": "Pradėti atkūrimą",
+  "status": "Būsena",
+  "storage": "Saugykla",
+  "storageLimit": "Saugyklos riba",
+  "strongStrength": "Stipri",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "submit": "Pateikti",
+  "subscription": "Prenumerata",
+  "success": "Sėkmė",
+  "suggestions": "Pasiūlymai",
+  "support": "Pagalba",
+  "syncing": "Sinchronizuojama...",
+  "systemTheme": "Sistemos",
+  "tag": "Žymė",
+  "tags": "Žymės",
+  "tapToUnlock": "Palieskite, kad atrakintumėte",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "Tema",
+  "theRecoveryKeyYouEnteredIsIncorrect": "Įvestas atkūrimo raktas yra neteisingas.",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "todaysLogs": "Šiandienos žurnalai",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "Kad įjungtumėte programos užraktą, sistemos nustatymuose nustatykite įrenginio prieigos kodą arba ekrano užraktą.",
+  "tooManyIncorrectAttempts": "Per daug neteisingų bandymų.",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trim": "Trumpinti",
+  "type": "Tipas",
+  "unimportant": "Nesvarbūs",
+  "unlock": "Atrakinti",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "updateAvailable": "Yra naujinimas",
+  "upgrade": "Keisti planą",
+  "uploadFileTooLargeErrorBody": "Šis failas didesnis nei didžiausias palaikomas įkėlimo dydis – 10 GB.",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "Failas per didelis",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "useRecoveryKey": "Naudoti atkūrimo raktą",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "validTill": "Galioja iki {endDate}",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verificationFailedPleaseTryAgain": "Patvirtinimas nepavyko. Bandykite dar kartą.",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "Patvirtinti",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Patvirtinti el. paštą",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "Patvirtinkite slaptažodį",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "Žiūrėtojas",
+  "viewLogs": "Peržiūrėti žurnalus",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "Įspėjimas",
+  "weakStrength": "Silpna",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "whatsNew": "Kas naujo",
+  "widgets": "Valdikliai",
+  "yes": "Taip",
+  "yesDelete": "Taip, ištrinti",
+  "yesLogout": "Taip, atsijungti",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "Jūs",
+  "yourTrashIsEmpty": "Jūsų šiukšlinė tuščia."
+}

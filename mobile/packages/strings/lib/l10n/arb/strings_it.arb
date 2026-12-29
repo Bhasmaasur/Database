@@ -1,0 +1,893 @@
+{
+  "about": "Info",
+  "account": "Account",
+  "accountCredentials": "Segreto",
+  "accountCredentialsDescription": "Conserva le credenziali degli account.",
+  "actionNotSupportedForSharedFiles": "{count, plural, one{L'azione non è supportata per {count} il file condiviso} other{L'azione non è supportata per {count} i file condivisi}}",
+  "@actionNotSupportedForSharedFiles": {
+    "description": "Message when action is not supported for shared files",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "actionNotSupportedOnFavouritesAlbum": "Questa azione non è supportata nei Preferiti",
+  "add": "Aggiungi",
+  "addItem": "{count, plural, one{Aggiungi elemento} other{Aggiungi elementi}}",
+  "@addItem": {
+    "description": "Page title while adding one or more items to album",
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "addPage": "Aggiungi pagina",
+  "@addPage": {
+    "description": "Button to capture another page in the document scanner"
+  },
+  "moveItems": "Sposta",
+  "moveToFolder": "Sposta nella cartella",
+  "moveHere": "Sposta qui",
+  "addToAlbum": "Aggiungi all'album",
+  "adjustCrop": "Regola ritaglio",
+  "all": "Tutto",
+  "allFilesAlreadyMarkedAsImportant": "Tutti gli elementi sono gia contrassegnati come importanti",
+  "analysis": "Analisi",
+  "androidBiometricHint": "Verifica l'identità",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "Annulla",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "Autenticazione necessaria",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appearance": "Aspetto",
+  "appLock": "Blocco app",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "Scegli tra la schermata di blocco predefinita del dispositivo e una schermata di blocco personalizzata con PIN o password.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "Applica",
+  "appVersion": "Versione: {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "Archivio",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "Sei sicuro?",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "Vuoi davvero disconnetterti?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authenticatorCodesCount": "{count, plural, one{{formattedCount} codice autenticatore} other{{formattedCount} codici autenticatori}}",
+  "@authenticatorCodesCount": {
+    "description": "Delete impact row for Auth data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "authToChangeLockscreenSetting": "Autenticati per modificare le impostazioni della schermata di blocco",
+  "authToChangeYourPassword": "Autenticati per cambiare la tua password",
+  "authToInitiateAccountDeletion": "Sblocca per eliminare il tuo account",
+  "authToViewSecrets": "Autenticati per visualizzare i tuoi segreti",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "Autenticati per visualizzare la tua chiave di recupero",
+  "autoLock": "Blocco automatico",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "Tempo dopo il quale l'applicazione si blocca dopo essere stata messa in background",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "background": "Sfondo",
+  "black": "Nero",
+  "camera": "Fotocamera",
+  "cancel": "Annulla",
+  "back": "Indietro",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "Puoi rimuovere solo i file di tua proprietà",
+  "changeEmail": "Modifica email",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "Modifica password",
+  "changePasswordTitle": "Modifica password",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "Controllo...",
+  "clearingTrash": "Svuotamento cestino...",
+  "clearSelection": "Annulla selezione",
+  "close": "Chiudi",
+  "cloudOnly": "Rimuovi offline",
+  "collaborator": "Collaboratore",
+  "folderLabel": "Cartella",
+  "folders": "Cartelle",
+  "color": "Colore",
+  "confirm": "Conferma",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Conferma password",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contactDetails": "Dettagli contatto",
+  "contactDetailsHint": "Numero di telefono, email o altre informazioni di contatto",
+  "contactName": "Nome contatto",
+  "contactNameHint": "Nome completo del contatto di emergenza",
+  "contactNotes": "Messaggio per il contatto",
+  "contactNotesHint": "Informazioni importanti da condividere con questa persona quando viene contattata",
+  "contacts": "Contatti",
+  "continueLabel": "Continua",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Copiato",
+  "copiedToClipboard": "Copiato negli appunti",
+  "couldNotOpenFile": "Impossibile aprire l'elemento: {error}",
+  "@couldNotOpenFile": {
+    "description": "Error message when item cannot be opened",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "count": "Conteggio",
+  "create": "Crea",
+  "createFolder": "Crea cartella",
+  "createKit": "Crea Kit",
+  "credentialName": "Account",
+  "credentialNameHint": "Nome del servizio",
+  "credentialNotes": "Note aggiuntive",
+  "credentialNotesHint": "Metodi di recupero, domande di sicurezza, ...",
+  "criticalUpdateAvailable": "Aggiornamento critico disponibile",
+  "custom": "Personalizza",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "Scuro",
+  "data": "Dati",
+  "day": "Giorno",
+  "delete": "Cancella",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Elimina account",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "Elimina tutto",
+  "deleteItemCount": "{count, plural, one{Elimina {count} elemento} other{Elimina {count} elementi}}",
+  "@deleteItemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "deleteNotSupportedForSharedFiles": "L'eliminazione non è supportata per i file condivisi",
+  "deletingFile": "Eliminazione elemento...",
+  "deletingFiles": "Eliminazione in corso...",
+  "description": "Descrizione",
+  "deselectAll": "Deseleziona tutto",
+  "details": "Dettagli",
+  "deviceLock": "Blocco del dispositivo",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "Per attivare il blocco del dispositivo, impostare il codice di accesso o il blocco dello schermo nelle impostazioni del sistema.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "discardChanges": "Scarta",
+  "documentSearchHint": "Cerca i tuoi documenti",
+  "documentsHint": "Documenti",
+  "done": "Fatto",
+  "download": "Scarica",
+  "downloadApplicationUpdate": "Scarica l'aggiornamento",
+  "downloadFailed": "Scaricamento fallito",
+  "downloading": "Scaricamento in corso...",
+  "downloadingProgress": "Download in corso... {percentage}%",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "edit": "Modifica",
+  "editItem": "Modifica elemento",
+  "editLocation": "Modifica luogo",
+  "editNotSupportedForSharedFiles": "Modifica non supportata per i file condivisi",
+  "editSecret": "Modifica segreto",
+  "@editSecret": {
+    "description": "Title shown when editing an existing secret"
+  },
+  "eligible": "idoneo",
+  "email": "Email",
+  "@email": {
+    "description": "Email field label"
+  },
+  "emailAddress": "Indirizzo email",
+  "emergencyContact": "Contatto di emergenza",
+  "empty": "Svuota",
+  "emptyTrash": "Svuota cestino",
+  "emptyTrashConfirmation": "Sei sicuro di voler eliminare definitivamente tutti gli elementi nel cestino? Questa azione non puo essere annullata.",
+  "enable": "Abilita",
+  "enabled": "Abilitato",
+  "encrypted": "Criptato",
+  "encryptionKeys": "Chiavi di crittografia",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterAppLockPassword": "Inserire la password di blocco",
+  "@enterAppLockPassword": {
+    "description": "Enter App lock password prompt for lock screen"
+  },
+  "enterAppLockPin": "Inserire il PIN di blocco",
+  "@enterAppLockPin": {
+    "description": "Enter App lock PIN prompt for lock screen"
+  },
+  "folderName": "Nome della cartella",
+  "enterFileName": "Inserisci un nome per il file",
+  "enterNewPasswordToEncrypt": "Inserisci una nuova password per criptare i tuoi dati",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterNewTitle": "Inserisci un nuovo titolo",
+  "enterPassword": "Inserire la password",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Inserisci una password per criptare i tuoi dati",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "Inserisci la tua chiave di recupero",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "Inserisci la tua password",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Errore",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "errorOpeningFile": "Errore nell'apertura dell'elemento",
+  "export": "Esporta",
+  "exportLogs": "Esporta log",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "failedToDownloadOrDecrypt": "Impossibile scaricare l'elemento",
+  "failedToSaveFilesOffline": "{count, plural, one{Impossibile salvare {count} file offline} other{Impossibile salvare {count} file offline}}",
+  "@failedToSaveFilesOffline": {
+    "description": "Failure message when files could not be saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "failedToUpdateFile": "Impossibile aggiornare l'elemento: {error}",
+  "@failedToUpdateFile": {
+    "description": "Error message when item update fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "family": "Famiglia",
+  "favorite": "Preferito",
+  "featureSaveImportant": "Salva i tuoi documenti e credenziali importanti",
+  "fieldCopiedToClipboard": "{fieldName} copiato negli appunti",
+  "@fieldCopiedToClipboard": {
+    "description": "Message when a field is copied to clipboard",
+    "placeholders": {
+      "fieldName": {
+        "type": "String",
+        "example": "Password"
+      }
+    }
+  },
+  "fileDeletedSuccessfully": "Elemento eliminato con successo",
+  "fileMarkedAsImportant": "Elemento contrassegnato come importante",
+  "fileRemovedFromImportant": "Elemento rimosso dagli importanti",
+  "files": "File",
+  "@files": {
+    "description": "Section header for file-related search results"
+  },
+  "filesAvailableOffline": "{count, plural, one{{count} file salvato offline} other{{count} file salvati offline}}",
+  "@filesAvailableOffline": {
+    "description": "Success message when files are saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesAvailableOfflinePartial": "{successCount, plural, one{Salvato {successCount} file offline} other{Salvato {successCount} file offline}}, {failureCount, plural, one{{failureCount} fallito} other{{failureCount} fallito}}",
+  "@filesAvailableOfflinePartial": {
+    "description": "Partial success message for offline save",
+    "placeholders": {
+      "failureCount": {
+        "type": "int",
+        "example": "1"
+      },
+      "successCount": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesDeletedPermanently": "{count, plural, one{{count} elemento eliminato permanentemente} other{{count} elementi eliminati permanentemente}}",
+  "@filesDeletedPermanently": {
+    "description": "Success message when items are permanently deleted from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesMarkedAsImportant": "{count, plural, one{{count} elemento contrassegnato come importante} other{{count} elementi contrassegnati come importanti}}",
+  "@filesMarkedAsImportant": {
+    "description": "Success message when items are marked as important",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesRemovedFromOffline": "{count, plural, one{{count} file rimosso da offline} other{{count} file rimossi da offline}}",
+  "@filesRemovedFromOffline": {
+    "description": "Success message when offline copies are removed",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesRestoredSuccessfully": "{count, plural, one{{count} elemento ripristinato con successo} other{{count} elementi ripristinati con successo}}",
+  "@filesRestoredSuccessfully": {
+    "description": "Success message when items are restored from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "fileUpdatedSuccessfully": "Elemento aggiornato con successo!",
+  "filter": "﻿Filtra",
+  "flip": "Capovolgi",
+  "font": "Carattere",
+  "forgotPassword": "Password dimenticata",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "Generali",
+  "generatingEncryptionKeys": "Generazione delle chiavi di crittografia...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "Generazione delle chiavi di crittografia...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "Aiuto",
+  "helpAndSupport": "Aiuto e supporto",
+  "hidden": "Nascosti",
+  "hide": "Nascondi",
+  "hideContent": "Nascondi il contenuto",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "Nasconde il contenuto nel selettore delle app e disabilita gli screenshot",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "Nasconde il contenuto nel selettore delle app",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "Ignora",
+  "ignored": "ignorato",
+  "immediately": "Immediatamente",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "Importante",
+  "importantNotSupportedForSharedFiles": "Importante non è supportato per i file condivisi",
+  "incorrectPasswordTitle": "Password sbagliata",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "Chiave di recupero errata",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "info": "Info",
+  "insecureDevice": "Dispositivo non sicuro",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "La chiave di recupero che hai inserito non è valida. Assicurati che contenga 24 parole e controlla l'ortografia di ciascuna parola.\n\nSe hai inserito un vecchio codice di recupero, assicurati che sia lungo 64 caratteri e controlla ciascuno di essi.",
+  "invite": "Invita",
+  "ok": "OK",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{{count} elemento} other{{count} elementi}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "items": "{count} elementi",
+  "@items": {
+    "description": "Number of items in a collection",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "itemsStored": "Elementi memorizzati",
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "Sembra che qualcosa sia andato storto. Riprova tra un po'.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "join": "Unisciti",
+  "keepOffline": "Mantieni offline",
+  "lastUpdated": "Ultimo aggiornamento",
+  "layout": "Disposizione",
+  "leave": "Lascia",
+  "left": "Sinistra",
+  "lightTheme": "Chiaro",
+  "like": "Mi piace",
+  "limit": "Limite",
+  "list": "Lista",
+  "location": "Luogo",
+  "loggingOut": "Disconnessione...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "Accedi",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logs": "Log",
+  "magic": "Magia",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "map": "Mappa",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "markingAsImportant": "Contrassegno come importante...",
+  "me": "Io",
+  "members": "Membri",
+  "memories": "Ricordi",
+  "merge": "Unisci",
+  "message": "Messaggio",
+  "moderateStrength": "Mediocre",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "Momenti",
+  "month": "mese",
+  "more": "Altro",
+  "name": "Nome",
+  "never": "Mai",
+  "newFolder": "Nuova cartella",
+  "newest": "Più recenti",
+  "next": "Successivo",
+  "@next": {
+    "description": "Next button label"
+  },
+  "noAppToOpenFileDownloadInstead": "Nessuna applicazione è disponibile per visualizzare in anteprima questo file. Puoi scaricarlo e aprirlo in un'altra app.",
+  "@noAppToOpenFileDownloadInstead": {
+    "description": "Message shown when Android cannot find an app to open or preview a file"
+  },
+  "noChangesWereMade": "Nessuna modifica effettuata",
+  "noFilesFound": "Nessun elemento qui",
+  "noRecoveryKeyNoDecryption": "A causa della natura del nostro protocollo di crittografia end-to-end, i tuoi dati non possono essere decifrati senza password o chiave di ripristino",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "Nessuna chiave di recupero?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "Nessun risultato",
+  "noResultsFound": "Nessun risultato trovato",
+  "noSystemLockFound": "Nessun blocco di sistema trovato",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "Nota",
+  "noteContent": "Contenuto",
+  "noteContentHint": "Scrivi pensieri o istruzioni importanti",
+  "noteName": "Titolo",
+  "noteNameHint": "Titolo della nota",
+  "notes": "Note",
+  "nothingToSeeHere": "Niente da vedere qui",
+  "notifyMe": "Avvisami",
+  "ocrNoTextDetected": "Nessun testo rilevato",
+  "openFile": "Apri file",
+  "others": "Altri",
+  "pair": "Abbina",
+  "passwordChangedSuccessfully": "Password modificata con successo",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "pending": "In attesa",
+  "period": "Periodo",
+  "permanentlyDelete": "Elimina definitivamente",
+  "permanentlyDeleteFilesBody": "{count, plural, one{Questi elemento} other{Questi {count} elementi}} saranno eliminati definitivamente e non potranno essere recuperati.",
+  "@permanentlyDeleteFilesBody": {
+    "description": "Confirmation body for permanent deletion from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "personalNote": "Nota",
+  "personalNoteDescription": "Annota pensieri e istruzioni.",
+  "photos": "Foto",
+  "physicalRecords": "Oggetto",
+  "physicalRecordsDescription": "Salva la posizione di oggetti fisici.",
+  "pin": "Fissa",
+  "pinLock": "Blocco con PIN",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "Effettua nuovamente l'accesso",
+  "preview": "Anteprima",
+  "previous": "Precedente",
+  "processed": "Processato",
+  "radius": "Raggio",
+  "recent": "Recenti",
+  "recordLocation": "Luogo",
+  "recordLocationHint": "Dove si trova questo oggetto?",
+  "recordNameHint": "Nome dell'oggetto fisico",
+  "recordNotes": "Note",
+  "recordNotesHint": "Informazioni aggiuntive sull'oggetto",
+  "recordSavedSuccessfully": "Record salvato con successo",
+  "recover": "Recupera",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Recupera account",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Chiave di recupero",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Chiave di recupero copiata negli appunti",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeySaved": "Chiave di recupero salvata nella cartella Download!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "Non memorizziamo questa chiave, per favore salva questa chiave di 24 parole in un posto sicuro.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "Il dispositivo attuale non è abbastanza potente per verificare la tua password, ma la possiamo rigenerare in un modo che funzioni su tutti i dispositivi.\n\nEffettua il login utilizzando la tua chiave di recupero e rigenera la tua password (puoi utilizzare nuovamente la stessa se vuoi).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "reEnterPassword": "Reinserisci la password",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "Reinserisci il PIN",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "Rifiuta il recupero",
+  "related": "Correlate",
+  "remove": "Rimuovi",
+  "removingFromImportant": "Rimozione da importanti...",
+  "rename": "Rinomina",
+  "renameFolder": "Rinomina cartella",
+  "renameFile": "Rinomina file",
+  "reply": "Rispondi",
+  "@reply": {
+    "description": "Reply action button label"
+  },
+  "resendCode": "Invia di nuovo il codice",
+  "reset": "Reimposta",
+  "resetPasswordTitle": "Reimposta password",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Ripristina",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "restoringItems": "Ripristino in corso...",
+  "retry": "Riprova",
+  "review": "Revisiona",
+  "revokeInvite": "Revocare l'invito",
+  "@revokeInvite": {
+    "description": "Button label to revoke a pending trusted contact invite"
+  },
+  "right": "Destra",
+  "rotate": "Ruota",
+  "save": "Salva",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "Salva chiave",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "Vuoi salvarlo nel tuo spazio di archiviazione (cartella Download per impostazione predefinita)?",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "Vuoi salvarlo nel tuo spazio di archiviazione (cartella Download per impostazione predefinita) o inviarlo ad altre applicazioni?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saveToDatabase": "Salva in Database",
+  "saving": "Salvataggio...",
+  "savingOffline": "Salvataggio offline...",
+  "scan": "Scansiona",
+  "scannerTorchOff": "Spegni la torcia",
+  "scannerTorchOn": "Attiva la torcia",
+  "search": "Cerca",
+  "searchEmptyDescription": "Prova a cercare qualcos'altro.",
+  "searchEmptyTitle": "Nessuna corrispondenza trovata",
+  "searchEverywhereSubtitle": "Cerca in tutte le raccolte e i file.",
+  "searchEverywhereTitle": "Cerca ovunque \"{query}\"",
+  "@searchEverywhereTitle": {
+    "description": "CTA title prompting the user to search globally",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "passport"
+      }
+    }
+  },
+  "searchSettings": "Impostazioni di ricerca",
+  "secret": "Segreto",
+  "security": "Sicurezza",
+  "selectAll": "Seleziona tutto",
+  "selectDate": "Imposta data",
+  "selected": "selezionato",
+  "selectedCount": "{count, plural, one{{count} selezionato} other{{count} selezionati}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "Seleziona lingua",
+  "selectTime": "Imposta ora",
+  "send": "Invia",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "Sessione scaduta",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "Imposta una nuova password",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "Imposta un nuovo PIN",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "Imposta password",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Impostazioni",
+  "share": "Condividi",
+  "shared": "Condiviso",
+  "shareLink": "Condividi link",
+  "shareNotSupportedForSharedFiles": "La condivisione non è supportata per i file condivisi",
+  "sharing": "Condivisione in corso...",
+  "skip": "Salta",
+  "skippedFiles": "File saltati",
+  "somethingWentWrong": "Qualcosa è andato storto",
+  "somethingWentWrongPleaseTryAgain": "Qualcosa è andato storto, per favore riprova",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "Siamo spiacenti",
+  "sorryTheCodeYouveEnteredIsIncorrect": "Spiacenti, il codice che hai inserito non è corretto",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sort": "Ordina",
+  "startRecovery": "Avvia il recupero",
+  "status": "Stato",
+  "storage": "Spazio di archiviazione",
+  "storageLimit": "Limite di spazio",
+  "strongStrength": "Forte",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "subject": "Soggetto",
+  "submit": "Invia",
+  "subscription": "Abbonamento",
+  "success": "Operazione riuscita",
+  "suggestions": "Suggerimenti",
+  "support": "Assistenza",
+  "syncing": "Sincronizzazione in corso...",
+  "systemTheme": "Sistema",
+  "tags": "Tag",
+  "tapToUnlock": "Tocca per sbloccare",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "Tema",
+  "title": "Titolo",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "Per abilitare il blocco dell'app, configura il codice di accesso del dispositivo o il blocco schermo nelle impostazioni di sistema.",
+  "tooManyIncorrectAttempts": "Troppi tentativi errati",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "Cestino",
+  "trashClearedSuccessfully": "Cestino svuotato con successo",
+  "trashIsEmpty": "Il cestino e vuoto",
+  "trim": "Taglia",
+  "type": "Tipo",
+  "unableToExtractFileInformation": "Impossibile estrarre le informazioni da questo file",
+  "homeScreen": "Home",
+  "stayOnHomeScreen": "Se salti questo passaggio, gli elementi restano nella schermata principale",
+  "unimportant": "Non importante",
+  "unlock": "Sblocca",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "unsavedNoteChangesDescription": "Hai modifiche non salvate in questa nota. Se torni indietro ora, andranno perse.",
+  "unsavedNoteChangesTitle": "Scartare le modifiche?",
+  "untitled": "Senza titolo",
+  "updateAvailable": "Aggiornamento disponibile",
+  "updated": "Aggiornato",
+  "upgrade": "Acquista altro spazio",
+  "uploadedFilesProgress": "Caricati {completed}/{total} elementi...",
+  "@uploadedFilesProgress": {
+    "description": "Progress message showing uploaded items",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "uploadError": "Errore di caricamento",
+  "uploadFileCountLimitErrorTitle": "Limite file raggiunto",
+  "@uploadFileCountLimitErrorTitle": {
+    "description": "Title shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorToast": "Azione fallita. Hai raggiunto il limite di file.",
+  "@uploadFileCountLimitErrorToast": {
+    "description": "Toast shown when info items fail to save due to hitting the file count limit"
+  },
+  "uploadFiles": "Carica elementi",
+  "uploadFileTooLargeErrorBody": "Questo file supera la dimensione massima di caricamento supportata di 10GB.",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "File troppo grande",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadStorageLimitErrorBody": "Hai esaurito lo spazio di archiviazione. Libera spazio per continuare a caricare.",
+  "@uploadStorageLimitErrorBody": {
+    "description": "Body shown when uploads fail due to running out of storage"
+  },
+  "uploadStorageLimitErrorTitle": "Limite di archiviazione raggiunto",
+  "@uploadStorageLimitErrorTitle": {
+    "description": "Title shown when uploads fail due to running out of storage"
+  },
+  "@uploadSubscriptionExpiredErrorBody": {
+    "description": "Body shown when uploads fail because the Photos subscription is expired"
+  },
+  "useRecoveryKey": "Utilizza un codice di recupero",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "username": "Nome utente",
+  "usernameHint": "ID di accesso o email",
+  "validTill": "Valido fino al {endDate}",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verify": "Verifica",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Verifica email",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "viewer": "Sola lettura",
+  "viewLogs": "Visualizza i log",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "Attenzione",
+  "weakStrength": "Debole",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "whatsNew": "Novità",
+  "widgets": "Widget",
+  "yes": "Si",
+  "yesDelete": "Sì, elimina",
+  "you": "Tu",
+  "yourTrashIsEmpty": "Il tuo cestino e vuoto",
+  "addToFolder": "Aggiungi alla cartella",
+  "appColor": "Colore dell’app",
+  "textColor": "Colore del testo",
+  "appBackground": "Sfondo dell’app",
+  "originalColor": "Colore originale",
+  "ownColor": "Il tuo colore",
+  "colorMadeReadable": "Qui è un po’ più chiaro o più scuro, così resta visibile.",
+  "colorsPerTheme": "Testo e sfondo sono separati per il tema chiaro e quello scuro.",
+  "resetColors": "Usa i colori originali"
+}

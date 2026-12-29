@@ -1,0 +1,33 @@
+name: vault_crypto_dart
+description: Local cryptography library for Database.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.1.2 <4.0.0"
+  flutter: ">=1.17.0"
+
+dependencies:
+  convert: ^3.1.1
+  crypto: ^3.0.6
+  device_info_plus: ^11.3.0
+  flutter:
+    sdk: flutter
+  logging: ^1.2.0
+  sodium: ^3.4.6
+  sodium_libs: ^3.4.6+1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+platform:
+  macos:
+  windows:
+  android:
+  ios:
+  linux:
+  web:
+
+flutter:

@@ -1,0 +1,22 @@
+[package]
+name = "vault-contacts"
+edition.workspace = true
+
+[features]
+museum = []
+
+[dependencies]
+vault-core.workspace = true
+md-5.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+vault-legacy.workspace = true
+vault-test-support.workspace = true
+mockito.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+
+[lints]
+workspace = true

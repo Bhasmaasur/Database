@@ -1,0 +1,399 @@
+{
+  "about": "درباره ما",
+  "account": "حساب کاربری",
+  "accountCredentials": "کلید محرمانه",
+  "accountCredentialsDescription": "اطلاعات ورود به حساب را حفظ کنید.",
+  "actionNotSupportedForSharedFiles": "{count, plural, one{عملکرد برای {count} فایل اشتراکی پشتیبانی نمی‌شود} other{عملکرد برای {count} فایل‌های اشتراکی پشتیبانی نمی‌شود}}",
+  "@actionNotSupportedForSharedFiles": {
+    "description": "Message when action is not supported for shared files",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "actionNotSupportedOnFavouritesAlbum": "این عملیات برای آلبوم علاقه مندی پشتیبانی نمی شود",
+  "add": "اضافه کردن",
+  "addItems": "افزودن آیتم",
+  "addPage": "افزودن صفحه",
+  "@addPage": {
+    "description": "Button to capture another page in the document scanner"
+  },
+  "addToAlbum": "افزودن به آلبوم",
+  "all": "همه",
+  "analysis": "تجزیه و تحلیل",
+  "androidBiometricHint": "تایید هویت",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "لغو",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "احراز هویت لازم است",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appearance": "ظاهر",
+  "appLock": "قفل برنامه",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "میان صفحهٔ قفل پیش‌فرض گوشی و یک قفل صفحهٔ دلخواه با رمز یا پین، گزینهٔ مورد نظر را انتخاب کنید.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "archive": "بایگانی",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "authToChangeLockscreenSetting": "لطفا جهت تغییر تنظیمات قفل صفحه، اعتبارسنجی کنید",
+  "authToChangeYourPassword": "لطفا جهت تغییر گذرواژه خود، اعتبارسنجی کنید",
+  "authToInitiateAccountDeletion": "جهت حذف حساب، قفل را باز کنید",
+  "authToViewSecrets": "لطفا جهت دیدن راز های خود احراز هویت کنید",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "لطفا جهت نمایش کلید بازیابی خود، اعتبارسنجی کنید",
+  "autoLock": "قفل خودکار",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "مدت زمان تا قفل شدن برنامه، بعد از انتقال به پس‌زمینه",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "cancel": "لغو",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "changeEmail": "تغییر ایمیل",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "تغییر گذرواژه",
+  "changePasswordTitle": "تغییر گذرواژه",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "در حال بررسی...",
+  "close": "بستن",
+  "collaborator": "همکار",
+  "color": "رنگ",
+  "confirm": "تایید",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "continueLabel": "ادامه",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "کپی شد",
+  "copiedToClipboard": "به حافظه موقت کپی شد",
+  "create": "ایجاد",
+  "custom": "سفارشی",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "تیره",
+  "data": "داده ها",
+  "delete": "حذف",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "حذف حساب کاربری",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "حذف همه",
+  "deselectAll": "رد انتخاب همه",
+  "details": "جزئیات",
+  "deviceLock": "قفل دستگاه",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "برای به‌کارگیری قفل دستگاه، یک رمز عبور یا الگوی قفل صفحه تعیین کنید.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "done": "انجام شد",
+  "downloading": "در حال دانلود...",
+  "edit": "ویرایش",
+  "editLocation": "ویرایش مکان",
+  "email": "ایمیل",
+  "@email": {
+    "description": "Email field label"
+  },
+  "encrypted": "رمزنگاری شده",
+  "encryptionKeys": "کلیدهای رمزنگاری",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterRecoveryKeyHint": "کلید بازیابی خود را وارد کنید",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "error": "خطا",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "export": "صدور",
+  "exportLogs": "صدور لاگ‌ها",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "general": "عمومی",
+  "generatingEncryptionKeys": "در حال تولید کلیدهای رمزگذاری...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "در حال تولید کلید‌های رمزگذاری...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "hideContent": "پنهان کردن محتوا",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "محتوای برنامه در فهرست برنامه‌های اخیر مخفی شود و اسکرین‌شات غیرفعال گردد",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "محتوای اپ در فهرست برنامه‌های اخیر دیده نمی شود",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "نادیده گرفتن",
+  "immediately": "فوری",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "incorrectRecoveryKey": "کلید بازیابی درست نیست",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "insecureDevice": "دستگاه ناامن",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "کلید بازیابی که وارد کرده‌اید نامعتبر است. لطفا مطمئن شوید که شامل ۲۴ کلمه است و همه کلمات را صحیح نوشته‌اید.\n\nاگر کد بازیابی قدیمی تری را وارد کرده‌اید، مطمئن شوید که شامل ۶۴ حرف است و همه حروف را صحیح نوشته‌اید.",
+  "invite": "دعوت",
+  "ok": "تأیید",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "lightTheme": "روشن",
+  "logInLabel": "ورود",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "moderateStrength": "متوسط",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "never": "هرگز",
+  "next": "بعدی",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "خیر",
+  "noRecoveryKeyNoDecryption": "با توجه به ماهیت پروتکل رمزگذاری سرتاسر ما، اطلاعات شما بدون رمز عبور یا کلید بازیابی شما قابل رمزگشایی نیست",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "کلید بازیابی ندارید؟",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "نتیجه ای یافت نشد",
+  "noSystemLockFound": "هیج قبل سیستمی پیدا نشد",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "یادداشت",
+  "notes": "یادداشت‌ها",
+  "ocrNoTextDetected": "متنی شناسایی نشد",
+  "oops": "اوه",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "passkey": "پس کی",
+  "period": "دوره",
+  "pinLock": "پین قفل",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "لطفا دوباره وارد شوید",
+  "pleaseTryAgain": "لطفا دوباره تلاش کنید",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "لطفا صبر کنید...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "پیش‌نمایش",
+  "qrCode": "کد تصویر",
+  "recover": "بازیابی",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "بازیابی حساب کاربری",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "کلید بازیابی",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeySaved": "رمز بازیابی در پوشهٔ دانلودها ذخیره شد!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "ما این کلید را ذخیره نمی‌کنیم، لطفا این کلید ۲۴ کلمه‌ای را در مکانی امن ذخیره کنید.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "reEnterPin": "پین را مجدداً وارد کنید",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "remove": "برداشتن",
+  "rename": "تغییر نام",
+  "renameFile": "تغییر نام پرونده",
+  "restore": "بازگرداندن",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "revokeInvite": "حذف دعوت",
+  "@revokeInvite": {
+    "description": "Button label to revoke a pending trusted contact invite"
+  },
+  "save": "ذخیره",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "ذخیره کلید",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "آیا می خواهید این فایل در فضای ذخیره‌سازی شما (پوشهٔ پیش‌فرض دانلودها) ذخیره شود؟",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "آیا می‌خواهید این را در حافظهٔ دستگاه ذخیره کنید (پوشهٔ دانلودها به‌طور پیش‌فرض) یا برای سایر اپلیکیشن‌ها ارسال گردد؟",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "scan": "اسکن",
+  "scannerTorchOff": "خاموش کردن چراغ قوه",
+  "scannerTorchOn": "روشن کردن چراغ قوه",
+  "search": "جستجو",
+  "secret": "سکرت",
+  "security": "امنیت",
+  "selectAll": "انتخاب همه",
+  "selected": "انتخاب شده",
+  "selectedCount": "{count, plural, one{{count} مورد انتخاب‌شده} other{{count} مورد انتخاب‌شده}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "انتخاب زبان",
+  "send": "ارسال",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "نشست منقضی شده است",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "تنظیم گذرواژه جدید",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "پین جدید انتخاب کنید",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "settings": "تنظیمات",
+  "share": "اشتراک‌گذاری",
+  "skip": "رد کردن",
+  "somethingWentWrongPleaseTryAgain": "مشکلی پیش آمده، لطفا دوباره تلاش کنید",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "متاسفیم",
+  "sorryTheCodeYouveEnteredIsIncorrect": "معظرت میخوام، کدی که شما وارد کردید اشتباه است",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "با عرض پوزش، ما نمی‌توانیم کلیدهای امن را در این دستگاه تولید کنیم.\n\nلطفا از دستگاه دیگری ثبت نام کنید.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "status": "وضعیت",
+  "storage": "حافظه ذخیره‌سازی",
+  "strongStrength": "قوی",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "submit": "ثبت",
+  "success": "موفقیت",
+  "support": "پشتیبانی",
+  "tag": "برچسب",
+  "tags": "برچسب‌ها",
+  "tapToUnlock": "برای باز کردن قفل ضربه بزنید",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "پوسته",
+  "theRecoveryKeyYouEnteredIsIncorrect": "کلید بازیابی که وارد کردید درست نیست",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "todaysLogs": "رویدادهای امروز",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "جهت فعالسازی قفل برنامه، لطفا در تنظیمات سیستم خود یک رمز یا قفل صفحه را فعال کنید.",
+  "tooManyIncorrectAttempts": "تلاش های اشتباه بسیار",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "زباله",
+  "type": "نوع",
+  "unlock": "بازکردن",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "updateAvailable": "به‌رورزرسانی در دسترس است",
+  "useRecoveryKey": "از کلید بازیابی استفاده کنید",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "verificationFailedPleaseTryAgain": "تایید ناموفق بود، لطفا مجددا تلاش کنید",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "تایید",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "تایید ایمیل",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "viewer": "بیننده",
+  "warning": "اخطار",
+  "weakStrength": "ضعیف",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "whatsNew": "تغییرات جدید",
+  "yes": "بله",
+  "you": "شما"
+}

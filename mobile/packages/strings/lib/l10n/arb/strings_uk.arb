@@ -1,0 +1,826 @@
+{
+  "about": "Про застосунок",
+  "account": "Акаунт",
+  "accountCredentials": "Секретний ключ",
+  "accountCredentialsDescription": "Зберігайте облікові дані.",
+  "add": "Додати",
+  "addPage": "Додати сторінку",
+  "@addPage": {
+    "description": "Button to capture another page in the document scanner"
+  },
+  "moveItems": "Перемістити",
+  "moveToFolder": "Перемістити до папки",
+  "moveHere": "Перемістити сюди",
+  "addToAlbum": "Додати до альбому",
+  "all": "Усі",
+  "allFilesAlreadyMarkedAsImportant": "Усі елементи вже позначені як важливі",
+  "analysis": "Аналіз",
+  "androidBiometricHint": "Підтвердити ідентифікацію",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "Скасувати",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "Необхідна автентифікація",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appearance": "Оформлення",
+  "appLock": "Блокування застосунку",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "Виберіть між типовим екраном блокування вашого пристрою та власним екраном блокування з PIN-кодом або паролем.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "Застосувати",
+  "appVersion": "Версія {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "Архів",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "Ви впевнені?",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "authToChangeLockscreenSetting": "Автентифікуйтеся, щоб змінити налаштувань екрана блокування",
+  "authToChangeYourPassword": "Автентифікуйтеся, щоб змінити пароль",
+  "authToInitiateAccountDeletion": "Розблокуйте, щоб видалити свій акаунт",
+  "authToViewSecrets": "Будь ласка, пройдіть автентифікацію, щоб переглянути ваші секретні коди",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "autoLock": "Автоблокування",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "background": "Тло",
+  "black": "Чорний",
+  "camera": "Камера",
+  "cancel": "Скасувати",
+  "back": "Назад",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "Ви можете вилучати лише файли, що належать вам",
+  "changeEmail": "Змінити електронну пошту",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "Змінити пароль",
+  "changePasswordTitle": "Змінити пароль",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "Перевірка...",
+  "clearingTrash": "Очищення кошика...",
+  "close": "Закрити",
+  "collaborator": "Співавтор",
+  "folderLabel": "Папка",
+  "folders": "Папки",
+  "color": "Колір",
+  "confirm": "Підтвердити",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Підтвердити пароль",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contactDetails": "Контактні дані",
+  "contactDetailsHint": "Номер телефону, електронна пошта або інша контактна інформація",
+  "contactName": "Ім'я контакту",
+  "contactNameHint": "Повне ім'я екстреного контакту",
+  "contactNotes": "Повідомлення для контакту",
+  "contactNotesHint": "Важлива інформація для передачі цій особі, коли з нею зв'яжуться",
+  "contacts": "Контакти",
+  "continueLabel": "Продовжити",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Скопійовано",
+  "copiedToClipboard": "Скопійовано до буфера обміну",
+  "couldNotOpenFile": "Не вдалося відкрити елемент: {error}",
+  "@couldNotOpenFile": {
+    "description": "Error message when item cannot be opened",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "count": "Кількість",
+  "create": "Створити",
+  "createFolder": "Створити папку",
+  "credentialName": "Обліковий запис",
+  "credentialNameHint": "Назва сервісу",
+  "credentialNotes": "Додаткові нотатки",
+  "credentialNotesHint": "Методи відновлення, секретні питання, ...",
+  "criticalUpdateAvailable": "Доступне критичне оновлення",
+  "custom": "Власне",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "Темна",
+  "data": "Дані",
+  "day": "День",
+  "delete": "Видалити",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Видалити акаунт",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "Видалити все",
+  "deleteItemCount": "{count, plural, one{Видалити {count} елемент} few {Видалити {count} елементи} many {Видалити {count} елементів} other{Видалити {count} елементів}}",
+  "@deleteItemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "deleteNotSupportedForSharedFiles": "Видалення не підтримується для спільних файлів",
+  "deletingFile": "Видалення елемента...",
+  "deletingFiles": "Видалення...",
+  "description": "Опис",
+  "deselectAll": "Зняти виділення",
+  "details": "Подробиці",
+  "deviceLock": "Блокування пристрою",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "Для увімкнення блокування програми, будь ласка, налаштуйте пароль пристрою або блокування екрана в системних налаштуваннях.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "discardChanges": "Скасувати",
+  "documentSearchHint": "Пошук документів",
+  "documentsHint": "Документи",
+  "done": "Готово",
+  "download": "Завантажити",
+  "downloadApplicationUpdate": "Завантажити оновлення",
+  "downloadFailed": "Не вдалося завантажити",
+  "downloading": "Завантаження...",
+  "downloadingProgress": "Завантаження... {percentage}%",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "edit": "Редагувати",
+  "editItem": "Редагувати елемент",
+  "editLocation": "Змінити розташування",
+  "editSecret": "Редагувати секрет",
+  "@editSecret": {
+    "description": "Title shown when editing an existing secret"
+  },
+  "eligible": "придатний",
+  "email": "Адреса електронної пошти",
+  "@email": {
+    "description": "Email field label"
+  },
+  "emergencyContact": "Екстрений контакт",
+  "empty": "Спорожнити",
+  "emptyTrash": "Очистити кошик",
+  "emptyTrashConfirmation": "Ви впевнені, що хочете остаточно видалити всі елементи з кошика? Цю дію не можна скасувати.",
+  "enable": "Увімкнути",
+  "enabled": "Увімкнено",
+  "encrypted": "Зашифрований",
+  "encryptionKeys": "Ключі шифрування",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterAppLockPassword": "Введіть пароль блокування застосунку",
+  "@enterAppLockPassword": {
+    "description": "Enter App lock password prompt for lock screen"
+  },
+  "enterAppLockPin": "Введіть PIN-код блокування застосунку",
+  "@enterAppLockPin": {
+    "description": "Enter App lock PIN prompt for lock screen"
+  },
+  "folderName": "Назва папки",
+  "enterFileName": "Введіть назву файлу",
+  "enterNewPasswordToEncrypt": "Введіть новий пароль, який ми зможемо використати для шифрування ваших даних",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterNewTitle": "Введіть новий заголовок",
+  "enterPassword": "Введіть пароль",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Введіть пароль, який ми зможемо використати для шифрування ваших даних",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "Введіть ваш ключ відновлення",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "Введіть свій пароль",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Помилка",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "errorOpeningFile": "Помилка відкриття елемента",
+  "export": "Експорт",
+  "exportLogs": "Експортувати журнал",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "failedToDownloadOrDecrypt": "Не вдалося завантажити елемент",
+  "failedToUpdateFile": "Не вдалося оновити елемент: {error}",
+  "@failedToUpdateFile": {
+    "description": "Error message when item update fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "family": "Сім'я",
+  "favorite": "Додати до улюбленого",
+  "featureSaveImportant": "Зберігайте важливі документи та облікові дані",
+  "fieldCopiedToClipboard": "{fieldName} скопійовано в буфер обміну",
+  "@fieldCopiedToClipboard": {
+    "description": "Message when a field is copied to clipboard",
+    "placeholders": {
+      "fieldName": {
+        "type": "String",
+        "example": "Password"
+      }
+    }
+  },
+  "fileDeletedSuccessfully": "Елемент успішно видалено",
+  "fileMarkedAsImportant": "Елемент позначено як важливий",
+  "fileRemovedFromImportant": "Елемент видалено з важливого",
+  "files": "Файли",
+  "@files": {
+    "description": "Section header for file-related search results"
+  },
+  "fileUpdatedSuccessfully": "Елемент успішно оновлено!",
+  "filter": "Фільтр",
+  "flip": "Відзеркалити",
+  "font": "Шрифт",
+  "forgotPassword": "Нагадати пароль",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "Загальні",
+  "generatingEncryptionKeys": "Створення ключів шифрування...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "Створення ключів шифрування...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "Допомога",
+  "helpAndSupport": "Допомога і підтримка",
+  "hidden": "Приховано",
+  "hide": "Приховати",
+  "hideContent": "Приховати вміст",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptioniOS": "Приховує вміст у перемикачі застосунків",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "Ігнорувати",
+  "ignored": "ігнорується",
+  "immediately": "Негайно",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "Важливе",
+  "importantNotSupportedForSharedFiles": "Важливість не підтримується для спільних файлів",
+  "incorrectPasswordTitle": "Невірний пароль",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "Неправильний ключ відновлення",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "info": "Інформація",
+  "insecureDevice": "Незахищений пристрій",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invite": "Запросити",
+  "ok": "OK",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{{count} елемент} few{{count} елементи} many{{count} елементів} other{{count} елементів}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "items": "{count} елементів",
+  "@items": {
+    "description": "Number of items in a collection",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "join": "Приєднатися",
+  "lastUpdated": "Востаннє оновлено",
+  "layout": "Макет",
+  "leave": "Покинути",
+  "left": "Ліворуч",
+  "legacy": "Спадок",
+  "lightTheme": "Світла",
+  "like": "Подобається",
+  "limit": "Ліміт",
+  "list": "Список",
+  "location": "Розташування",
+  "loggingOut": "Вихід із системи...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "Увійти",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "Вийти",
+  "logs": "Журнали",
+  "magic": "Магія",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "map": "Мапа",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "markingAsImportant": "Позначення як важливе...",
+  "me": "Я",
+  "members": "Учасники",
+  "memories": "Спогади",
+  "merge": "Об'єднати",
+  "message": "Повідомлення",
+  "moderateStrength": "Середній",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "Моменти",
+  "month": "місяць",
+  "more": "Більше",
+  "moveToTrashQuestion": "Перемістити у смітник?",
+  "name": "Назва",
+  "never": "Ніколи",
+  "newFolder": "Нова папка",
+  "newest": "Найновіші",
+  "next": "Далі",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "Ні",
+  "noChangesWereMade": "Змін не внесено",
+  "noFilesFound": "Тут нічого немає",
+  "noRecoveryKeyNoDecryption": "Через природу нашого кінцевого протоколу шифрування, ваші дані не можуть бути розшифровані без вашого пароля або ключа відновлення",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "Немає ключа відновлення?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "Немає результатів",
+  "noResultsFound": "Нічого не знайдено",
+  "noSystemLockFound": "Не знайдено системного блокування",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "Нотатка",
+  "noteContent": "Вміст",
+  "noteContentHint": "Записуйте важливі думки або інструкції",
+  "noteName": "Заголовок",
+  "noteNameHint": "Назва нотатки",
+  "notes": "Нотатки",
+  "nothingToSeeHere": "Тут нічого немає",
+  "ocrNoTextDetected": "Текст не виявлено",
+  "oops": "От халепа",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "openFile": "Відкрити файл",
+  "others": "Інші",
+  "pair": "Створити пару",
+  "panorama": "Панорама",
+  "passkey": "Ключ доступу",
+  "password": "Пароль",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "Пароль успішно змінено",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordHint": "Пароль",
+  "passwordStrength": "Надійність пароля: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "Ми не зберігаємо цей пароль, тому, якщо ви його забудете, <underline>ми не зможемо розшифрувати ваші дані</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "pending": "Очікування",
+  "period": "Період",
+  "permanentlyDelete": "Остаточно видалити",
+  "personalNote": "Нотатка",
+  "personalNoteDescription": "Записуйте думки та інструкції.",
+  "photos": "Фото",
+  "physicalRecords": "Предмет",
+  "physicalRecordsDescription": "Зберігайте місцезнаходження реальних предметів.",
+  "pin": "Закріпити",
+  "pinLock": "PIN-код",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "Увійдіть знову",
+  "pleaseTryAgain": "Спробуйте ще раз",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "Будь ласка, зачекайте...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "Попередній перегляд",
+  "previous": "Попередній",
+  "processed": "Оброблено",
+  "qrCode": "QR-код",
+  "radius": "Радіус",
+  "recent": "Недавні",
+  "recordLocation": "Розташування",
+  "recordLocationHint": "Де зберігається цей предмет?",
+  "recordNameHint": "Назва реального предмета",
+  "recordNotes": "Нотатки",
+  "recordNotesHint": "Додаткова інформація про предмет",
+  "recordSavedSuccessfully": "Запис успішно збережено",
+  "recover": "Відновити",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Відновити акаунт",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Ключ відновлення",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyOnForgotPassword": "Якщо ви забудете свій пароль, то єдиний спосіб відновити ваші дані – за допомогою цього ключа.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaved": "Ключ відновлення збережений у теці Downloads!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "Ми не зберігаємо цей ключ, будь ласка, збережіть цей ключ з 24 слів в надійному місці.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordTitle": "Повторно створити пароль",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "Введіть пароль ще раз",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "Введіть PIN-код ще раз",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "Відхилити відновлення",
+  "related": "Пов'язані",
+  "remove": "Вилучити",
+  "removingFromImportant": "Видалення з важливого...",
+  "rename": "Перейменувати",
+  "renameFolder": "Перейменувати папку",
+  "renameFile": "Перейменувати файл",
+  "reply": "Відповісти",
+  "@reply": {
+    "description": "Reply action button label"
+  },
+  "reset": "Скинути",
+  "resetPasswordTitle": "Скинути пароль",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Відновити",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "restoringItems": "Відновлення...",
+  "retry": "Повторити",
+  "review": "Оцінити",
+  "revokeInvite": "Відкликати запрошення",
+  "@revokeInvite": {
+    "description": "Button label to revoke a pending trusted contact invite"
+  },
+  "right": "Праворуч",
+  "rotate": "Обернути",
+  "save": "Зберегти",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveFileDescription": "Завантажте важливі файли.",
+  "saveFileTitle": "Файл",
+  "saveKey": "Зберегти ключ",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "Чи хочете ви зберегти це до свого сховища (типово тека Downloads)?",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "Чи хочете ви зберегти це до свого сховища (типово тека Downloads), чи надіслати його в інші застосунки?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saveToVault": "Зберегти в Database",
+  "saveToDatabase": "Зберегти в Database",
+  "saving": "Зберігаємо...",
+  "scan": "Сканувати",
+  "scanDocumentDescription": "Проскануйте важливі документи.",
+  "scanDocumentTitle": "Документ",
+  "scanFilenamePrefix": "Скан",
+  "@scanFilenamePrefix": {
+    "description": "Prefix of the default filename for a scanned document PDF, e.g. 'Scan 13 Aug 2026, 14.30.pdf'"
+  },
+  "scannerCaptureModeAuto": "Авто",
+  "@scannerCaptureModeAuto": {
+    "description": "Label on the scanner capture-mode toggle while automatic capture is on"
+  },
+  "scannerCaptureModeManual": "Вручну",
+  "@scannerCaptureModeManual": {
+    "description": "Label on the scanner capture-mode toggle while capture is manual (automatic capture off)"
+  },
+  "scannerNotSupportedOnDevice": "Сканування документів не підтримується на цьому пристрої",
+  "scannerTorchOff": "Вимкнути ліхтарик",
+  "scannerTorchOn": "Увімкнути ліхтарик",
+  "scannerCapture": "Захопити",
+  "scannerPreparing": "Підготовка сканера...",
+  "scanProcessing": "Обробка вашого скану...",
+  "scanPageOfTotal": "Сторінка {current} із {total}",
+  "@scanPageOfTotal": {
+    "description": "Page position indicator in the document scanner review screen",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "scanSaved": "Скан збережено",
+  "search": "Пошук",
+  "searchEmptyDescription": "Спробуйте пошукати щось інше.",
+  "searchEmptyTitle": "Збігів не знайдено",
+  "searchEverywhereSubtitle": "Шукати в усіх колекціях і файлах.",
+  "searchEverywhereTitle": "Шукати скрізь \"{query}\"",
+  "@searchEverywhereTitle": {
+    "description": "CTA title prompting the user to search globally",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "passport"
+      }
+    }
+  },
+  "searchSettings": "Налаштування пошуку",
+  "secret": "Секретний ключ",
+  "security": "Безпека",
+  "selectAll": "Обрати все",
+  "selectDate": "Обрати дату",
+  "selected": "вибрано",
+  "selectedCount": "{count, plural, one{{count} вибраний} few{{count} вибрані} many{{count} вибраних} other{{count} вибраних}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "Оберіть мову",
+  "selectTime": "Обрати час",
+  "send": "Надіслати",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "Час сеансу минув",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "Установити новий пароль",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "Установити новий PIN-код",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "Установити пароль",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Налаштування",
+  "share": "Поділитися",
+  "shareLink": "Поділитися посиланням",
+  "sharing": "Відправлення...",
+  "skip": "Пропустити",
+  "skippedFiles": "Пропущені файли",
+  "slideshow": "Слайдшоу",
+  "somethingWentWrong": "Щось пішло не так",
+  "sorry": "Пробачте",
+  "sorryTheCodeYouveEnteredIsIncorrect": "Вибачте, але введений вами код є невірним",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sort": "Сортувати",
+  "startRecovery": "Почати відновлення",
+  "status": "Стан",
+  "storage": "Сховище",
+  "storageLimit": "Ліміт сховища",
+  "strongStrength": "Надійний",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "subject": "Тема",
+  "submit": "Підтвердити",
+  "subscription": "Передплата",
+  "success": "Успішно",
+  "suggestions": "Пропозиції",
+  "support": "Підтримка",
+  "syncing": "Синхронізуємо...",
+  "systemTheme": "Як у системі",
+  "tag": "Мітка",
+  "tags": "Мітки",
+  "tapToUnlock": "Доторкніться, щоб розблокувати",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "Тема",
+  "title": "Заголовок",
+  "todaysLogs": "Сьогоднішні журнали",
+  "tooManyIncorrectAttempts": "Завелика кількість невірних спроб",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "Смітник",
+  "trashClearedSuccessfully": "Кошик успішно очищено",
+  "trashIsEmpty": "Кошик порожній",
+  "trim": "Вирізати",
+  "type": "Тип",
+  "homeScreen": "Головна",
+  "stayOnHomeScreen": "Якщо пропустити, об’єкти залишаться на головному екрані",
+  "unimportant": "Неважливе",
+  "unlock": "Розблокувати",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "unsavedChangesDescription": "У вас є незбережені зміни. Якщо ви повернетеся зараз, вони будуть втрачені.",
+  "unsavedNoteChangesDescription": "У вас є незбережені зміни в цій нотатці. Якщо ви повернетеся зараз, вони будуть втрачені.",
+  "unsavedNoteChangesTitle": "Скасувати зміни?",
+  "untitled": "Без назви",
+  "updateAvailable": "Доступне оновлення",
+  "updated": "Оновлено",
+  "upgrade": "Покращити",
+  "uploadedFilesProgress": "Завантажено {completed}/{total} елементів...",
+  "@uploadedFilesProgress": {
+    "description": "Progress message showing uploaded items",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "uploadError": "Помилка завантаження",
+  "uploadFileCountLimitErrorTitle": "Досягнуто ліміту файлів",
+  "@uploadFileCountLimitErrorTitle": {
+    "description": "Title shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorToast": "Дія не вдалася. Ви досягли ліміту файлів.",
+  "@uploadFileCountLimitErrorToast": {
+    "description": "Toast shown when info items fail to save due to hitting the file count limit"
+  },
+  "uploadFiles": "Завантажити елементи",
+  "uploadFileTooLargeErrorBody": "Цей файл перевищує максимальний підтримуваний розмір завантаження 10 ГБ.",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "Файл занадто великий",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadStorageLimitErrorBody": "У вас закінчилося місце для зберігання. Звільніть місце, щоб продовжити завантаження.",
+  "@uploadStorageLimitErrorBody": {
+    "description": "Body shown when uploads fail due to running out of storage"
+  },
+  "uploadStorageLimitErrorTitle": "Досягнуто ліміту сховища",
+  "@uploadStorageLimitErrorTitle": {
+    "description": "Title shown when uploads fail due to running out of storage"
+  },
+  "useRecoveryKey": "Застосувати ключ відновлення",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "username": "Ім'я користувача",
+  "usernameHint": "Логін або електронна пошта",
+  "validTill": "Діє до {endDate}",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verificationFailedPleaseTryAgain": "Перевірка не вдалася, спробуйте ще раз",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "Підтвердити",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Підтвердити пошту",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "Підтвердження пароля",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "Глядач",
+  "viewLogs": "Переглянути журнали",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "Попередження",
+  "weakStrength": "Слабкий",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "whatsNew": "Що нового",
+  "widgets": "Віджети",
+  "yes": "Так",
+  "yesDelete": "Так, видалити",
+  "yesLogout": "Так, вийти",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "Ви",
+  "yourTrashIsEmpty": "Ваш кошик порожній",
+  "addToFolder": "Додати до папки",
+  "appColor": "Колір застосунку",
+  "textColor": "Колір тексту",
+  "appBackground": "Тло застосунку",
+  "originalColor": "Початковий колір",
+  "ownColor": "Власний колір",
+  "colorMadeReadable": "Тут він трохи світліший або темніший, щоб його було видно.",
+  "colorsPerTheme": "Текст і тло зберігаються окремо для світлої та темної теми.",
+  "resetColors": "Повернути початкові кольори"
+}

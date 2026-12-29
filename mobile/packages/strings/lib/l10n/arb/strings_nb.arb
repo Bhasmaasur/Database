@@ -1,0 +1,436 @@
+{
+  "about": "Om",
+  "account": "Konto",
+  "all": "Alle",
+  "androidBiometricHint": "Verifiser identitet",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "Avbryt",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "Krever autentisering",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appLock": "Applås",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "Velg mellom enhetens standard låseskjerm og en egendefinert låseskjerm med en PIN-kode eller passord.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "areYouSureYouWantToLogout": "Er du sikker på at du vil logge ut?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authToChangeLockscreenSetting": "Autentiser for å endre låseskjermen",
+  "authToChangeYourPassword": "Autentiser for å endre ditt passord",
+  "authToInitiateAccountDeletion": "Lås opp for å slette din konto",
+  "authToViewSecrets": "Autentiser for å vise dine hemmeligheter",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "Autentiser for å vise din gjenopprettingsnøkkel",
+  "autoLock": "Automatisk låsing",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "Tid før appen låses etter at den er lagt i bakgrunnen",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "cancel": "Avbryt",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "changeEmail": "Bytt e-postadresse",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "Bytt passord",
+  "changePasswordTitle": "Bytt passord",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "Sjekker …",
+  "close": "Lukk",
+  "confirm": "Bekreft",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Bekreft passordet",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "continueLabel": "Fortsett",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Kopiert",
+  "copiedToClipboard": "Kopiert til utklippstavla",
+  "create": "Opprett",
+  "criticalUpdateAvailable": "Kritisk oppdatering er tilgjengelig",
+  "darkTheme": "Mørkt",
+  "delete": "Slett",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Slett konto",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deselectAll": "Fjern all merking",
+  "deviceLock": "Enhetslås",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "For å ta i bruk applås, sett opp passord eller skjermlås for enheten i systeminnstillingene.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "done": "Ferdig",
+  "edit": "Rediger",
+  "email": "E-post",
+  "@email": {
+    "description": "Email field label"
+  },
+  "encrypted": "Kryptert",
+  "encryptionKeys": "Krypteringsnøkkel",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterNewPasswordToEncrypt": "Skriv inn ett nytt passord vi kan bruke for å kryptere dine data",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterPassword": "Skriv inn passord",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Skriv inn ett passord vi kan bruke for å kryptere dine data",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "Skriv inn gjenopprettingsnøkkel",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "Skriv inn passord",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Feil",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "export": "Eksporter",
+  "exportLogs": "Eksporter logger",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "forgotPassword": "Glemt passordet",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "Generelt",
+  "generatingEncryptionKeys": "Genererer krypteringsnøkler …",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "Genererer krypteringsnøkler …",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "hideContent": "Skjul innhold",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "Skjuler appinnhold i appveksleren og slå av skjermbilder",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "Skjuler appinnhold i appveksleren",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "immediately": "Umiddelbart",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "incorrectPasswordTitle": "Feil passord",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "Feil gjenopprettingsnøkkel",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "insecureDevice": "Usikker enhet",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "Gjenopprettingsnøkkelen du har skrevet inn er ikke gyldig. Kontroller at den inneholder 24 ord og kontroller stavemåten av hvert ord.\n\nHvis du har angitt en eldre gjenopprettingskode, må du kontrollere at den er 64 tegn lang, og kontrollere hvert av dem.",
+  "ok": "OK",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "Det ser ut til at noe gikk galt. Prøv på nytt etter en stund.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "lightTheme": "Lyst",
+  "loggingOut": "Logger ut …",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "Logg inn",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "Logg ut",
+  "moderateStrength": "Moderat",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "next": "Neste",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "Nei",
+  "noRecoveryKeyTitle": "Ingen gjenopprettingsnøkkel?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "Ingen resultater",
+  "noSystemLockFound": "Fant ingen systemlås",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "Notat",
+  "notes": "Notater",
+  "oops": "Oisann",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "passkey": "Tilgangsnøkkel",
+  "password": "Passord",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "Passordet ble endret",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordStrength": "Passordstyrke: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "Vi lagrer ikke dette passordet, så hvis du glemmer det, <underline>kan vi ikke dekryptere dataene dine</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "period": "Periode",
+  "pinLock": "PIN-kode lås",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "Logg inn på nytt",
+  "pleaseTryAgain": "Prøv på nytt",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "Vent litt …",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "qrCode": "QR-kode",
+  "recover": "Gjenopprett",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Gjenopprett konto",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Gjenopprettingsnøkkel",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Gjenopprettingsnøkkel kopiert til utklippstavla",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "Hvis du glemmer passordet ditt, er den eneste måten du kan gjenopprette dataene dine på med denne nøkkelen.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaved": "Gjenopprettingsnøkkelen er lagret i nedlastingsmappa!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "Vi lagrer ikke denne nøkkelen, lagre denne nøkkelen med 24 ord på et trygt sted.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "Den gjeldende enheten er ikke kraftig nok for å bekrefte passordet, men vi kan regenerere den på en måte som fungerer på alle enheter. \n\nLogg inn med gjenopprettingsnøkkelen og regenerer passordet ditt (du kan bruke den samme om igjen om du vil).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "Gjenopprett passord",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "Skriv inn passord på nytt",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "Skriv inn PIN-kode på nytt",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "resetPasswordTitle": "Tilbakestill passord",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Gjenopprett",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "save": "Lagre",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "Lagre nøkkel",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "Vil du lagre dette til lagringsmappa (Nedlastinger som standard)?",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "Vil du lagre dette til lagringsmappa (Nedlastinger som standard) eller sende til andre apper?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "scan": "Skann",
+  "scannerTorchOff": "Slå av lommelykt",
+  "scannerTorchOn": "Slå på lommelykt",
+  "search": "Søk",
+  "secret": "Hemmelighet",
+  "security": "Sikkerhet",
+  "selectAll": "Merk alle",
+  "selected": "merket",
+  "selectedCount": "{count, plural, one{{count} merket} other{{count} merket}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "Velg språk",
+  "sessionExpired": "Økten har utløpt",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "Skriv inn nytt passord",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "Skriv inn ny PIN-kode",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "Velg passord",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Innstillinger",
+  "share": "Del",
+  "somethingWentWrongPleaseTryAgain": "Noe gikk galt. Prøv på nytt",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "Beklager",
+  "sorryTheCodeYouveEnteredIsIncorrect": "Beklager, koden du skrev inn er feil",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "Beklager, vi kunne ikke generere sikre nøkler på denne enheten.\n\nRegistrer deg fra en annen enhet.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "strongStrength": "Sterkt",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "submit": "Send",
+  "success": "Vellykket",
+  "support": "Brukerstøtte",
+  "tag": "Merkelapp",
+  "tags": "Merkelapper",
+  "tapToUnlock": "Trykk for å låse opp",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "Tema",
+  "theRecoveryKeyYouEnteredIsIncorrect": "Gjennopprettingsnøkkelen du skrev inn er feil",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "todaysLogs": "Dagens logg",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "For å ta i bruk applås, sett opp passord eller skjermlås i systeminnstillingene.",
+  "tooManyIncorrectAttempts": "For mange feil forsøk",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "Papirkurv",
+  "unlock": "Lås opp",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "updateAvailable": "En oppdatering er tilgjengelig",
+  "useRecoveryKey": "Bruk gjenopprettingsnøkkel",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "verificationFailedPleaseTryAgain": "Bekreftelse mislyktes, prøv på nytt",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "Bekreft",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Bekreft e-postadresse",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "Bekreft passord",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "warning": "Advarsel",
+  "weakStrength": "Svakt",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "yes": "Ja",
+  "yesLogout": "Ja, logg ut",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  }
+}

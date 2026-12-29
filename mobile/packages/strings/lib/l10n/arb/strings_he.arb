@@ -1,0 +1,484 @@
+{
+  "about": "אודות",
+  "account": "חשבון",
+  "accountCredentials": "סוד",
+  "accountCredentialsDescription": "לשמור אישורים של המשתמש.",
+  "actionNotSupportedForSharedFiles": "{count, plural, one{פעולה לא נתמכת עבור {count} קובץ מצורף} other{פעולה לא נתמכת עבור {count} קבצים משותפים}}",
+  "@actionNotSupportedForSharedFiles": {
+    "description": "Message when action is not supported for shared files",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "actionNotSupportedOnFavouritesAlbum": "פעולה לא נתמכת באלבום מועדפים",
+  "add": "להוסיף",
+  "addItem": "{count, plural, one{להוסיף פריט} other{להוסיף פריטים}}",
+  "@addItem": {
+    "description": "Page title while adding one or more items to album",
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "addPage": "הוסף עמוד",
+  "@addPage": {
+    "description": "Button to capture another page in the document scanner"
+  },
+  "addToAlbum": "הוסף לאלבום",
+  "adjustCrop": "לסדר חיתוך",
+  "all": "הכל",
+  "androidBiometricHint": "אימות זהותך",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "ביטול",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "נדרש אימות",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appLock": "נעילת יישומים",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "בחירה בין מסך הנעילה ברירת המחדל של המכשיר שלך לבין מסך נעילה מותאם עם קוד גישה (PIN) או סיסמה.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "החל",
+  "archive": "שמירה בארכיון",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "authToChangeLockscreenSetting": "אנא בצע אימות כדי לשנות את הגדרות מסך הנעילה",
+  "authToChangeYourPassword": "אנא אמת על מנת לשנות את הסיסמא שלך",
+  "authToInitiateAccountDeletion": "יש לפתוח את הנעילה על-מנת למחוק את החשבון שלך",
+  "authToViewSecrets": "אנא אמתו על מנת לצפות בסודות שלכם",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "אנא אמת על מנת לראות את מפתח השחזור שלך",
+  "autoLock": "נעילה אוטומטית",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "משך הזמן לנעילת היישום לאחר שהיישום הועבר לרקע",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "cancel": "בטל",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "יכול להסיר רק קבצים שבבעלותך",
+  "changeEmail": "שנה דוא\"ל",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "שנה סיסמה",
+  "changePasswordTitle": "שנה סיסמה",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "בודק...",
+  "close": "סגור",
+  "collaborator": "משתף פעולה",
+  "color": "צבע",
+  "confirm": "אשר",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "אמת סיסמא",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "continueLabel": "המשך",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "הועתק",
+  "copiedToClipboard": "הועתק ללוח הגזירים",
+  "count": "כמות",
+  "criticalUpdateAvailable": "עדכון חשוב זמין",
+  "custom": "מותאם אישית",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "כהה",
+  "data": "נתונים",
+  "deleteAccount": "מחק חשבון",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "מחק הכל",
+  "deselectAll": "בטל בחירה של הכל",
+  "details": "פרטים",
+  "deviceLock": "נעילת המכשיר",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "כדי לאפשר את מסך הנעילה, נא להגדיר קוד גישה למכשיר או לנעילת המסך בהגדרות המערכת שלך.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "done": "בוצע",
+  "download": "הורד",
+  "downloadFailed": "ההורדה נכשלה",
+  "downloading": "מוריד...",
+  "eligible": "זכאי",
+  "email": "דוא\"ל",
+  "@email": {
+    "description": "Email field label"
+  },
+  "empty": "ריק",
+  "encrypted": "מוצפן",
+  "encryptionKeys": "מפתחות ההצפנה",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterPassword": "הזן את הסיסמה",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "הזן סיסמא כדי שנוכל להצפין את המידע שלך",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "הזן את מפתח השחזור שלך",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "הכנס סיסמא",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "שגיאה",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "export": "יצוא",
+  "exportLogs": "ייצוא לוגים",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "favorite": "מועדף",
+  "flip": "הפוך",
+  "forgotPassword": "שכחתי סיסמה",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "כללי",
+  "generatingEncryptionKeys": "יוצר מפתחות הצפנה...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "יוצר מפתחות הצפנה...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "hidden": "מוסתר",
+  "hide": "הסתר",
+  "hideContent": "הסתרת התוכן",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "הסתרת תוכן היישום במעבר יישומים ומניעת צילומי מסך",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "הסתרת תוכן היישום במעבר יישומים",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "התעלם",
+  "immediately": "מיידית",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "incorrectPasswordTitle": "סיסמא לא נכונה",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "מפתח שחזור שגוי",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "insecureDevice": "מכשיר בלתי מאובטח",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invite": "הזמן",
+  "ok": "אישור",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{{count} פריט} two{{count} פריטים} many{{count} פריטים} other{{count} פריטים}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "נראה שמשהו לא פעל כשורה. אנא נסה שוב אחרי כמה זמן.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "lastUpdated": "עדכון אחרון",
+  "leave": "עזוב",
+  "lightTheme": "בהיר",
+  "location": "מקום",
+  "loggingOut": "מתנתק...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "התחבר",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "map": "מפה",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "name": "שם",
+  "never": "לעולם לא",
+  "newest": "החדש ביותר",
+  "next": "הבא",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "לא",
+  "noRecoveryKeyNoDecryption": "בשל טבע הפרוטוקול של ההצפנת קצה-אל-קצה שלנו, אין אפשרות לפענח את הנתונים שלך בלי הסיסמה או מפתח השחזור שלך",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "אין מפתח שחזור?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "אין תוצאות",
+  "noSystemLockFound": "לא נמצאה נעילת מערכת",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "הערה",
+  "notes": "הערות",
+  "oops": "אופס",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "passkey": "מפתח גישה",
+  "password": "סיסמא",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "הסיסמה הוחלפה בהצלחה",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordStrength": "חוזק הסיסמא: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "אנחנו לא שומרים את הסיסמא הזו, לכן אם אתה שוכח אותה, <underline>אנחנו לא יכולים לפענח את המידע שלך</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "permanentlyDelete": "למחוק לצמיתות?",
+  "pinLock": "נעילת קוד גישה (PIN)",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "אנא התחבר שוב",
+  "pleaseTryAgain": "אנא נסה שנית",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "אנא המתן...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "qrCode": "קוד QR",
+  "radius": "רדיוס",
+  "recover": "שחזר",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "שחזר חשבון",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "מפתח שחזור",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "מפתח השחזור הועתק ללוח",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "אם אתה שוכח את הסיסמא שלך, הדרך היחידה שתוכל לשחזר את המידע שלך היא עם המפתח הזה.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaved": "מפתח השחזור נשמר בתיקיית ההורדות!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "אנחנו לא מאחסנים את המפתח הזה, אנא שמור את המפתח 24 מילים הזה במקום בטוח.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "המכשיר הנוכחי אינו חזק מספיק כדי לאמת את הסיסמא שלך, אבל אנחנו יכולים ליצור מחדש בצורה שתעבוד עם כל המכשירים.\n\nאנא התחבר בעזרת המפתח שחזור שלך וצור מחדש את הסיסמא שלך (אתה יכול להשתמש באותה אחת אם אתה רוצה).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "צור סיסמא מחדש",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "נא להזין את הסיסמה בשנית",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "נא להזין את קוד הגישה בשנית",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "remove": "הסר",
+  "rename": "שנה שם",
+  "renameFile": "שנה שם הקובץ",
+  "resetPasswordTitle": "איפוס סיסמה",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "retry": "נסה שוב",
+  "save": "שמור",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "שמור מפתח",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "האם ברצונך לשמור זאת באחסון שלך (תיקיית ההורדות כברירת מחדל)?",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "האם ברצונך לשמור זאת באחסון שלך (תיקיית ההורדות כברירת מחדל) או לשלוח ליישומים אחרים?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saving": "שומר...",
+  "scan": "סרוק",
+  "scannerTorchOff": "כיבוי הפנס",
+  "scannerTorchOn": "הפעלת הפנס",
+  "search": "חיפוש",
+  "secret": "סוד",
+  "security": "אבטחה",
+  "selectAll": "בחר הכל",
+  "selectLanguage": "בחר שפה",
+  "send": "שלח",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "setNewPassword": "הגדרת סיסמה חדשה",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "הגדרת קוד גישה (PIN) חדש",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "הגדר סיסמא",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "הגדרות",
+  "shareLink": "שתף קישור",
+  "sharing": "משתף...",
+  "skip": "דלג",
+  "somethingWentWrong": "משהו השתבש",
+  "somethingWentWrongPleaseTryAgain": "משהו השתבש, אנא נסה שנית",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorryTheCodeYouveEnteredIsIncorrect": "אנו מתנצלים, אבל הקוד שהזנת איננו נכון",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "אנחנו מצטערים, לא הצלחנו ליצור מפתחות מאובטחים על מכשיר זה.\n\nאנא הירשם ממכשיר אחר.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "storage": "אחסון",
+  "subscription": "מנוי",
+  "success": "הצלחה",
+  "support": "תמיכה",
+  "syncing": "מסנכרן...",
+  "systemTheme": "מערכת",
+  "tag": "תגית",
+  "tags": "תגיות",
+  "tapToUnlock": "ליחצו כדי לפתוח",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "ערכת נושא",
+  "theRecoveryKeyYouEnteredIsIncorrect": "המפתח שחזור שהזנת שגוי",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "כדי לאפשר את מסך הנעילה, נא להגדיר קוד גישה למכשיר או נעילת מסך בהגדרות המערכת שלך.",
+  "tooManyIncorrectAttempts": "יותר מדי ניסיונות שגויים",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "אשפה",
+  "unlock": "בטל נעילה",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "updateAvailable": "עדכון זמין",
+  "upgrade": "שדרג",
+  "useRecoveryKey": "השתמש במפתח שחזור",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "verificationFailedPleaseTryAgain": "אימות נכשל, אנא נסה שנית",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "אמת",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "אימות דוא\"ל",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "אמת סיסמא",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "צפיין",
+  "viewLogs": "צפייה בלוגים",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "אזהרה",
+  "yes": "כן",
+  "yesDelete": "כן, מחק",
+  "yesLogout": "כן, התנתק",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "אתה"
+}

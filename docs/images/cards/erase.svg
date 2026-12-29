@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 158" width="420" height="158" font-family="Inter,Arial,sans-serif">
+<title>AI eraser</title>
+<rect width="420" height="158" rx="24" fill="#f1ecff"/>
+<rect x="24" y="28" width="60" height="60" rx="17" fill="#7641ce"/>
+<path transform="translate(34 38) scale(.86)" d="M5 29l19-19 13 13-17 17H15z M15 19l13 13 M19 40h22 M36 3v10 M31 8h10" stroke="#fff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="104" y="57" font-size="25" font-weight="bold" letter-spacing="-.6" fill="#111f37">AI eraser</text>
+<g font-size="19" fill="#35455c"><text x="104" y="92">Preview marks and promo links</text><text x="104" y="118">before saving a clean copy.</text></g>
+</svg>

@@ -1,0 +1,228 @@
+{
+  "account": "Konto",
+  "archive": "Arkiv",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSureYouWantToLogout": "Er du sikker på at du vil logga ut?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authToChangeYourPassword": "Autentiser for å endra passord",
+  "cancel": "Avbryt",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "changeEmail": "Endra e-postadresse",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "Endra passord",
+  "changePasswordTitle": "Endra passord",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "confirm": "Stadfest",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Stadfest passord",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "continueLabel": "Fortsett",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "criticalUpdateAvailable": "Kritisk oppdatering tilgjengeleg",
+  "deleteAccount": "Slett konto",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "details": "Detaljar",
+  "done": "Ferdig",
+  "downloading": "Lastar ned …",
+  "email": "E-post",
+  "@email": {
+    "description": "Email field label"
+  },
+  "encryptionKeys": "Krypteringsnøklar",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterNewPasswordToEncrypt": "Skriv inn eit nytt passord me kan kryptera dataa dine med",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterPassword": "Skriv inn passord",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Skriv inn eit passord me kan kryptera dataa dine med",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "flip": "Spegelvend",
+  "forgotPassword": "Gløymt passordet",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "Generelt",
+  "generatingEncryptionKeys": "Lagar krypteringsnøklar …",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "help": "Hjelp",
+  "hidden": "Gøymde",
+  "ignore": "Ignorer",
+  "incorrectPasswordTitle": "Ugyldig passord",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "insecureDevice": "Usikker eining",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "Gjenopprettingsnøkkelen er ikkje gyldig. Pass på at han inneheld 24 ord og er stava riktig.\n\nViss du skreiv inn ein eldre gjenopprettingskode, pass på at han inneheld 64 teikn.",
+  "ok": "OK",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "logInLabel": "Logg på",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "Logg ut",
+  "moderateStrength": "Middels sterkt",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "next": "Neste",
+  "@next": {
+    "description": "Next button label"
+  },
+  "oops": "Uff då",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "password": "Passord",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "Passordet er endra",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordStrength": "Passordstyrke: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "Vi lagrar ikkje dette passordet, så dersom du gløymer det <underline>kan vi ikkje dekryptera dataa dine</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "pleaseTryAgain": "Prøv på nytt",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "Vent litt …",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "recover": "Gjenopprett",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Gjenopprett konto",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Gjenopprettingsnøkkel",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Gjenopprettingsnøkkel kopiert til utklippstavla",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "Viss du gløymer passordet, er det berre ved å bruka denne nøkkelen at du kan gjenoppretta dataa dine.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recreatePasswordBody": "Den gjeldande eininga er ikkje kraftig nok til å kunna stadfesta passordet ditt, men me kan laga det på nytt ved å bruka ein metode som vil fungere på alle einingar.\n\nLogg på ved å bruka gjenopprettingsnøkkelen din og lag passordet på nytt (du kan gjenbruka passordet viss du vil).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "Opprett passord på nytt",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "rename": "Endra namn",
+  "renameFile": "Endra namn på fil",
+  "resetPasswordTitle": "Tilbakestill passord",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "retry": "Prøv på nytt",
+  "rotate": "Roter",
+  "saveKey": "Lagra nøkkel",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "security": "Tryggleik",
+  "selectAll": "Merk alle",
+  "selectDate": "Vel dato",
+  "setPasswordTitle": "Vel passord",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "skip": "Hopp over",
+  "somethingWentWrongPleaseTryAgain": "Det oppstod ein feil. Prøv på nytt.",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "Orsak",
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "Klarte ikkje laga tryggleiksnøklar på denne eininga.\n\nBruk ei anna eining for å registrera deg.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "strongStrength": "Sterkt",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "subscription": "Abonnement",
+  "trash": "Papirkorg",
+  "updateAvailable": "Oppdatering tilgjengeleg",
+  "useRecoveryKey": "Bruk gjenopprettingsnøkkel",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "verify": "Stadfest",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Stadfest e-postadresse",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "Stadfest passord",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "weakStrength": "Svakt",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "yesLogout": "Ja, logg ut",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "Deg"
+}

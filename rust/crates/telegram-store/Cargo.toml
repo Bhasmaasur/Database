@@ -1,0 +1,30 @@
+[package]
+name = "telegram-store"
+edition.workspace = true
+description = "Stores opaque files in the signed-in user's own Telegram Saved Messages"
+
+[dependencies]
+base64 = "0.22.1"
+futures-util.workspace = true
+getrandom.workspace = true
+grammers-client = { version = "0.12.0", default-features = false }
+grammers-mtsender = "0.12.0"
+grammers-session = { version = "0.12.0", default-features = false }
+grammers-tl-types = "0.12.0"
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["fs", "io-util", "rt", "sync", "time"] }
+
+[dev-dependencies]
+crc32fast = "1.4.2"
+flate2.workspace = true
+grammers-crypto = "0.12.0"
+grammers-tl-types = { version = "0.12.0", features = ["deserializable-functions", "tl-mtproto"] }
+sha2.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["macros", "net", "rt-multi-thread"] }
+
+[lints]
+workspace = true

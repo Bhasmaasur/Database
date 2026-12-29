@@ -1,0 +1,13 @@
+plugins {
+    id 'com.android.library'
+}
+
+group 'io.dbui.dbui_screen_cover'
+
+android {
+    namespace 'io.dbui.dbui_screen_cover'
+
+    defaultConfig {
+        minSdkVersion 16
+    }
+}

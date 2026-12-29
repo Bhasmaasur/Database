@@ -1,0 +1,154 @@
+{
+  "account": "खाता",
+  "accountCredentials": "सीक्रेट",
+  "all": "सभी",
+  "authToChangeYourPassword": "अपना पासवर्ड बदलने के लिए कृपया प्रमाणीकरण करें",
+  "authToViewSecrets": "अपने गुप्त जानकारी देखने के लिए कृपया प्रमाणीकरण करें\n",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "अपनी पुनर्प्राप्ति कुंजी देखने के लिए कृपया प्रमाणीकरण करें",
+  "cancel": "रद्द करें",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "changeEmail": "ईमेल बदलें",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "पासवर्ड बदलें",
+  "changePasswordTitle": "पासवर्ड बदलें",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "confirmPassword": "पासवर्ड की पुष्टि करें",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "copied": "कॉपी किया गया\n",
+  "credentialName": "खाता",
+  "data": "डेटा",
+  "delete": "हटाएं",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "email": "ईमेल",
+  "@email": {
+    "description": "Email field label"
+  },
+  "enterRecoveryKeyHint": "अपनी पुनर्प्राप्ति कुंजी दर्ज करें\n",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "अपना पासवर्ड दर्ज करें",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "exportLogs": "लॉग एक्सपोर्ट करें",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "forgotPassword": "पासवर्ड भूल गए",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "सामान्य\n",
+  "generatingEncryptionKeysTitle": "एन्क्रिप्शन कुंजियाँ उत्पन्न हो रही हैं...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "incorrectPasswordTitle": "ग़लत पासवर्ड",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "ok": "ठीक है",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "loggingOut": "लॉग आउट हो रहा है...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "no": "नहीं",
+  "noRecoveryKeyNoDecryption": "हमारे एंड-टू-एंड एन्क्रिप्शन प्रोटोकॉल की प्रकृति के कारण, आपके डेटा को आपके पासवर्ड या रिकवरी कुंजी के बिना डिक्रिप्ट नहीं किया जा सकता है",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "कोई पुनर्प्राप्ति कुंजी नहीं है?\n",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "notes": "नोट्स",
+  "password": "पासवर्ड",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordHint": "पासवर्ड",
+  "pleaseLoginAgain": "कृपया फिर से लॉगिन करें",
+  "pleaseTryAgain": "कृपया पुन: प्रयास करें",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "कृपया प्रतीक्षा करें...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "qrCode": "क्यूआर कोड",
+  "recordNotes": "नोट्स",
+  "recover": "पुनर्प्राप्त करें\n",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "खाता पुनर्प्राप्त करें\n",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "पुनःप्राप्ति कुंजी",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recreatePasswordTitle": "पासवर्ड दोबारा बनाएं",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "save": "सेव करें",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "scan": "स्कैन करें",
+  "secret": "सीक्रेट",
+  "sessionExpired": "सत्र की अवधि समाप्त",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "settings": "सेटिंग",
+  "somethingWentWrongPleaseTryAgain": "कुछ गड़बड़ हुई है। कृपया दोबारा प्रयास करें।",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "क्षमा करें!",
+  "support": "सहायता\n",
+  "tag": "टैग",
+  "trash": "ट्रैश",
+  "unlock": "खोलें",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "useRecoveryKey": "रिकवरी कुंजी का उपयोग करें",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "verify": "सत्यापित करें",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "ईमेल सत्यापित करें",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "पासवर्ड सत्यापित करें",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "yes": "हाँ"
+}

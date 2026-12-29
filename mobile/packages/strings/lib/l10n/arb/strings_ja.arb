@@ -1,0 +1,652 @@
+{
+  "account": "アカウント",
+  "accountCredentials": "シークレット",
+  "accountCredentialsDescription": "アカウント認証情報を保存します。",
+  "add": "追加",
+  "addToAlbum": "アルバムに追加",
+  "all": "すべて",
+  "allFilesAlreadyMarkedAsImportant": "すべてのアイテムは既に重要としてマークされています",
+  "analysis": "分析",
+  "androidBiometricHint": "本人を確認する",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "キャンセル",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "認証が必要です",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appearance": "表示",
+  "appLock": "アプリのロック",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "端末のデフォルトのロック画面と、PINまたはパスワードを使用したカスタムロック画面を選択します。",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "適用",
+  "appVersion": "バージョン: {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "アーカイブ",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "よろしいですか？",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "本当にログアウトしてよろしいですか？",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authToChangeLockscreenSetting": "画面のロックの設定を変更するためには認証が必要です",
+  "authToChangeYourPassword": "パスワードを変更するためには認証が必要です",
+  "authToViewSecrets": "秘密鍵を閲覧するためには認証が必要です",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "autoLock": "自動ロック",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "background": "背景",
+  "cancel": "キャンセル",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "あなたが所有しているファイルのみを削除できます",
+  "changePassword": "パスワードを変更",
+  "checking": "確認中…",
+  "clearingTrash": "ゴミ箱を空にしています...",
+  "clearSelection": "選択を解除",
+  "close": "閉じる",
+  "folderLabel": "フォルダ",
+  "folders": "フォルダ",
+  "color": "色",
+  "confirm": "確認",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "contactDetails": "連絡先詳細",
+  "contactDetailsHint": "電話番号、メールアドレス、その他の連絡先情報",
+  "contactName": "連絡先名",
+  "contactNameHint": "緊急連絡先のフルネーム",
+  "contactNotes": "連絡先へのメッセージ",
+  "contactNotesHint": "この人に連絡する際に共有する重要な情報",
+  "contacts": "連絡先",
+  "continueLabel": "続行",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "コピーしました",
+  "copiedToClipboard": "クリップボードにコピーしました",
+  "couldNotOpenFile": "アイテムを開けませんでした: {error}",
+  "@couldNotOpenFile": {
+    "description": "Error message when item cannot be opened",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "count": "カウント",
+  "create": "作成",
+  "createFolder": "フォルダを作成",
+  "credentialName": "アカウント",
+  "credentialNameHint": "サービス名",
+  "credentialNotes": "追加メモ",
+  "credentialNotesHint": "復旧方法、セキュリティの質問など",
+  "custom": "カスタム",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "ダーク",
+  "data": "データ",
+  "delete": "削除",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAll": "全て削除",
+  "deletingFile": "アイテムを削除中...",
+  "description": "説明",
+  "details": "詳細",
+  "deviceLock": "デバイスロック",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "端末のロックを有効にするには、システム設定で端末のパスコードまたは画面ロックを設定してください。",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "discardChanges": "破棄",
+  "documentsHint": "ドキュメント",
+  "done": "完了",
+  "download": "ダウンロード",
+  "downloadFailed": "ダウンロード失敗",
+  "downloading": "ダウンロード中…",
+  "downloadingProgress": "ダウンロード中... {percentage}%",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "edit": "編集",
+  "editItem": "アイテムを編集",
+  "editLocation": "位置情報を編集",
+  "editSecret": "シークレットを編集",
+  "@editSecret": {
+    "description": "Title shown when editing an existing secret"
+  },
+  "eligible": "対象となる",
+  "emailAddress": "メールアドレス",
+  "emergencyContact": "緊急連絡先",
+  "empty": "空",
+  "emptyTrash": "ゴミ箱を空にする",
+  "emptyTrashConfirmation": "ゴミ箱内のすべてのアイテムを完全に削除してもよろしいですか？この操作は元に戻せません。",
+  "enable": "有効化",
+  "enabled": "有効",
+  "encrypted": "暗号化済み",
+  "folderName": "フォルダ名",
+  "enterFileName": "ファイル名を入力してください",
+  "enterNewTitle": "新しいタイトルを入力",
+  "enterPassword": "パスワードを入力",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterRecoveryKeyHint": "回復キーを入力",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "パスワードを入力してください",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "エラー",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "errorOpeningFile": "アイテムを開く際にエラーが発生しました",
+  "export": "エクスポート",
+  "exportLogs": "ログのエクスポート",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "failedToDownloadOrDecrypt": "アイテムのダウンロードに失敗しました",
+  "failedToUpdateFile": "アイテムの更新に失敗しました: {error}",
+  "@failedToUpdateFile": {
+    "description": "Error message when item update fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "family": "ファミリー",
+  "favorite": "お気に入り",
+  "featureSaveImportant": "重要なドキュメントと認証情報を保存",
+  "fieldCopiedToClipboard": "{fieldName}がクリップボードにコピーされました",
+  "@fieldCopiedToClipboard": {
+    "description": "Message when a field is copied to clipboard",
+    "placeholders": {
+      "fieldName": {
+        "type": "String",
+        "example": "Password"
+      }
+    }
+  },
+  "fileDeletedSuccessfully": "アイテムが正常に削除されました",
+  "fileMarkedAsImportant": "アイテムを重要としてマークしました",
+  "fileRemovedFromImportant": "アイテムを重要から削除しました",
+  "files": "ファイル",
+  "@files": {
+    "description": "Section header for file-related search results"
+  },
+  "fileUpdatedSuccessfully": "アイテムが正常に更新されました！",
+  "filter": "フィルター",
+  "flip": "反転",
+  "font": "フォント",
+  "generatingEncryptionKeysTitle": "暗号化鍵を生成中...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "ヘルプ",
+  "helpAndSupport": "ヘルプとサポート",
+  "hidden": "非表示",
+  "hide": "非表示",
+  "hideContent": "内容を非表示",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptioniOS": "アプリを切り替えた際に、アプリの内容を非表示にします",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "無視する",
+  "ignored": "無視された",
+  "immediately": "すぐに",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "重要",
+  "info": "情報",
+  "invalidRecoveryKey": "入力された回復キーが無効です。24 単語が含まれていることを確認し、それぞれのスペルを確認してください。\n\n古い形式の回復コードを入力した場合は、64 文字であることを確認して、それぞれを確認してください。",
+  "invite": "招待",
+  "ok": "OK",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, other{{count}個のアイテム}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "items": "{count}個のアイテム",
+  "@items": {
+    "description": "Number of items in a collection",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "問題が発生したようです。しばらくしてから再試行してください。",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "join": "参加する",
+  "lastUpdated": "更新された順",
+  "layout": "レイアウト",
+  "leave": "離脱",
+  "left": "左",
+  "legacy": "レガシー",
+  "lightTheme": "ライト",
+  "like": "いいね",
+  "location": "場所",
+  "loggingOut": "ログアウト中...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "ログイン",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "ログアウト",
+  "logs": "ログ",
+  "magic": "マジック",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "map": "地図",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "markingAsImportant": "重要としてマーク中...",
+  "me": "自分",
+  "members": "メンバー",
+  "message": "メッセージ",
+  "moments": "日々の瞬間",
+  "month": "月",
+  "name": "名前順",
+  "never": "なし",
+  "newFolder": "新しいフォルダ",
+  "newest": "新しい順",
+  "next": "次へ",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "いいえ",
+  "noChangesWereMade": "変更はありませんでした",
+  "noFilesFound": "アイテムがありません",
+  "noRecoveryKeyNoDecryption": "あなたのデータはエンドツーエンド暗号化されており、パスワードかリカバリーキーがない場合、データを復号することはできません",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "回復キーがありませんか？",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "該当結果なし",
+  "noResultsFound": "一致する結果が見つかりませんでした",
+  "noSystemLockFound": "システムロックが見つかりませんでした",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "メモ",
+  "noteContent": "内容",
+  "noteContentHint": "重要な考えや指示を書き留めてください",
+  "noteName": "タイトル",
+  "noteNameHint": "メモのタイトル",
+  "notes": "ノート",
+  "nothingToSeeHere": "ここには何もありません",
+  "ocrNoTextDetected": "テキストが見つかりませんでした",
+  "oops": "おっと",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "openFile": "ファイルを開く",
+  "pair": "ペアリング",
+  "panorama": "パノラマ",
+  "passkey": "パスキー",
+  "password": "パスワード",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordHint": "パスワード",
+  "passwordStrength": "パスワードの強度: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "私たちはこのパスワードを保存していないので、あなたがそれを忘れた場合に<underline>私たちがあなたのデータを代わりに復号することはできません</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "period": "期間",
+  "permanentlyDelete": "完全に削除",
+  "personalNote": "メモ",
+  "personalNoteDescription": "考えや指示を書き留めます。",
+  "photos": "写真",
+  "physicalRecords": "物品",
+  "physicalRecordsDescription": "実物の保管場所を記録します。",
+  "pin": "固定",
+  "pinLock": "PIN",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "再度ログインしてください",
+  "preview": "プレビュー",
+  "previous": "前",
+  "processed": "処理完了",
+  "qrCode": "QRコード",
+  "radius": "半径",
+  "recent": "最近の",
+  "recordLocation": "場所",
+  "recordLocationHint": "このアイテムはどこに保管されていますか？",
+  "recordNameHint": "実物のアイテム名",
+  "recordNotes": "メモ",
+  "recordNotesHint": "アイテムに関する追加情報",
+  "recordSavedSuccessfully": "レコードが正常に保存されました",
+  "recover": "回復",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "アカウントを回復",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKeyCopiedToClipboard": "回復キーをクリップボードにコピーしました",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeySaved": "リカバリキーをダウンロードフォルダに保存しました！",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "私たちはこのキーを保存しません。この 24 単語のキーを安全な場所に保存してください。",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "現在のデバイスはパスワードを確認するのには不十分ですが、すべてのデバイスで動作するように再生成することはできます。\n\n回復キーを使用してログインし、パスワードを再生成してください（ご希望の場合は同じものを再度使用できます）。",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "パスワードを再生成",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "パスワードを再入力してください",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "PINを再入力してください",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "リカバリを拒否する",
+  "remove": "削除",
+  "removingFromImportant": "重要から削除中...",
+  "rename": "名前変更",
+  "renameFolder": "フォルダ名を変更",
+  "renameFile": "ファイル名を変更",
+  "reply": "返信",
+  "@reply": {
+    "description": "Reply action button label"
+  },
+  "resendCode": "コードを再送",
+  "reset": "リセット",
+  "restore": "復元",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "restoringItems": "復元中...",
+  "retry": "再試行",
+  "review": "確認",
+  "revokeInvite": "招待を取り消す",
+  "@revokeInvite": {
+    "description": "Button label to revoke a pending trusted contact invite"
+  },
+  "right": "右",
+  "rotate": "回転",
+  "save": "保存",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "キーを保存",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "これをストレージに保存しますか？ (デフォルトではダウンロードフォルダに保存)",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "これをストレージ (デフォルトではダウンロードフォルダ) に保存しますか、もしくは他のアプリに送信しますか？",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saveToDatabase": "Databaseに保存",
+  "saving": "保存中…",
+  "scan": "読み取り",
+  "search": "検索",
+  "searchEmptyDescription": "別のキーワードで検索してみてください。",
+  "searchEmptyTitle": "一致するものが見つかりません",
+  "searchEverywhereSubtitle": "すべてのコレクションとファイルを検索します。",
+  "searchEverywhereTitle": "「{query}」をすべての場所で検索",
+  "@searchEverywhereTitle": {
+    "description": "CTA title prompting the user to search globally",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "passport"
+      }
+    }
+  },
+  "searchSettings": "設定を検索",
+  "secret": "シークレット",
+  "security": "セキュリティ",
+  "selectDate": "日付を選択する",
+  "selected": "選択済み",
+  "selectedCount": "{count, plural, one{{count} 個選択} other{{count} 個選択}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectTime": "時刻を選択",
+  "send": "送信",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "setNewPassword": "新しいパスワードを設定",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "新しいPINを設定",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "settings": "設定",
+  "share": "共有",
+  "shareLink": "リンクの共有",
+  "sharing": "共有中...",
+  "skip": "スキップ",
+  "somethingWentWrong": "エラーが発生しました",
+  "sorryTheCodeYouveEnteredIsIncorrect": "申し訳ありませんが、入力されたコードは正しくありません",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sort": "並び替え",
+  "startRecovery": "回復を開始",
+  "status": "ステータス",
+  "storage": "ストレージ",
+  "storageLimit": "ストレージの制限",
+  "subject": "件名",
+  "submit": "送信",
+  "subscription": "サブスクリプション",
+  "success": "成功",
+  "suggestions": "提案",
+  "support": "サポート",
+  "syncing": "同期中...",
+  "systemTheme": "システム",
+  "tag": "タグ",
+  "tags": "タグ",
+  "tapToUnlock": "タップして解除",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "テーマ",
+  "title": "タイトル",
+  "todaysLogs": "今日のログ",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "アプリのロックを有効にするには、システム設定でデバイスのパスコードまたは画面ロックを設定してください。",
+  "tooManyIncorrectAttempts": "間違った回数が多すぎます",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "ゴミ箱",
+  "trashClearedSuccessfully": "ゴミ箱が正常に空になりました",
+  "trashIsEmpty": "ゴミ箱は空です",
+  "trim": "トリミング",
+  "type": "種類",
+  "homeScreen": "ホーム",
+  "stayOnHomeScreen": "選択しない場合、アイテムはホーム画面に残ります",
+  "unimportant": "重要でない",
+  "unlock": "ロック解除",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "unsavedNoteChangesDescription": "このメモには保存されていない変更があります。今戻ると、変更は失われます。",
+  "unsavedNoteChangesTitle": "変更を破棄しますか？",
+  "untitled": "無題",
+  "updated": "更新済",
+  "upgrade": "アップグレード",
+  "uploadedFilesProgress": "{completed}/{total}個のアイテムをアップロード済み...",
+  "@uploadedFilesProgress": {
+    "description": "Progress message showing uploaded items",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "uploadError": "アップロードエラー",
+  "uploadFileCountLimitErrorTitle": "ファイル制限に達しました",
+  "@uploadFileCountLimitErrorTitle": {
+    "description": "Title shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorToast": "操作に失敗しました。ファイル制限に達しています。",
+  "@uploadFileCountLimitErrorToast": {
+    "description": "Toast shown when info items fail to save due to hitting the file count limit"
+  },
+  "uploadFiles": "アイテムをアップロード",
+  "uploadFileTooLargeErrorBody": "このファイルはサポートされている最大アップロードサイズ10GBを超えています。",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "ファイルが大きすぎます",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadStorageLimitErrorBody": "ストレージ容量が不足しています。アップロードを続けるには空き容量を確保してください。",
+  "@uploadStorageLimitErrorBody": {
+    "description": "Body shown when uploads fail due to running out of storage"
+  },
+  "uploadStorageLimitErrorTitle": "ストレージ制限に達しました",
+  "@uploadStorageLimitErrorTitle": {
+    "description": "Title shown when uploads fail due to running out of storage"
+  },
+  "username": "ユーザー名",
+  "usernameHint": "ログインIDまたはメールアドレス",
+  "validTill": "{endDate} まで",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verificationFailedPleaseTryAgain": "確認に失敗しました、再試行してください",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verifyPassword": "パスワードを確認",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "ビューアー",
+  "viewLogs": "ログを表示",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "警告",
+  "whatsNew": "最新情報",
+  "widgets": "ウィジェット",
+  "yes": "はい",
+  "yesDelete": "はい、削除します",
+  "yesLogout": "はい、ログアウトします",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "あなた",
+  "yourTrashIsEmpty": "ゴミ箱は空です",
+  "moveItems": "移動",
+  "moveToFolder": "フォルダに移動",
+  "moveHere": "ここに移動",
+  "addToFolder": "フォルダに追加",
+  "appColor": "アプリの色",
+  "textColor": "文字の色",
+  "appBackground": "アプリの背景",
+  "originalColor": "元の色",
+  "ownColor": "自分の色",
+  "colorMadeReadable": "見やすいように、少し明るくまたは暗く表示しています。",
+  "colorsPerTheme": "文字と背景は、ライトとダークのテーマごとに保存されます。",
+  "resetColors": "元の色に戻す"
+}

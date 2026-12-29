@@ -1,0 +1,1053 @@
+{
+  "about": "关于",
+  "account": "账户",
+  "accountCredentials": "私密信息",
+  "accountCredentialsDescription": "保存账户凭据。",
+  "actionNotSupportedForSharedFiles": "{count, plural, one{共享的 {count} 个文件不支持此操作} other{共享的 {count} 个文件不支持此操作}}",
+  "@actionNotSupportedForSharedFiles": {
+    "description": "Message when action is not supported for shared files",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "actionNotSupportedOnFavouritesAlbum": "收藏相册不支持此操作",
+  "add": "添加",
+  "addItem": "{count, plural, one{添加项目} other{添加项目}}",
+  "@addItem": {
+    "description": "Page title while adding one or more items to album",
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "addItems": "添加项目",
+  "addPage": "添加页面",
+  "@addPage": {
+    "description": "Button to capture another page in the document scanner"
+  },
+  "moveItems": "移动",
+  "moveToFolder": "移动到文件夹",
+  "moveHere": "移动到这里",
+  "addToAlbum": "添加到相册",
+  "addToFolder": "添加到文件夹",
+  "adjustCrop": "调整裁剪",
+  "all": "全部",
+  "allFilesAlreadyMarkedAsImportant": "所有项目均已标记为重要",
+  "analysis": "分析",
+  "androidBiometricHint": "验证身份",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "取消",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "需要进行身份验证",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appearance": "外观",
+  "appLock": "应用锁",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "在设备的默认锁定屏幕和带有 PIN 或密码的自定义锁定屏幕之间进行选择。",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "应用",
+  "appVersion": "版本 {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "存档",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "您确定吗？",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "您确定要退出登录吗？",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authenticatorCodesCount": "{count, plural, one{{formattedCount} 个验证码} other{{formattedCount} 个验证码}}",
+  "@authenticatorCodesCount": {
+    "description": "Delete impact row for Auth data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "authToChangeLockscreenSetting": "请验证以更改锁屏设置",
+  "authToChangeYourPassword": "请验证以更改密码",
+  "authToInitiateAccountDeletion": "解锁以删除您的账户",
+  "authToViewSecrets": "请进行身份验证以查看您的密钥",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "请验证以查看您的恢复密钥",
+  "autoLock": "自动锁定",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "应用程序进入后台后锁定的时间",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "background": "背景",
+  "black": "黑色",
+  "camera": "相机",
+  "cancel": "取消",
+  "back": "返回",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "只能删除您拥有的文件",
+  "changeEmail": "更改电子邮件",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "修改密码",
+  "changePasswordTitle": "修改密码",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "正在检查...",
+  "clearingTrash": "正在清空回收站...",
+  "clearSelection": "清除选择",
+  "close": "关闭",
+  "cloudOnly": "清除离线版本",
+  "collaborator": "协作者",
+  "folderLabel": "文件夹",
+  "folders": "文件夹",
+  "color": "颜色",
+  "confirm": "确认",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "请确认密码",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contactDetails": "联系方式",
+  "contactDetailsHint": "电话号码、电子邮件或其他联系信息",
+  "contactName": "联系人姓名",
+  "contactNameHint": "紧急联系人的全名",
+  "contactNotes": "给联系人的留言",
+  "contactNotesHint": "联系此人时需要告知的重要信息",
+  "contacts": "联系人",
+  "continueLabel": "继续",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "已复制",
+  "copiedToClipboard": "已复制到剪贴板",
+  "couldNotOpenFile": "无法打开项目：{error}",
+  "@couldNotOpenFile": {
+    "description": "Error message when item cannot be opened",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "count": "计数",
+  "create": "创建",
+  "createFolder": "创建文件夹",
+  "createKit": "创建工具包",
+  "credentialName": "账户",
+  "credentialNameHint": "服务名称",
+  "credentialNotes": "附加备注",
+  "credentialNotesHint": "恢复方式、安全问题……",
+  "criticalUpdateAvailable": "有重要更新可用",
+  "custom": "自定义",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "深色",
+  "data": "数据",
+  "day": "日",
+  "delete": "删除",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "删除账户",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "全部删除",
+  "deleteItemCount": "{count, plural, other{删除 {count} 个项目}}",
+  "@deleteItemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "deleteNotSupportedForSharedFiles": "共享文件不支持删除",
+  "deletingFile": "正在删除项目…",
+  "deletingFiles": "正在删除...",
+  "description": "描述",
+  "deselectAll": "取消全选",
+  "details": "详情",
+  "deviceLock": "设备锁",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "要启用设备锁，请在系统设置中设置设备密码或屏幕锁。",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "discardChanges": "放弃",
+  "discardUploadMessage": "您选择的项目将不会被保存。",
+  "discardUploadTitle": "放弃上传？",
+  "documentSearchHint": "搜索您的文档",
+  "documentsHint": "文档",
+  "done": "完成",
+  "download": "下载",
+  "downloadApplicationUpdate": "下载更新",
+  "downloadFailed": "下载失败",
+  "downloading": "正在下载...",
+  "downloadingProgress": "正在下载... {percentage}%",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "edit": "编辑",
+  "editItem": "编辑项目",
+  "editLocation": "编辑位置",
+  "editNotSupportedForSharedFiles": "共享文件不支持编辑",
+  "editSecret": "编辑私密信息",
+  "@editSecret": {
+    "description": "Title shown when editing an existing secret"
+  },
+  "eligible": "符合资格",
+  "email": "电子邮件地址",
+  "@email": {
+    "description": "Email field label"
+  },
+  "emailAddress": "电子邮件地址",
+  "emergencyContact": "紧急联系人",
+  "empty": "清空",
+  "emptyTrash": "清空回收站",
+  "emptyTrashConfirmation": "您确定要永久删除回收站中的所有项目吗？此操作无法撤消。",
+  "enable": "启用",
+  "enabled": "已启用",
+  "encrypted": "已加密",
+  "encryptionKeys": "加密密钥",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterAppLockPassword": "输入应用锁密码",
+  "@enterAppLockPassword": {
+    "description": "Enter App lock password prompt for lock screen"
+  },
+  "enterAppLockPin": "输入应用锁 PIN",
+  "@enterAppLockPin": {
+    "description": "Enter App lock PIN prompt for lock screen"
+  },
+  "folderName": "文件夹名称",
+  "enterFileName": "请输入文件名",
+  "enterNewPasswordToEncrypt": "输入我们可以用来加密您的数据的新密码",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterNewTitle": "输入新标题",
+  "enterPassword": "输入密码",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "输入我们可以用来加密您的数据的密码",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "输入您的恢复密钥",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "输入您的密码",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "错误",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "errorOpeningFile": "打开项目时出错",
+  "export": "导出",
+  "exportLogs": "导出日志",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "failedToDownloadOrDecrypt": "下载项目失败",
+  "failedToSaveFilesOffline": "{count, plural, one{{count} 个文件未能离线保存} other{{count} 个文件未能离线保存}}",
+  "@failedToSaveFilesOffline": {
+    "description": "Failure message when files could not be saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "failedToUpdateFile": "更新项目失败：{error}",
+  "@failedToUpdateFile": {
+    "description": "Error message when item update fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "family": "家庭",
+  "favorite": "收藏",
+  "featureSaveImportant": "保存您的重要文件和凭据",
+  "fieldCopiedToClipboard": "{fieldName} 已复制到剪贴板",
+  "@fieldCopiedToClipboard": {
+    "description": "Message when a field is copied to clipboard",
+    "placeholders": {
+      "fieldName": {
+        "type": "String",
+        "example": "Password"
+      }
+    }
+  },
+  "fileDeletedSuccessfully": "项目删除成功",
+  "fileMarkedAsImportant": "项目已标记为重要",
+  "fileNameTooLong": "文件名过长。请尝试更短的名称。",
+  "@fileNameTooLong": {
+    "description": "Validation error when a renamed file exceeds the filesystem filename length limit"
+  },
+  "fileRemovedFromImportant": "项目已取消重要标记",
+  "files": "文件",
+  "@files": {
+    "description": "Section header for file-related search results"
+  },
+  "filesAvailableOffline": "{count, plural, one{{count} 个文件已离线保存} other{{count} 个文件已离线保存}}",
+  "@filesAvailableOffline": {
+    "description": "Success message when files are saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesAvailableOfflinePartial": "{successCount, plural, one{{successCount} 个文件已离线保存} other{{successCount} 个文件已离线保存}}, {failureCount, plural, one{{failureCount} 个文件未能离线保存} other{{failureCount} 个文件未能离线保存}}",
+  "@filesAvailableOfflinePartial": {
+    "description": "Partial success message for offline save",
+    "placeholders": {
+      "failureCount": {
+        "type": "int",
+        "example": "1"
+      },
+      "successCount": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesDeletedPermanently": "{count, plural, one{已永久删除 {count} 个项目} other{已永久删除 {count} 个项目}}",
+  "@filesDeletedPermanently": {
+    "description": "Success message when items are permanently deleted from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesMarkedAsImportant": "{count, plural, one{已将 {count} 个项目标记为重要} other{已将 {count} 个项目标记为重要}}",
+  "@filesMarkedAsImportant": {
+    "description": "Success message when items are marked as important",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesRemovedFromOffline": "{count, plural, one{{count} 个文件已去除离线状态} other{{count} 个文件已去除离线状态}}",
+  "@filesRemovedFromOffline": {
+    "description": "Success message when offline copies are removed",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesRestoredSuccessfully": "{count, plural, one{已成功恢复 {count} 个项目} other{已成功恢复 {count} 个项目}}",
+  "@filesRestoredSuccessfully": {
+    "description": "Success message when items are restored from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "fileUpdatedSuccessfully": "项目更新成功！",
+  "filter": "筛选",
+  "flip": "上下翻转",
+  "font": "字体",
+  "forgotPassword": "忘记密码",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "free": "免费",
+  "general": "通用",
+  "generatingEncryptionKeys": "正在生成加密密钥...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "正在生成加密密钥...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "帮助",
+  "helpAndSupport": "帮助和支持",
+  "hidden": "已隐藏",
+  "hide": "隐藏",
+  "hideContent": "隐藏内容",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "在应用切换器中隐藏应用内容并禁用屏幕截图",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "在应用切换器中隐藏应用内容",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "忽略",
+  "ignored": "已忽略",
+  "immediately": "立即",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "重要",
+  "importantNotSupportedForSharedFiles": "共享文件不支持标记为重要",
+  "incorrectPasswordTitle": "密码错误",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "恢复密钥不正确",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "info": "详情",
+  "insecureDevice": "设备不安全",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "您输入的恢复密钥无效。请确保它包含 24 个单词，并检查每个单词的拼写。\n\n如果您输入的是旧版恢复码，请确保其长度为 64 个字符，并检查其中每个字符。",
+  "invite": "邀请",
+  "ok": "确定",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{{count} 个项目} other{{count} 个项目}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "items": "{count} 个项目",
+  "@items": {
+    "description": "Number of items in a collection",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "itemsLabel": "项目",
+  "itemsStored": "已存储项目",
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "看起来出了点问题。请稍后重试。",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "join": "加入",
+  "keep": "保留",
+  "@keep": {
+    "description": "Tooltip for the button that keeps the current photo while reviewing old photos."
+  },
+  "keepOffline": "保持离线可用",
+  "lastUpdated": "最后更新",
+  "layout": "布局",
+  "leave": "离开",
+  "left": "向左",
+  "legacy": "遗产",
+  "lightTheme": "浅色",
+  "like": "点赞",
+  "limit": "上限",
+  "list": "列表",
+  "location": "地理位置",
+  "lockerRecordsCount": "{count, plural, one{{formattedCount} 条记录} other{{formattedCount} 条记录}}",
+  "@lockerRecordsCount": {
+    "description": "Delete impact row for Database data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "loggingOut": "正在退出登录...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "登录",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "退出登录",
+  "logs": "日志",
+  "magic": "魔法",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "map": "地图",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "markingAsImportant": "正在标记为重要...",
+  "me": "我",
+  "members": "成员",
+  "memories": "回忆",
+  "merge": "合并",
+  "message": "消息",
+  "moderateStrength": "中等",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "瞬间",
+  "month": "月",
+  "more": "更多",
+  "moveToTrashQuestion": "要移至回收站吗？",
+  "name": "名称",
+  "never": "永不",
+  "newFolder": "新建文件夹",
+  "newest": "最新",
+  "next": "下一步",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "否",
+  "noAppToOpenFileDownloadInstead": "没有应用可以预览此文件。您可以下载该文件并用其他应用打开该文件。",
+  "@noAppToOpenFileDownloadInstead": {
+    "description": "Message shown when Android cannot find an app to open or preview a file"
+  },
+  "noChangesWereMade": "未进行任何更改",
+  "noFilesFound": "这里没有项目",
+  "noRecoveryKeyNoDecryption": "由于我们端到端加密协议的性质，如果没有您的密码或恢复密钥，您的数据将无法解密",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "没有恢复密钥吗？",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "无结果",
+  "noResultsFound": "未找到任何结果",
+  "noSystemLockFound": "未找到系统锁定",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "笔记",
+  "noteContent": "内容",
+  "noteContentHint": "记下重要的想法或指示",
+  "noteName": "标题",
+  "noteNameHint": "笔记标题",
+  "notes": "备注",
+  "nothingToSeeHere": "这里空空如也",
+  "notifyMe": "通知我",
+  "ocrNoTextDetected": "未检测到文本",
+  "oops": "哎呀",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "openFile": "打开文件",
+  "openInAnotherApp": "在其他应用中打开",
+  "others": "其他",
+  "pair": "配对",
+  "panorama": "全景",
+  "passkey": "通行密钥",
+  "password": "密码",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "密码修改成功",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordHint": "密码",
+  "passwordStrength": "密码强度： {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "我们不存储此密码，因此如果您忘记了它，<underline>我们将无法解密您的数据</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "pdfNeedsPassword": "此 PDF 需要密码",
+  "pdfPasswordNotSupportedOnDevice": "此设备无法解锁受密码保护的 PDF。请在其他应用中打开它。",
+  "pending": "待处理",
+  "period": "周期",
+  "permanentlyDelete": "永久删除",
+  "permanentlyDeleteFilesBody": "{count, plural, one{此项目} other{这 {count} 个项目}}将被永久删除且无法恢复。",
+  "@permanentlyDeleteFilesBody": {
+    "description": "Confirmation body for permanent deletion from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "personalNote": "笔记",
+  "personalNoteDescription": "记下您的想法和指示。",
+  "photos": "照片",
+  "photosAndVideosCount": "{count, plural, one{{formattedCount} 张照片和视频} other{{formattedCount} 张照片和视频}}",
+  "@photosAndVideosCount": {
+    "description": "Delete impact row for Photos data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "physicalRecords": "物品",
+  "physicalRecordsDescription": "保存现实物品的存放位置。",
+  "pin": "置顶",
+  "pinLock": "PIN 锁",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "请重新登录",
+  "pleaseTryAgain": "请重试",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "请稍候...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "预览",
+  "previous": "上一张",
+  "processed": "已处理",
+  "qrCode": "二维码",
+  "radius": "半径",
+  "recent": "最近",
+  "recordLocation": "位置",
+  "recordLocationHint": "此物品存放在哪里？",
+  "recordNameHint": "现实物品的名称",
+  "recordNotes": "备注",
+  "recordNotesHint": "关于此物品的其他信息",
+  "recordSavedSuccessfully": "记录保存成功",
+  "recover": "恢复",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "恢复账户",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "恢复密钥",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "恢复密钥已复制到剪贴板",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "如果您忘记了密码，恢复数据的唯一方法就是使用此密钥。",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaved": "恢复密钥已保存在下载文件夹中！",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "我们不会存储此密钥，请将这 24 个单词的密钥保存在安全的地方。",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "当前设备的性能不足以验证您的密码，但我们可以用一种适用于所有设备的方式重新生成。\n\n请使用您的恢复密钥登录并重新生成密码（您愿意的话，可以继续使用原来的密码）。",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "重新创建密码",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "再次输入密码",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "再次输入 PIN 码",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "拒绝恢复",
+  "related": "相关",
+  "remove": "移除",
+  "removingFromImportant": "正在取消重要标记...",
+  "rename": "重命名",
+  "renameFolder": "重命名文件夹",
+  "renameFile": "重命名文件",
+  "reply": "回复",
+  "@reply": {
+    "description": "Reply action button label"
+  },
+  "resendCode": "重新发送验证码",
+  "reset": "重设",
+  "resetPasswordTitle": "重置密码",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "恢复",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "restoringItems": "正在恢复...",
+  "retake": "重拍",
+  "retry": "重试",
+  "review": "查看",
+  "revokeInvite": "撤销邀请",
+  "@revokeInvite": {
+    "description": "Button label to revoke a pending trusted contact invite"
+  },
+  "right": "向右",
+  "rotate": "旋转",
+  "save": "保存",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveFileDescription": "上传重要文件。",
+  "saveFileTitle": "文件",
+  "saveKey": "保存密钥",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "您想将其保存到本地存储（默认为“下载”文件夹）吗？",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "您想将其保存到本地存储（默认为“下载”文件夹），还是发送到其他应用？",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saveToVault": "保存到 Database",
+  "saveToDatabase": "保存到 Database",
+  "saving": "正在保存...",
+  "savingOffline": "正在离线保存...",
+  "scan": "扫描",
+  "scanDocumentDescription": "扫描重要文件。",
+  "scanDocumentTitle": "文档",
+  "scanFilenamePrefix": "扫描件",
+  "@scanFilenamePrefix": {
+    "description": "Prefix of the default filename for a scanned document PDF, e.g. 'Scan 13 Aug 2026, 14.30.pdf'"
+  },
+  "scannerAutoCaptureOff": "关闭自动拍摄",
+  "scannerAutoCaptureOn": "开启自动拍摄",
+  "scannerCaptureModeAuto": "自动",
+  "@scannerCaptureModeAuto": {
+    "description": "Label on the scanner capture-mode toggle while automatic capture is on"
+  },
+  "scannerCaptureModeManual": "手动",
+  "@scannerCaptureModeManual": {
+    "description": "Label on the scanner capture-mode toggle while capture is manual (automatic capture off)"
+  },
+  "scannerNotSupportedOnDevice": "此设备不支持文档扫描",
+  "scannerTorchOff": "关闭手电筒",
+  "scannerTorchOn": "打开手电筒",
+  "scannerCapture": "拍摄",
+  "scannerPreparing": "正在准备扫描...",
+  "scanProcessing": "正在处理扫描件...",
+  "scanPageOfTotal": "第 {current} 页，共 {total} 页",
+  "@scanPageOfTotal": {
+    "description": "Page position indicator in the document scanner review screen",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "scanSaved": "扫描件已保存",
+  "search": "搜索",
+  "searchEmptyDescription": "请尝试搜索其他内容。",
+  "searchEmptyTitle": "未找到匹配项",
+  "searchEverywhereSubtitle": "在所有集合和文件中搜索。",
+  "searchEverywhereTitle": "在所有位置搜索“{query}”",
+  "@searchEverywhereTitle": {
+    "description": "CTA title prompting the user to search globally",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "passport"
+      }
+    }
+  },
+  "searchSettings": "搜索设置",
+  "secret": "密钥",
+  "security": "安全",
+  "selectAll": "全选",
+  "selectDate": "选择日期",
+  "selected": "已选",
+  "selectedCount": "{count, plural, one{已选择 {count} 个} other{已选择 {count} 个}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "选择语言",
+  "selectTime": "选择时间",
+  "send": "发送",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "会话已过期",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "设置新密码",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "设置新 PIN 码",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "设置密码",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "设置",
+  "share": "分享",
+  "shared": "已共享",
+  "shareLink": "共享链接",
+  "shareNotSupportedForSharedFiles": "共享文件不支持再共享",
+  "sharing": "正在共享...",
+  "skip": "跳过",
+  "skippedFiles": "已跳过的文件",
+  "sharedFilesSkipped": "某些共享文件无法读取或名称重复，已跳过。",
+  "slideshow": "幻灯片放映",
+  "somethingWentWrong": "出了点问题",
+  "somethingWentWrongPleaseTryAgain": "出了点问题，请重试",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "抱歉",
+  "sorryTheCodeYouveEnteredIsIncorrect": "抱歉，您输入的代码不正确",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "抱歉，我们无法在此设备上生成安全密钥。\n\n请使用其他设备注册。",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "sort": "排序",
+  "speed": "速度",
+  "startRecovery": "开始恢复",
+  "status": "状态",
+  "storage": "存储空间",
+  "storageLimit": "存储上限",
+  "strongStrength": "强",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "subject": "主题",
+  "submit": "提交",
+  "subscription": "订阅",
+  "success": "成功",
+  "suggestions": "建议",
+  "support": "支持",
+  "syncing": "正在同步...",
+  "systemTheme": "跟随系统",
+  "tag": "标签",
+  "tags": "标签",
+  "tapToUnlock": "点击解锁",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "主题",
+  "theRecoveryKeyYouEnteredIsIncorrect": "您输入的恢复密钥不正确",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "title": "标题",
+  "todaysLogs": "当天日志",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "要启用应用锁，请在系统设置中设置设备密码或屏幕锁定。",
+  "tooManyIncorrectAttempts": "错误尝试次数过多",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "回收站",
+  "trashAutoDeleteNotice": "回收站中的项目将在 30 天后永久删除",
+  "trashClearedSuccessfully": "回收站已清空",
+  "trashIsEmpty": "回收站为空",
+  "trim": "修剪",
+  "type": "类型",
+  "unableToExtractFileInformation": "无法从此文件中提取信息",
+  "homeScreen": "主页",
+  "stayOnHomeScreen": "如果跳过，项目将保留在主页",
+  "unimportant": "不重要",
+  "unlock": "解锁",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "unlockPdf": "解锁",
+  "unsavedChangesDescription": "您有未保存的更改。如果现在返回，这些更改将丢失。",
+  "unsavedNoteChangesDescription": "此笔记中有未保存的改动。现在返回将丢失这些改动。",
+  "unsavedNoteChangesTitle": "要放弃更改吗？",
+  "untitled": "无标题",
+  "updateAvailable": "有可用的更新",
+  "updated": "已更新",
+  "upgrade": "升级",
+  "uploadedFilesProgress": "已上传 {completed}/{total} 个项目...",
+  "@uploadedFilesProgress": {
+    "description": "Progress message showing uploaded items",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "uploadError": "上传错误",
+  "uploadFileCountLimitErrorTitle": "已达到文件数量上限",
+  "@uploadFileCountLimitErrorTitle": {
+    "description": "Title shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorToast": "操作失败。您已达到文件数量上限。",
+  "@uploadFileCountLimitErrorToast": {
+    "description": "Toast shown when info items fail to save due to hitting the file count limit"
+  },
+  "uploadFiles": "上传项目",
+  "uploadFileTooLargeErrorBody": "此文件超过了 10GB 的最大上传大小限制。",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "文件过大",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadItemsRemoved": "没有待上传的项目",
+  "uploadStorageLimitErrorBody": "您的存储空间已用尽。请释放空间以继续上传。",
+  "@uploadStorageLimitErrorBody": {
+    "description": "Body shown when uploads fail due to running out of storage"
+  },
+  "uploadStorageLimitErrorTitle": "已达到存储上限",
+  "@uploadStorageLimitErrorTitle": {
+    "description": "Title shown when uploads fail due to running out of storage"
+  },
+  "@uploadSubscriptionExpiredErrorBody": {
+    "description": "Body shown when uploads fail because the Photos subscription is expired"
+  },
+  "useRecoveryKey": "使用恢复密钥",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "username": "用户名",
+  "usernameHint": "登录 ID 或电子邮件",
+  "validTill": "有效期至 {endDate}",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verificationFailedPleaseTryAgain": "验证失败，请重试",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "验证",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "验证电子邮件",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "验证密码",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "查看者",
+  "viewLogs": "查看日志",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "警告",
+  "weakStrength": "弱",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "whatsNew": "更新日志",
+  "widgets": "小组件",
+  "year": "年",
+  "@year": {
+    "description": "Billing period suffix on the pricing page (/year)"
+  },
+  "yes": "是",
+  "yesDelete": "是的，删除",
+  "yesLogout": "是的，退出登录",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "您",
+  "yourTrashIsEmpty": "回收站为空",
+  "cameraPermissionSettings": "相机访问已关闭。请在设置中开启以继续。",
+  "appColor": "应用颜色",
+  "textColor": "文字颜色",
+  "appBackground": "应用背景",
+  "originalColor": "原始颜色",
+  "ownColor": "自定义颜色",
+  "colorMadeReadable": "此处显示得稍亮或稍暗，以便看清。",
+  "colorsPerTheme": "浅色和深色主题的文字与背景分别保存。",
+  "resetColors": "使用原始颜色"
+}

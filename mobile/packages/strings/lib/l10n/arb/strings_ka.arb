@@ -1,0 +1,85 @@
+{
+  "account": "ანგარიში",
+  "androidCancelButton": "გაუქმება",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "საჭიროა აუთენთიფიკაცია",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "cancel": "გაუქმება",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "changeEmail": "ელექტრონული ფოსტის შეცვლა",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "პაროლის შეცვლა",
+  "copied": "დაკოპირებულია",
+  "data": "მონაცემები",
+  "delete": "წაშლა",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "email": "ელექტრონული ფოსტა",
+  "@email": {
+    "description": "Email field label"
+  },
+  "exportLogs": "აღრიცხვის ფაილების ექსპორტირება",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "general": "ზოგადი",
+  "generatingEncryptionKeysTitle": "მიმდინარეობს დაშიფრვის გასაღებების გენერირება...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "incorrectPasswordTitle": "არასწორი პაროლი",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "loggingOut": "მიმდინარეობს გამოსვლა...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "no": "არა",
+  "pleaseLoginAgain": "გთხოვთ, გაიაროთ ავტორიზაცია ხელახლა",
+  "pleaseTryAgain": "გთხოვთ, სცადოთ ხელახლა",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "გთხოვთ, დაელოდოთ...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "recoveryKey": "აღდგენის კოდი",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recreatePasswordTitle": "პაროლის ხელახლა შექმნა",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "save": "შენახვა",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "sessionExpired": "სესიის დრო ამოიწურა",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "settings": "პარამეტრები",
+  "success": "წარმატებით",
+  "support": "მხარდაჭერა",
+  "unlock": "განბლოკვა",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "verifyPassword": "პაროლის დასტური",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "yes": "დიახ"
+}

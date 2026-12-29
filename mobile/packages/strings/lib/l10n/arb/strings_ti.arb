@@ -1,0 +1,53 @@
+{
+  "account": "ጸብጻብ",
+  "all": "ኩሉ",
+  "changePassword": "ቃለ-ምስጢር ቀያይር",
+  "data": "ሓበሬታ",
+  "generatingEncryptionKeysTitle": "ናይ ምስጢራዊ ቁልፊ ዪፍጠር...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "incorrectPasswordTitle": "ግጉይ ቃለ-ምስጢር",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "ok": "OK",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "loggingOut": "ወጸ...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "notes": "መዘኻኸሪታት",
+  "oops": "ዉዉኡ",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "pleaseLoginAgain": "በጃኹም እንደገና እቶ",
+  "pleaseWait": "በጃኻ ተጸበ...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "recoveryKey": "ምሕዋይ መፍትሕ",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "save": "ዓቅብ",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "security": "ድሕንነት",
+  "sessionExpired": "ክፍለ ግዜኡ ኣኺሉ።",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "useRecoveryKey": "ምሕዋይ መፍትሕ ተጠቐም",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "verifyPassword": "ቃለ-ምስጢር ኣረጋግጽ",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  }
+}

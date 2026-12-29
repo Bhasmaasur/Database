@@ -1,0 +1,199 @@
+{
+  "account": "ଆକାଉଣ୍ଟ",
+  "cancel": "ବାତିଲ କରନ୍ତୁ",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "changeEmail": "ଇମେଲ ପରିବର୍ତ୍ତନ କରନ୍ତୁ",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePasswordTitle": "ପାସ୍‍ୱାର୍ଡ଼ ବଦଳାନ୍ତୁ",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "collaborator": "ସହଯୋଗୀ",
+  "confirm": "ନିଶ୍ଚିତ କରନ୍ତୁ",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "ପାସୱାର୍ଡ ସୁନିଶ୍ଚିତ କରନ୍ତୁ",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "continueLabel": "ଜାରି ରଖ |",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "deleteAccount": "ଆକାଉଣ୍ଟ ଡିଲିଟ କରନ୍ତୁ",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "email": "ଇମେଲ୍",
+  "@email": {
+    "description": "Email field label"
+  },
+  "encryptionKeys": "ଏନକ୍ରିପସନ୍ କିଗୁଡ଼ିକ |",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterNewPasswordToEncrypt": "ଆପଣଙ୍କ ଡାଟା ଏନକ୍ରିପ୍ଟ କରିବାକୁ ଆମେ ବ୍ୟବହାର କରିପାରିବା ଏକ ନୂତନ ପାସୱାର୍ଡ୍ ପ୍ରବେଶ କରନ୍ତୁ",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterPasswordToEncrypt": "ଆପଣଙ୍କ ଡାଟା ଏନକ୍ରିପ୍ଟ କରିବାକୁ ଆମେ ବ୍ୟବହାର କରିପାରିବା ଏକ ପାସୱାର୍ଡ୍ ପ୍ରବେଶ କରନ୍ତୁ",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "forgotPassword": "ପାସ୍‌ୱାର୍ଡ ଭୁଲିଯାଇଛନ୍ତି",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "generatingEncryptionKeys": "ଏନକ୍ରିପସନ୍ କୀଗୁଡିକ ସୃଷ୍ଟି ହେଉଛି...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "incorrectPasswordTitle": "ଭୁଲ ପାସୱାର୍ଡ",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "insecureDevice": "ଅସୁରକ୍ଷିତ ଡିଭାଇସ୍",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "ଆପଣ ପ୍ରବେଶ କରିଥିବା ପୁନରୁଦ୍ଧାର କୀ ବୈଧ ନୁହେଁ। ଦୟାକରି ନିଶ୍ଚିତ କରନ୍ତୁ ଯେ ଏଥିରେ 24 ଟି ଶବ୍ଦ ଅଛି, ଏବଂ ପ୍ରତ୍ୟେକର ବନାନ ଯାଞ୍ଚ କରନ୍ତୁ।\n\nଯଦି ଆପଣ ଏକ ପୁରାତନ ପୁନରୁଦ୍ଧାର କୋଡ୍ ପ୍ରବେଶ କରିଛନ୍ତି, ନିଶ୍ଚିତ କରନ୍ତୁ ଯେ ଏହା 64ଟି ବର୍ଣ୍ଣ ଲମ୍ୱା ଅଟେ, ଏବଂ ସେଗୁଡିକ ମଧ୍ୟରୁ ପ୍ରତ୍ୟେକ ଯାଞ୍ଚ କରନ୍ତୁ।",
+  "ok": "ଠିକ",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "logInLabel": "ଲଗ୍‌ ଇନ୍‌ କରନ୍ତୁ",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "moderateStrength": "ମଧ୍ୟମ",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "noRecoveryKeyNoDecryption": "ଆମର ଏଣ୍ଡ-ଟୁ-ଏଣ୍ଡ ଏନକ୍ରିପସନ୍ ପ୍ରୋଟୋକଲର ପ୍ରକୃତି କାରଣରୁ, ଆପଣଙ୍କ ପାସୱାର୍ଡ୍ କିମ୍ୱା ପୁନରୁଦ୍ଧାର କୀ ଛଡ଼ା ଆପଣଙ୍କ ଡାଟା ଡିକ୍ରିପ୍ଟ ହୋଇପାରିବ ନାହିଁ",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "ocrNoTextDetected": "କୌଣସି ଟେକ୍ସଟ୍ ଚିହ୍ନଟ ହୋଇନାହିଁ",
+  "oops": "ଓହୋ",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "password": "ପାସ୍‌ୱର୍ଡ଼",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "ପାସୱାର୍ଡ ସଫଳପୂର୍ବକ ପରିବର୍ତ୍ତନ ହୋଇଛି",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordStrength": "ପାସୱାର୍ଡ୍ ଦକ୍ଷତା: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "ଆମେ ଏହି ପାସୱାର୍ଡ୍ ଷ୍ଟୋର୍ କରୁନାହୁଁ, ତେଣୁ ଯଦି ଆପଣ ଭୁଲିଯାଆନ୍ତି, <underline>ଆମେ ଆପଣଙ୍କ ଡାଟା ଡିକ୍ରିପ୍ଟ କରିପାରିବୁ ନାହିଁ</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "pleaseTryAgain": "ଦୟାକରି ପୁନଃଚେଷ୍ଟା କରନ୍ତୁ",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "ଦୟାକରି ଅପେକ୍ଷା କରନ୍ତୁ...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "recover": "ପୁନରୁଦ୍ଧାର କରନ୍ତୁ |",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "ଆକାଉଣ୍ଟ ପୁନରୁଦ୍ଧାର କରନ୍ତୁ",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "ରିକଭରି ଚାବି",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "କ୍ଲିପବୋର୍ଡକୁ ପୁନରୁଦ୍ଧାର କୀ କପି ହୋଇଛି",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "ଯଦି ଆପଣ ଆପଣଙ୍କ ପାସୱାର୍ଡ୍ ଭୁଲିଯାଇଛନ୍ତି, ଏହି ଚାବି ସହ ଆପଣ ଆପଣଙ୍କ ଡାଟା ପୁନରୁଦ୍ଧାର କରିବାର ଏକମାତ୍ର ଉପାୟ ରହିଛି।",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recreatePasswordBody": "ସମ୍ପ୍ରତି ଡିଭାଇସ୍ ଆପଣଙ୍କ ପାସୱାର୍ଡ୍ ଯାଞ୍ଚ କରିବାକୁ ଯଥେଷ୍ଟ ଶକ୍ତିଶାଳୀ ନୁହେଁ, କିନ୍ତୁ ଆମେ ଏପରି ଉପାୟରେ ପୁନଃସୃଷ୍ଟି କରିପାରିବା ଯାହା ସମସ୍ତ ଡିଭାଇସ୍ ସହ କାର୍ଯ୍ୟ କରେ।\n\nଦୟାକରି ଆପଣଙ୍କ ପୁନରୁଦ୍ଧାର କୀ ବ୍ୟବହାର କରି ଲଗଇନ୍ କରନ୍ତୁ ଏବଂ ଆପଣଙ୍କ ପାସୱାର୍ଡ୍ ପୁନଃସୃଷ୍ଟି କରନ୍ତୁ (ଯଦି ଆପଣ ଚାହାଁନ୍ତି ତେବେ ଆପଣ ପୁନଃ ସେହି ବ୍ୟବହାର କରିପାରିବେ)।",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "ପାସୱାର୍ଡ ପୁନଃସୃଷ୍ଟି କରନ୍ତୁ",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "remove": "କାଢନ୍ତୁ",
+  "resendCode": "ପୁଣିଥରେ କୋଡ୍ ପଠାନ୍ତୁ",
+  "resetPasswordTitle": "ପାସୱାର୍ଡ ରିସେଟ୍ କରନ୍ତୁ |",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "retry": "ପୁନଃଚେଷ୍ଟା କରନ୍ତୁ",
+  "saveKey": "ଚାବିକୁ(key) ସାଇତି ରଖନ୍ତୁ",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "setPasswordTitle": "ପାସୱାର୍ଡ୍ ରଖନ୍ତୁ",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "somethingWentWrongPleaseTryAgain": "କିଛି ଭୁଲ୍ ହୋଇଛି, ଦୟାକରି ପୁନଃଚେଷ୍ଟା କରନ୍ତୁ",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "କ୍ଷମା କରନ୍ତୁ",
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "ଦୁଃଖିତ, ଆମେ ଏହି ଡିଭାଇସରେ ସୁରକ୍ଷିତ କୀଗୁଡିକ ଉତ୍ପନ୍ନ କରିପାରିଲୁ ନାହିଁ।\n\nଦୟାକରି ଏକ ଭିନ୍ନ ଡିଭାଇସରୁ ସାଇନ୍ ଅପ୍ କରନ୍ତୁ।",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "strongStrength": "ଶକ୍ତିଶାଳୀ",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "unlock": "ଖୋଲନ୍ତୁ",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "useRecoveryKey": "ପୁନରୁଦ୍ଧାର ଚାବି (key) ବ୍ୟବହାର କରନ୍ତୁ",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "verify": "ଯାଞ୍ଚ କରନ୍ତୁ",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "ଇମେଲ ଯାଞ୍ଚ କରନ୍ତୁ",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "ପାସ୍‌ୱାର୍ଡ ଯାଞ୍ଚ କରନ୍ତୁ",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "ଦର୍ଶକ",
+  "weakStrength": "ଦୁର୍ବଳ",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "you": "ଆପଣ"
+}

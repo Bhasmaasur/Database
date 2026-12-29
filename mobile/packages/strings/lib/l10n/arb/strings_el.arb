@@ -1,0 +1,628 @@
+{
+  "account": "Λογαριασμός",
+  "accountCredentials": "Μυστικό",
+  "accountCredentialsDescription": "Διατηρήστε διαπιστευτήρια λογαριασμών.",
+  "add": "Προσθήκη",
+  "addToAlbum": "Πρσθήκη σε άλμπουμ",
+  "all": "Όλα",
+  "allFilesAlreadyMarkedAsImportant": "Όλα τα στοιχεία είναι ήδη σημαντικά",
+  "androidBiometricHint": "Επαλήθευση ταυτότητας",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "Ακύρωση",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "Απαιτείται έλεγχος ταυτότητας",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appLock": "Κλείδωμα εφαρμογής",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "Επιλέξτε ανάμεσα στην προεπιλεγμένη οθόνη κλειδώματος της συσκευής σας και σε μια προσαρμοσμένη οθόνη κλειδώματος με ένα PIN ή έναν κωδικό πρόσβασης.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "Εφαρμογή",
+  "archive": "Αρχειοθέτηση",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "Είστε σίγουροι;",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "authToChangeYourPassword": "Παρακαλώ πραγματοποιήστε έλεγχο ταυτότητας για να αλλάξετε τον κωδικό πρόσβασής σας",
+  "authToViewSecrets": "Παρακαλώ πραγματοποιήστε έλεγχο ταυτότητας για να δείτε τα μυστικά σας",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "autoLock": "Αυτόματο κλείδωμα",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "Χρόνος μετά τον οποίο η εφαρμογή κλειδώνει μετά την τοποθέτηση στο παρασκήνιο",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "cancel": "Ακύρωση",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "Μπορείτε να αφαιρέσετε μόνο αρχεία που ανήκουν σε εσάς",
+  "changePassword": "Αλλαγή κωδικού πρόσβασής",
+  "changePasswordTitle": "Αλλαγή κωδικού πρόσβασής",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "Έλεγχος...",
+  "clearingTrash": "Εκκαθάριση κάδου...",
+  "close": "Κλείσιμο",
+  "collaborator": "Συνεργάτης",
+  "color": "Χρώμα",
+  "confirm": "Επιβεβαίωση",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Επιβεβαίωση κωδικού πρόσβασης",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contactDetails": "Στοιχεία επαφής",
+  "contactDetailsHint": "Τηλέφωνο, email ή άλλα στοιχεία επικοινωνίας",
+  "contactName": "Όνομα επαφής",
+  "contactNameHint": "Πλήρες όνομα της επαφής έκτακτης ανάγκης",
+  "contactNotes": "Μήνυμα για την επαφή",
+  "contactNotesHint": "Σημαντικές πληροφορίες για κοινοποίηση σε αυτό το άτομο όταν επικοινωνήσουν μαζί του",
+  "contacts": "Επαφές",
+  "continueLabel": "Συνέχεια",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Αντιγράφηκε",
+  "copiedToClipboard": "Αντιγράφηκε στο πρόχειρο",
+  "couldNotOpenFile": "Δεν ήταν δυνατό το άνοιγμα του στοιχείου: {error}",
+  "@couldNotOpenFile": {
+    "description": "Error message when item cannot be opened",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "count": "Αριθμός",
+  "create": "Δημιουργία",
+  "credentialName": "Λογαριασμός",
+  "credentialNameHint": "Όνομα της υπηρεσίας",
+  "credentialNotes": "Πρόσθετες σημειώσεις",
+  "credentialNotesHint": "Μέθοδοι ανάκτησης, ερωτήσεις ασφαλείας, ...",
+  "criticalUpdateAvailable": "Διαθέσιμη κρίσιμη ενημέρωση",
+  "custom": "Προσαρμοσμένο",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "Σκοτεινό",
+  "data": "Δεδομένα",
+  "delete": "Διαγραφή",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Διαγραφή λογαριασμού",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deletingFile": "Διαγραφή στοιχείου...",
+  "deselectAll": "Αποεπιλογή όλων",
+  "details": "Λεπτομέρειες",
+  "deviceLock": "Κλείδωμα συσκευής",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "Για να ενεργοποιήσετε το κλείδωμα της συσκευής, παρακαλώ ρυθμίστε τον κωδικό πρόσβασης της συσκευής ή το κλείδωμα οθόνης στις ρυθμίσεις του συστήματός σας.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "discardChanges": "Απόρριψη",
+  "documentsHint": "Έγγραφα",
+  "done": "Ολοκληρώθηκε",
+  "download": "Λήψη",
+  "downloadFailed": "Η λήψη απέτυχε",
+  "downloading": "Λήψη...",
+  "downloadingProgress": "Λήψη... {percentage}%",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "edit": "Επεξεργασία",
+  "editItem": "Επεξεργασία στοιχείου",
+  "editLocation": "Επεξεργασία τοποθεσίας",
+  "editSecret": "Επεξεργασία μυστικού",
+  "@editSecret": {
+    "description": "Title shown when editing an existing secret"
+  },
+  "eligible": "επιλέξιμο",
+  "emergencyContact": "Επαφή έκτακτης ανάγκης",
+  "emptyTrash": "Εκκαθάριση κάδου",
+  "emptyTrashConfirmation": "Είστε σίγουροι ότι θέλετε να διαγράψετε οριστικά όλα τα στοιχεία στον κάδο; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.",
+  "encrypted": "Κρυπτογραφημένο",
+  "encryptionKeys": "Κλειδιά κρυπτογράφησης",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterNewPasswordToEncrypt": "Εισάγετε ένα νέο κωδικό πρόσβασης που μπορούμε να χρησιμοποιήσουμε για να κρυπτογραφήσουμε τα δεδομένα σας",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterNewTitle": "Εισαγάγετε νέο τίτλο",
+  "enterPassword": "Εισάγετε κωδικό πρόσβασης",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Εισάγετε έναν κωδικό πρόσβασης που μπορούμε να χρησιμοποιήσουμε για την κρυπτογράφηση των δεδομένων σας",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "Εισάγετε το κλειδί ανάκτησης σας",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "Εισάγετε τον κωδικό πρόσβασης σας",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Σφάλμα",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "errorOpeningFile": "Σφάλμα κατά το άνοιγμα του στοιχείου",
+  "export": "Εξαγωγή",
+  "exportLogs": "Εξαγωγή αρχείων καταγραφής",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "failedToDownloadOrDecrypt": "Αποτυχία λήψης στοιχείου",
+  "failedToUpdateFile": "Αποτυχία ενημέρωσης στοιχείου: {error}",
+  "@failedToUpdateFile": {
+    "description": "Error message when item update fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "favorite": "Σήμανση ως αγαπημένο",
+  "featureSaveImportant": "Αποθηκεύστε σημαντικά έγγραφα και διαπιστευτήρια",
+  "fieldCopiedToClipboard": "Το {fieldName} αντιγράφηκε στο πρόχειρο",
+  "@fieldCopiedToClipboard": {
+    "description": "Message when a field is copied to clipboard",
+    "placeholders": {
+      "fieldName": {
+        "type": "String",
+        "example": "Password"
+      }
+    }
+  },
+  "fileDeletedSuccessfully": "Το στοιχείο διαγράφηκε επιτυχώς",
+  "fileMarkedAsImportant": "Το στοιχείο σημάνθηκε ως σημαντικό",
+  "fileRemovedFromImportant": "Το στοιχείο αφαιρέθηκε από τα σημαντικά",
+  "fileUpdatedSuccessfully": "Το στοιχείο ενημερώθηκε επιτυχώς!",
+  "flip": "Αντιστροφή",
+  "forgotPassword": "Ξέχασα τον κωδικό πρόσβασης",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "Γενικά",
+  "generatingEncryptionKeys": "Δημιουργία κλειδιών κρυπτογράφησης...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "Δημιουργία κλειδιών κρυπτογράφησης…",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "Βοήθεια",
+  "hidden": "Κρυφά",
+  "hide": "Απόκρυψη",
+  "hideContent": "Απόκρυψη περιεχομένου",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "Απόκρυψη περιεχομένου εφαρμογής στην εναλλαγή εφαρμογών και απενεργοποίηση στιγμιότυπων οθόνης",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "Απόκρυψη περιεχομένου εφαρμογών στην εναλλαγή εφαρμογών",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "Παράβλεψη",
+  "important": "Σημαντικό",
+  "incorrectPasswordTitle": "Λάθος κωδικός πρόσβασης",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "Εσφαλμένο κλειδί ανάκτησης",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "insecureDevice": "Μη ασφαλής συσκευή",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invite": "Πρόσκληση",
+  "ok": "ΟΚ",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{{count} αντικείμενο} other{{count} αντικείμενα}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "items": "{count} στοιχεία",
+  "@items": {
+    "description": "Number of items in a collection",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "Φαίνεται ότι κάτι πήγε στραβά. Παρακαλώ προσπαθήστε ξανά μετά από λίγο.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "join": "Συμμετοχή",
+  "lastUpdated": "Τελευταία ενημέρωση",
+  "leave": "Αποχώρηση",
+  "legacy": "Κληρονομιά",
+  "lightTheme": "Φωτεινό",
+  "location": "Τοποθεσία",
+  "logInLabel": "Σύνδεση",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "markingAsImportant": "Σήμανση ως σημαντικό...",
+  "me": "Εγώ",
+  "moderateStrength": "Μέτριος",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "Στιγμές",
+  "name": "Όνομα",
+  "never": "Ποτέ",
+  "newest": "Νεότερα",
+  "next": "Επόμενο",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "Όχι",
+  "noChangesWereMade": "Δεν έγιναν αλλαγές",
+  "noFilesFound": "Δεν υπάρχουν στοιχεία εδώ",
+  "noRecoveryKeyNoDecryption": "Λόγω της φύσης του πρωτοκόλλου κρυπτογράφησης από άκρο σε άκρο, τα δεδομένα σας δεν μπορούν να αποκρυπτογραφηθούν χωρίς τον κωδικό πρόσβασης ή το κλειδί ανάκτησης",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "Χωρίς κλειδί ανάκτησης;",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "Κανένα αποτέλεσμα",
+  "noSystemLockFound": "Δεν βρέθηκε κλείδωμα συστήματος",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "Σημείωση",
+  "noteContent": "Περιεχόμενο",
+  "noteContentHint": "Καταγράψτε σημαντικές σκέψεις ή οδηγίες",
+  "noteName": "Τίτλος",
+  "noteNameHint": "Τίτλος σημείωσης",
+  "notes": "Σημειώσεις",
+  "nothingToSeeHere": "Τίποτα εδώ",
+  "ocrNoTextDetected": "Δεν ανιχνεύθηκε κείμενο",
+  "oops": "Ουπς",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "pair": "Σύζευξη",
+  "passkey": "Κλειδί πρόσβασης",
+  "passwordChangedSuccessfully": "Ο κωδικός πρόσβασης άλλαξε επιτυχώς",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordHint": "Κωδικός πρόσβασης",
+  "passwordStrength": "Ισχύς κωδικού πρόσβασης: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "Δεν αποθηκεύουμε αυτόν τον κωδικό πρόσβασης, οπότε αν τον ξεχάσετε <underline>δεν μπορούμε να αποκρυπτογραφήσουμε τα δεδομένα σας</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "period": "Περίοδος",
+  "permanentlyDelete": "Οριστική διαγραφή",
+  "personalNote": "Σημείωση",
+  "personalNoteDescription": "Καταγράψτε σκέψεις και οδηγίες.",
+  "physicalRecords": "Αντικείμενο",
+  "physicalRecordsDescription": "Αποθηκεύστε τοποθεσίες πραγματικών αντικειμένων.",
+  "pinLock": "Κλείδωμα με PIN",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "Παρακαλούμε συνδεθείτε ξανά",
+  "previous": "Προηγούμενο",
+  "processed": "Έγινε επεξεργασία",
+  "radius": "Ακτίνα",
+  "recordLocation": "Τοποθεσία",
+  "recordLocationHint": "Πού φυλάσσεται αυτό το αντικείμενο;",
+  "recordNameHint": "Όνομα του πραγματικού αντικειμένου",
+  "recordNotes": "Σημειώσεις",
+  "recordNotesHint": "Πρόσθετες πληροφορίες για το αντικείμενο",
+  "recordSavedSuccessfully": "Η εγγραφή αποθηκεύτηκε επιτυχώς",
+  "recover": "Ανάκτηση",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Ανάκτηση λογαριασμού",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Κλειδί ανάκτησης",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Το κλειδί ανάκτησης αντιγράφηκε στο πρόχειρο",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "Εάν ξεχάσετε τον κωδικό πρόσβασής σας, ο μόνος τρόπος για να ανακτήσετε τα δεδομένα σας είναι με αυτό το κλειδί.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaved": "Το κλειδί ανάκτησης αποθηκεύτηκε στο φάκελο Λήψεις!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "Δεν αποθηκεύουμε αυτό το κλειδί, παρακαλώ αποθηκεύστε αυτό το κλειδί 24 λέξεων σε μια ασφαλή τοποθεσία.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "Η τρέχουσα συσκευή δεν είναι αρκετά ισχυρή για να επαληθεύσει τον κωδικό πρόσβασής σας, αλλά μπορούμε να τον αναδημιουργήσουμε με έναν τρόπο που λειτουργεί με όλες τις συσκευές.\n\nΠαρακαλούμε συνδεθείτε χρησιμοποιώντας το κλειδί ανάκτησης και αναδημιουργήστε τον κωδικό πρόσβασής σας (μπορείτε να χρησιμοποιήσετε ξανά τον ίδιο αν το επιθυμείτε).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "Επαναδημιουργία κωδικού πρόσβασης",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "Πληκτρολογήστε ξανά τον κωδικό πρόσβασης",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "Πληκτρολογήστε ξανά το PIN",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "Απόρριψη ανάκτησης",
+  "remove": "Αφαίρεση",
+  "removingFromImportant": "Αφαίρεση από τα σημαντικά...",
+  "resetPasswordTitle": "Επαναφορά κωδικού πρόσβασης",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Επαναφορά",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "restoringItems": "Επαναφορά...",
+  "retry": "Προσπάθησε ξανά",
+  "save": "Αποθήκευση",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "Αποθήκευση κλειδιού",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "Θέλετε να το αποθηκεύσετε στον αποθηκευτικό σας χώρο (φάκελος Λήψεις από προεπιλογή);",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "Θέλετε να το αποθηκεύσετε στον αποθηκευτικό σας χώρο (φάκελος Λήψεις από προεπιλογή) ή να το στείλετε σε άλλες εφαρμογές;",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saveToDatabase": "Αποθήκευση στο Database",
+  "saving": "Αποθήκευση...",
+  "scan": "Σάρωση",
+  "search": "Αναζήτηση",
+  "searchEmptyDescription": "Δοκιμάστε να αναζητήσετε κάτι άλλο.",
+  "searchEmptyTitle": "Δεν βρέθηκαν αποτελέσματα",
+  "searchEverywhereSubtitle": "Αναζήτηση σε όλες τις συλλογές και τα αρχεία.",
+  "searchEverywhereTitle": "Αναζήτηση παντού για \"{query}\"",
+  "@searchEverywhereTitle": {
+    "description": "CTA title prompting the user to search globally",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "passport"
+      }
+    }
+  },
+  "secret": "Μυστικό",
+  "security": "Ασφάλεια",
+  "selectAll": "Επιλογή όλων",
+  "selectDate": "Επιλογή ημερομηνίας",
+  "selectTime": "Επιλογή ώρας",
+  "send": "Αποστολή",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "Η συνεδρία έληξε",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "Ορίστε νέο κωδικό πρόσβασης",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "Ορίστε νέο PIN",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "Ορισμός κωδικού πρόσβασης",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Ρυθμίσεις",
+  "share": "Κοινοποίηση",
+  "shareLink": "Μοιραστείτε έναν σύνδεσμο",
+  "sharing": "Κοινή χρήση...",
+  "skip": "Παράλειψη",
+  "somethingWentWrong": "Κάτι πήγε στραβά",
+  "somethingWentWrongPleaseTryAgain": "Κάτι πήγε στραβά, παρακαλώ προσπαθήστε ξανά",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "Συγνώμη",
+  "sorryTheCodeYouveEnteredIsIncorrect": "Λυπούμαστε, ο κωδικός που εισαγάγατε είναι εσφαλμένος",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sort": "Ταξινόμηση",
+  "startRecovery": "Έναρξη ανάκτησης",
+  "status": "Κατάσταση",
+  "storage": "Αποθηκευτικός χώρος",
+  "strongStrength": "Δυνατός",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "success": "Επιτυχία",
+  "support": "Υποστήριξη",
+  "tag": "Ετικέτα",
+  "tags": "Ετικέτες",
+  "tapToUnlock": "Πατήστε για ξεκλείδωμα",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "Θέμα",
+  "theRecoveryKeyYouEnteredIsIncorrect": "Το κλειδί ανάκτησης που εισάγατε είναι εσφαλμένο",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "title": "Τίτλος",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "Για να ενεργοποιήσετε το κλείδωμα εφαρμογής, παρακαλώ ορίστε τον κωδικό πρόσβασης της συσκευής ή το κλείδωμα οθόνης στις ρυθμίσεις του συστήματος σας.",
+  "tooManyIncorrectAttempts": "Πάρα πολλές εσφαλμένες προσπάθειες",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trashClearedSuccessfully": "Ο κάδος εκκαθαρίστηκε επιτυχώς",
+  "trashIsEmpty": "Ο κάδος είναι άδειος",
+  "type": "Τύπος",
+  "unimportant": "Μη σημαντικό",
+  "unlock": "Ξεκλείδωμα",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "unsavedNoteChangesDescription": "Έχετε μη αποθηκευμένες αλλαγές σε αυτή τη σημείωση. Αν επιστρέψετε τώρα, θα χαθούν.",
+  "unsavedNoteChangesTitle": "Απόρριψη αλλαγών;",
+  "untitled": "Χωρίς τίτλο",
+  "updateAvailable": "Διαθέσιμη ενημέρωση",
+  "upgrade": "Αναβάθμιση",
+  "uploadedFilesProgress": "Ανεβάστηκαν {completed}/{total} στοιχεία...",
+  "@uploadedFilesProgress": {
+    "description": "Progress message showing uploaded items",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "uploadError": "Σφάλμα ανεβάσματος",
+  "uploadFileCountLimitErrorTitle": "Το όριο αρχείων επιτεύχθηκε",
+  "@uploadFileCountLimitErrorTitle": {
+    "description": "Title shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorToast": "Η ενέργεια απέτυχε. Έχετε φτάσει το όριο αρχείων.",
+  "@uploadFileCountLimitErrorToast": {
+    "description": "Toast shown when info items fail to save due to hitting the file count limit"
+  },
+  "uploadFiles": "Ανέβασμα στοιχείων",
+  "uploadFileTooLargeErrorBody": "Αυτό το αρχείο είναι μεγαλύτερο από το μέγιστο υποστηριζόμενο μέγεθος ανεβάσματος των 10GB.",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "Το αρχείο είναι πολύ μεγάλο",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadStorageLimitErrorBody": "Ο αποθηκευτικός σας χώρος εξαντλήθηκε. Ελευθερώστε χώρο για να συνεχίσετε το ανέβασμα.",
+  "@uploadStorageLimitErrorBody": {
+    "description": "Body shown when uploads fail due to running out of storage"
+  },
+  "uploadStorageLimitErrorTitle": "Το όριο αποθήκευσης επιτεύχθηκε",
+  "@uploadStorageLimitErrorTitle": {
+    "description": "Title shown when uploads fail due to running out of storage"
+  },
+  "useRecoveryKey": "Χρήση κλειδιού ανάκτησης",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "username": "Όνομα χρήστη",
+  "usernameHint": "Αναγνωριστικό σύνδεσης ή email",
+  "verificationFailedPleaseTryAgain": "Η επαλήθευση απέτυχε, παρακαλώ προσπαθήστε ξανά",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "Επαλήθευση",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Επαλήθευση email",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "Επαλήθευση κωδικού πρόσβασης",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "Θεατής",
+  "warning": "Προσοχή",
+  "weakStrength": "Αδύναμος",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "yes": "Ναι",
+  "yesDelete": "Ναι, διαγραφή",
+  "yesLogout": "Ναι, αποσύνδεση",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "Εσείς",
+  "yourTrashIsEmpty": "Ο κάδος σας είναι άδειος"
+}

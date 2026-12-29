@@ -1,0 +1,391 @@
+{
+  "about": "O aplikácii",
+  "account": "Účet",
+  "all": "Všetko",
+  "androidBiometricHint": "Overiť identitu",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "Zrušiť",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "Vyžaduje sa overenie",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appLock": "Zámok aplikácie",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "Vyberte si medzi predvolenou zámkou obrazovky vášho zariadenia a vlastnou zámkou obrazovky s PIN kódom alebo heslom.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "areYouSureYouWantToLogout": "Naozaj sa chcete odhlásiť?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authToChangeLockscreenSetting": "Pre zmenu nastavenia uzamknutia obrazovky sa musíte overiť",
+  "authToChangeYourPassword": "Pre zmenu vášho hesla sa musíte overiť",
+  "authToViewSecrets": "Pre zobrazenie vašich tajných údajov sa musíte overiť",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "Pre zobrazenie vášho kľúča na obnovenie sa musíte overiť",
+  "autoLock": "Automatické uzamknutie",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "Čas, po ktorom sa aplikácia uzamkne po presunutí do pozadia",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "cancel": "Zrušiť",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "changePassword": "Zmeniť heslo",
+  "changePasswordTitle": "Zmeniť heslo",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "Kontrolovanie...",
+  "close": "Zatvoriť",
+  "confirm": "Potvrdiť",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Potvrdiť heslo",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "continueLabel": "Pokračovať",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Skopírované",
+  "copiedToClipboard": "Skopírované do schránky",
+  "create": "Vytvoriť",
+  "criticalUpdateAvailable": "K dispozícii je kritická aktualizácia",
+  "darkTheme": "Tmavá",
+  "data": "Údaje",
+  "delete": "Odstrániť",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Odstrániť účet",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deselectAll": "Zrušiť výber všetkých",
+  "deviceLock": "Zámok zariadenia",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "Pre povolenie zámku zariadenia, nastavte prístupový kód zariadenia alebo zámok obrazovky v nastaveniach systému.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "done": "Hotovo",
+  "edit": "Upraviť",
+  "encrypted": "Šifrované",
+  "encryptionKeys": "Šifrovacie kľúče",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterNewPasswordToEncrypt": "Zadajte nové heslo, ktoré môžeme použiť na šifrovanie vašich údajov",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterPassword": "Zadajte heslo",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Zadajte heslo, ktoré môžeme použiť na šifrovanie vašich údajov",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterYourPasswordHint": "Zadajte vaše heslo",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Chyba",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "export": "Exportovať",
+  "exportLogs": "Exportovať logy",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "forgotPassword": "Zabudnuté heslo",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "Všeobecné",
+  "generatingEncryptionKeys": "Generovanie šifrovacích kľúčov...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "Generovanie šifrovacích kľúčov...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "hideContent": "Skryť obsah",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "Skrýva obsah v prepínači aplikácii a zakazuje snímky obrazovky",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "Skrýva obsah v prepínači aplikácii",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "immediately": "Okamžite",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "incorrectPasswordTitle": "Nesprávne heslo",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "Nesprávny kľúč na obnovenie",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "insecureDevice": "Slabo zabezpečené zariadenie",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "Zadaný kľúč na obnovenie nie je platný. Uistite sa, že obsahuje 24 slov a skontrolujte písmenko po písmenku každé z nich.\n\nAk ste zadali starší kód na obnovenie, uistite sa, že je dlhý 64 znakov a skontrolujte každý znak samostatne.",
+  "ok": "OK",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "Vyzerá to, že sa niečo pokazilo. Skúste znova v krátkom čase.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "lightTheme": "Svetlá",
+  "loggingOut": "Odhlasovanie...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logout": "Odhlasenie",
+  "next": "Ďalej",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "Nie",
+  "noRecoveryKeyNoDecryption": "Vzhľadom na povahu nášho end-to-end šifrovacieho protokolu nie je možné vaše dáta dešifrovať bez hesla alebo obnovovacieho kľúča",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noResult": "Žiadny výsledok",
+  "noSystemLockFound": "Nenájdená žiadna zámka obrazovky",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "Poznámka",
+  "notes": "Poznámky",
+  "ocrNoTextDetected": "Žiadny text nebol rozpoznaný",
+  "oops": "Ups",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "password": "Heslo",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "Heslo bolo úspešne zmenené",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordStrength": "Sila hesla: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "Database neukladá tohto heslo. V prípade, že ho zabudnete, <underline>nie sme schopní rozšifrovať vaše údaje</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "period": "Obdobie",
+  "pinLock": "Zámok PIN",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "Prosím, prihláste sa znova",
+  "qrCode": "QR kód",
+  "recover": "Obnoviť",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Obnoviť účet",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Kľúč na obnovenie",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Kľúč na obnovenie bol skopírovaný do schránky",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeySaved": "Kľúč na obnovenie uložený v priečinku Stiahnutých súborov!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "My tento kľúč neuchovávame, uložte si tento kľúč obsahujúci 24 slov na bezpečnom mieste.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordTitle": "Resetovať heslo",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "Zadajte heslo znova",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "Zadajte PIN znova",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "resendCode": "Znova odoslať kód",
+  "resetPasswordTitle": "Obnoviť heslo",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Obnoviť",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "retry": "Zopakovať",
+  "save": "Uložiť",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "Uložiť kľúč",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "Chcete to uložiť do svojho zariadenia (predvolený priečinok Stiahnuté súbory)?",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "Chcete to uložiť do svojho zariadenia (predvolený priečinok Stiahnuté súbory) alebo to odoslať do iných aplikácií?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "scan": "Skenovať",
+  "search": "Hľadať",
+  "secret": "Tajný kľúč",
+  "security": "Zabezpečenie",
+  "selectAll": "Vyber všetko",
+  "selected": "vybraný",
+  "selectedCount": "{count, plural, few{{count} vybraných} many{{count} vybrané} one{{count} vybraná} other{{count} vybraných}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "Vybrať jazyk",
+  "send": "Odoslať",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "Relácia vypršala",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "Nastaviť nové heslo",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "Nastaviť nový PIN",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "Nastaviť heslo",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Nastavenia",
+  "share": "Zdielať",
+  "sorryTheCodeYouveEnteredIsIncorrect": "Ľutujeme, zadaný kód je nesprávny",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "Ospravedlňujeme sa, v tomto zariadení sme nemohli generovať bezpečnostné kľúče.\n\nZaregistrujte sa z iného zariadenia.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "strongStrength": "Silné",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "submit": "Odoslať",
+  "support": "Podpora",
+  "systemTheme": "Systémová",
+  "tags": "Tagy",
+  "tapToUnlock": "Ťuknutím odomknete",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "Téma",
+  "theRecoveryKeyYouEnteredIsIncorrect": "Kľúč na obnovenie, ktorý ste zadali, je nesprávny",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "todaysLogs": "Dnešné logy",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "Pre povolenie uzamknutia aplikácie, nastavte prístupový kód zariadenia alebo zámok obrazovky v nastaveniach systému.",
+  "tooManyIncorrectAttempts": "Príliš veľa chybných pokusov",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "Kôš",
+  "type": "Typ",
+  "unlock": "Odomknúť",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "updateAvailable": "K dispozícii je aktualizácia",
+  "verificationFailedPleaseTryAgain": "Overenie zlyhalo, skúste to znova",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "Overiť",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Overiť email",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "warning": "Upozornenie",
+  "weakStrength": "Slabé",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "yes": "Áno",
+  "yesLogout": "Áno, odhlásiť sa",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  }
+}

@@ -1,0 +1,1052 @@
+{
+  "about": "Tentang",
+  "account": "Akun",
+  "accountCredentials": "Rahasia",
+  "accountCredentialsDescription": "Simpan kredensial akun",
+  "actionNotSupportedForSharedFiles": "{count, plural, other{Tindakan tidak didukung untuk {count} file bersama}}",
+  "@actionNotSupportedForSharedFiles": {
+    "description": "Message when action is not supported for shared files",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "actionNotSupportedOnFavouritesAlbum": "Tindakan tidak didukung di album Favorit",
+  "add": "Tambah",
+  "addItem": "{count, plural, other{Tambah item}}",
+  "@addItem": {
+    "description": "Page title while adding one or more items to album",
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "addItems": "Tambahkan file",
+  "addPage": "Tambah halaman",
+  "@addPage": {
+    "description": "Button to capture another page in the document scanner"
+  },
+  "moveItems": "Pindahkan",
+  "moveToFolder": "Pindahkan ke folder",
+  "moveHere": "Pindahkan ke sini",
+  "addToAlbum": "Tambah ke album",
+  "addToFolder": "Tambahkan ke folder",
+  "adjustCrop": "Sesuaikan pemotongan",
+  "all": "Semua",
+  "allFilesAlreadyMarkedAsImportant": "Semua item sudah ditandai sebagai penting",
+  "analysis": "Analisis",
+  "androidBiometricHint": "Verifikasikan identitas Anda",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "Batalkan",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "Autentikasi diperlukan",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appearance": "Tampilan",
+  "appLock": "Kunci aplikasi",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "Pilih layar kunci bawaan gawai Anda ATAU layar kunci kustom dengan PIN atau kata sandi.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "Terapkan",
+  "appVersion": "Versi {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "Arsip",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "Apakah Anda yakin?",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "Apakah Anda yakin ingin keluar?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authenticatorCodesCount": "{count, plural, one{ {formattedCount} kode autentikator } other{ {formattedCount} kode autentikator }}",
+  "@authenticatorCodesCount": {
+    "description": "Delete impact row for Auth data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "authToChangeLockscreenSetting": "Silakan autentikasi untuk mengubah pengaturan layar kunci",
+  "authToChangeYourPassword": "Silakan autentikasi untuk mengubah kata sandi Anda",
+  "authToInitiateAccountDeletion": "Buka kunci untuk menghapus akun Anda",
+  "authToViewSecrets": "Harap lakukan autentikasi untuk melihat rahasia Anda",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "Silakan autentikasi untuk melihat kunci pemulihan Anda",
+  "autoLock": "Kunci otomatis",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "Durasi waktu aplikasi akan terkunci setelah aplikasi ditutup",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "background": "Latar belakang",
+  "black": "Hitam",
+  "camera": "Kamera",
+  "cancel": "Batal",
+  "back": "Kembali",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "Hanya dapat menghapus berkas yang dimiliki oleh mu",
+  "changeEmail": "Ubah email",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "Ubah kata sandi",
+  "changePasswordTitle": "Ubah kata sandi",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "Memeriksa...",
+  "clearingTrash": "Mengosongkan sampah...",
+  "clearSelection": "Hapus pilihan",
+  "close": "Tutup",
+  "cloudOnly": "Hapus salinan offline",
+  "collaborator": "Kolaborator",
+  "folderLabel": "Folder",
+  "folders": "Folder",
+  "color": "Warna",
+  "confirm": "Konfirmasi",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Konfirmasi kata sandi",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contactDetails": "Detail kontak",
+  "contactDetailsHint": "Nomor telepon, email, atau informasi kontak lainnya",
+  "contactName": "Nama kontak",
+  "contactNameHint": "Nama lengkap kontak darurat",
+  "contactNotes": "Pesan untuk kontak",
+  "contactNotesHint": "Informasi penting untuk dibagikan kepada orang ini saat mereka dihubungi",
+  "contacts": "Kontak",
+  "continueLabel": "Lanjutkan",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Disalin",
+  "copiedToClipboard": "Disalin ke papan klip",
+  "couldNotOpenFile": "Tidak dapat membuka item: {error}",
+  "@couldNotOpenFile": {
+    "description": "Error message when item cannot be opened",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "count": "Jumlah",
+  "create": "Buat",
+  "createFolder": "Buat folder",
+  "createKit": "Buat kit",
+  "credentialName": "Akun",
+  "credentialNameHint": "Nama layanan",
+  "credentialNotes": "Catatan tambahan",
+  "credentialNotesHint": "Metode pemulihan, pertanyaan keamanan, ...",
+  "criticalUpdateAvailable": "Tersedia pemutakhiran kritis",
+  "custom": "Kustom",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "Gelap",
+  "data": "Data",
+  "day": "Hari",
+  "delete": "Hapus",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Hapus akun",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "Hapus semua",
+  "deleteItemCount": "{count, plural, one{Hapus {count} item} other{Hapus {count} item}}",
+  "@deleteItemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "deleteNotSupportedForSharedFiles": "Penghapusan tidak didukung untuk file bersama",
+  "deletingFile": "Menghapus item...",
+  "deletingFiles": "Menghapus...",
+  "description": "Deskripsi",
+  "deselectAll": "Batalkan semua pilihan",
+  "details": "Rincian",
+  "deviceLock": "Kunci perangkat",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "Pasang kunci sandi atau kunci layar pada pengaturan sistem untuk menyalakan Pengunci Gawai.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "discardChanges": "Buang",
+  "discardUploadMessage": "Item yang Anda pilih tidak akan disimpan.",
+  "discardUploadTitle": "Batalkan unggahan?",
+  "documentSearchHint": "Cari dokumen Anda",
+  "documentsHint": "Dokumen",
+  "done": "Selesai",
+  "download": "Unduh",
+  "downloadApplicationUpdate": "Unduh pembaruan",
+  "downloadFailed": "Gagal mengunduh",
+  "downloading": "Mengunduh...",
+  "downloadingProgress": "Mengunduh... {percentage}%",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "edit": "Edit",
+  "editItem": "Edit item",
+  "editLocation": "Edit lokasi",
+  "editNotSupportedForSharedFiles": "Pengeditan tidak didukung untuk file bersama",
+  "editSecret": "Edit rahasia",
+  "@editSecret": {
+    "description": "Title shown when editing an existing secret"
+  },
+  "eligible": "memenuhi syarat",
+  "email": "Email",
+  "@email": {
+    "description": "Email field label"
+  },
+  "emailAddress": "Alamat email",
+  "emergencyContact": "Kontak darurat",
+  "empty": "Kosongkan",
+  "emptyTrash": "Kosongkan sampah",
+  "emptyTrashConfirmation": "Yakin ingin menghapus semua item di Sampah secara permanen? Tindakan ini tidak dapat dibatalkan.",
+  "enable": "Aktifkan",
+  "enabled": "Aktif",
+  "encrypted": "Terenkripsi",
+  "encryptionKeys": "Kunci enkripsi",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterAppLockPassword": "Masukkan kata sandi kunci aplikasi",
+  "@enterAppLockPassword": {
+    "description": "Enter App lock password prompt for lock screen"
+  },
+  "enterAppLockPin": "Masukkan PIN kunci aplikasi",
+  "@enterAppLockPin": {
+    "description": "Enter App lock PIN prompt for lock screen"
+  },
+  "folderName": "Nama folder",
+  "enterFileName": "Masukkan nama file",
+  "enterNewPasswordToEncrypt": "Masukkan kata sandi baru yang dapat kami gunakan untuk mengenkripsi data Anda",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterNewTitle": "Masukkan judul baru",
+  "enterPassword": "Masukkan kata sandi",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Masukkan kata sandi yang dapat kami gunakan untuk mengenkripsi data Anda",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "Masukkan kunci pemulihan Anda",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "Masukkan kata sandi Anda",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Kesalahan",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "errorOpeningFile": "Gagal membuka item",
+  "export": "Ekspor",
+  "exportLogs": "Ekspor log",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "failedToDownloadOrDecrypt": "Gagal mengunduh item",
+  "failedToSaveFilesOffline": "{count, plural, one{Gagal menyimpan {count} file secara offline} other{Gagal menyimpan {count} file secara offline}}",
+  "@failedToSaveFilesOffline": {
+    "description": "Failure message when files could not be saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "failedToUpdateFile": "Gagal memperbarui item: {error}",
+  "@failedToUpdateFile": {
+    "description": "Error message when item update fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "family": "Keluarga",
+  "favorite": "Favorit",
+  "featureSaveImportant": "Simpan dokumen dan kredensial penting Anda",
+  "fieldCopiedToClipboard": "{fieldName} disalin ke papan klip",
+  "@fieldCopiedToClipboard": {
+    "description": "Message when a field is copied to clipboard",
+    "placeholders": {
+      "fieldName": {
+        "type": "String",
+        "example": "Password"
+      }
+    }
+  },
+  "fileDeletedSuccessfully": "Item berhasil dihapus",
+  "fileMarkedAsImportant": "Item ditandai sebagai penting",
+  "fileNameTooLong": "Nama file terlalu panjang. Coba gunakan nama yang lebih pendek.",
+  "@fileNameTooLong": {
+    "description": "Validation error when a renamed file exceeds the filesystem filename length limit"
+  },
+  "fileRemovedFromImportant": "Item dihapus dari daftar penting",
+  "files": "File",
+  "@files": {
+    "description": "Section header for file-related search results"
+  },
+  "filesAvailableOffline": "{count, plural, one{{count} file disimpan untuk penggunaan offline} other{{count} file disimpan untuk penggunaan offline}}",
+  "@filesAvailableOffline": {
+    "description": "Success message when files are saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesAvailableOfflinePartial": "{successCount, plural, one{Berhasil menyimpan {successCount} file secara offline} other{Berhasil menyimpan {successCount} file secara offline}}, {failureCount, plural, one{{failureCount} gagal} other{{failureCount} gagal}}",
+  "@filesAvailableOfflinePartial": {
+    "description": "Partial success message for offline save",
+    "placeholders": {
+      "failureCount": {
+        "type": "int",
+        "example": "1"
+      },
+      "successCount": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesDeletedPermanently": "{count, plural, one{{count} item dihapus secara permanen} other{{count} item dihapus secara permanen}}",
+  "@filesDeletedPermanently": {
+    "description": "Success message when items are permanently deleted from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesMarkedAsImportant": "{count, plural, one{{count} item ditandai sebagai penting} other{{count} item ditandai sebagai penting}}",
+  "@filesMarkedAsImportant": {
+    "description": "Success message when items are marked as important",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesRemovedFromOffline": "{count, plural, one{{count} file dihapus dari penyimpanan offline} other{{count} file dihapus dari penyimpanan offline}}",
+  "@filesRemovedFromOffline": {
+    "description": "Success message when offline copies are removed",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesRestoredSuccessfully": "{count, plural, one{{count} item berhasil dipulihkan} other{{count} item berhasil dipulihkan}}",
+  "@filesRestoredSuccessfully": {
+    "description": "Success message when items are restored from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "fileUpdatedSuccessfully": "Item berhasil diperbarui!",
+  "filter": "Filter",
+  "flip": "Balik",
+  "font": "Jenis huruf",
+  "forgotPassword": "Lupa kata sandi",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "free": "Gratis",
+  "general": "Umum",
+  "generatingEncryptionKeys": "Membuat kunci enkripsi...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "Sedang membuat kunci enkripsi...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "Bantuan",
+  "helpAndSupport": "Bantuan & dukungan",
+  "hidden": "Tersembunyi",
+  "hide": "Sembunyikan",
+  "hideContent": "Sembunyikan isi",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "Menyembunyikan konten aplikasi di pemilih aplikasi dan menonaktifkan tangkapan layar",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "Menyembunyikan konten aplikasi di pemilih aplikasi",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "Abaikan",
+  "ignored": "diabaikan",
+  "immediately": "Segera",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "Penting",
+  "importantNotSupportedForSharedFiles": "Penandaan penting tidak didukung untuk file bersama",
+  "incorrectPasswordTitle": "Kata sandi salah",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "Kunci pemulihan salah",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "info": "Info",
+  "insecureDevice": "Perangkat tidak aman",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "Kunci pemulihan yang kamu masukkan tidak sah. Pastikan kunci tersebut berisi 24 kata, dan teliti ejaan masing-masing kata.\n\nJika kamu memasukkan kode pemulihan lama, pastikan kode tersebut berisi 64 karakter, dan teliti setiap karakter yang ada.",
+  "invite": "Undang",
+  "ok": "Oke",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, other{{count} item}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "items": "{count} item",
+  "@items": {
+    "description": "Number of items in a collection",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "itemsLabel": "Item",
+  "itemsStored": "Item tersimpan",
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "Sepertinya terjadi kesalahan. Silakan coba lagi nanti.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "join": "Bergabung",
+  "keep": "Pertahankan",
+  "@keep": {
+    "description": "Tooltip for the button that keeps the current photo while reviewing old photos."
+  },
+  "keepOffline": "Simpan secara offline",
+  "lastUpdated": "Terakhir diperbarui",
+  "layout": "Tata letak",
+  "leave": "Tinggalkan",
+  "left": "Kiri",
+  "legacy": "Warisan",
+  "lightTheme": "Terang",
+  "like": "Suka",
+  "limit": "Batas",
+  "list": "Daftar",
+  "location": "Lokasi",
+  "lockerRecordsCount": "{count, plural, one{{formattedCount} entri} other{{formattedCount} entri}}",
+  "@lockerRecordsCount": {
+    "description": "Delete impact row for Database data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "loggingOut": "Mengeluarkan akun...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "Masuk akun",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "Keluar akun",
+  "logs": "Log",
+  "magic": "Ajaib",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "map": "Peta",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "markingAsImportant": "Menandai sebagai penting...",
+  "me": "Saya",
+  "members": "Anggota",
+  "memories": "Kenangan",
+  "merge": "Gabungkan",
+  "message": "Pesan",
+  "moderateStrength": "Sedang",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "Momen",
+  "month": "bulan",
+  "more": "Lainnya",
+  "moveToTrashQuestion": "Pindahkan ke Sampah?",
+  "name": "Nama",
+  "never": "Tidak pernah",
+  "newFolder": "Folder baru",
+  "newest": "Terbaru",
+  "next": "Selanjutnya",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "Tidak",
+  "noAppToOpenFileDownloadInstead": "Tidak ada aplikasi untuk melihat pratinjau file ini. Anda dapat mengunduhnya dan membukanya dengan aplikasi lain.",
+  "@noAppToOpenFileDownloadInstead": {
+    "description": "Message shown when Android cannot find an app to open or preview a file"
+  },
+  "noChangesWereMade": "Tidak ada perubahan.",
+  "noFilesFound": "Tidak ada item di sini",
+  "noRecoveryKeyNoDecryption": "Karena sifat protokol enkripsi ujung ke ujung kami, data kamu tidak dapat didekripsi tanpa sandi atau kunci pemulihan kamu",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "Tidak punya kunci pemulihan?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "Tidak ada hasil",
+  "noResultsFound": "Tidak ditemukan hasil",
+  "noSystemLockFound": "Tidak ditemukan kunci sistem",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "Catatan",
+  "noteContent": "Konten",
+  "noteContentHint": "Tuliskan pemikiran atau instruksi penting",
+  "noteName": "Judul",
+  "noteNameHint": "Judul catatan",
+  "notes": "Catatan",
+  "nothingToSeeHere": "Tidak ada apa-apa di sini",
+  "notifyMe": "Beri tahu saya",
+  "ocrNoTextDetected": "Tidak ada teks yang terdeteksi",
+  "oops": "Ups",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "openFile": "Buka file",
+  "openInAnotherApp": "Buka di aplikasi lain",
+  "others": "Lainnya",
+  "pair": "Tautkan",
+  "panorama": "Panorama",
+  "passkey": "Kunci sandi",
+  "password": "Kata sandi",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "Kata sandi berhasil diubah",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordHint": "Kata sandi",
+  "passwordStrength": "Tingkat kekuatan kata sandi: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "Kami tidak menyimpan kata sandi ini, jadi jika Anda lupa, <underline>kami tidak dapat mendekripsi data Anda</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "pdfNeedsPassword": "PDF ini memerlukan kata sandi",
+  "pdfPasswordNotSupportedOnDevice": "Perangkat ini tidak dapat membuka PDF yang dilindungi kata sandi. Buka dengan aplikasi lain.",
+  "pending": "Menunggu",
+  "period": "Periode",
+  "permanentlyDelete": "Hapus secara permanen",
+  "permanentlyDeleteFilesBody": "{count, plural, one{Item ini} other{{count} item}} akan dihapus secara permanen dan tidak dapat dipulihkan.",
+  "@permanentlyDeleteFilesBody": {
+    "description": "Confirmation body for permanent deletion from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "personalNote": "Catatan",
+  "personalNoteDescription": "Tuliskan pemikiran dan instruksi.",
+  "photos": "Foto",
+  "photosAndVideosCount": "{count, plural, one{{formattedCount} foto dan video} other{{formattedCount} foto dan video}}",
+  "@photosAndVideosCount": {
+    "description": "Delete impact row for Photos data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "physicalRecords": "Barang",
+  "physicalRecordsDescription": "Simpan lokasi barang di dunia nyata.",
+  "pin": "Sematkan",
+  "pinLock": "PIN",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "Silakan login kembali",
+  "pleaseTryAgain": "Silakan coba lagi",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "Harap tunggu...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "Pratinjau",
+  "previous": "Sebelumnya",
+  "processed": "Diproses",
+  "qrCode": "Kode QR",
+  "radius": "Radius",
+  "recent": "Terbaru",
+  "recordLocation": "Lokasi",
+  "recordLocationHint": "Di mana barang ini disimpan?",
+  "recordNameHint": "Nama barang",
+  "recordNotes": "Catatan",
+  "recordNotesHint": "Informasi tambahan tentang barang",
+  "recordSavedSuccessfully": "Barang berhasil disimpan",
+  "recover": "Pulihkan",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Pulihkan akun",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Kunci pemulihan",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Kunci pemulihan disalin ke papan klip",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "Jika Anda lupa kata sandi, satu-satunya cara untuk memulihkan data adalah dengan kunci ini.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaved": "Kunci pemulihan sudah tersimpan di folder 'Downloads'!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "Kami tidak menyimpan kunci ini, jadi harap simpan kunci yang berisi 24 kata ini dengan aman.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "Perangkat ini tidak cukup kuat untuk memverifikasi kata sandi kamu, tetapi kami dapat membuat ulang kata sandi kamu sehingga dapat digunakan di semua perangkat.\n\nSilakan masuk menggunakan kunci pemulihan dan buat ulang kata sandi kamu (kamu dapat menggunakan kata sandi yang sama lagi jika mau).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "Buat ulang kata sandi",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "Masukkan kembali kata sandi",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "Masukkan kembali PIN",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "Tolak pemulihan",
+  "related": "Terkait",
+  "remove": "Hapus",
+  "removingFromImportant": "Menghapus dari item penting...",
+  "rename": "Ubah nama",
+  "renameFolder": "Ubah nama folder",
+  "renameFile": "Ubah nama file",
+  "reply": "Balas",
+  "@reply": {
+    "description": "Reply action button label"
+  },
+  "resendCode": "Kirim ulang kode",
+  "reset": "Atur ulang",
+  "resetPasswordTitle": "Atur ulang kata sandi",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Pulihkan",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "restoringItems": "Memulihkan...",
+  "retake": "Ambil ulang",
+  "retry": "Coba lagi",
+  "review": "Tinjau",
+  "revokeInvite": "Cabut undangan",
+  "@revokeInvite": {
+    "description": "Button label to revoke a pending trusted contact invite"
+  },
+  "right": "Kanan",
+  "rotate": "Putar",
+  "save": "Simpan",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveFileDescription": "Unggah file penting.",
+  "saveFileTitle": "File",
+  "saveKey": "Simpan kunci",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "Anda ingin menyimpan kode ke penyimpanan Anda (folder pilihan bawaan adalah folder Downloads)",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "Anda ingin menyimpan kode ke penyimpanan Anda (folder pilihan bawaan adalah folder Downloads) atau Anda ingin kirimkan ke aplikasi lain?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saveToVault": "Simpan ke Database",
+  "saveToDatabase": "Simpan ke Database",
+  "saving": "Menyimpan...",
+  "savingOffline": "Menyimpan secara offline...",
+  "scan": "Pindai",
+  "scanDocumentDescription": "Pindai dokumen penting.",
+  "scanDocumentTitle": "Dokumen",
+  "scanFilenamePrefix": "Pindai",
+  "@scanFilenamePrefix": {
+    "description": "Prefix of the default filename for a scanned document PDF, e.g. 'Scan 13 Aug 2026, 14.30.pdf'"
+  },
+  "scannerAutoCaptureOff": "Nonaktifkan pengambilan otomatis",
+  "scannerAutoCaptureOn": "Aktifkan pengambilan otomatis",
+  "scannerCaptureModeAuto": "Otomatis",
+  "@scannerCaptureModeAuto": {
+    "description": "Label on the scanner capture-mode toggle while automatic capture is on"
+  },
+  "scannerCaptureModeManual": "Manual",
+  "@scannerCaptureModeManual": {
+    "description": "Label on the scanner capture-mode toggle while capture is manual (automatic capture off)"
+  },
+  "scannerNotSupportedOnDevice": "Pemindaian dokumen tidak didukung di perangkat ini",
+  "scannerTorchOff": "Matikan lampu kilat",
+  "scannerTorchOn": "Nyalakan lampu kilat",
+  "scannerCapture": "Ambil",
+  "scannerPreparing": "Menyiapkan pemindai...",
+  "scanProcessing": "Memproses hasil pemindaian...",
+  "scanPageOfTotal": "Halaman {current} dari {total}",
+  "@scanPageOfTotal": {
+    "description": "Page position indicator in the document scanner review screen",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "scanSaved": "Hasil pemindaian disimpan",
+  "search": "Cari",
+  "searchEmptyDescription": "Coba cari hal lain.",
+  "searchEmptyTitle": "Tidak ditemukan hasil yang cocok",
+  "searchEverywhereSubtitle": "Cari di semua koleksi dan file.",
+  "searchEverywhereTitle": "Cari di semua tempat untuk \"{query}\"",
+  "@searchEverywhereTitle": {
+    "description": "CTA title prompting the user to search globally",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "passport"
+      }
+    }
+  },
+  "searchSettings": "Pengaturan pencarian",
+  "secret": "Rahasia",
+  "security": "Keamanan",
+  "selectAll": "Pilih semua",
+  "selectDate": "Pilih tanggal",
+  "selected": "dipilih",
+  "selectedCount": "{count, plural, one{{count} dipilih} other{{count} dipilih}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "Pilih bahasa",
+  "selectTime": "Pilih waktu",
+  "send": "Kirim",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "Sesi berakhir",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "Pasang kata sandi baru",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "Pasang PIN yang baru",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "Tetapkan kata sandi",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Pengaturan",
+  "share": "Bagikan",
+  "shared": "Dibagikan",
+  "shareLink": "Bagikan link",
+  "shareNotSupportedForSharedFiles": "Berbagi tidak didukung untuk file bersama",
+  "sharing": "Membagikan...",
+  "skip": "Lewati",
+  "skippedFiles": "File yang dilewati",
+  "sharedFilesSkipped": "Beberapa file bersama tidak dapat dibaca atau memiliki nama yang sama. File tersebut dilewati.",
+  "slideshow": "Tayangan slide",
+  "somethingWentWrong": "Terjadi kesalahan",
+  "somethingWentWrongPleaseTryAgain": "Terjadi kesalahan. Silakan coba lagi.",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "Maaf",
+  "sorryTheCodeYouveEnteredIsIncorrect": "Maaf, kode yang kamu masukkan salah",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "Maaf, kami tidak dapat membuat kunci aman di perangkat ini.\n\nSilakan mendaftar dari perangkat lain.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "sort": "Urutkan",
+  "speed": "Kecepatan",
+  "startRecovery": "Mulai pemulihan",
+  "status": "Status",
+  "storage": "Penyimpanan",
+  "storageLimit": "Batas penyimpanan",
+  "strongStrength": "Kuat",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "subject": "Subjek",
+  "submit": "Kirim",
+  "subscription": "Langganan",
+  "success": "Berhasil",
+  "suggestions": "Saran",
+  "support": "Dukungan",
+  "syncing": "Menyinkronkan...",
+  "systemTheme": "Sistem",
+  "tag": "Tanda",
+  "tags": "Tanda",
+  "tapToUnlock": "Ketuk untuk membuka",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "Tema",
+  "theRecoveryKeyYouEnteredIsIncorrect": "Kunci pemulihan yang kamu masukkan salah",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "title": "Judul",
+  "todaysLogs": "Log hari ini",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "Untuk mengaktifkan kunci aplikasi, harap atur kode sandi perangkat atau kunci layar di pengaturan sistem Anda.",
+  "tooManyIncorrectAttempts": "Terlalu banyak percobaan yang salah",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "Sampah",
+  "trashClearedSuccessfully": "Sampah berhasil dikosongkan",
+  "trashIsEmpty": "Sampah kosong",
+  "trim": "Pangkas",
+  "type": "Tipe",
+  "unableToExtractFileInformation": "Tidak dapat mengambil informasi dari file ini",
+  "homeScreen": "Beranda",
+  "stayOnHomeScreen": "Jika dilewati, item tetap ada di beranda",
+  "unimportant": "Tidak penting",
+  "unlock": "Buka",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "unlockPdf": "Buka kunci",
+  "unsavedChangesDescription": "Anda memiliki perubahan yang belum disimpan. Jika kembali sekarang, perubahan tersebut akan hilang.",
+  "unsavedNoteChangesDescription": "Anda memiliki perubahan yang belum disimpan pada catatan ini. Jika kembali sekarang, perubahan tersebut akan hilang.",
+  "unsavedNoteChangesTitle": "Buang perubahan?",
+  "untitled": "Tanpa judul",
+  "updateAvailable": "Pembaruan tersedia",
+  "updated": "Diperbarui",
+  "upgrade": "Tingkatkan",
+  "uploadedFilesProgress": "Mengunggah {completed}/{total} item...",
+  "@uploadedFilesProgress": {
+    "description": "Progress message showing uploaded items",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "uploadError": "Kesalahan pengunggahan",
+  "uploadFileCountLimitErrorTitle": "Batas jumlah file tercapai",
+  "@uploadFileCountLimitErrorTitle": {
+    "description": "Title shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorToast": "Tindakan gagal. Anda telah mencapai batas jumlah file.",
+  "@uploadFileCountLimitErrorToast": {
+    "description": "Toast shown when info items fail to save due to hitting the file count limit"
+  },
+  "uploadFiles": "Unggah item",
+  "uploadFileTooLargeErrorBody": "Ukuran file ini melebihi batas ukuran unggahan maksimum sebesar 10 GB.",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "Ukuran file terlalu besar",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadItemsRemoved": "Tidak ada item tersisa untuk diunggah",
+  "uploadStorageLimitErrorBody": "Penyimpanan Anda sudah penuh. Kosongkan ruang untuk melanjutkan pengunggahan.",
+  "@uploadStorageLimitErrorBody": {
+    "description": "Body shown when uploads fail due to running out of storage"
+  },
+  "uploadStorageLimitErrorTitle": "Batas penyimpanan tercapai",
+  "@uploadStorageLimitErrorTitle": {
+    "description": "Title shown when uploads fail due to running out of storage"
+  },
+  "@uploadSubscriptionExpiredErrorBody": {
+    "description": "Body shown when uploads fail because the Photos subscription is expired"
+  },
+  "useRecoveryKey": "Gunakan kunci pemulihan",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "username": "Nama pengguna",
+  "usernameHint": "ID login atau email",
+  "validTill": "Berlaku hingga {endDate}",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verificationFailedPleaseTryAgain": "Verifikasi gagal. Silakan coba lagi.",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "Verifikasi",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Verifikasi email",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "Verifikasi kata sandi",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "Pemirsa",
+  "viewLogs": "Lihat log",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "Peringatan",
+  "weakStrength": "Lemah",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "whatsNew": "Hal yang baru",
+  "widgets": "Widget",
+  "year": "tahun",
+  "@year": {
+    "description": "Billing period suffix on the pricing page (/year)"
+  },
+  "yes": "Ya",
+  "yesDelete": "Ya, hapus",
+  "yesLogout": "Ya, keluar",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "Kamu",
+  "yourTrashIsEmpty": "Sampah Anda kosong",
+  "cameraPermissionSettings": "Akses kamera dinonaktifkan. Aktifkan di Pengaturan untuk melanjutkan.",
+  "appColor": "Warna aplikasi",
+  "textColor": "Warna teks",
+  "appBackground": "Latar aplikasi",
+  "originalColor": "Warna asli",
+  "ownColor": "Warna Anda sendiri",
+  "colorMadeReadable": "Di sini ditampilkan sedikit lebih terang atau gelap agar tetap terlihat.",
+  "colorsPerTheme": "Teks dan latar disimpan terpisah untuk tema terang dan gelap.",
+  "resetColors": "Gunakan warna asli"
+}

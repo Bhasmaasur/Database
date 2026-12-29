@@ -1,0 +1,960 @@
+{
+  "about": "Относно",
+  "account": "Профил",
+  "accountCredentials": "Парола",
+  "accountCredentialsDescription": "Запазете данните за вход.",
+  "actionNotSupportedForSharedFiles": "{count, plural, one{Action is not supported for {count} shared file} other{Action is not supported for {count} shared files}}",
+  "@actionNotSupportedForSharedFiles": {
+    "description": "Message when action is not supported for shared files",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "actionNotSupportedOnFavouritesAlbum": "Action not supported on Favourites album",
+  "add": "Add",
+  "addItem": "{count, plural, one{Add item} other{Add items}}",
+  "@addItem": {
+    "description": "Page title while adding one or more items to album",
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "addToAlbum": "Add to album",
+  "all": "Всички",
+  "allFilesAlreadyMarkedAsImportant": "All items are already marked as important",
+  "analysis": "Analysis",
+  "androidBiometricHint": "Потвърждаване на самоличността",
+  "@androidBiometricHint": {
+    "description": "Hint message advising the user how to authenticate with biometrics. It is used on Android side. Maximum 60 characters."
+  },
+  "androidCancelButton": "Отказ",
+  "@androidCancelButton": {
+    "description": "Message showed on a button that the user can click to leave the current dialog. It is used on Android side. Maximum 30 characters."
+  },
+  "androidSignInTitle": "Необходимо е удостоверяване",
+  "@androidSignInTitle": {
+    "description": "Message showed as a title in a dialog which indicates the user that they need to scan biometric to continue. It is used on Android side. Maximum 60 characters."
+  },
+  "appearance": "Appearance",
+  "appLock": "Заключване на приложението",
+  "@appLock": {
+    "description": "App lock setting title"
+  },
+  "appLockDescription": "Изберете между заключен екран по подразбиране на Вашето устройство и персонализиран заключен екран с ПИН код или парола.",
+  "@appLockDescription": {
+    "description": "Description of app lock feature"
+  },
+  "apply": "Apply",
+  "appVersion": "Version {versionValue}",
+  "@appVersion": {
+    "placeholders": {
+      "versionValue": {}
+    }
+  },
+  "archive": "Archive",
+  "@archive": {
+    "description": "Action of 'Archiving' an element"
+  },
+  "areYouSure": "Are you sure?",
+  "@areYouSure": {
+    "description": "Confirmation dialog title"
+  },
+  "areYouSureYouWantToLogout": "Наистина ли искате да излезете от профила си?",
+  "@areYouSureYouWantToLogout": {
+    "description": "Confirmation message before logout"
+  },
+  "authenticatorCodesCount": "{count, plural, one{{formattedCount} authenticator code} other{{formattedCount} authenticator codes}}",
+  "@authenticatorCodesCount": {
+    "description": "Delete impact row for Auth data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "authToChangeLockscreenSetting": "Моля, удостоверете се, за да промените настройката за заключен екран",
+  "authToChangeYourPassword": "Моля, удостоверете се, за да промените паролата си",
+  "authToInitiateAccountDeletion": "Отключете, за да изтриете профила си",
+  "authToViewSecrets": "Моля, удостоверете се, за да видите Вашите кодове",
+  "@authToViewSecrets": {
+    "description": "Message prompting authentication to view secrets"
+  },
+  "authToViewYourRecoveryKey": "Моля, удостоверете се, за да видите Вашия ключ за възстановяване",
+  "autoLock": "Автоматично заключване",
+  "@autoLock": {
+    "description": "Auto lock setting title"
+  },
+  "autoLockFeatureDescription": "Време, след което приложението се заключва, след като е поставено на заден план",
+  "@autoLockFeatureDescription": {
+    "description": "Description of auto lock feature"
+  },
+  "background": "Background",
+  "camera": "Camera",
+  "cancel": "Отказ",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "canOnlyRemoveFilesOwnedByYou": "Can only remove files owned by you",
+  "changeEmail": "Промяна на имейл",
+  "@changeEmail": {
+    "description": "Change email button label"
+  },
+  "changePassword": "Промяна на парола",
+  "changePasswordTitle": "Промяна на паролата",
+  "@changePasswordTitle": {
+    "description": "Change password title"
+  },
+  "checking": "Извършва се проверка...",
+  "clearingTrash": "Изчистване на кошчето...",
+  "clearSelection": "Clear selection",
+  "close": "Затваряне",
+  "cloudOnly": "Remove offline",
+  "collaborator": "Collaborator",
+  "color": "Color",
+  "confirm": "Потвърждаване",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "confirmPassword": "Потвърждаване на паролата",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "contactDetails": "Contact details",
+  "contactDetailsHint": "Phone number, email, or other contact information",
+  "contactName": "Contact name",
+  "contactNameHint": "Full name of the emergency contact",
+  "contactNotes": "Message for contact",
+  "contactNotesHint": "Important information to share with this person when they are contacted",
+  "contacts": "Contacts",
+  "continueLabel": "Продължете",
+  "@continueLabel": {
+    "description": "Continue button label"
+  },
+  "copied": "Копирано",
+  "copiedToClipboard": "Копирано в буферната памет",
+  "couldNotOpenFile": "Could not open item: {error}",
+  "@couldNotOpenFile": {
+    "description": "Error message when item cannot be opened",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "count": "Count",
+  "create": "Създаване",
+  "createKit": "Create kit",
+  "credentialName": "Профил",
+  "credentialNameHint": "Name of the service",
+  "credentialNotes": "Additional notes",
+  "credentialNotesHint": "Recovery methods, security questions, ...",
+  "criticalUpdateAvailable": "Налична е критична актуализация",
+  "custom": "Custom",
+  "@custom": {
+    "description": "Label for setting custom value for link expiry"
+  },
+  "darkTheme": "Тъмна",
+  "data": "Информация",
+  "day": "Day",
+  "delete": "Изтриване",
+  "@delete": {
+    "description": "Delete button label"
+  },
+  "deleteAccount": "Изтриване на акаунта",
+  "@deleteAccount": {
+    "description": "Delete account button label"
+  },
+  "deleteAll": "Изтриване на всички",
+  "deleteItemCount": "{count, plural, one{Изтриване на {count} елемент} other{Изтриване на {count} елемента}}",
+  "@deleteItemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "deleteNotSupportedForSharedFiles": "Изтриването не се поддържа за споделени файлове",
+  "deletingFile": "Deleting item...",
+  "deletingFiles": "Deleting...",
+  "description": "Description",
+  "deselectAll": "Демаркиране на всички",
+  "details": "Details",
+  "deviceLock": "Заключване на устройството",
+  "@deviceLock": {
+    "description": "Device lock option title"
+  },
+  "deviceLockEnablePreSteps": "За да активирате заключването на устройството, моля, задайте парола за устройството или заключване на екрана в системните настройки.",
+  "@deviceLockEnablePreSteps": {
+    "description": "Instructions for enabling device lock"
+  },
+  "discardChanges": "Discard",
+  "documentSearchHint": "Search your documents",
+  "documentsHint": "Documents",
+  "done": "Done",
+  "download": "Download",
+  "downloadApplicationUpdate": "Download update",
+  "downloadFailed": "Download failed",
+  "downloading": "Downloading...",
+  "downloadingProgress": "Downloading... {percentage}%",
+  "@downloadingProgress": {
+    "description": "Download progress message",
+    "placeholders": {
+      "percentage": {
+        "type": "int",
+        "example": "75"
+      }
+    }
+  },
+  "edit": "Редактиране",
+  "editItem": "Edit item",
+  "editLocation": "Edit location",
+  "editNotSupportedForSharedFiles": "Edit is not supported for shared files",
+  "editSecret": "Edit secret",
+  "@editSecret": {
+    "description": "Title shown when editing an existing secret"
+  },
+  "eligible": "eligible",
+  "email": "Имейл",
+  "@email": {
+    "description": "Email field label"
+  },
+  "emailAddress": "Email address",
+  "emergencyContact": "Emergency contact",
+  "empty": "Empty",
+  "emptyTrash": "Изпразване на кошчето",
+  "emptyTrashConfirmation": "Сигурни ли сте, че искате завинаги да изтриете всички елементи в кошчето? Това действие е необратимо.",
+  "enable": "Enable",
+  "enabled": "Enabled",
+  "encrypted": "Шифровано",
+  "encryptionKeys": "Ключове за шифроване",
+  "@encryptionKeys": {
+    "description": "Encryption keys title"
+  },
+  "enterAppLockPassword": "Enter app lock password",
+  "@enterAppLockPassword": {
+    "description": "Enter App lock password prompt for lock screen"
+  },
+  "enterAppLockPin": "Enter app lock PIN",
+  "@enterAppLockPin": {
+    "description": "Enter App lock PIN prompt for lock screen"
+  },
+  "enterFileName": "Enter file name",
+  "enterNewPasswordToEncrypt": "Въведете нова парола, която да използваме за шифроване на Вашите данни",
+  "@enterNewPasswordToEncrypt": {
+    "description": "Prompt to enter new password for encryption"
+  },
+  "enterNewTitle": "Enter a new title",
+  "enterPassword": "Въведете парола",
+  "@enterPassword": {
+    "description": "Enter password field label"
+  },
+  "enterPasswordToEncrypt": "Въведете парола, която да използваме за шифроване на Вашите данни",
+  "@enterPasswordToEncrypt": {
+    "description": "Prompt to enter password for encryption"
+  },
+  "enterRecoveryKeyHint": "Въведете Вашия ключ за възстановяване",
+  "@enterRecoveryKeyHint": {
+    "description": "Hint for entering recovery key"
+  },
+  "enterYourPasswordHint": "Въведете паролата си",
+  "@enterYourPasswordHint": {
+    "description": "Hint for password field"
+  },
+  "error": "Грешка",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "errorOpeningFile": "Error opening item",
+  "export": "Експортиране",
+  "exportLogs": "Експорт на файловете с историята",
+  "@exportLogs": {
+    "description": "Button to export logs"
+  },
+  "failedToDownloadOrDecrypt": "Failed to download item",
+  "failedToSaveFilesOffline": "{count, plural, one{Failed to save {count} file offline} other{Failed to save {count} files offline}}",
+  "@failedToSaveFilesOffline": {
+    "description": "Failure message when files could not be saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "failedToUpdateFile": "Failed to update item: {error}",
+  "@failedToUpdateFile": {
+    "description": "Error message when item update fails",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "family": "Family",
+  "favorite": "Favorite",
+  "featureSaveImportant": "Save your important documents and credentials",
+  "fieldCopiedToClipboard": "{fieldName} copied to clipboard",
+  "@fieldCopiedToClipboard": {
+    "description": "Message when a field is copied to clipboard",
+    "placeholders": {
+      "fieldName": {
+        "type": "String",
+        "example": "Password"
+      }
+    }
+  },
+  "fileDeletedSuccessfully": "Елементът е изтрит успешно",
+  "fileMarkedAsImportant": "Item marked as important",
+  "fileRemovedFromImportant": "Item removed from important",
+  "files": "Files",
+  "@files": {
+    "description": "Section header for file-related search results"
+  },
+  "filesAvailableOffline": "{count, plural, one{{count} file saved offline} other{{count} files saved offline}}",
+  "@filesAvailableOffline": {
+    "description": "Success message when files are saved offline",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesAvailableOfflinePartial": "{successCount, plural, one{Saved {successCount} file offline} other{Saved {successCount} files offline}}, {failureCount, plural, one{{failureCount} failed} other{{failureCount} failed}}",
+  "@filesAvailableOfflinePartial": {
+    "description": "Partial success message for offline save",
+    "placeholders": {
+      "failureCount": {
+        "type": "int",
+        "example": "1"
+      },
+      "successCount": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesDeletedPermanently": "{count, plural, one{{count} елемент е изтрит завинаги} other{{count} елемента са изтрити завинаги}}",
+  "@filesDeletedPermanently": {
+    "description": "Success message when items are permanently deleted from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesMarkedAsImportant": "{count, plural, one{{count} item marked as important} other{{count} items marked as important}}",
+  "@filesMarkedAsImportant": {
+    "description": "Success message when items are marked as important",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "filesRemovedFromOffline": "{count, plural, one{{count} file removed from offline} other{{count} files removed from offline}}",
+  "@filesRemovedFromOffline": {
+    "description": "Success message when offline copies are removed",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "filesRestoredSuccessfully": "{count, plural, one{{count} item restored successfully} other{{count} items restored successfully}}",
+  "@filesRestoredSuccessfully": {
+    "description": "Success message when items are restored from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "fileUpdatedSuccessfully": "Item updated successfully!",
+  "filter": "Filter",
+  "flip": "Flip",
+  "font": "Font",
+  "forgotPassword": "Забравена парола",
+  "@forgotPassword": {
+    "description": "Forgot password link label"
+  },
+  "general": "Общи",
+  "generatingEncryptionKeys": "Генериране на ключове за шифроване...",
+  "@generatingEncryptionKeys": {
+    "description": "Generating encryption keys message"
+  },
+  "generatingEncryptionKeysTitle": "Генерират се ключове за шифроване...",
+  "@generatingEncryptionKeysTitle": {
+    "description": "Generating encryption keys title"
+  },
+  "help": "Help",
+  "helpAndSupport": "Help & Support",
+  "hidden": "Hidden",
+  "hide": "Hide",
+  "hideContent": "Скриване на съдържанието",
+  "@hideContent": {
+    "description": "Hide content setting title"
+  },
+  "hideContentDescriptionAndroid": "Скрива съдържанието на приложението в превключвателя на приложения и деактивира екранните снимки",
+  "@hideContentDescriptionAndroid": {
+    "description": "Description of hide content feature on Android"
+  },
+  "hideContentDescriptioniOS": "Скрива съдържанието на приложението в превключвателя на приложения",
+  "@hideContentDescriptioniOS": {
+    "description": "Description of hide content feature on iOS"
+  },
+  "ignore": "Ignore",
+  "ignored": "ignored",
+  "immediately": "Незабавно",
+  "@immediately": {
+    "description": "Immediately option for auto lock timing"
+  },
+  "important": "Important",
+  "importantNotSupportedForSharedFiles": "Important is not supported for shared files",
+  "incorrectPasswordTitle": "Грешна парола",
+  "@incorrectPasswordTitle": {
+    "description": "Title for incorrect password error"
+  },
+  "incorrectRecoveryKey": "Неправилен ключ за възстановяване",
+  "@incorrectRecoveryKey": {
+    "description": "Error message when recovery key is incorrect"
+  },
+  "info": "Info",
+  "insecureDevice": "Несигурно устройство",
+  "@insecureDevice": {
+    "description": "Insecure device warning title"
+  },
+  "invalidRecoveryKey": "Въведеният от Вас ключ за възстановяване не е валиден. Моля, уверете се, че съдържа 24 думи и проверете правописа на всяка.\n\nАко сте въвели по-стар код за възстановяване, уверете се, че е дълъг 64 знака и проверете всеки от тях.",
+  "invite": "Invite",
+  "ok": "ОК",
+  "@ok": {
+    "description": "Generic OK button label"
+  },
+  "itemCount": "{count, plural, one{{count} item} other{{count} items}}",
+  "@itemCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "items": "{count} items",
+  "@items": {
+    "description": "Number of items in a collection",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "itemsStored": "Items stored",
+  "itLooksLikeSomethingWentWrongPleaseRetryAfterSome": "Изглежда нещо се обърка. Моля, опитайте отново след известно време.",
+  "@itLooksLikeSomethingWentWrongPleaseRetryAfterSome": {
+    "description": "Generic error message for temporary issues"
+  },
+  "join": "Join",
+  "keepOffline": "Keep offline",
+  "lastUpdated": "Last updated",
+  "layout": "Layout",
+  "leave": "Leave",
+  "left": "Left",
+  "legacy": "Legacy",
+  "lightTheme": "Светла",
+  "like": "Like",
+  "limit": "Limit",
+  "list": "List",
+  "location": "Location",
+  "lockerRecordsCount": "{count, plural, one{{formattedCount} record} other{{formattedCount} records}}",
+  "@lockerRecordsCount": {
+    "description": "Delete impact row for Database data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "loggingOut": "Излизане от профила...",
+  "@loggingOut": {
+    "description": "Message shown while logging out"
+  },
+  "logInLabel": "Вход",
+  "@logInLabel": {
+    "description": "Log in button label"
+  },
+  "logout": "Изход",
+  "logs": "Logs",
+  "magic": "Magic",
+  "@magic": {
+    "description": "Section header for magic search results"
+  },
+  "map": "Map",
+  "@map": {
+    "description": "Label for the map view"
+  },
+  "markingAsImportant": "Marking as important...",
+  "me": "Me",
+  "members": "Members",
+  "memories": "Memories",
+  "merge": "Merge",
+  "message": "Message",
+  "moderateStrength": "Умерена",
+  "@moderateStrength": {
+    "description": "Moderate password strength label"
+  },
+  "moments": "Moments",
+  "month": "month",
+  "more": "More",
+  "name": "Name",
+  "never": "Never",
+  "newest": "Newest",
+  "next": "Следващ",
+  "@next": {
+    "description": "Next button label"
+  },
+  "no": "Не",
+  "noAppToOpenFileDownloadInstead": "No app is available to preview this file. You can download it and open it with another app.",
+  "@noAppToOpenFileDownloadInstead": {
+    "description": "Message shown when Android cannot find an app to open or preview a file"
+  },
+  "noChangesWereMade": "No changes were made",
+  "noFilesFound": "No items here",
+  "noRecoveryKeyNoDecryption": "Due to the nature of our end-to-end encryption protocol, your data cannot be decrypted without your password or recovery key",
+  "@noRecoveryKeyNoDecryption": {
+    "description": "Explanation that data cannot be decrypted without password or recovery key"
+  },
+  "noRecoveryKeyTitle": "Няма ключ за възстановяване?",
+  "@noRecoveryKeyTitle": {
+    "description": "No recovery key title"
+  },
+  "noResult": "Няма резултати",
+  "noResultsFound": "No results found",
+  "noSystemLockFound": "Не е намерено заключване на системата",
+  "@noSystemLockFound": {
+    "description": "Error when no system lock is found"
+  },
+  "note": "Бележка",
+  "noteContent": "Content",
+  "noteContentHint": "Write down important thoughts or instructions",
+  "noteName": "Title",
+  "noteNameHint": "Note title",
+  "notes": "Бележки",
+  "nothingToSeeHere": "Nothing to see here",
+  "notifyMe": "Notify me",
+  "ocrNoTextDetected": "No text detected",
+  "oops": "Опа",
+  "@oops": {
+    "description": "Oops error title"
+  },
+  "openFile": "Open file",
+  "others": "Others",
+  "pair": "Pair",
+  "panorama": "Panorama",
+  "passkey": "Ключ за достъп (Passkey)",
+  "password": "Парола",
+  "@password": {
+    "description": "Password field label"
+  },
+  "passwordChangedSuccessfully": "Паролата е променена успешно",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed successfully message"
+  },
+  "passwordHint": "Password",
+  "passwordStrength": "Сила на паролата: {passwordStrengthValue}",
+  "@passwordStrength": {
+    "description": "Text to indicate the password strength",
+    "placeholders": {
+      "passwordStrengthValue": {
+        "description": "The strength of the password as a string",
+        "type": "String",
+        "example": "Weak or Moderate or Strong"
+      }
+    }
+  },
+  "passwordWarning": "Ние не съхраняваме тази парола, така че ако я забравите, <underline>не можем да дешифрираме Вашите данни</underline>",
+  "@passwordWarning": {
+    "description": "Warning about password storage"
+  },
+  "pending": "Pending",
+  "period": "Диапазон",
+  "permanentlyDelete": "Изтриване завинаги",
+  "permanentlyDeleteFilesBody": "{count, plural, one{Този елемент} other{Тези {count} елемента}} ще бъдат изтрити завинаги и не могат да бъдат възстановени.",
+  "@permanentlyDeleteFilesBody": {
+    "description": "Confirmation body for permanent deletion from trash",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "personalNote": "Note",
+  "personalNoteDescription": "Write down thoughts and instructions.",
+  "photos": "Photos",
+  "photosAndVideosCount": "{count, plural, one{{formattedCount} photo & video} other{{formattedCount} photos & videos}}",
+  "@photosAndVideosCount": {
+    "description": "Delete impact row for Photos data",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "physicalRecords": "Thing",
+  "physicalRecordsDescription": "Save locations of real-world items.",
+  "pin": "Pin",
+  "pinLock": "Заключване с ПИН код",
+  "@pinLock": {
+    "description": "PIN lock option title"
+  },
+  "pleaseLoginAgain": "Моля, впишете се отново",
+  "pleaseTryAgain": "Опитайте отново",
+  "@pleaseTryAgain": {
+    "description": "Message asking user to try again"
+  },
+  "pleaseWait": "Моля изчакайте...",
+  "@pleaseWait": {
+    "description": "Please wait message"
+  },
+  "preview": "Preview",
+  "previous": "Previous",
+  "processed": "Processed",
+  "qrCode": "QR код",
+  "radius": "Radius",
+  "recent": "Recent",
+  "recordLocation": "Location",
+  "recordLocationHint": "Where is this item kept?",
+  "recordNameHint": "Name of the real-world item",
+  "recordNotes": "Notes",
+  "recordNotesHint": "Additional information about the item",
+  "recordSavedSuccessfully": "Record saved successfully",
+  "recover": "Възстановяване",
+  "@recover": {
+    "description": "Recover button label"
+  },
+  "recoverAccount": "Възстановяване на акаунт",
+  "@recoverAccount": {
+    "description": "Recover account button label"
+  },
+  "recoveryKey": "Ключ за възстановяване",
+  "@recoveryKey": {
+    "description": "Recovery key label"
+  },
+  "recoveryKeyCopiedToClipboard": "Ключът за възстановяване е копиран в буферната памет",
+  "@recoveryKeyCopiedToClipboard": {
+    "description": "Recovery key copied message"
+  },
+  "recoveryKeyOnForgotPassword": "Ако забравите паролата си, единственият начин да възстановите данните си е с този ключ.",
+  "@recoveryKeyOnForgotPassword": {
+    "description": "Recovery key importance explanation"
+  },
+  "recoveryKeySaved": "Ключът за възстановяване е запазен в папка за Изтегляния!",
+  "@recoveryKeySaved": {
+    "description": "Recovery key saved confirmation message"
+  },
+  "recoveryKeySaveDescription": "Ние не съхраняваме този ключ, моля, запазете този ключ от 24 думи на сигурно място.",
+  "@recoveryKeySaveDescription": {
+    "description": "Recovery key save description"
+  },
+  "recreatePasswordBody": "Текущото устройство не е достатъчно мощно, за да потвърди паролата Ви, но можем да я регенерираме по начин, който работи с всички устройства.\n\nМоля, влезте с Вашия ключ за възстановяване и генерирайте отново паролата си (можете да използвате същата отново, ако желаете).",
+  "@recreatePasswordBody": {
+    "description": "Body text for recreate password dialog"
+  },
+  "recreatePasswordTitle": "Създайте отново парола",
+  "@recreatePasswordTitle": {
+    "description": "Title for recreate password dialog"
+  },
+  "reEnterPassword": "Въведете отново паролата",
+  "@reEnterPassword": {
+    "description": "Re-enter password prompt"
+  },
+  "reEnterPin": "Въведете отново ПИН кода",
+  "@reEnterPin": {
+    "description": "Re-enter PIN prompt"
+  },
+  "rejectRecovery": "Reject recovery",
+  "related": "Related",
+  "remove": "Remove",
+  "removingFromImportant": "Removing from important...",
+  "rename": "Rename",
+  "renameFile": "Rename file",
+  "reply": "Reply",
+  "@reply": {
+    "description": "Reply action button label"
+  },
+  "resendCode": "Resend code",
+  "reset": "Reset",
+  "resetPasswordTitle": "Нулиране на паролата",
+  "@resetPasswordTitle": {
+    "description": "Reset password title"
+  },
+  "restore": "Възстановяване",
+  "@restore": {
+    "description": "Display text for an action which triggers a restore of item from trash",
+    "type": "text"
+  },
+  "restoringItems": "Restoring...",
+  "retry": "Опитайте отново",
+  "review": "Review",
+  "revokeInvite": "Revoke invite",
+  "@revokeInvite": {
+    "description": "Button label to revoke a pending trusted contact invite"
+  },
+  "right": "Right",
+  "rotate": "Rotate",
+  "save": "Запазване",
+  "@save": {
+    "description": "Label for save button"
+  },
+  "saveKey": "Запазване на ключа",
+  "@saveKey": {
+    "description": "Save key button label"
+  },
+  "saveOnlyDescription": "Искате ли да запазите това в хранилището си (папка за Изтегляния по подразбиране)?",
+  "@saveOnlyDescription": {
+    "description": "Description text asking user if they want to save to storage (for platforms that don't support sharing)"
+  },
+  "saveOrSendDescription": "Искате ли да запазите това в хранилището си (папка за Изтегляния по подразбиране) или да го изпратите на други приложения?",
+  "@saveOrSendDescription": {
+    "description": "Description text asking user if they want to save to storage or share with other apps"
+  },
+  "saveToDatabase": "Save to Database",
+  "saving": "Saving...",
+  "savingOffline": "Saving offline...",
+  "scan": "Сканиране",
+  "scannerTorchOff": "Изключи фенерче",
+  "scannerTorchOn": "Включи фенерче",
+  "search": "Търсене",
+  "searchEmptyDescription": "Опитайте да търсите нещо друго.",
+  "searchEmptyTitle": "Няма намерени съвпадения",
+  "searchEverywhereSubtitle": "Търсене във всички колекции и файлове.",
+  "searchEverywhereTitle": "Търсене навсякъде за „{query}“",
+  "@searchEverywhereTitle": {
+    "description": "CTA title prompting the user to search globally",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "passport"
+      }
+    }
+  },
+  "searchSettings": "Настройки на търсенето",
+  "secret": "Код",
+  "security": "Сигурност",
+  "selectAll": "Избиране на всички",
+  "selectDate": "Select date",
+  "selected": "избрани",
+  "selectedCount": "{count, plural, one{{count} selected} other{{count} selected}}",
+  "@selectedCount": {
+    "description": "Number of items selected",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "selectLanguage": "Изберете език",
+  "selectTime": "Select time",
+  "send": "Изпращане",
+  "@send": {
+    "description": "Label for send button"
+  },
+  "sessionExpired": "Сесията е изтекла",
+  "@sessionExpired": {
+    "description": "Error message when session has expired"
+  },
+  "setNewPassword": "Задаване на нова парола",
+  "@setNewPassword": {
+    "description": "Set new password title"
+  },
+  "setNewPin": "Задаване на нов ПИН код",
+  "@setNewPin": {
+    "description": "Set new PIN title"
+  },
+  "setPasswordTitle": "Задаване на парола",
+  "@setPasswordTitle": {
+    "description": "Set password title"
+  },
+  "settings": "Настройки",
+  "share": "Споделяне",
+  "shared": "Shared",
+  "shareLink": "Share link",
+  "shareNotSupportedForSharedFiles": "Share is not supported for shared files",
+  "sharing": "Sharing...",
+  "skip": "Skip",
+  "skippedFiles": "Skipped files",
+  "somethingWentWrong": "Something went wrong",
+  "somethingWentWrongPleaseTryAgain": "Нещо се обърка, моля опитайте отново",
+  "@somethingWentWrongPleaseTryAgain": {
+    "description": "Generic error message"
+  },
+  "sorry": "Съжаляваме",
+  "sorryTheCodeYouveEnteredIsIncorrect": "За съжаление кодът, който сте въвели, е неправилен",
+  "@sorryTheCodeYouveEnteredIsIncorrect": {
+    "description": "Detailed error message when code is incorrect"
+  },
+  "sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": "За съжаление не можахме да генерираме защитени ключове на това устройство.\n\nМоля, регистрирайте се от друго устройство.",
+  "@sorryWeCouldNotGenerateSecureKeysOnThisDevicennplease": {
+    "description": "Error message for insecure device"
+  },
+  "sort": "Sort",
+  "startRecovery": "Start recovery",
+  "status": "Status",
+  "storage": "Storage",
+  "storageLimit": "Storage limit",
+  "strongStrength": "Силна",
+  "@strongStrength": {
+    "description": "Strong password strength label"
+  },
+  "subject": "Subject",
+  "submit": "Потвърди",
+  "subscription": "Subscription",
+  "success": "Успешно",
+  "suggestions": "Suggestions",
+  "support": "Поддръжка",
+  "syncing": "Syncing...",
+  "systemTheme": "Системна",
+  "tag": "Етикет",
+  "tags": "Етикети",
+  "tapToUnlock": "Докоснете, за да отключите",
+  "@tapToUnlock": {
+    "description": "Message prompting user to tap to unlock"
+  },
+  "theme": "Тема",
+  "theRecoveryKeyYouEnteredIsIncorrect": "Въведеният от Вас ключ за възстановяване е неправилен",
+  "@theRecoveryKeyYouEnteredIsIncorrect": {
+    "description": "Detailed error message when recovery key is incorrect"
+  },
+  "title": "Title",
+  "todaysLogs": "Today's logs",
+  "toEnableAppLockPleaseSetupDevicePasscodeOrScreen": "За да активирате заключването на приложението, моля, задайте парола за устройството или заключване на екрана в системните настройки.",
+  "tooManyIncorrectAttempts": "Твърде много неуспешни опити",
+  "@tooManyIncorrectAttempts": {
+    "description": "Message shown when too many incorrect attempts are made"
+  },
+  "trash": "Кошче",
+  "trashClearedSuccessfully": "Кошчето е изчистено успешно",
+  "trashIsEmpty": "Кошчето е празно",
+  "trim": "Trim",
+  "type": "Тип",
+  "unableToExtractFileInformation": "Unable to extract information from this file",
+  "unimportant": "Unimportant",
+  "unlock": "Отключване",
+  "@unlock": {
+    "description": "Short action label used as the system authentication reason when unlocking the app"
+  },
+  "unsavedChangesDescription": "You have unsaved changes. If you go back now, they will be lost.",
+  "unsavedNoteChangesDescription": "You have unsaved changes in this note. If you go back now, they will be lost.",
+  "unsavedNoteChangesTitle": "Discard changes?",
+  "untitled": "Untitled",
+  "updateAvailable": "Налична актуализация",
+  "updated": "Updated",
+  "upgrade": "Upgrade",
+  "uploadedFilesProgress": "Uploaded {completed}/{total} items...",
+  "@uploadedFilesProgress": {
+    "description": "Progress message showing uploaded items",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "example": "3"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "uploadError": "Upload error",
+  "uploadFileCountLimitErrorTitle": "File limit reached",
+  "@uploadFileCountLimitErrorTitle": {
+    "description": "Title shown when uploads fail because the vault already has the maximum file count"
+  },
+  "uploadFileCountLimitErrorToast": "Action failed. You've reached your file limit.",
+  "@uploadFileCountLimitErrorToast": {
+    "description": "Toast shown when info items fail to save due to hitting the file count limit"
+  },
+  "uploadFiles": "Upload items",
+  "uploadFileTooLargeErrorBody": "This file is larger than the maximum supported upload size of 10GB.",
+  "@uploadFileTooLargeErrorBody": {
+    "description": "Body shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadFileTooLargeErrorTitle": "File too large",
+  "@uploadFileTooLargeErrorTitle": {
+    "description": "Title shown when uploads fail because the file exceeds the supported size"
+  },
+  "uploadStorageLimitErrorBody": "You've run out of storage space. Free up space to continue uploading.",
+  "@uploadStorageLimitErrorBody": {
+    "description": "Body shown when uploads fail due to running out of storage"
+  },
+  "uploadStorageLimitErrorTitle": "Storage limit reached",
+  "@uploadStorageLimitErrorTitle": {
+    "description": "Title shown when uploads fail due to running out of storage"
+  },
+  "@uploadSubscriptionExpiredErrorBody": {
+    "description": "Body shown when uploads fail because the Photos subscription is expired"
+  },
+  "useRecoveryKey": "Използвайте ключ за възстановяване",
+  "@useRecoveryKey": {
+    "description": "Use recovery key button label"
+  },
+  "username": "Username",
+  "usernameHint": "Login ID or email",
+  "validTill": "Valid till {endDate}",
+  "@validTill": {
+    "placeholders": {
+      "endDate": {}
+    }
+  },
+  "verificationFailedPleaseTryAgain": "Неуспешно проверка, моля опитайте отново",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "Verification failed error message"
+  },
+  "verify": "Потвърждаване",
+  "@verify": {
+    "description": "Verify button label"
+  },
+  "verifyEmail": "Потвърдете имейла",
+  "@verifyEmail": {
+    "description": "Verify email title"
+  },
+  "verifyPassword": "Потвърдете паролата",
+  "@verifyPassword": {
+    "description": "Verify password button label"
+  },
+  "viewer": "Viewer",
+  "viewLogs": "View logs",
+  "@viewLogs": {
+    "description": "Button to view logs"
+  },
+  "warning": "Предупреждение",
+  "weakStrength": "Слаба",
+  "@weakStrength": {
+    "description": "Weak password strength label"
+  },
+  "whatsNew": "What's new",
+  "widgets": "Widgets",
+  "yes": "Да",
+  "yesDelete": "Да, изтрий",
+  "yesLogout": "Да, излез",
+  "@yesLogout": {
+    "description": "Confirmation button for logout"
+  },
+  "you": "You",
+  "yourTrashIsEmpty": "Кошчето ви е празно",
+  "cameraPermissionSettings": "Camera access is turned off. Enable it in Settings to continue."
+}
