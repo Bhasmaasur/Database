@@ -108,24 +108,27 @@ class _AppBarComponentState extends State<AppBarComponent> {
       NotificationListener<ScrollEndNotification>(
         onNotification: _settle,
         child: PageGlow(
-          child: CustomScrollView(
-            controller: widget.controller,
-            physics: widget.physics,
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            slivers: [
-              SliverLayoutBuilder(
-                builder: (context, constraints) {
-                  final title = _TitleDelegate.measured(
-                    widget,
-                    context,
-                    width: constraints.crossAxisExtent,
-                  );
-                  _collapsedAt = title.maxExtent - title.minExtent;
-                  return SliverPersistentHeader(pinned: true, delegate: title);
-                },
-              ),
-              ...widget.slivers,
-            ],
+          // Measure the title on viewport changes. SliverLayoutBuilder also
+          // receives a fresh scroll offset on every tick of a fling.
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final title = _TitleDelegate.measured(
+                widget,
+                context,
+                width: constraints.maxWidth,
+              );
+              _collapsedAt = title.maxExtent - title.minExtent;
+              return CustomScrollView(
+                controller: widget.controller,
+                physics: widget.physics,
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                slivers: [
+                  SliverPersistentHeader(pinned: true, delegate: title),
+                  ...widget.slivers,
+                ],
+              );
+            },
           ),
         ),
       );

@@ -43,6 +43,23 @@ class GlassSurface extends StatelessWidget {
         child: child,
       );
       if (!hasShadow) return glass;
+      if (Theme.of(context).platform == TargetPlatform.android) {
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: borderRadius,
+            boxShadow: [
+              BoxShadow(
+                color: (tint ?? Colors.black).withValues(
+                  alpha: isDark ? .22 : .10,
+                ),
+                blurRadius: 8,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          child: glass,
+        );
+      }
       return CustomPaint(
         painter: GlassShadowPainter(
           radius: radius,
@@ -153,6 +170,14 @@ class _LiquidTouchState extends State<LiquidTouch>
       _press.value = target;
       return;
     }
+    if (Theme.of(context).platform == TargetPlatform.android) {
+      _press.animateTo(
+        target,
+        duration: Duration(milliseconds: target == 1 ? 60 : 100),
+        curve: Curves.easeOut,
+      );
+      return;
+    }
     _press.animateWith(
       SpringSimulation(
         _spring,
@@ -174,7 +199,9 @@ class _LiquidTouchState extends State<LiquidTouch>
 
   void _move(PointerMoveEvent event) {
     if (!_isDown) return;
-    _finger.value = event.localPosition;
+    if (Theme.of(context).platform != TargetPlatform.android) {
+      _finger.value = event.localPosition;
+    }
     // Then the page is scrolled instead.
     if ((event.localPosition - _start).dy.abs() > 26) _release();
   }
@@ -202,6 +229,9 @@ class _LiquidTouchState extends State<LiquidTouch>
       animation: Listenable.merge([_press, _finger]),
       builder: (context, child) {
         final pressed = _press.value;
+        if (Theme.of(context).platform == TargetPlatform.android) {
+          return Transform.scale(scale: 1 + pressed * .025, child: child);
+        }
         final box = context.findRenderObject();
         final size = box is RenderBox && box.hasSize
             ? box.size

@@ -131,7 +131,8 @@ class _LiquidSelectorState extends State<LiquidSelector>
   }
 
   void _liftTo(double target) {
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (MediaQuery.disableAnimationsOf(context) ||
+        Theme.of(context).platform == TargetPlatform.android) {
       _lifted.value = 0;
       return;
     }
@@ -150,6 +151,14 @@ class _LiquidSelectorState extends State<LiquidSelector>
   void _glideTo(int index) {
     if (MediaQuery.disableAnimationsOf(context)) {
       _at.value = index.toDouble();
+      return;
+    }
+    if (Theme.of(context).platform == TargetPlatform.android) {
+      _at.animateTo(
+        index.toDouble(),
+        duration: const Duration(milliseconds: 150),
+        curve: Curves.easeOutCubic,
+      );
       return;
     }
     if ((_at.value - index).abs() > .05) {
@@ -434,6 +443,18 @@ class _GlassSwitchState extends State<GlassSwitch>
   ) {
     if (MediaQuery.disableAnimationsOf(context)) {
       controller.value = target;
+      return;
+    }
+    if (Theme.of(context).platform == TargetPlatform.android) {
+      if (controller == _lifted) {
+        controller.value = 0;
+      } else {
+        controller.animateTo(
+          target,
+          duration: const Duration(milliseconds: 130),
+          curve: Curves.easeOutCubic,
+        );
+      }
       return;
     }
     controller.animateWith(

@@ -252,6 +252,24 @@ class RawGlass extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final shape = BorderRadius.circular(radius);
+    // Moving a backdrop filter requires sampling the page behind it on
+    // each frame. Android uses a tinted surface with the same rim instead.
+    // Keep the selector lens transparent so its label stays visible.
+    if (Theme.of(context).platform == TargetPlatform.android) {
+      final tint = look.blur == 0
+          ? look.tint
+          : look.tint.withValues(alpha: .86 + .14 * look.tint.a);
+      return ClipRRect(
+        borderRadius: shape,
+        child: CustomPaint(
+          foregroundPainter: GlassRimPainter(
+            radius: radius,
+            strength: look.rim,
+          ),
+          child: ColoredBox(color: tint, child: child),
+        ),
+      );
+    }
     final program = LiquidGlass._program;
     if (program != null && look.blur <= _mostInLens) {
       return ClipRRect(
