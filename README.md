@@ -15,6 +15,12 @@
 </p>
 
 <p align="center">
+  <a href="docs/images/database-preview.png"><img src="docs/images/database-preview.png" width="100%" alt="Database on Android. The Tools menu, a travel journal open in Annotate, and the Pages grid with two pages selected."></a>
+  <br>
+  <sub>App preview · Tools, Annotate and Pages · Sample document</sub>
+</p>
+
+<p align="center">
   <a href="docs/GUIDE.md#read"><img src="docs/images/cards/read.svg" width="374" alt="Read and annotate — Write on a PDF with a stylus or highlight text by touch."></a>
   <a href="docs/GUIDE.md#scan"><img src="docs/images/cards/scan.svg" width="374" alt="Scan a book — Capture a spread, adjust the edges and split the pages."></a>
   <a href="docs/GUIDE.md#erase"><img src="docs/images/cards/erase.svg" width="374" alt="AI eraser — Preview marks and promo links before saving a clean copy."></a>
