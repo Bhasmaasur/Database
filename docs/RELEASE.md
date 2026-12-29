@@ -1,29 +1,31 @@
-# Database 1.9.5 beta 1 for Android
+# Database 1.9.6 beta 1 for Android
 
-**Android 8.0 or newer · ARM64 and ARMv7 · Build 39**
+**Android 8.0 or newer · ARM64 and ARMv7 · Build 40**
 
-This preview is for people who want to try reading, annotating and scanning documents on Android. Please use copies of your files.
+[Download Database 1.9.6 for Android (168 MB)](https://github.com/Bhasmaasur/Database/releases/download/v1.9.6-beta.1/Database-1.9.6.apk)
 
 ### What changed
 
-- Database refreshes the two bundled text-recognition models the first time OCR runs after the update. Their internal names changed. The recognition weights stayed the same.
-- Diagnostic messages use shorter module names.
-- The source package includes a fictional three-page test document and a test for updating locally installed OCR files.
+- Android opens straight to Home or the lock screen, skipping the extra 1.7-second logo animation.
+- Pages slide in over 210 ms and out over 170 ms. You can still swipe back.
+- The plus menu, New page sheet and navigation controls use simpler effects. Menus follow the keyboard without a second animation.
+- Tools loads sections as you scroll. In a 390 × 840 layout test, it built 21 icons on opening instead of 36.
+- Typing in Note and Thing updates the Save button without rebuilding the entire form.
 
 ### Install or update
 
-Download **Database-1.9.5.apk**. Existing users should back up their documents and install over the previous version. If Android rejects the update, keep the old installation and report the error. Do not clear storage or uninstall to troubleshoot.
+Back up your documents first. Open **Database-1.9.6.apk** and choose **Update** if you have Database installed. If Android rejects the update, keep your current installation and storage intact.
 
 APK SHA-256
 
 ```text
-9adf56aa582015fd51e56f998e8aace7a328ca34a2da248ea17d6d27625c4edd
+a93c26069dc2c487a108ca9d11896afc4c37a2933e10b0b941ead97781f7b09c
 ```
 
 ### Verification
 
-The development APK uses the Android host and native runtime from 1.9.4 with updated Flutter code and OCR assets. It was assembled separately from the clean source build. Its signature matches the prior build. The 57 desktop Flutter checks cover selected flows, including reader scrolling, eraser controls, startup registration and OCR upgrades.
+The signed APK uses updated Flutter code with the Android host and native libraries from 1.9.5. Its signing certificate matches the previous release. A fresh source build will differ from this APK.
 
-Physical-device launch, cloud backup and restore, and real scans still need verification. Automatic erasing can affect artwork or leave visible text. Keep your original. Large files require enough working space on the phone.
+All 62 local Flutter checks passed, including a comparison of the menu layouts, repeated menu opening, scrolling to the last tool and form validation. Frame rates on physical devices, upgrades, cloud restore and camera scans still need testing. Keep original documents when trying automatic erasing.
 
-For feedback, include the Android version, phone model, build number and steps to reproduce. Use fictional samples. Keep real documents, credentials and recovery keys private.
+If you notice stutter, please report your device model, Android version, refresh rate and the steps that triggered it. Use sample files and keep private documents and credentials out of reports.

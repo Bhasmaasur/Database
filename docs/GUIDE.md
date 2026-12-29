@@ -4,7 +4,7 @@ Use Database without an account to try the app with a copy of a document. Open *
 
 ## Install
 
-When the beta is available, open [Android releases](https://github.com/Bhasmaasur/Database/releases), select the APK and [check the build](../SECURITY.md#checking-a-build). Open the APK on an Android 8.0 or later ARM phone or tablet. Source archives are for developers.
+Open [Android releases](https://github.com/Bhasmaasur/Database/releases), select the APK and [check the build](../SECURITY.md#checking-a-build). Open the APK on an Android 8.0 or later ARM phone or tablet. Source archives are for developers.
 
 ## Update
 
