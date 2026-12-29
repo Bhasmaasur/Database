@@ -1,8 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 158" width="420" height="158" font-family="Inter,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 154" width="420" height="154" font-family="-apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif">
 <title>Read and annotate</title>
-<rect width="420" height="158" rx="24" fill="#e8f4ff"/>
-<rect x="24" y="28" width="60" height="60" rx="17" fill="#0965de"/>
-<path transform="translate(34 38) scale(.86)" d="M8 35l3-11L33 2l9 9-22 22-12 2z M27 8l9 9 M25 40h17" stroke="#fff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<text x="104" y="57" font-size="25" font-weight="bold" letter-spacing="-.6" fill="#111f37">Read and annotate</text>
-<g font-size="19" fill="#35455c"><text x="104" y="92">Write on a PDF with a stylus</text><text x="104" y="118">or highlight text by touch.</text></g>
+<defs>
+<filter id="shade" x="-60%" y="-60%" width="220%" height="240%"><feGaussianBlur stdDeviation="8"/></filter>
+<linearGradient id="hue" x2="1" y2="1"><stop stop-color="#75acfc"/><stop offset=".5" stop-color="#086BFA"/><stop offset="1" stop-color="#0a53d4"/></linearGradient>
+<linearGradient id="gloss" x2="0" y2="1"><stop stop-color="white" stop-opacity=".46"/><stop offset=".17" stop-color="white" stop-opacity=".03"/><stop offset=".73" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white" stop-opacity=".19"/></linearGradient>
+<style>@media(prefers-color-scheme:dark){.tile{fill:#1c1c1e;stroke:#343438}.label{fill:#fff}.hint{fill:#cccdd4}}</style>
+</defs>
+<rect class="tile" x="2" y="2" width="416" height="150" rx="31" fill="#f5f5fa" stroke="#e6e6ed" stroke-width="1.5"/>
+<g transform="translate(24 42)">
+<rect x="3" y="6" width="64" height="66" rx="19" fill="#086BFA" opacity=".24" filter="url(#shade)"/>
+<rect width="70" height="70" rx="19" fill="url(#hue)"/>
+<rect width="70" height="70" rx="19" fill="url(#gloss)" stroke="white" stroke-width="2.5" stroke-opacity=".45"/>
+<path transform="translate(12 12)" d="M6 38l2-9L31 6q3-3 6 0l3 3q3 3 0 6L17 38l-10 2z M26 11l9 9 M25 40h16" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-width="3.4"/>
+</g>
+<text x="114" y="54" font-size="24" font-weight="bold" letter-spacing="-.6" class="label" fill="#111115">Read and annotate</text>
+<path d="m384 40 6 6-6 6" stroke="#92929c" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="hint" font-size="18.5" fill="#55555f"><text x="114" y="88">Write with a stylus or</text><text x="114" y="113">highlight text by touch.</text></g>
 </svg>
