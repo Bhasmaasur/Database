@@ -244,131 +244,140 @@ class SaveBottomSheet extends StatelessWidget {
             constraints: BoxConstraints(
               maxHeight: MediaQuery.sizeOf(context).height * .84,
             ),
-            child: ListView(
-              shrinkWrap: true,
+            // Small, fixed menu. Avoid shrink-wrapped sliver layout and
+            // per-row layers while retaining scroll on short screens.
+            child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
-              children: [
-                Center(
-                  child: Container(
-                    width: 38,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: colors.strokeDark,
-                      borderRadius: BorderRadius.circular(4),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 38,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: colors.strokeDark,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
                     ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(6, 8, 0, 10),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          folderName ?? context.strings.saveToDatabase,
-                          style: TextStyles.h2.copyWith(color: colors.textBase),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      IconButton(
-                        tooltip: 'Close',
-                        onPressed: () => Navigator.pop(context),
-                        icon: HugeIcon(
-                          icon: HugeIcons.strokeRoundedCancel01,
-                          size: 20,
-                          color: colors.textBase,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                if (includeScanner)
-                  Row(
-                    children: [
-                      for (final item in options.take(2))
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(6, 8, 0, 10),
+                    child: Row(
+                      children: [
                         Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
-                            child: Material(
-                              color: item.tint.withValues(alpha: .13),
-                              borderRadius: BorderRadius.circular(18),
-                              clipBehavior: Clip.antiAlias,
-                              child: InkWell(
-                                onTap: () => close(
-                                  () => handleSaveOption(
-                                    rootContext,
-                                    item.type,
-                                    onUploadDocument: onUploadDocument,
-                                    onUploadFiles: onUploadFiles,
-                                    folder: folder,
+                          child: Text(
+                            folderName ?? context.strings.saveToDatabase,
+                            style: TextStyles.h2.copyWith(
+                              color: colors.textBase,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Close',
+                          onPressed: () => Navigator.pop(context),
+                          icon: HugeIcon(
+                            icon: HugeIcons.strokeRoundedCancel01,
+                            size: 20,
+                            color: colors.textBase,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (includeScanner)
+                    Row(
+                      children: [
+                        for (final item in options.take(2))
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                              ),
+                              child: Material(
+                                color: item.tint.withValues(alpha: .13),
+                                borderRadius: BorderRadius.circular(18),
+                                clipBehavior: Clip.antiAlias,
+                                child: InkWell(
+                                  onTap: () => close(
+                                    () => handleSaveOption(
+                                      rootContext,
+                                      item.type,
+                                      onUploadDocument: onUploadDocument,
+                                      onUploadFiles: onUploadFiles,
+                                      folder: folder,
+                                    ),
                                   ),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    vertical: 16,
-                                    horizontal: 5,
-                                  ),
-                                  child: Column(
-                                    children: [
-                                      HugeIcon(
-                                        icon: item.icon,
-                                        color: item.tint,
-                                        size: 28,
-                                      ),
-                                      const SizedBox(height: 8),
-                                      Text(
-                                        item.title,
-                                        style: TextStyles.bodyBold.copyWith(
-                                          color: colors.textBase,
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 16,
+                                      horizontal: 5,
+                                    ),
+                                    child: Column(
+                                      children: [
+                                        HugeIcon(
+                                          icon: item.icon,
+                                          color: item.tint,
+                                          size: 28,
                                         ),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ],
+                                        const SizedBox(height: 8),
+                                        Text(
+                                          item.title,
+                                          style: TextStyles.bodyBold.copyWith(
+                                            color: colors.textBase,
+                                          ),
+                                          textAlign: TextAlign.center,
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                    ],
-                  ),
-                const SizedBox(height: 12),
-                Material(
-                  color: colors.fillLight,
-                  clipBehavior: Clip.antiAlias,
-                  borderRadius: BorderRadius.circular(20),
-                  child: Column(
-                    children: [
-                      if (onNewFolder case final create?)
-                        _row(
-                          context,
-                          HugeIcons.strokeRoundedFolderAdd,
-                          colors.primary,
-                          context.strings.newFolder,
-                          context.strings.newFolderDetails,
-                          () => close(create),
-                        ),
-                      for (final item in options.skip(includeScanner ? 2 : 0))
-                        _row(
-                          context,
-                          item.icon,
-                          item.tint,
-                          item.title,
-                          item.description,
-                          () => close(
-                            () => handleSaveOption(
-                              rootContext,
-                              item.type,
-                              onUploadDocument: onUploadDocument,
-                              onUploadFiles: onUploadFiles,
-                              folder: folder,
+                      ],
+                    ),
+                  const SizedBox(height: 12),
+                  Material(
+                    color: colors.fillLight,
+                    clipBehavior: Clip.antiAlias,
+                    borderRadius: BorderRadius.circular(20),
+                    child: Column(
+                      children: [
+                        if (onNewFolder case final create?)
+                          _row(
+                            context,
+                            HugeIcons.strokeRoundedFolderAdd,
+                            colors.primary,
+                            context.strings.newFolder,
+                            context.strings.newFolderDetails,
+                            () => close(create),
+                          ),
+                        for (final item in options.skip(includeScanner ? 2 : 0))
+                          _row(
+                            context,
+                            item.icon,
+                            item.tint,
+                            item.title,
+                            item.description,
+                            () => close(
+                              () => handleSaveOption(
+                                rootContext,
+                                item.type,
+                                onUploadDocument: onUploadDocument,
+                                onUploadFiles: onUploadFiles,
+                                folder: folder,
+                              ),
                             ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

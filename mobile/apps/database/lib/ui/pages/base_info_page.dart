@@ -103,11 +103,19 @@ abstract class BaseInfoPageState<T extends InfoData, W extends BaseInfoPage<T>>
   @protected
   bool get isSaveEnabled => _hasLoadedCollectionSelection && validateForm();
 
+  // The text fields already listen to their controllers. Only the save
+  // button needs to hear about a change in validity while typing.
+  final _formValid = ValueNotifier<bool>(false);
+
   @protected
   void onFieldChanged() {
-    if (mounted) {
-      setState(() {});
-    }
+    if (mounted) _formValid.value = validateForm();
+  }
+
+  @override
+  void dispose() {
+    _formValid.dispose();
+    super.dispose();
   }
 
   bool get _canEditExistingFile {
@@ -196,6 +204,7 @@ abstract class BaseInfoPageState<T extends InfoData, W extends BaseInfoPage<T>>
     _currentMode = widget.mode;
     _loadCollections();
     loadExistingData();
+    _formValid.value = validateForm();
   }
 
   void loadExistingData() {}
@@ -320,6 +329,7 @@ abstract class BaseInfoPageState<T extends InfoData, W extends BaseInfoPage<T>>
     });
 
     refreshUIWithCurrentData();
+    onFieldChanged();
   }
 
   Future<void> _updateCollectionMembership() async {
@@ -511,6 +521,7 @@ abstract class BaseInfoPageState<T extends InfoData, W extends BaseInfoPage<T>>
 
   void _restoreEditSession() {
     loadExistingData();
+    onFieldChanged();
     setState(() {
       _selectedCollectionIds = Set<int>.of(_initialSelectedCollectionIds);
     });
@@ -627,10 +638,13 @@ abstract class BaseInfoPageState<T extends InfoData, W extends BaseInfoPage<T>>
                   top: false,
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                    child: ButtonComponent(
-                      label: submitButtonText,
-                      onTap: isSaveEnabled ? _saveRecord : null,
-                      shouldShowSuccessState: false,
+                    child: ListenableBuilder(
+                      listenable: _formValid,
+                      builder: (context, _) => ButtonComponent(
+                        label: submitButtonText,
+                        onTap: isSaveEnabled ? _saveRecord : null,
+                        shouldShowSuccessState: false,
+                      ),
                     ),
                   ),
                 ),
