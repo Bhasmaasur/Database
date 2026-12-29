@@ -5,6 +5,18 @@ import 'package:dbui_components/theme/colors.dart';
 import 'package:dbui_components/theme/text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
+// Retain the interactive edge gesture without running a half-second slide
+// behind the keyboard on every form.
+class _AndroidSlide extends CupertinoPageTransitionsBuilder {
+  const _AndroidSlide();
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 210);
+
+  @override
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 170);
+}
+
 class ComponentTheme {
   const ComponentTheme._();
 
@@ -78,7 +90,7 @@ class ComponentTheme {
       // Pages slide in from the side and can be pulled back.
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
-          TargetPlatform.android: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.android: _AndroidSlide(),
           TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
           TargetPlatform.linux: CupertinoPageTransitionsBuilder(),
         },

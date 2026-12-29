@@ -263,21 +263,21 @@ class BottomSheetComponent extends StatelessWidget {
           );
 
     // It floats a little inside of the screen.
-    return AnimatedPadding(
-      duration: const Duration(milliseconds: 200),
-      curve: Curves.easeOutCubic,
-      padding: isDesktop
-          ? EdgeInsets.zero
-          : EdgeInsets.fromLTRB(
-              _outerMargin,
-              0,
-              _outerMargin,
-              _outerMargin +
-                  math.max(
-                    bottomInset,
-                    MediaQuery.viewPaddingOf(context).bottom * .6,
-                  ),
-            ),
+    // The keyboard already supplies animated insets. Following them directly
+    // avoids restarting a second padding animation on every frame.
+    final outerPadding = isDesktop
+        ? EdgeInsets.zero
+        : EdgeInsets.fromLTRB(
+            _outerMargin,
+            0,
+            _outerMargin,
+            _outerMargin +
+                math.max(
+                  bottomInset,
+                  MediaQuery.viewPaddingOf(context).bottom * .6,
+                ),
+          );
+    final sheet = RepaintBoundary(
       child: GlassSurface(
         kind: GlassKind.sheet,
         borderRadius: borderRadius,
@@ -305,6 +305,7 @@ class BottomSheetComponent extends StatelessWidget {
         ),
       ),
     );
+    return Padding(padding: outerPadding, child: sheet);
   }
 }
 
@@ -386,6 +387,13 @@ Future<T?> _showMobileBottomSheet<T>({
     isScrollControlled: true,
     isDismissible: isDismissible,
     enableDrag: enableDrag,
+    elevation: 0,
+    sheetAnimationStyle: MediaQuery.disableAnimationsOf(context)
+        ? AnimationStyle.noAnimation
+        : const AnimationStyle(
+            duration: Duration(milliseconds: 165),
+            reverseDuration: Duration(milliseconds: 125),
+          ),
     backgroundColor: Colors.transparent,
     barrierColor: barrierColor,
     useSafeArea: true,

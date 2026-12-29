@@ -1,6 +1,6 @@
 # Building Database for Android
 
-The app targets Android API 36, with API 26 as the minimum. The packaged native dependencies support ARM64 and ARMv7. The native runtime and host in the 1.9.5 development APK came from the earlier build. A source build recompiles them and is expected to differ from that APK.
+The app targets Android API 36, with API 26 as the minimum. The packaged native dependencies support ARM64 and ARMv7. The native runtime and host in the 1.9.6 development APK came from the 1.9.5 build. A source build recompiles them and is expected to differ from that APK.
 
 ## Tools
 

@@ -1,7 +1,7 @@
 name: database
 description: "Database – a safe space for your important documents, backed up to your own cloud"
 publish_to: "none"
-version: 1.9.5+39
+version: 1.9.6+40
 
 resolution: workspace
 environment:

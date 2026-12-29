@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.9.5-beta.1/Database-1.9.5.apk"><img src="https://raw.githubusercontent.com/Bhasmaasur/Database/e123b3898384cece0d62526d7b64c0fce658a3d9/docs/images/releases.svg" width="352" alt="Download Database v1.9.5 Beta 1 APK for Android"></a>
+  <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.9.6-beta.1/Database-1.9.6.apk"><img src="docs/images/releases.svg" width="352" alt="Download Database v1.9.6 Beta 1 APK for Android"></a>
   <br>
   Android 8.0+ · ARM 32/64-bit · 168 MB
 </p>
@@ -35,5 +35,5 @@
 </p>
 
 <p align="center">
-  <sub>By <a href="https://github.com/Bhasmaasur">Bhasmaasur</a> · <a href="docs/RELEASE.md#verification">57 Flutter tests passed</a> · <a href="LICENSE">AGPL v3</a> · <a href="NOTICE.md">Notices</a></sub>
+  <sub>By <a href="https://github.com/Bhasmaasur">Bhasmaasur</a> · <a href="docs/RELEASE.md#verification">62 local Flutter checks passed</a> · <a href="LICENSE">AGPL v3</a> · <a href="NOTICE.md">Notices</a></sub>
 </p>

@@ -495,7 +495,9 @@ class _HomePageState extends UploaderPageState<HomePage>
                       left: 0,
                       right: 0,
                       bottom: 0,
-                      child: _bar(isShown: !hasSelection && !isSearchActive),
+                      child: RepaintBoundary(
+                        child: _bar(isShown: !hasSelection && !isSearchActive),
+                      ),
                     ),
                     Positioned(
                       left: 0,

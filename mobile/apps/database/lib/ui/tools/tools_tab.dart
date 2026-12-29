@@ -95,24 +95,26 @@ class _ToolsTabState extends State<ToolsTab> {
     final c = context.componentColors;
     final searching = _query.isNotEmpty;
     final sections = <Widget>[];
-    void section(String title, List<ToolCard> cards) {
-      if (cards.isEmpty) return;
-      sections.add(SliverToBoxAdapter(child: _Section(title)));
+    if (!searching) {
+      final groups = _category == null ? Shelf.values : [_category!];
       sections.add(
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: _Tiles(cards, _open),
-          ),
+        SliverList.builder(
+          itemCount: groups.length,
+          itemBuilder: (context, index) {
+            final group = groups[index];
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _Section(group.title),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: _Tiles(group.cards, _open),
+                ),
+              ],
+            );
+          },
         ),
       );
-    }
-
-    if (!searching) {
-      for (final group in Shelf.values) {
-        if (_category != null && _category != group) continue;
-        section(group.title, group.cards);
-      }
     } else if (_results.isNotEmpty || _suggestions.isNotEmpty) {
       final results = _results.isEmpty
           ? [for (final card in _suggestions) ('Suggested', card)]
