@@ -16,7 +16,7 @@ Open a PDF from Files or **Tools → Open file**. Tap the pencil to draw or high
 
 ## Folders and pages
 
-Open documents, folders and pages from **Home**. Use the **+** button for new folders and pages.
+Open documents, folders and pages from **Home**. Tap **+** to scan a document, import a file or create a folder, page, note, physical record or login. On smaller screens and at larger text sizes the actions appear in one list.
 
 ## Sign a PDF
 
@@ -29,7 +29,7 @@ Database processes the image on the device. The original photo stays in place. T
 
 ## Tools
 
-The 19 tools are grouped by task. Search shows the same tools. Opening a PDF in the viewer shows the actions available for that document.
+Tap the **Tools** title to return to the top of the list. The 19 tools are grouped by task. Search shows the same tools. Opening a PDF in the viewer shows the actions available for that document.
 
 - **Quick access** includes Open file, Scan and AI eraser.
 - **Pages** includes Organize, Merge, Split, Crop & resize, Cut and Compress.

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.10.0-beta.1/Database-1.10.0.apk"><img src="docs/images/releases.svg" width="352" alt="Download Database v1.10.0 Beta 1 APK for Android"></a>
+  <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.10.1-beta.1/Database-1.10.1.apk"><img src="docs/images/releases.svg" width="352" alt="Download Database v1.10.1 Beta 1 APK for Android"></a>
   <br>
   Android 8.0+ · ARM 32/64-bit · 273 MB
 </p>
@@ -15,9 +15,12 @@
 </p>
 
 <p align="center">
-  <a href="docs/images/database-preview.png"><img src="docs/images/database-preview.png" width="100%" alt="Database on Android. The Tools menu, a travel journal open in Annotate, and the Pages grid with two pages selected."></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/database-preview-dark.webp">
+    <img src="docs/images/database-preview.webp" width="100%" alt="Database 1.10.1 on Android. Tools, the new Add menu and Split PDF with a sample travel guide.">
+  </picture>
   <br>
-  <sub>Earlier app preview · Tools, Annotate and Pages · Sample document</sub>
+  <sub>Tools · Add · Split PDF &nbsp; · &nbsp; <a href="docs/images/database-preview.webp">Light</a> / <a href="docs/images/database-preview-dark.webp">Dark</a></sub>
 </p>
 
 <p align="center">

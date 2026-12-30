@@ -1,31 +1,31 @@
-# Database 1.10.0 Beta 1 for Android
+# Database 1.10.1 Beta 1 for Android
 
-**Android 8.0 or newer · ARM64 and ARMv7 · Build 44 · 273 MB**
+**Android 8.0 or newer · ARM64 and ARMv7 · Build 45 · 273 MB**
 
-[Download Database 1.10.0 APK](https://github.com/Bhasmaasur/Database/releases/download/v1.10.0-beta.1/Database-1.10.0.apk)
+[Download Database 1.10.1 APK](https://github.com/Bhasmaasur/Database/releases/download/v1.10.1-beta.1/Database-1.10.1.apk)
 
-### Sign a PDF with a photo
+### Tools
 
-Open **Tools → eSign**, choose a PDF and tap the pen. Select **Gallery** alongside Draw and Type. Pick a photo of your signature. Database removes the paper background on your device and trims the margins. Check the transparent preview, choose black, blue or red ink and tap **Use**. Drag or resize the signature before saving.
+Scroll back to a section without rebuilding its cards. Database now reuses icon outlines and keeps the Tools title in place. Tap it to return to the top.
 
-Dark ink on plain, light paper works best. Lines and hard shadows may show through. You can reuse the signature while the document is open. Closing the editor clears temporary signatures and leaves your original photo intact.
+### A new Add menu
 
-### Simpler navigation
+Tap **+** to scan a document or import a file. The floating glass menu has new icons and shorter transitions. It switches to a single list on narrow screens or with larger text and respects reduced motion.
 
-The bottom bar now has **Home**, **Tools** and **Settings**. Open folders and pages from Home, or tap **+** to create them.
+[Light preview](https://github.com/Bhasmaasur/Database/blob/v1.10.1-beta.1/docs/images/database-preview.webp) · [Dark preview](https://github.com/Bhasmaasur/Database/blob/v1.10.1-beta.1/docs/images/database-preview-dark.webp)
 
 ### Install or update
 
-Back up your documents, open **Database-1.10.0.apk** and choose **Update**. If Android rejects the update, keep your current installation and data.
+Back up your documents, open **Database-1.10.1.apk** and choose **Update**. If Android rejects the update, keep your current installation and data.
 
 ### Verification
 
-This beta uses the 1.9.9 native runtime and signing certificate with the updated Flutter app. All 77 automated Flutter tests passed. A desktop PDF test confirmed that the signature background stayed transparent after saving. Installation and performance on a physical Android device remain untested.
+The APK uses the same signing certificate and native runtime as 1.10.0. All 80 automated tests and two additional rendering and scrolling checks passed. In a simulated scroll, widget builds fell from 290 to 82 on the first pass and to zero on repeated passes. These counts measure Flutter work. Frame rates and installation on physical Android devices remain untested.
 
 APK SHA-256
 
 ```text
-c32c7e69967a23098a97fccba78cd84f545aa3b12708473af143a3546bfb0a97
+a1143ed56848b91eb2edfdccdfc2082eae8d75e7234f4d35b0ad42bbc7571bfa
 ```
 
-[Full source with offline models](https://github.com/Bhasmaasur/Database/releases/download/v1.10.0-beta.1/Database-1.10.0-beta.1-source.zip) · [Checksums](https://github.com/Bhasmaasur/Database/releases/download/v1.10.0-beta.1/SHA256SUMS.txt)
+[Full source with offline models](https://github.com/Bhasmaasur/Database/releases/download/v1.10.1-beta.1/Database-1.10.1-beta.1-source.zip) · [Checksums](https://github.com/Bhasmaasur/Database/releases/download/v1.10.1-beta.1/SHA256SUMS.txt)

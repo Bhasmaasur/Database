@@ -40,6 +40,102 @@ void main() {
     expect(find.text('Passwords'), findsOneWidget);
   });
 
+  testWidgets(
+    'return flings reuse mounted tool cards and the title returns to top',
+    (tester) async {
+      await phone(tester, ToolsTab(onUploadFiles: (_) async => true));
+      final first = tester.element(find.text('AI eraser'));
+      final scroll = tester
+          .widget<CustomScrollView>(find.byType(CustomScrollView).first)
+          .controller!;
+      for (var pass = 0; pass < 3; pass++) {
+        await tester.fling(find.text('Merge'), const Offset(0, -800), 3800);
+        await tester.pumpAndSettle();
+        expect(find.text('Passwords').hitTestable(), findsOneWidget);
+        expect(scroll.offset, greaterThan(0));
+        await tester.tap(find.text('Tools'));
+        await tester.pumpAndSettle();
+        expect(scroll.offset, 0);
+        expect(tester.element(find.text('AI eraser')), same(first));
+      }
+    },
+  );
+
+  testWidgets(
+    'glass Add menu preserves folder and import actions without live blur',
+    (tester) async {
+      await phone(tester, const SizedBox());
+      final context = tester.element(find.byType(Scaffold));
+      var folders = 0, imports = 0;
+      void open({bool scan = true}) {
+        showSaveBottomSheet(
+          context,
+          onUploadFiles: (_) async => true,
+          onUploadDocument: () async {
+            imports++;
+            return true;
+          },
+          onNewFolder: () => folders++,
+          folderName: 'Research',
+          includeScanner: scan,
+        );
+      }
+
+      open();
+      await tester.pumpAndSettle();
+      expect(find.byType(BackdropFilter), findsNothing);
+      expect(find.byType(GlassSurface), findsOneWidget);
+      for (final label in [
+        'Scan document',
+        'Import file',
+        'Page',
+        'Note',
+        'Physical record',
+        'Login details',
+        'New folder',
+        'Research',
+      ]) {
+        expect(find.text(label), findsOneWidget);
+      }
+      await tester.tap(find.text('New folder'));
+      await tester.pumpAndSettle();
+      expect(folders, 1);
+      open(scan: false);
+      await tester.pumpAndSettle();
+      expect(find.text('Scan document'), findsNothing);
+      await tester.tap(find.text('Import file'));
+      await tester.pumpAndSettle();
+      expect(imports, 1);
+      expect(find.byType(SaveBottomSheet), findsNothing);
+    },
+  );
+
+  testWidgets('short screens and reduced motion keep Add actions reachable', (
+    tester,
+  ) async {
+    await phone(tester, const SizedBox());
+    tester.view.physicalSize = const Size(320, 420);
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await tester.pumpAndSettle();
+    final context = tester.element(find.byType(Scaffold));
+    showSaveBottomSheet(
+      context,
+      onUploadFiles: (_) async => true,
+      onUploadDocument: () async => true,
+    );
+    await tester.pumpAndSettle();
+    final sheet = tester.element(find.byType(SaveBottomSheet));
+    expect(ModalRoute.of(sheet)!.transitionDuration, Duration.zero);
+    expect(find.text('New folder'), findsNothing);
+    await tester.ensureVisible(find.text('Login details'));
+    await tester.pumpAndSettle();
+    expect(find.text('Login details').hitTestable(), findsOneWidget);
+    Navigator.pop(context);
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('plus to New page opens repeatedly without live blur', (
     tester,
   ) async {

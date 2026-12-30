@@ -5,6 +5,7 @@ import 'package:dbui_components/dbui_components.dart';
 import 'package:dbui_components/hugeicons.dart';
 import 'package:database/services/files/sync/models/file.dart';
 import 'package:database/ui/tools/catalog.dart';
+import 'package:database/ui/components/action_glyph.dart';
 import 'package:database/ui/tools/pdf_tool.dart';
 import 'package:database/ui/tools/start_tool.dart';
 import 'package:database/ui/tools/suggest_tool.dart';
@@ -99,18 +100,28 @@ class _ToolsTabState extends State<ToolsTab> {
       final groups = _category == null ? Shelf.values : [_category!];
       sections.add(
         SliverList.builder(
+          // Six shelves at most. Defer unseen shelves but retain their rows
+          // after first use so a reverse fling doesn't rebuild the grid.
+          addAutomaticKeepAlives: false,
+          addRepaintBoundaries: false,
+          addSemanticIndexes: false,
           itemCount: groups.length,
           itemBuilder: (context, index) {
             final group = groups[index];
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _Section(group.title),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: _Tiles(group.cards, _open),
+            return KeepAlive(
+              keepAlive: true,
+              child: RepaintBoundary(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _Section(group.title),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: _Tiles(group.cards, _open),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             );
           },
         ),
@@ -174,135 +185,194 @@ class _ToolsTabState extends State<ToolsTab> {
         ),
       );
     }
-    return AppBarComponent(
-      title: 'Tools',
-      controller: _scroll,
-      onTitleTap: () => _scroll.animateTo(
-        0,
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOut,
-      ),
-      isMainPage: true,
-      slivers: [
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 2, 16, 12),
-            child: TextInputComponent(
-              controller: _search,
-              prefix: HugeIcon(
-                icon: HugeIcons.strokeRoundedSearch01,
-                size: 19,
-                color: c.textLight,
-              ),
-              hintText: 'Search tools or describe a task',
-              isClearable: true,
-              onChanged: _changed,
+    // Keep the title and background outside the moving viewport. A fixed
+    // header also avoids a second snap animation after a short drag.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomCenter,
+          stops: const [0, .48],
+          colors: [
+            Color.alphaBlend(
+              c.primary.withValues(alpha: .12),
+              c.backgroundBase,
             ),
-          ),
+            c.backgroundBase,
+          ],
         ),
-        SliverToBoxAdapter(
-          child: SizedBox(
-            height: MediaQuery.textScalerOf(context).scale(18) + 22,
-            child: ListView.separated(
-              controller: _chips,
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemCount: Shelf.values.length + 1,
-              separatorBuilder: (_, _) => const SizedBox(width: 7),
-              itemBuilder: (ctx, i) {
-                final shelf = i == 0 ? null : Shelf.values[i - 1];
-                final active = _category == shelf;
-                return Semantics(
-                  selected: active,
-                  button: true,
-                  child: Material(
-                    color: active ? c.primary : c.fillLight,
-                    borderRadius: BorderRadius.circular(28),
-                    clipBehavior: Clip.antiAlias,
-                    child: InkWell(
-                      onTap: () {
-                        _timer?.cancel();
-                        _generation++;
-                        if (_search.text.isNotEmpty) _search.clear();
-                        if (_scroll.hasClients && _scroll.offset > 0) {
-                          _scroll.jumpTo(0);
-                        }
-                        setState(() {
-                          _category = shelf;
-                          _suggestions = [];
-                          _matching = false;
-                        });
-                        FocusScope.of(context).unfocus();
-                      },
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Semantics(
+              header: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  if (MediaQuery.disableAnimationsOf(context)) {
+                    _scroll.jumpTo(0);
+                  } else {
+                    _scroll.animateTo(
+                      0,
+                      duration: const Duration(milliseconds: 180),
+                      curve: Curves.easeOutCubic,
+                    );
+                  }
+                },
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                  child: Text(
+                    'Tools',
+                    style: TextStyles.display1.copyWith(color: c.textBase),
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: CustomScrollView(
+                controller: _scroll,
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: RepaintBoundary(
                       child: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: MediaQuery.sizeOf(ctx).width < 360
-                              ? 10
-                              : 15,
-                        ),
-                        child: Center(
-                          child: Text(
-                            shelf == Shelf.quick
-                                ? 'Quick'
-                                : shelf?.title ?? 'All',
-                            style: TextStyles.mini.copyWith(
-                              fontWeight: FontWeight.w600,
-                              color: active ? c.onPrimary : c.textBase,
-                            ),
+                        padding: const EdgeInsets.fromLTRB(16, 2, 16, 12),
+                        child: TextInputComponent(
+                          controller: _search,
+                          prefix: HugeIcon(
+                            icon: HugeIcons.strokeRoundedSearch01,
+                            size: 19,
+                            color: c.textLight,
                           ),
+                          hintText: 'Search tools or describe a task',
+                          isClearable: true,
+                          onChanged: _changed,
                         ),
                       ),
                     ),
                   ),
-                );
-              },
-            ),
-          ),
-        ),
-        ...sections,
-        if (sections.isEmpty)
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(30),
-              child: Column(
-                children: [
-                  if (_matching)
-                    const CircularProgressIndicator.adaptive()
-                  else
-                    HugeIcon(
-                      icon: HugeIcons.strokeRoundedSearch01,
-                      size: 30,
-                      color: c.textLight,
-                    ),
-                  const SizedBox(height: 12),
-                  Text(
-                    _matching ? 'Finding related tools…' : 'No matching tools',
-                    textAlign: TextAlign.center,
-                    style: TextStyles.body.copyWith(
-                      color: c.textBase,
-                      fontWeight: FontWeight.w600,
+                  SliverToBoxAdapter(
+                    child: SizedBox(
+                      height: MediaQuery.textScalerOf(context).scale(18) + 22,
+                      child: ListView.separated(
+                        controller: _chips,
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        itemCount: Shelf.values.length + 1,
+                        separatorBuilder: (_, _) => const SizedBox(width: 7),
+                        itemBuilder: (ctx, i) {
+                          final shelf = i == 0 ? null : Shelf.values[i - 1];
+                          final active = _category == shelf;
+                          return Semantics(
+                            selected: active,
+                            button: true,
+                            child: Material(
+                              color: active ? c.primary : c.fillLight,
+                              borderRadius: BorderRadius.circular(28),
+                              clipBehavior: Clip.antiAlias,
+                              child: InkWell(
+                                onTap: () {
+                                  _timer?.cancel();
+                                  _generation++;
+                                  if (_search.text.isNotEmpty) _search.clear();
+                                  if (_scroll.hasClients &&
+                                      _scroll.offset > 0) {
+                                    _scroll.jumpTo(0);
+                                  }
+                                  setState(() {
+                                    _category = shelf;
+                                    _suggestions = [];
+                                    _matching = false;
+                                  });
+                                  FocusScope.of(context).unfocus();
+                                },
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal:
+                                        MediaQuery.sizeOf(ctx).width < 360
+                                        ? 10
+                                        : 15,
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      shelf == Shelf.quick
+                                          ? 'Quick'
+                                          : shelf?.title ?? 'All',
+                                      style: TextStyles.mini.copyWith(
+                                        fontWeight: FontWeight.w600,
+                                        color: active
+                                            ? c.onPrimary
+                                            : c.textBase,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
                     ),
                   ),
-                  if (!_matching) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      'Try a format like JPG or an action like merge.',
-                      textAlign: TextAlign.center,
-                      style: TextStyles.mini.copyWith(color: c.textLight),
+                  ...sections,
+                  if (sections.isEmpty)
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.all(30),
+                        child: Column(
+                          children: [
+                            if (_matching)
+                              const CircularProgressIndicator.adaptive()
+                            else
+                              HugeIcon(
+                                icon: HugeIcons.strokeRoundedSearch01,
+                                size: 30,
+                                color: c.textLight,
+                              ),
+                            const SizedBox(height: 12),
+                            Text(
+                              _matching
+                                  ? 'Finding related tools…'
+                                  : 'No matching tools',
+                              textAlign: TextAlign.center,
+                              style: TextStyles.body.copyWith(
+                                color: c.textBase,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            if (!_matching) ...[
+                              const SizedBox(height: 6),
+                              Text(
+                                'Try a format like JPG or an action like merge.',
+                                textAlign: TextAlign.center,
+                                style: TextStyles.mini.copyWith(
+                                  color: c.textLight,
+                                ),
+                              ),
+                              TextButton(
+                                onPressed: _search.clear,
+                                child: const Text('Show all tools'),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
                     ),
-                    TextButton(
-                      onPressed: _search.clear,
-                      child: const Text('Show all tools'),
+                  SliverToBoxAdapter(
+                    child: SizedBox(
+                      height: FloatingBarComponent.spaceFor(context) + 12,
                     ),
-                  ],
+                  ),
                 ],
               ),
             ),
-          ),
-        SliverToBoxAdapter(
-          child: SizedBox(height: FloatingBarComponent.spaceFor(context) + 12),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
@@ -431,8 +501,9 @@ class _ToolTile extends StatelessWidget {
       child: Material(
         color: c.fillLight,
         borderRadius: BorderRadius.circular(22),
-        clipBehavior: Clip.antiAlias,
         child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          splashFactory: NoSplash.splashFactory,
           onTap: onTap,
           child: Stack(
             alignment: Alignment.center,
@@ -441,10 +512,10 @@ class _ToolTile extends StatelessWidget {
                 Positioned(
                   top: 8,
                   right: 9,
-                  child: HugeIcon(
-                    icon: HugeIcons.strokeRoundedArrowDown01,
+                  child: ActionGlyph(
+                    HugeIcons.strokeRoundedArrowDown01,
                     size: 14,
-                    color: c.textLight,
+                    ink: c.textLight,
                   ),
                 ),
               Padding(
@@ -603,84 +674,17 @@ class _ToolIcon extends StatelessWidget {
       PdfTool.erase => const Color(0xFF8F35F4),
       _ => tool.tint(context.componentColors),
     };
-    final corner = BorderRadius.circular(size * .29);
+
     final icon = switch (tool) {
       PdfTool.erase => HugeIcons.strokeRoundedEraser,
       PdfTool.editFile => HugeIcons.strokeRoundedFolder01,
       _ => tool.icon,
     };
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: corner,
-        boxShadow: [
-          BoxShadow(
-            color: hue.withValues(alpha: .24),
-            offset: const Offset(0, 4),
-            blurRadius: 9,
-            spreadRadius: -2,
-          ),
-        ],
-      ),
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          borderRadius: corner,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Color.lerp(hue, const Color(0xffffffff), .44)!,
-              hue,
-              Color.lerp(hue, const Color(0xff120354), .23)!,
-            ],
-            stops: const [0, .5, 1],
-          ),
-          border: Border.all(color: const Color(0x6CFFFFFF), width: 1.1),
-        ),
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: corner,
-                  gradient: const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Color(0x75FFFFFF),
-                      Color(0x08FFFFFF),
-                      Color(0x00FFFFFF),
-                      Color(0x30FFFFFF),
-                    ],
-                    stops: [0, .17, .73, 1],
-                  ),
-                ),
-              ),
-            ),
-            HugeIcon(
-              icon: icon,
-              color: const Color(0xffffffff),
-              size: size * .58,
-              strokeWidth: 1.9,
-            ),
-            if (tool == PdfTool.erase)
-              Positioned(
-                top: size * .12,
-                right: size * .14,
-                child: Text(
-                  '✦',
-                  style: TextStyle(
-                    fontSize: size * .22,
-                    height: 1,
-                    color: const Color(0xffffffff),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
+    return ActionGlyph(
+      icon,
+      size: size,
+      tint: hue,
+      sparkle: tool == PdfTool.erase,
     );
   }
 }

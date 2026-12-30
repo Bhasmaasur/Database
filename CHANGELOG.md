@@ -1,8 +1,16 @@
 # Changelog
 
+## 1.10.1 beta 1
+
+Android build 45 · [Release and verification notes](docs/RELEASE.md)
+
+- Tools keeps visited sections ready for return scrolls and draws the icon outlines from cached paths. Tap the fixed Tools title to return to the top.
+- The floating **+** menu puts scanning and importing up front. It uses a translucent glass surface with touch highlights and shorter transitions. Small screens and large text switch to a single list.
+- The menu respects reduced motion and high contrast. Android still controls the actual display refresh rate.
+
 ## 1.10.0 beta 1
 
-Android build 44 · [Release and verification notes](docs/RELEASE.md)
+Android build 44 · [Release and verification notes](https://github.com/Bhasmaasur/Database/releases/tag/v1.10.0-beta.1)
 
 - Home, Tools and Settings share a shorter navigation bar. Use **+** to create folders and pages.
 - Open **eSign → Gallery** to select a signature photo. Database separates the ink from light paper on the device, trims the margins and previews transparency. Choose black, blue or red before placing the signature.

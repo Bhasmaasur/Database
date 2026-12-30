@@ -6,6 +6,7 @@ import 'package:dbui_components/hugeicons.dart';
 import 'package:vault_strings/vault_strings.dart';
 import 'package:vault_ui/utils/toast_util.dart';
 import 'package:database/pages/ui/new_page_sheet.dart';
+import 'package:database/ui/components/action_glyph.dart';
 import 'package:database/services/collections/models/collection.dart';
 import 'package:database/ui/pages/account_credentials_page.dart';
 import 'package:database/ui/pages/personal_note_page.dart';
@@ -58,42 +59,42 @@ List<SaveOption> saveOptions(
     if (includeScanner)
       SaveOption(
         type: SaveOptionType.scanDocument,
-        icon: HugeIcons.strokeRoundedFileScan,
+        icon: HugeIcons.strokeRoundedScanImage,
         title: l10n.scanDocumentTitle,
         description: l10n.scanDocumentDescription,
         tint: colors.green,
       ),
     SaveOption(
       type: SaveOptionType.file,
-      icon: HugeIcons.strokeRoundedFile01,
+      icon: HugeIcons.strokeRoundedFileImport,
       title: l10n.saveFileTitle,
       description: l10n.saveFileDescription,
       tint: colors.primary,
     ),
     SaveOption(
       type: SaveOptionType.page,
-      icon: HugeIcons.strokeRoundedNoteEdit,
+      icon: HugeIcons.strokeRoundedQuillWrite01,
       title: 'Page',
       description: 'Write with lists, pictures, tables and boards.',
       tint: colors.accentPink,
     ),
     SaveOption(
       type: SaveOptionType.note,
-      icon: HugeIcons.strokeRoundedNote,
+      icon: HugeIcons.strokeRoundedNotebook01,
       title: l10n.personalNote,
       description: l10n.personalNoteDescription,
       tint: colors.caution,
     ),
     SaveOption(
       type: SaveOptionType.physicalRecord,
-      icon: HugeIcons.strokeRoundedBriefcase04,
+      icon: HugeIcons.strokeRoundedPackage01,
       title: l10n.physicalRecords,
       description: l10n.physicalRecordsDescription,
       tint: colors.purple,
     ),
     SaveOption(
       type: SaveOptionType.credentials,
-      icon: HugeIcons.strokeRoundedSquareLock01,
+      icon: HugeIcons.strokeRoundedKey01,
       title: l10n.accountCredentials,
       description: l10n.accountCredentialsDescription,
       tint: colors.accentTeal,
@@ -166,15 +167,16 @@ Future<void> showSaveBottomSheet(
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
+    constraints: const BoxConstraints(maxWidth: 540),
     useSafeArea: true,
     elevation: 0,
     backgroundColor: Colors.transparent,
-    barrierColor: Colors.black.withValues(alpha: .26),
+    barrierColor: Colors.black.withValues(alpha: .32),
     sheetAnimationStyle: reduce
         ? AnimationStyle.noAnimation
         : const AnimationStyle(
-            duration: Duration(milliseconds: 165),
-            reverseDuration: Duration(milliseconds: 125),
+            duration: Duration(milliseconds: 140),
+            reverseDuration: Duration(milliseconds: 90),
           ),
     builder: (_) => SaveBottomSheet(
       rootContext: context,
@@ -217,6 +219,7 @@ class SaveBottomSheet extends StatelessWidget {
     final colors = context.componentColors;
     void close(VoidCallback next) {
       final route = ModalRoute.of(context);
+      if (route != null && !route.isCurrent) return;
       Navigator.of(context).pop();
       // Push the form route after the sheet has dismissed to avoid UI jank.
       if (route != null) {
@@ -231,152 +234,201 @@ class SaveBottomSheet extends StatelessWidget {
     }
 
     final options = saveOptions(context, includeScanner: includeScanner);
-    // An opaque surface and a single composited layer keep the entrance
-    // independent of the list, images and glass navigation bar behind it.
-    return RepaintBoundary(
-      child: Material(
-        color: colors.backgroundBase,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-        clipBehavior: Clip.antiAlias,
-        child: SafeArea(
-          top: false,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxHeight: MediaQuery.sizeOf(context).height * .84,
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final highContrast = MediaQuery.highContrastOf(context);
+    final english = Localizations.localeOf(context).languageCode == 'en';
+    final compact =
+        MediaQuery.sizeOf(context).width < 370 ||
+        MediaQuery.textScalerOf(context).scale(15) > 18;
+    final featured = includeScanner && !compact;
+    final glass = GlassLook.of(context, GlassKind.sheet);
+    final rowFill = colors.fillLight.withValues(
+      alpha: highContrast
+          ? 1
+          : dark
+          ? .8
+          : .72,
+    );
+    String title(SaveOption item) => !english
+        ? item.title
+        : switch (item.type) {
+            SaveOptionType.scanDocument => 'Scan document',
+            SaveOptionType.file => 'Import file',
+            SaveOptionType.physicalRecord => 'Physical record',
+            SaveOptionType.credentials => 'Login details',
+            _ => item.title,
+          };
+    void choose(SaveOption option) => close(
+      () => handleSaveOption(
+        rootContext,
+        option.type,
+        onUploadDocument: onUploadDocument,
+        onUploadFiles: onUploadFiles,
+        folder: folder,
+      ),
+    );
+
+    // One moving surface. Use the app's glass tints, rim and touch response
+    // without sampling the underlying document on each animation frame.
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.fromLTRB(10, 0, 10, 10),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: 520,
+          maxHeight: MediaQuery.sizeOf(context).height * .87,
+        ),
+        child: RepaintBoundary(
+          child: GlassSurface(
+            kind: GlassKind.sheet,
+            borderRadius: BorderRadius.circular(34),
+            look: GlassLook(
+              blur: 0,
+              rim: glass.rim,
+              tint: glass.tint.withValues(
+                alpha: highContrast ? 1 : (.64 + glass.tint.a * .36),
+              ),
             ),
-            // Small, fixed menu. Avoid shrink-wrapped sliver layout and
-            // per-row layers while retaining scroll on short screens.
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Center(
-                    child: Container(
-                      width: 38,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: colors.strokeDark,
-                        borderRadius: BorderRadius.circular(4),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    colors.primary.withValues(alpha: dark ? .26 : .17),
+                    Colors.white.withValues(alpha: dark ? .04 : .16),
+                    colors.purple.withValues(alpha: dark ? .14 : .08),
+                  ],
+                  stops: const [0, .53, 1],
+                ),
+              ),
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 14),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 36,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: colors.textLight.withValues(alpha: .45),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
                       ),
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(6, 8, 0, 10),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            folderName ?? context.strings.saveToDatabase,
-                            style: TextStyles.h2.copyWith(
-                              color: colors.textBase,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: 'Close',
-                          onPressed: () => Navigator.pop(context),
-                          icon: HugeIcon(
-                            icon: HugeIcons.strokeRoundedCancel01,
-                            size: 20,
-                            color: colors.textBase,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (includeScanner)
-                    Row(
-                      children: [
-                        for (final item in options.take(2))
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 5, 0, 10),
+                      child: Row(
+                        children: [
                           Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 4,
+                            child: Semantics(
+                              header: true,
+                              child: Text(
+                                folderName ?? context.strings.saveToDatabase,
+                                style: TextStyles.h2.copyWith(
+                                  color: colors.textBase,
+                                ),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
                               ),
-                              child: Material(
-                                color: item.tint.withValues(alpha: .13),
-                                borderRadius: BorderRadius.circular(18),
-                                clipBehavior: Clip.antiAlias,
-                                child: InkWell(
-                                  onTap: () => close(
-                                    () => handleSaveOption(
-                                      rootContext,
-                                      item.type,
-                                      onUploadDocument: onUploadDocument,
-                                      onUploadFiles: onUploadFiles,
-                                      folder: folder,
-                                    ),
-                                  ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical: 16,
-                                      horizontal: 5,
-                                    ),
-                                    child: Column(
-                                      children: [
-                                        HugeIcon(
-                                          icon: item.icon,
-                                          color: item.tint,
-                                          size: 28,
-                                        ),
-                                        const SizedBox(height: 8),
-                                        Text(
-                                          item.title,
-                                          style: TextStyles.bodyBold.copyWith(
-                                            color: colors.textBase,
-                                          ),
-                                          textAlign: TextAlign.center,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
+                            ),
+                          ),
+                          IconButton(
+                            tooltip: MaterialLocalizations.of(
+                              context,
+                            ).closeButtonTooltip,
+                            onPressed: () => Navigator.pop(context),
+                            icon: DecoratedBox(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: rowFill,
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(8),
+                                child: ActionGlyph(
+                                  HugeIcons.strokeRoundedCancel01,
+                                  size: 18,
+                                  ink: colors.textBase,
                                 ),
                               ),
                             ),
                           ),
-                      ],
+                        ],
+                      ),
                     ),
-                  const SizedBox(height: 12),
-                  Material(
-                    color: colors.fillLight,
-                    clipBehavior: Clip.antiAlias,
-                    borderRadius: BorderRadius.circular(20),
-                    child: Column(
-                      children: [
-                        if (onNewFolder case final create?)
-                          _row(
-                            context,
-                            HugeIcons.strokeRoundedFolderAdd,
-                            colors.primary,
-                            context.strings.newFolder,
-                            context.strings.newFolderDetails,
-                            () => close(create),
-                          ),
-                        for (final item in options.skip(includeScanner ? 2 : 0))
-                          _row(
-                            context,
-                            item.icon,
-                            item.tint,
-                            item.title,
-                            item.description,
-                            () => close(
-                              () => handleSaveOption(
-                                rootContext,
-                                item.type,
-                                onUploadDocument: onUploadDocument,
-                                onUploadFiles: onUploadFiles,
-                                folder: folder,
+                    if (featured) ...[
+                      Row(
+                        spacing: 10,
+                        children: [
+                          for (final item in options.take(2))
+                            Expanded(
+                              child: _GlassAction(
+                                label: title(item),
+                                hint: item.description,
+                                icon: item.icon,
+                                tint: item.tint,
+                                fill: rowFill,
+                                featured: true,
+                                onTap: () => choose(item),
                               ),
                             ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                    ],
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: rowFill,
+                        borderRadius: BorderRadius.circular(23),
+                        border: Border.all(
+                          color: Colors.white.withValues(
+                            alpha: dark ? .14 : .73,
                           ),
-                      ],
+                        ),
+                      ),
+                      child: Column(
+                        children: [
+                          if (onNewFolder case final create?)
+                            _GlassAction(
+                              label: context.strings.newFolder,
+                              hint: context.strings.newFolderDetails,
+                              icon: HugeIcons.strokeRoundedFolderAdd,
+                              tint: colors.blue,
+                              onTap: () => close(create),
+                            ),
+                          for (final (index, item)
+                              in options.skip(featured ? 2 : 0).indexed) ...[
+                            if (index > 0 || onNewFolder != null)
+                              Padding(
+                                padding: const EdgeInsetsDirectional.only(
+                                  start: 62,
+                                  end: 14,
+                                ),
+                                child: ColoredBox(
+                                  color: colors.textLight.withValues(
+                                    alpha: .18,
+                                  ),
+                                  child: const SizedBox(
+                                    height: .7,
+                                    width: double.infinity,
+                                  ),
+                                ),
+                              ),
+                            _GlassAction(
+                              label: title(item),
+                              hint: item.description,
+                              icon: item.icon,
+                              tint: item.tint,
+                              onTap: () => choose(item),
+                            ),
+                          ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -384,52 +436,93 @@ class SaveBottomSheet extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _row(
-    BuildContext context,
-    List<List<dynamic>> icon,
-    Color tint,
-    String title,
-    String description,
-    VoidCallback tap,
-  ) {
-    final c = context.componentColors;
-    return InkWell(
-      onTap: tap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-        child: Row(
-          children: [
-            Container(
-              width: 36,
-              height: 36,
+class _GlassAction extends StatelessWidget {
+  const _GlassAction({
+    required this.label,
+    required this.hint,
+    required this.icon,
+    required this.tint,
+    required this.onTap,
+    this.featured = false,
+    this.fill = Colors.transparent,
+  });
+  final String label, hint;
+  final List<List<dynamic>> icon;
+  final Color tint, fill;
+  final VoidCallback onTap;
+  final bool featured;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.componentColors;
+    final glyph = ActionGlyph(icon, size: featured ? 43 : 35, tint: tint);
+    final text = Text(
+      label,
+      style: TextStyles.bodyBold.copyWith(color: colors.textBase),
+      textAlign: featured ? TextAlign.center : TextAlign.start,
+    );
+    final content = featured
+        ? GlassGloss(
+            radius: 23,
+            isStrong: false,
+            child: DecoratedBox(
               decoration: BoxDecoration(
-                color: tint.withValues(alpha: .13),
-                borderRadius: BorderRadius.circular(11),
+                borderRadius: BorderRadius.circular(23),
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Color.alphaBlend(tint.withValues(alpha: .19), fill),
+                    fill,
+                  ],
+                ),
               ),
-              child: Center(
-                child: HugeIcon(icon: icon, color: tint, size: 21),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: TextStyles.bodyBold.copyWith(color: c.textBase),
-                  ),
-                  Text(
-                    description,
-                    style: TextStyles.mini.copyWith(color: c.textLight),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 5,
+                  vertical: 14,
+                ),
+                child: Column(
+                  children: [glyph, const SizedBox(height: 9), text],
+                ),
               ),
             ),
-          ],
+          )
+        : Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(
+              children: [
+                glyph,
+                const SizedBox(width: 13),
+                Expanded(child: text),
+                const SizedBox(width: 8),
+                Transform.flip(
+                  flipX: Directionality.of(context) == TextDirection.rtl,
+                  child: ActionGlyph(
+                    HugeIcons.strokeRoundedArrowRight01,
+                    size: 16,
+                    ink: colors.textLight,
+                  ),
+                ),
+              ],
+            ),
+          );
+    return Semantics(
+      button: true,
+      label: label,
+      hint: hint,
+      onTap: onTap,
+      excludeSemantics: true,
+      child: LiquidTouch(
+        radius: 22,
+        growth: 2,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          splashFactory: NoSplash.splashFactory,
+          onTap: onTap,
+          child: content,
         ),
       ),
     );
