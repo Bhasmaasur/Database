@@ -63,7 +63,7 @@ typedef Difference = ({
 });
 
 class _Features {
-  _Features(this.text, Potion? model) {
+  _Features(String text, Potion? model) {
     final words = RegExp(
       r'[\p{L}\p{M}\p{N}]+',
       unicode: true,
@@ -71,11 +71,9 @@ class _Features {
     terms = words.toSet();
     vector = model?.encode(words);
   }
-  final String text;
   late final Set<String> terms;
   late final Float32List? vector;
   double similarity(_Features other) {
-    if (text == other.text) return 1;
     final a = vector, b = other.vector;
     var semantic = 0.0;
     if (a != null && b != null) {
@@ -98,14 +96,26 @@ List<Difference> differences(
   Potion? model,
 ) {
   final ws = RegExp(r'\s+');
-  List<_Features> prepare(List<String> pages) => [
-    for (final s in pages) _Features(s.replaceAll(ws, ' ').trim(), model),
+  List<String> prepare(List<String> pages) => [
+    for (final s in pages) s.replaceAll(ws, ' ').trim(),
   ];
   final a = prepare(left), b = prepare(right);
   final n = a.length, m = b.length;
+
+  // Most revisions have long unchanged runs. Only tokenize and embed
+  // pages needed to align a mismatch, once per page in the lookahead.
+  final first = List<_Features?>.filled(n, null);
+  final second = List<_Features?>.filled(m, null);
+  double similarity(int i, int j) {
+    if (a[i] == b[j]) return 1;
+    final x = first[i] ??= _Features(a[i], model);
+    final y = second[j] ??= _Features(b[j], model);
+    return x.similarity(y);
+  }
+
   final result = <Difference>[];
   void emit(int? i, int? j) {
-    final s = i == null ? '' : a[i].text, t = j == null ? '' : b[j].text;
+    final s = i == null ? '' : a[i], t = j == null ? '' : b[j];
     if (s == t && s.isNotEmpty) return;
     int k = 0;
     while (k < s.length && k < t.length && s[k] == t[k]) {
@@ -127,22 +137,22 @@ List<Difference> differences(
 
   int i = 0, j = 0;
   while (i < n && j < m) {
-    if (a[i].text == b[j].text) {
+    if (a[i] == b[j]) {
       emit(i++, j++);
       continue;
     }
-    double best = a[i].similarity(b[j]) + .14;
+    double best = similarity(i, j) + .14;
     int shift = 0;
     for (int k = 1; k <= 10; k++) {
-      if (i + k < n && b[j].text.isNotEmpty) {
-        final score = a[i + k].similarity(b[j]) - .018 * k;
+      if (i + k < n && b[j].isNotEmpty) {
+        final score = similarity(i + k, j) - .018 * k;
         if (score > best && score > .58) {
           best = score;
           shift = k;
         }
       }
-      if (j + k < m && a[i].text.isNotEmpty) {
-        final score = b[j + k].similarity(a[i]) - .018 * k;
+      if (j + k < m && a[i].isNotEmpty) {
+        final score = similarity(i, j + k) - .018 * k;
         if (score > best && score > .58) {
           best = score;
           shift = -k;

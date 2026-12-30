@@ -9,6 +9,7 @@ flutter test -j 1 \
   test/startup_registration_test.dart \
   test/ui/reader_tools_test.dart \
   test/ui/navigation_performance_test.dart \
+  test/ui/compare_pages_test.dart \
   test/ui/pages/pdf_viewer_page_test.dart \
   test/ui/search_test.dart \
   test/ui/viewer/pdf_page_layout_test.dart \
