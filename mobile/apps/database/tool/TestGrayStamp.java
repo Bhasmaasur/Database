@@ -6,6 +6,7 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.util.List;
+import java.util.BitSet;
 
 /** Desktop integration check using the same preview size as InkDetector. */
 public final class TestGrayStamp {
@@ -37,7 +38,21 @@ public final class TestGrayStamp {
             byte p=(byte)image.getRGB(i%w,i/w);
             rgb[3*i]=rgb[3*i+1]=rgb[3*i+2]=p;
         }
-        return GrayStamp.find(rgb,w,h,4);
+        List<Number> row=GrayStamp.find(rgb,w,h,4);
+        if(row!=null){
+            byte[] original=rgb.clone();
+            try{
+                assert ScanEraser.filter(rgb,w,h,new ScanEraser.Area(row),new BitSet());
+            }catch(java.io.IOException invalid){throw new AssertionError(invalid);}
+            int ink=0,cleared=0;
+            for(int i=0;i<w*h;i++){
+                int before=original[i*3]&255,after=rgb[i*3]&255;
+                if(before<150)assert before==after : "damaged text";
+                if(before==212){ink++;if(after==255)cleared++;}
+            }
+            assert ink>0 && cleared>.95*ink : label+" "+cleared+"/"+ink;
+        }
+        return row;
     }
 
     public static void main(String[] args){
@@ -48,13 +63,13 @@ public final class TestGrayStamp {
         for(String label:new String[]{"DRAFT","SAMPLE","CONFIDENTIAL","INTERNAL"})
             for(int angle:new int[]{0,12,-25,40}){
                 List<Number> row=detect(label,angle,true,false);
-                System.out.println(label+" "+angle+" "+row);
+                System.out.println(label+" "+angle+" "+(row!=null));
                 if(row==null)continue;
                 assert row.get(1).intValue()==9;
                 assert Math.abs(row.get(12).intValue()-212)<5;
                 hits++;
             }
         System.out.println("Rendered stamp hits: "+hits+"/16");
-        assert hits>=8 : hits;
+        assert hits>=12 : hits;
     }
 }

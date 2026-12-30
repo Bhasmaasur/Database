@@ -19,12 +19,8 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/check_source.py
       - run: bash -n scripts/test_flutter.sh
-      - name: Test offline eraser on rendered text and diagrams
-        working-directory: mobile/apps/database
-        run: |
-          src=android/app/src/main/java/app/database/vault
-          javac -d "$RUNNER_TEMP" "$src"/Gray{Model,Stamp}.java tool/TestGrayStamp.java
-          java -ea -Djava.awt.headless=true -cp "$RUNNER_TEMP" app.database.vault.TestGrayStamp
+      - name: Compile the Android eraser and test rendered pages and links
+        run: bash scripts/test_eraser.sh
 
   android:
     if: github.event_name == 'workflow_dispatch'

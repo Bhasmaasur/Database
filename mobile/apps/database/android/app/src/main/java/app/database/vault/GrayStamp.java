@@ -55,7 +55,7 @@ final class GrayStamp {
         int u0=edge(along,n,1)-mid,u1=edge(along,n,-1)-mid;
         int v0=edge(across,n,1)-mid,v1=edge(across,n,-1)-mid;
         int length=u1-u0+1,height=v1-v0+1;
-        if(length<w*.29 || length>w*1.15 || height<17 || height>length*.31)return null;
+        if(length<w*.24 || length>w*1.15 || height<17 || height>length*.31)return null;
         int[] cells=new int[W*H];
         for(int i:points){
             double x=i%w-cx,y=i/w-cy;

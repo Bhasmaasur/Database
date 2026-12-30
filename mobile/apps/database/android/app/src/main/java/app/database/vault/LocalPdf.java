@@ -186,14 +186,7 @@ public final class LocalPdf {
                     if(kind.equals("Link")){
                         boolean selected=allLinks||overlays.promotional(i,item);
                         if(selected)links++;
-                        if(erase){
-                            PDFObject action=item.get("A");
-                            if(action.isDictionary()&&action.get("URI").isString()){
-                                String uri=action.get("URI").asString().toLowerCase(Locale.ROOT);
-                                promo|=uri.contains("://t.me/")||uri.contains("://telegram.me/")||
-                                    uri.contains("://chat.whatsapp.com/")||uri.contains("://wa.me/");
-                            }
-                        }
+                        if(erase&&selected&&overlays.promotional(i,item))promo=true;
                         if(removeLinks&&selected)notes.delete(n);
                     }
                     if(!linksOnly && (kind.equals("Watermark")||(kind.equals("Stamp")&&(name(item,"Name").equalsIgnoreCase("Watermark")||stamped(item))))){

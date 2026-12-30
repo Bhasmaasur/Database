@@ -156,18 +156,20 @@ final class OverlayIndex {
         if(!"Link".equals(item.get("Subtype").asName()))return false;
         PDFObject a=item.get("A");
         if(!a.isDictionary()||!a.get("URI").isString())return false;
-        String u=a.get("URI").asString().toLowerCase(Locale.ROOT);
-        return u.startsWith("https://t.me/")||u.startsWith("http://t.me/")||
-            u.startsWith("https://telegram.me/")||u.startsWith("https://chat.whatsapp.com/")||
-            u.startsWith("https://wa.me/")||u.startsWith("https://www.youtube.com/")||
-            u.startsWith("https://youtube.com/")||u.startsWith("https://youtu.be/");
+        String uri=a.get("URI").asString();
+        if(invite(uri))return true;
+        String u=uri.trim().toLowerCase(Locale.ROOT);
+        return u.matches("https?://(?:www\\.)?(?:t\\.me|telegram\\.me|chat\\.whatsapp\\.com|wa\\.me|youtube\\.com|youtu\\.be)/[^\\s]+");
     }
     void inspect(PDFObject page,int index){
         PDFObject c=page.get("Contents"),box=page.getInheritable("MediaBox");
-        if(!box.isArray()||box.size()!=4||
-           box.get(0).asFloat()!=0||box.get(1).asFloat()!=0)return;
+        if(!box.isArray()||box.size()!=4)return;
+        PDFObject crop=page.getInheritable("CropBox");
+        PDFObject visible=crop.isArray()&&crop.size()==4?crop:box;
+        if(page.get("Annots").isArray())pageSizes.put(index,new float[]{
+            visible.get(1).asFloat(),visible.get(3).asFloat()});
+        if(box.get(0).asFloat()!=0||box.get(1).asFloat()!=0)return;
         float w=box.get(2).asFloat(),h=box.get(3).asFloat();
-        if(page.get("Annots").isArray())pageSizes.put(index,new float[]{w,h});
         if(!c.isArray()||c.size()<2)return;
         PDFObject res=page.getInheritable("Resources");
         if(!res.isDictionary())return;
@@ -194,21 +196,28 @@ final class OverlayIndex {
     // Require a recognized destination and invitation path. A citation
     // to a video or a specific Telegram post is not a channel invitation.
     static boolean invite(String uri){
+        if(uri==null||uri.length()>2048)return false;
         try{
             java.net.URI parsed=java.net.URI.create(uri.trim());
             String host=parsed.getHost(),scheme=parsed.getScheme(),p=parsed.getPath();
-            if(host==null||p==null||parsed.getUserInfo()!=null||
-               !("https".equalsIgnoreCase(scheme)||"http".equalsIgnoreCase(scheme)))return false;
+            if(host==null||p==null||parsed.getUserInfo()!=null)return false;
+            if("tg".equalsIgnoreCase(scheme)&&"join".equalsIgnoreCase(host)&&
+               parsed.getPort()==-1&&(p.isEmpty()||p.equals("/"))&&parsed.getRawQuery()!=null){
+                for(String field:parsed.getRawQuery().split("&"))
+                    if(field.matches("invite=[A-Za-z0-9_-]{4,}"))return true;
+                return false;
+            }
+            if(!("https".equalsIgnoreCase(scheme)||"http".equalsIgnoreCase(scheme)))return false;
             host=host.toLowerCase(Locale.ROOT);
             if(host.startsWith("www."))host=host.substring(4);
-            if(host.equals("t.me")||host.equals("telegram.me"))
+            if(host.equals("t.me")||host.equals("telegram.me")||host.equals("telegram.dog"))
                 return p.matches("/(?:\\+[A-Za-z0-9_-]{4,}|joinchat/[A-Za-z0-9_-]{4,})/?");
             if(host.equals("chat.whatsapp.com"))return p.matches("/[A-Za-z0-9_-]{5,}/?");
             if(host.equals("whatsapp.com"))return p.matches("/channel/[A-Za-z0-9_-]{5,}/?");
             if(host.equals("discord.gg"))return p.matches("/[A-Za-z0-9_-]{3,}/?");
-            if(host.equals("discord.com"))return p.matches("/invite/[A-Za-z0-9_-]{3,}/?");
+            if(host.equals("discord.com")||host.equals("discordapp.com"))return p.matches("/invite/[A-Za-z0-9_-]{3,}/?");
             if(host.equals("youtube.com")||host.equals("m.youtube.com"))
-                return parsed.getQuery()!=null&&Arrays.asList(parsed.getQuery().split("&")).contains("sub_confirmation=1");
+                return parsed.getRawQuery()!=null&&Arrays.asList(parsed.getRawQuery().split("&")).contains("sub_confirmation=1");
             return false;
         }catch(IllegalArgumentException invalid){return false;}
     }
@@ -226,7 +235,9 @@ final class OverlayIndex {
         PDFObject rect=link.get("Rect");
         if(!rect.isArray()||rect.size()!=4)return false;
         float bottom=rect.get(1).asFloat(),top=rect.get(3).asFloat();
-        if(top-bottom>size[1]*.10f|| (bottom>.115f*size[1] && top<.885f*size[1]))return false;
+        float h=size[1]-size[0];
+        if(!(h>0&&top>bottom&&top>size[0]&&bottom<size[1])||top-bottom>h*.10f||
+           (bottom>size[0]+.115f*h && top<size[1]-.115f*h))return false;
         return uri.toLowerCase(Locale.ROOT).matches(
             "https?://(?:www\\.)?(?:(?:t\\.me|telegram\\.me)/[a-z0-9_]{4,}|youtube\\.com/(?:@|c/|channel/|user/)[a-z0-9_.-]{3,})/?(?:\\?.*)?");
     }
