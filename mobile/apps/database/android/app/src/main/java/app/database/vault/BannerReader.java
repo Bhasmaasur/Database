@@ -54,6 +54,60 @@ final class BannerReader {
         return 0;
     }
 
+    // A flattened print credit has no text stream. Crop only an isolated
+    // line on white paper and require an exact OCR match before covering it.
+    static void labels(byte[] rgb,int w,int h,int page,java.util.List<java.util.List<Number>> out){
+        if(w<400||h<400)return;
+        for(boolean red:new boolean[]{false,true}){
+            int l=w,r=-1,t=h,b=-1;
+            int start=red?(int)(w*.68):0;
+            for(int y=0;y<Math.min(h*.09,w*.14);y++){
+                int first=w,last=-1;
+                for(int x=start;x<w;x++){
+                    int k=3*(y*w+x),a=rgb[k]&255,g=rgb[k+1]&255,c=rgb[k+2]&255;
+                    if(red ? a>160 && a-Math.max(g,c)>85 : Math.max(a,Math.max(g,c))<195){
+                        first=Math.min(first,x);last=x;
+                    }
+                }
+                if(last<0){
+                    if(b>=0)break;
+                    continue;
+                }
+                l=Math.min(l,first);r=Math.max(r,last);t=Math.min(t,y);b=y;
+            }
+            int width=r-l+1,height=b-t+1;
+            if(height<7||height>h*.05||t>h*.05||l<2||r>=w-2||t<1)continue;
+            if(red ? width<w*.14||r<w*.91 : width<w*.27||width>w*.64||Math.abs(l+r-w)>w*.1)continue;
+            int pad=15,scale=3,tw=width*scale+pad*2,th=height*scale+pad*2;
+            int[] pixels=new int[tw*th];
+            java.util.Arrays.fill(pixels,0xffffffff);
+            boolean isolated=true;
+            for(int y=t-1;y<=b+1&&isolated;y++)for(int x=l-1;x<=r+1;x++){
+                int k=3*(y*w+x),a=rgb[k]&255,g=rgb[k+1]&255,c=rgb[k+2]&255;
+                int light=Math.min(a,Math.min(g,c));
+                if(light>=225)continue;
+                if(y<t||y>b||x<l||x>r){
+                    if(light<180)isolated=false;
+                    continue;
+                }
+                if(red ? a<145||a<Math.max(g,c)+15 : Math.max(a,Math.max(g,c))-light>40){
+                    isolated=false;break;
+                }
+                for(int row=0;row<scale;row++){
+                    int j=((y-t)*scale+pad+row)*tw+(x-l)*scale+pad;
+                    java.util.Arrays.fill(pixels,j,j+scale,0xff000000|light*0x010101);
+                }
+            }
+            if(!isolated)continue;
+            try{
+                String s=NeuralReader.banner(pixels,tw,th);
+                if(s!=null && (red?MarginAd.cornerLabel(s):MarginAd.credit(s)))
+                    out.add(java.util.Arrays.<Number>asList(page,8,(l-1.0)/w,(t-1.0)/h,
+                        (r+2.0)/w,(b+2.0)/h));
+            }catch(RuntimeException|IOException|LinkageError unavailable){ /* Leave unverified ink intact. */ }
+        }
+    }
+
     static boolean matches(PDFDocument pdf,int index){
         Page page=pdf.loadPage(index);
         try{

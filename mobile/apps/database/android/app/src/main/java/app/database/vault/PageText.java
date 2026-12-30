@@ -6,12 +6,20 @@ import java.util.*;
 /** Protect readable text, including invisible OCR, independently of image cleanup. */
 final class PageText {
     static Map<String,Integer> read(PDFDocument doc,int page){
+        return read(doc,page,false);
+    }
+
+    static Map<String,Integer> read(PDFDocument doc,int page,boolean promotional){
         Page sheet=doc.loadPage(page);
-        try{return inspect(sheet,null,0,0);}
+        try{return inspect(sheet,null,0,0,promotional);}
         finally{sheet.destroy();}
     }
 
     static Map<String,Integer> inspect(Page page,BitSet protectedPixels,int w,int h){
+        return inspect(page,protectedPixels,w,h,false);
+    }
+
+    static Map<String,Integer> inspect(Page page,BitSet protectedPixels,int w,int h,boolean promotional){
         Map<String,Integer> lines=new HashMap<>();
         Rect bounds=page.getBounds();
         float width=bounds.x1-bounds.x0,height=bounds.y1-bounds.y0;
@@ -29,7 +37,9 @@ final class PageText {
                     if(box!=null){
                         float top=(box.y0-bounds.y0)/height,bottom=(box.y1-bounds.y0)/height;
                         boolean margin=top<=.13f||bottom>=.87f;
-                        if((margin && (InkDetector.social(s)||MarginAd.promotion(s,true)))||
+                        float left=(box.x0-bounds.x0)/width,right=(box.x1-bounds.x0)/width;
+                        if(MarginAd.edgeLabel(s,left,top,right,bottom,promotional)||
+                           (margin && (InkDetector.social(s)||MarginAd.promotion(s,true)))||
                            (box.y1-box.y0>=24 && TextStamp.label(s)))continue;
                     }
                     lines.merge(s,1,Integer::sum);

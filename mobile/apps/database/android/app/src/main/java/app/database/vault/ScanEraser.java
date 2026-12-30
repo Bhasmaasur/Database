@@ -94,14 +94,14 @@ final class ScanEraser {
             if(auto && (!layers.get(i) || banners)){
                 Page page=pdf.loadPage(i);
                 try{
-                    for(List<Number> row:InkDetector.detect(page,i,banners,layers.get(i)))
+                    for(List<Number> row:InkDetector.detect(page,i,banners,layers.get(i),owner.promotions.get(i)))
                         singles.computeIfAbsent(i,k->new ArrayList<>()).add(new Area(row));
                 }finally{page.destroy();}
             }
             if(repeat.isEmpty()&&!singles.containsKey(i))continue;
             List<Area> regions=new ArrayList<>(repeat);
             if(singles.containsKey(i))regions.addAll(singles.get(i));
-            int added=edit(pdf,i,regions,restore);
+            int added=edit(pdf,i,regions,restore,owner.promotions.get(i));
             if(added>0){visual++;changed.set(i);}
             singles.remove(i);
             bytes+=added;
@@ -112,12 +112,18 @@ final class ScanEraser {
         try(PrintWriter w=new PrintWriter((String)args.get("report"),"UTF-8")){
             w.println(changed.cardinality());w.println(changed.nextSetBit(0));
             w.println(links);w.println(marks);w.println(visual);
-            if(!cleared.isEmpty())w.println(String.join(", ",cleared.subList(0,Math.min(8,cleared.size())))+
+            w.println(String.join(", ",cleared.subList(0,Math.min(8,cleared.size())))+
                     (cleared.size()>8?" …":""));
+            List<String> protectedPages=new ArrayList<>();
+            for(int i=owner.preserved.nextSetBit(0);i>=0;i=owner.preserved.nextSetBit(i+1)){
+                if(protectedPages.size()==8){protectedPages.add("…");break;}
+                protectedPages.add(Integer.toString(i+1));
+            }
+            w.println(String.join(", ",protectedPages));
         }
     }
 
-    private static int edit(PDFDocument doc,int index,List<Area> regions,WatermarkRestore restore) throws IOException {
+    private static int edit(PDFDocument doc,int index,List<Area> regions,WatermarkRestore restore,boolean promotional) throws IOException {
         PDFPage page=(PDFPage)doc.loadPage(index);
         Rect bounds;
         Matrix view;
@@ -140,18 +146,23 @@ final class ScanEraser {
                 if(pix.getStride()!=3*w)throw new IOException("Unsupported page colour format");
                 data=pix.getSamples();
             }finally{pix.destroy();}
-            PageText.inspect(page,protectedPixels,w,h);
+            PageText.inspect(page,protectedPixels,w,h,promotional);
         }finally{page.destroy();}
         // Keep a halo around dark printed strokes to account for sampling
         // differences when an image patch is viewed at a lower resolution.
-        BitSet ink=new BitSet();
+        BitSet ink=new BitSet(),solid=new BitSet();
         protectInk(data,w,h,ink);
         // Explicit fills and verified promotional strips may contain dark
         // text. Never exempt the rest of a page from the ink guard.
         for(Area a:regions)if(a.mode==FILL||a.mode==8){
             int l=Math.max(0,(int)(a.l*w)),r=Math.min(w,(int)Math.ceil(a.r*w));
-            for(int y=Math.max(0,(int)(a.t*h));y<h&&y<a.b*h;y++)
-                if(l<r)ink.clear(y*w+l,y*w+r);
+            if(l>=r)continue;
+            for(int y=Math.max(0,(int)(a.t*h));y<h&&y<a.b*h;y++){
+                ink.clear(y*w+l,y*w+r);
+                // Fill confirmed OCR strips continuously to avoid ghosts when
+                // the viewer downsamples the image and mask independently.
+                if(a.mode==8)solid.set(y*w+l,y*w+r);
+            }
         }
         protectedPixels.or(ink);
         byte[] original=data.clone();
@@ -171,7 +182,7 @@ final class ScanEraser {
 
         // Only paint changed pixels. Keep the original text, OCR, vector graphics,
         // fonts and page resources intact even on mixed scan/text pages.
-        byte[] alpha=mask(original,data,protectedPixels);
+        byte[] alpha=mask(original,data,protectedPixels,solid);
         if(alpha==null)return 0;
         int[] size={0};
         PDFObject opacity=image(doc,w,h,alpha,true,null,size);
@@ -209,11 +220,15 @@ final class ScanEraser {
     }
 
     static byte[] mask(byte[] source,byte[] data,BitSet protectedPixels){
+        return mask(source,data,protectedPixels,new BitSet());
+    }
+
+    private static byte[] mask(byte[] source,byte[] data,BitSet protectedPixels,BitSet solid){
         byte[] alpha=new byte[data.length/3];
         boolean any=false;
         for(int i=0;i<alpha.length;i++){
             int p=3*i;
-            if(protectedPixels.get(i)||(source[p]==data[p]&&source[p+1]==data[p+1]&&source[p+2]==data[p+2])){
+            if(protectedPixels.get(i)||(!solid.get(i)&&source[p]==data[p]&&source[p+1]==data[p+1]&&source[p+2]==data[p+2])){
                 data[p]=data[p+1]=data[p+2]=0;
             }else{
                 alpha[i]=(byte)255;

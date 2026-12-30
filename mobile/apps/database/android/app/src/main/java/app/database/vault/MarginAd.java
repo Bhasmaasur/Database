@@ -12,6 +12,29 @@ final class MarginAd {
         "(?:^|[^a-z0-9_.])(?:@[a-z0-9_]{3,50}|(?:https?://)?(?:t\\.me|telegram\\.me|chat\\.whatsapp\\.com|wa\\.me)/[a-z0-9_+.-]{3,70})");
     private static final Pattern INVITE=Pattern.compile(
         "^(?:join|subscribe|follow|click here|search on tg|download|connect|visit|telegram|जुड़ें|हमसे जुड़ें)(?:[\\s:|@-]|$)");
+    // Standalone printer credits and download buttons. Never match a substring
+    // in the lesson, a citation or a longer instruction.
+    private static final Pattern CREDIT=Pattern.compile(
+        "(?i)made with xodo pdf reader (?:and|&) editor");
+    private static final Pattern BUTTON=Pattern.compile(
+        "(?i)click here\\s*[-–—:|]+\\s*all subjects? pdfs?\\s*[!.]?");
+    static boolean credit(String s){
+        return s.length()<90 && CREDIT.matcher(s.replaceAll("[\\s\\u00a0]+"," ").trim()).matches();
+    }
+    static boolean button(String s){
+        return s.length()<80 && BUTTON.matcher(s.replaceAll("[\\s\\u00a0]+"," ").trim()).matches();
+    }
+    static boolean cornerLabel(String s){
+        return "ExamShip".equalsIgnoreCase(s.trim());
+    }
+    static boolean edgeLabel(String s,float left,float top,float right,float bottom,boolean promotional){
+        if(!(right>left && bottom>top && bottom-top<=.055f && right-left<=.72f))return false;
+        if((top<=.045f || bottom>=.955f) && credit(s))return true;
+        if(promotional && bottom>=.90f && button(s))return true;
+        return left>=.68f && right>=.91f && (top<=.05f || bottom>=.95f) &&
+            cornerLabel(s);
+    }
+
     static boolean promotion(String s,boolean linked){
         if(s==null || s.length()>200)return false;
         String label=s.toLowerCase(Locale.ROOT).replaceAll("\\s+"," ").trim();
@@ -68,7 +91,7 @@ final class MarginAd {
         float[] v=new float[6];
         int n=0,shown=0;
         boolean inText=false,rect=false,band=false,array=false,clip=false;
-        float line=-1,base=-1,top=-1;
+        float line=-1,x=-1,base=-1,top=-1;
         String t;
         StringBuilder label=new StringBuilder();
         while((t=input.token())!=null){
@@ -108,7 +131,7 @@ final class MarginAd {
                 case "ET":if(!inText)return false;inText=false;break;
                 case "Tm":
                     if(n!=6||!inText||v[1]!=0||v[2]!=0)return false;
-                    line=v[5];break;
+                    x=v[4];line=v[5];break;
                 case "Tj":case "TJ":
                     if(!inText||array||++shown>1||!inMargin(line,height)||line<0||
                         (band&&(line<base-1||line>top+1)))return false;
@@ -122,12 +145,16 @@ final class MarginAd {
         }
         if(array||rect||inText||shown!=1)return false;
         String text=label.toString();
-        return InkDetector.social(text)||((band||linked)&&promotion(text,linked));
+        return InkDetector.social(text)||((band||linked)&&promotion(text,linked))||
+            (!band && (line>=height*.955f||line<=height*.045f) && credit(text))||
+            (linked && line<=height*.095f && button(text))||
+            (!band && x>=width*.68f && (line>=height*.92f||line<=height*.05f) &&
+                cornerLabel(text));
     }
     static String strip(String text,float w,float h,boolean linked){
         if(w<20||h<20||(!text.contains("Tj")&&!text.contains("TJ")))return text;
         // Quickly reject ordinary body pages. Accept octal, hex and plain handles.
-        if(!linked&&!text.contains("@")&&!text.contains("\\100")&&!text.contains("t.me/")
+        if(!linked&&!text.contains("Xodo")&&!text.contains("ExamShip")&&!text.contains("@")&&!text.contains("\\100")&&!text.contains("t.me/")
                 &&!text.contains("<")&&!text.contains("telegram.me/")&&!text.contains("://")&&
                 !text.contains("youtube.com/"))return text;
         WatermarkContent input=new WatermarkContent(text,null);

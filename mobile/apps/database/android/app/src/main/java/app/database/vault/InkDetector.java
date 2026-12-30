@@ -59,7 +59,7 @@ final class InkDetector {
         }
     }
 
-    static List<List<Number>> detect(Page page,int index,boolean banners,boolean marginsOnly){
+    static List<List<Number>> detect(Page page,int index,boolean banners,boolean marginsOnly,boolean promotional){
         List<List<Number>> out=marginsOnly?new ArrayList<>():detectPixels(page,index,banners);
         Rect rect=page.getBounds();
         List<Fragment> lines=new ArrayList<>();
@@ -81,6 +81,10 @@ final class InkDetector {
                     StringBuilder buf=new StringBuilder();
                     for(StructuredText.TextChar ch:line.chars)buf.appendCodePoint(ch.c);
                     String s=buf.toString().trim().toLowerCase(Locale.ROOT);
+                    if(banners && MarginAd.edgeLabel(s,left,top,right,bottom,promotional)){
+                        out.add(Arrays.<Number>asList(index,2,left-.001,top,right+.001,bottom));
+                        continue;
+                    }
                     if(edge && !s.isEmpty())lines.add(new Fragment(left,top,right,bottom,s));
                     if((horizontal||vertical) && s.length()<80 && s.contains("@") && (s.startsWith("click here")||
                         s.startsWith("search on tg")||s.startsWith("join telegram"))){
@@ -114,6 +118,7 @@ final class InkDetector {
             // entire rectangles for confirmed invitations and OCR-checked ads.
             out.removeIf(row->row.get(1).intValue()==2);
             if(banners){
+                BannerReader.labels(rgb,w,h,index,out);
                 int top=BannerReader.edge(rgb,w,h,false),bottom=BannerReader.edge(rgb,w,h,true);
                 if(top>0)out.add(Arrays.<Number>asList(index,8,0,0,1,top/(double)h));
                 if(bottom>0)out.add(Arrays.<Number>asList(index,8,0,1-bottom/(double)h,1,1));
