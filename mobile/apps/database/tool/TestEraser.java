@@ -57,6 +57,11 @@ public final class TestEraser {
         InkDetector.socialMargins(23,lines,out);
         assert out.size()==2;
         for(List<Number> row:out)assert row.get(4).doubleValue()<.81 && row.get(0).intValue()==23;
+        List<List<Number>> citations=new ArrayList<>();
+        InkDetector.socialMargins(23,new ArrayList<>(Arrays.asList(
+            new Fragment(.2f,.93f,.34f,.95f,"See the source "),
+            new Fragment(.35f,.93f,.64f,.95f,"https://t.me/Example"))),citations);
+        assert citations.isEmpty();
         byte[] pixels=new byte[300*400*3];
         Arrays.fill(pixels,(byte)255);
         for(int y:new int[]{376,388})for(int x=63;x<185;x++){

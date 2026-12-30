@@ -62,7 +62,10 @@ final class GrayStamp {
             int u=(int)Math.round(x*dx+y*dy)-u0,v=(int)Math.round(y*dx-x*dy)-v0;
             if(u>=0 && v>=0 && u<length && v<height)cells[(v*H/height)*W+u*W/length]++;
         }
-        if(!GrayModel.accepts(features(cells,Math.max(1,(int)Math.round(.38*length*height/(W*H))))))return null;
+        // Also sample a lighter stroke threshold for thin or broken letters.
+        double pixelsPerCell=(double)length*height/(W*H);
+        if(!GrayModel.accepts(features(cells,Math.max(1,(int)Math.round(.38*pixelsPerCell)))) &&
+           !GrayModel.accepts(features(cells,Math.max(1,(int)Math.round(.25*pixelsPerCell)))))return null;
 
         // Require dark foreground in separate parts of the line. A pale
         // standalone heading must not cause the page to be rasterized.

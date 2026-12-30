@@ -34,7 +34,9 @@ final class InkDetector {
 
     static void socialMargins(int page,List<Fragment> lines,List<List<Number>> out){
         lines.sort(Comparator.comparingDouble(a->a.l));
+        BitSet joined=new BitSet();
         for(int i=0;i<lines.size();i++){
+            if(joined.get(i))continue;
             Fragment a=lines.get(i);
             if(a.b-a.t>.04f || (a.t>.12f && a.b<.88f) || a.text.length()>220)continue;
             float right=a.r,top=a.t,bottom=a.b;
@@ -47,6 +49,8 @@ final class InkDetector {
                 if(b.l<right-.003f || b.b-b.t>.04f ||
                     Math.abs((a.t+a.b)-(b.t+b.b))>.7f*(a.b-a.t))continue;
                 if(social(text) && b.l-right>.008f)break;
+                // A URL joined to a label or citation isn't a second standalone ad.
+                joined.set(j);
                 text+=b.text;
                 right=b.r;top=Math.min(top,b.t);bottom=Math.max(bottom,b.b);
             }
