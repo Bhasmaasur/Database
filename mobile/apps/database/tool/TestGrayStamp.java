@@ -56,6 +56,7 @@ public final class TestGrayStamp {
     }
 
     public static void main(String[] args){
+        assert GrayStamp.find(new byte[0],0,0,0)==null;
         assert detect("",0,true,false)==null;
         assert detect("DRAFT",0,false,false)==null;
         assert detect("",0,true,true)==null;

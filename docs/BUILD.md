@@ -62,3 +62,11 @@ The Rust bridge code is checked in. After changes to its API use `cargo codegen 
 ```
 
 The document end-to-end test uses [a desktop PDF host](../mobile/apps/database/test/end_to_end/pdf_host.dart) and skips when `PDF_HOST` is unset. Its three-page fixture contains fictional practice text. The short suite uses mocks and cannot validate device camera quality, real storage providers or recovery after an upgrade.
+
+## AI eraser checks
+
+Run `bash scripts/test_eraser.sh` from the repository root with JDK 21, curl, unzip and Android SDK platform 36 under `ANDROID_HOME`. It compiles the Android Java sources against the app's MuPDF version and tests the detector, pixel filter, PDF operators and link matching on the JVM. These checks do not load the native PDF engine or exercise the Android UI.
+
+To regenerate the offline gray stamp classifier, run `node tool/train_gray.cjs` from `mobile/apps/database` with Node 18 or later. The script uses a fixed seed, 16,000 synthetic letter and graphics masks and a separate 4,800-mask validation set. It prints a confusion matrix and writes `GrayModel.java`. Those counts describe the binary mask classifier only. The page detector also checks tone, position, geometry and overlapping print.
+
+For device testing, compare Original and Cleaned on a mix of scans, digital PDFs, cropped pages and documents with internal links. Reopen the saved copy and verify text selection, page count, retained citations and any intended link removals. Include clean control pages to check for unintended edits.

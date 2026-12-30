@@ -16,7 +16,7 @@ final class InkDetector {
     static boolean social(String s){
         if(s.length()>220)return false;
         String label=s.trim().toLowerCase(Locale.ROOT);
-        if(OverlayIndex.channel(label)||OverlayIndex.invite(label))return true;
+        if(label.contains("://")&&(OverlayIndex.channel(label)||OverlayIndex.invite(label)))return true;
         if(label.startsWith("t.me/")||label.startsWith("telegram.me/")){
             String url="https://"+label;
             if(OverlayIndex.channel(url)||OverlayIndex.invite(url))return true;
@@ -117,13 +117,14 @@ final class InkDetector {
         boolean paper=w>=400 && h>=400 && paperScan(rgb,w,h);
         if(paper){
             List<Number> diagonal=DiagonalInk.find(rgb,w,h,page);
-            if(diagonal==null)diagonal=GrayStamp.find(rgb,w,h,page);
             if(diagonal!=null){
                 List<List<Number>> focused=new ArrayList<>();
                 focused.add(diagonal);
-                if(diagonal.get(1).intValue()==7)header(rgb,w,h,page,focused);
+                header(rgb,w,h,page,focused);
                 return focused;
             }
+            List<Number> gray=GrayStamp.find(rgb,w,h,page);
+            if(gray!=null)return new ArrayList<>(Collections.singletonList(gray));
         }
         List<List<Number>> out=windows(rgb,w,h,page);
         // Very large letters can fill the normal model window. Try a wider

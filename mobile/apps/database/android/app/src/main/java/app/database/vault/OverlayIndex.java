@@ -158,8 +158,9 @@ final class OverlayIndex {
         if(!a.isDictionary()||!a.get("URI").isString())return false;
         String uri=a.get("URI").asString();
         if(invite(uri))return true;
+        if(uri.length()>2048)return false;
         String u=uri.trim().toLowerCase(Locale.ROOT);
-        return u.matches("https?://(?:www\\.)?(?:t\\.me|telegram\\.me|chat\\.whatsapp\\.com|wa\\.me|youtube\\.com|youtu\\.be)/[^\\s]+");
+        return u.matches("https?://(?:www\\.)?(?:t\\.me|telegram\\.me|telegram\\.dog|chat\\.whatsapp\\.com|wa\\.me|youtube\\.com|youtu\\.be)/[^\\s]+");
     }
     void inspect(PDFObject page,int index){
         PDFObject c=page.get("Contents"),box=page.getInheritable("MediaBox");

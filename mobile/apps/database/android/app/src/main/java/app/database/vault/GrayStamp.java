@@ -19,6 +19,7 @@ final class GrayStamp {
     }
 
     static List<Number> find(byte[] rgb,int w,int h,int page){
+        if(w<400||h<400||rgb.length!=3L*w*h)return null;
         int left=w/12, top=h/8;
         int[] hist=new int[256];
         for(int y=top;y<h-top;y++)for(int x=left;x<w-left;x++)

@@ -22,6 +22,8 @@ Choose **Scan** and hold the camera parallel to the paper. Include the corners i
 
 Open **AI eraser** and compare Original with Cleaned. Use **Adjust** to refine a selection. Drag the middle of a box to move it, a corner to resize it or the round handle to rotate it. Check the repeat setting before applying a box to every page.
 
+**Full cleanup** looks for separate watermark layers, faint stamps across dark print and promotional text in the margins. Check small print and diagrams in the preview. Editing a page image can make its text unselectable. **Links only** targets clickable links and matching image banners. **Promotional links** keeps internal navigation. Choose **All links** to remove page links too.
+
 Automatic cleanup can remove real artwork or leave marks behind. A printed address may survive hyperlink removal. Use **Redact** for sensitive content and independently verify the saved file before sharing.
 
 ## Organize
