@@ -1,16 +1,20 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:isolate';
+import 'dart:typed_data';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:dbui_components/dbui_components.dart';
 import 'package:dbui_components/hugeicons.dart';
 import 'package:vault_ui/utils/toast_util.dart';
+import 'package:database/services/files/phone_files.dart';
+import 'package:database/services/pdf/signature_matte.dart';
 import 'package:database/ui/tools/pdf_tool.dart';
 import 'package:database/ui/tools/tool_page.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A signature as a picture with a clear background. Only kept while the app is open.
+/// A transparent signature held only for the current document.
 class Signature {
   final File file;
   final ui.Image image;
@@ -19,7 +23,10 @@ class Signature {
 
   double get shape => image.height / image.width;
 
-  static Signature? last;
+  void dispose() {
+    image.dispose();
+    deleteLater([file]);
+  }
 }
 
 class _Placed {
@@ -46,13 +53,25 @@ class _SignPageState extends PdfToolState<SignPage> {
   int _page = 0;
   final _placed = <_Placed>[];
   _Placed? _chosen;
+  Signature? _lastSignature;
+  final _signatures = <Signature>{};
+
+  @override
+  void dispose() {
+    for (final signature in _signatures) {
+      signature.dispose();
+    }
+    super.dispose();
+  }
 
   @override
   void initState() {
     super.initState();
     _page = pageCount - 1;
-    if (Signature.last == null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _draw());
+    if (_lastSignature == null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_draw());
+      });
     }
   }
 
@@ -62,8 +81,13 @@ class _SignPageState extends PdfToolState<SignPage> {
       enableDrag: false,
       builder: (_) => const _SignatureSheet(),
     );
-    if (signature == null || !mounted) return;
-    Signature.last = signature;
+    if (signature == null) return;
+    if (!mounted) {
+      signature.dispose();
+      return;
+    }
+    _signatures.add(signature);
+    _lastSignature = signature;
     _place(signature, const Offset(.68, .8));
   }
 
@@ -93,8 +117,8 @@ class _SignPageState extends PdfToolState<SignPage> {
       ],
       settings: Text(
         _placed.isEmpty
-            ? Signature.last == null
-                  ? 'Draw your signature with the pen above'
+            ? _lastSignature == null
+                  ? 'Tap the pen to draw, type or import a signature.'
                   : 'Tap where you want to sign'
             : 'Drag it to its place, and its corner to change the size. Tap to sign once more.',
         textAlign: TextAlign.center,
@@ -111,7 +135,7 @@ class _SignPageState extends PdfToolState<SignPage> {
         }),
         pickPage: pickPage,
         onTap: (place) {
-          final signature = Signature.last;
+          final signature = _lastSignature;
           if (_chosen != null) {
             setState(() => _chosen = null);
           } else if (signature != null) {
@@ -216,7 +240,7 @@ class _SignPageState extends PdfToolState<SignPage> {
                       ),
                     ),
                     child: RawImage(
-                      image: placed.signature.image.clone(),
+                      image: placed.signature.image,
                       fit: BoxFit.fill,
                     ),
                   ),
@@ -282,7 +306,7 @@ class _SignPageState extends PdfToolState<SignPage> {
   });
 }
 
-enum _SignatureKind { draw, type }
+enum _SignatureKind { draw, type, gallery }
 
 class _SignatureSheet extends StatefulWidget {
   const _SignatureSheet();
@@ -305,9 +329,139 @@ class _SignatureSheetState extends State<_SignatureSheet> {
   Offset? _last;
   Duration _lastTime = Duration.zero;
   double _pen = 3;
+  bool _picking = false, _saving = false;
+  ui.Image? _cutout;
+  String? _photoError;
+
+  void _changeKind(_SignatureKind kind) {
+    if (_saving || _picking) return;
+    FocusScope.of(context).unfocus();
+    setState(() => _kind = kind);
+    if (kind == _SignatureKind.gallery && _cutout == null) {
+      unawaited(_pickPhoto());
+    }
+  }
+
+  Future<void> _pickPhoto() async {
+    if (_picking || _saving) return;
+    setState(() {
+      _picking = true;
+      _photoError = null;
+    });
+    final phone = PhoneFiles.instance;
+    List<File> files = const [];
+    try {
+      files = await phone.pick();
+      if (!mounted || files.isEmpty) return;
+      if (files.length != 1) {
+        setState(() => _photoError = 'Choose one signature photo at a time.');
+        return;
+      }
+      final file = files.single;
+      await phone.prepare(file);
+      if (!mounted) return;
+      final matte = await cleanSignatureFile(file);
+      if (!mounted) return;
+      if (matte == null) {
+        setState(
+          () => _photoError =
+              'No clear ink found. Try a closer photo on plain, light paper.',
+        );
+        return;
+      }
+      final image = await _decodePng(matte.png);
+      if (!mounted) {
+        image.dispose();
+        return;
+      }
+      final old = _cutout;
+      setState(() => _cutout = image);
+      old?.dispose();
+    } catch (_) {
+      if (mounted)
+        setState(
+          () => _photoError = 'Could not read this photo. Try a JPG or PNG.',
+        );
+    } finally {
+      if (mounted) setState(() => _picking = false);
+      for (final file in files) {
+        await phone.discard(file);
+      }
+    }
+  }
+
+  Widget _gallery() {
+    final image = _cutout;
+    if (_picking) {
+      return const Center(
+        child: SizedBox.square(
+          dimension: 26,
+          child: CircularProgressIndicator(strokeWidth: 2.5),
+        ),
+      );
+    }
+    if (image == null) {
+      return Semantics(
+        button: true,
+        label: 'Choose a signature photo',
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _pickPhoto,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const HugeIcon(
+                  icon: HugeIcons.strokeRoundedImage02,
+                  color: Color(0xff007aff),
+                  size: 30,
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Choose photo',
+                  style: TextStyle(
+                    color: Color(0xff007aff),
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  _photoError ?? 'Use dark ink on plain, light paper.',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: Color(0xff55565e),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+    return Semantics(
+      label: 'Signature with transparent background',
+      child: CustomPaint(
+        painter: const _TransparencyGrid(),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: RawImage(
+            image: image,
+            color: _ink,
+            colorBlendMode: BlendMode.srcIn,
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.high,
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   void dispose() {
+    _cutout?.dispose();
     _name.dispose();
     super.dispose();
   }
@@ -325,9 +479,14 @@ class _SignatureSheetState extends State<_SignatureSheet> {
     setState(() => _strokes.last.add((event.localPosition, _pen)));
   }
 
-  bool get _isEmpty => _kind == _SignatureKind.draw
-      ? _strokes.isEmpty
-      : _name.text.trim().isEmpty;
+  bool get _isEmpty =>
+      _saving ||
+      _picking ||
+      switch (_kind) {
+        _SignatureKind.draw => _strokes.isEmpty,
+        _SignatureKind.type => _name.text.trim().isEmpty,
+        _SignatureKind.gallery => _cutout == null,
+      };
 
   TextPainter _written() => TextPainter(
     text: TextSpan(
@@ -347,7 +506,16 @@ class _SignatureSheetState extends State<_SignatureSheet> {
   Future<void> _done() async {
     final Size size;
     final void Function(Canvas, Size) paint;
-    if (_kind == _SignatureKind.type) {
+    if (_isEmpty) return;
+    if (_kind == _SignatureKind.gallery) {
+      final photo = _cutout!;
+      size = Size(photo.width.toDouble(), photo.height.toDouble());
+      paint = (canvas, _) => canvas.drawImage(
+        photo,
+        Offset.zero,
+        Paint()..colorFilter = ColorFilter.mode(_ink, BlendMode.srcIn),
+      );
+    } else if (_kind == _SignatureKind.type) {
       final painter = _written();
       size = painter.size + const Offset(16, 4);
       paint = (canvas, _) => painter.paint(canvas, const Offset(8, 2));
@@ -368,11 +536,27 @@ class _SignatureSheetState extends State<_SignatureSheet> {
         paintInk(canvas, _strokes, _ink);
       };
     }
-    final width = (size.width * 5).clamp(400, 2000).round();
-    final file = await savePicture(size, width, paint);
-    final codec = await ui.instantiateImageCodec(await file.readAsBytes());
-    final image = (await codec.getNextFrame()).image;
-    if (mounted) Navigator.of(context).pop(Signature(file, image));
+    final width = _kind == _SignatureKind.gallery
+        ? size.width.round()
+        : (size.width * 5).clamp(400, 2000).round();
+    setState(() => _saving = true);
+    File? file;
+    try {
+      file = await savePicture(size, width, paint);
+      final image = await _decodePng(await file.readAsBytes());
+      final signature = Signature(file, image);
+      if (mounted) {
+        Navigator.of(context).pop(signature);
+      } else {
+        signature.dispose();
+      }
+    } catch (_) {
+      if (file != null) deleteLater([file]);
+      if (mounted) {
+        setState(() => _saving = false);
+        showShortToast(context, 'Could not prepare the signature. Try again.');
+      }
+    }
   }
 
   @override
@@ -388,9 +572,10 @@ class _SignatureSheetState extends State<_SignatureSheet> {
             segments: const [
               (_SignatureKind.draw, 'Draw'),
               (_SignatureKind.type, 'Type'),
+              (_SignatureKind.gallery, 'Gallery'),
             ],
             selected: _kind,
-            onChanged: (kind) => setState(() => _kind = kind),
+            onChanged: _changeKind,
           ),
           const SizedBox(height: 14),
           Container(
@@ -401,7 +586,11 @@ class _SignatureSheetState extends State<_SignatureSheet> {
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: colors.textBase.withValues(alpha: .1)),
             ),
-            child: _kind == _SignatureKind.draw ? _pad() : _typed(),
+            child: switch (_kind) {
+              _SignatureKind.draw => _pad(),
+              _SignatureKind.type => _typed(),
+              _SignatureKind.gallery => _gallery(),
+            },
           ),
           const SizedBox(height: 14),
           Row(
@@ -419,6 +608,14 @@ class _SignatureSheetState extends State<_SignatureSheet> {
                   ),
                 ),
               const Spacer(),
+              if (_kind == _SignatureKind.gallery && _cutout != null)
+                Flexible(
+                  flex: 3,
+                  child: GlassTextButton(
+                    label: 'Change',
+                    onTap: _saving || _picking ? null : _pickPhoto,
+                  ),
+                ),
               if (_kind == _SignatureKind.draw && _strokes.isNotEmpty)
                 GlassTextButton(
                   label: 'Clear',
@@ -426,6 +623,12 @@ class _SignatureSheetState extends State<_SignatureSheet> {
                 ),
             ],
           ),
+          if (_kind == _SignatureKind.gallery && _cutout != null)
+            Text(
+              _photoError ?? 'Background removed on this device.',
+              textAlign: TextAlign.center,
+              style: TextStyles.mini.copyWith(color: colors.textLight),
+            ),
         ],
       ),
       actions: [
@@ -556,4 +759,68 @@ class _InkPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_InkPainter oldDelegate) => true;
+}
+
+Future<ui.Image> _decodePng(Uint8List bytes) async {
+  final codec = await ui.instantiateImageCodec(bytes);
+  try {
+    return (await codec.getNextFrame()).image;
+  } finally {
+    codec.dispose();
+  }
+}
+
+/// Bound the decoded photo before copying pixels into the worker isolate.
+Future<SignatureMatte?> cleanSignatureFile(File file) async {
+  final buffer = await ui.ImmutableBuffer.fromFilePath(file.path);
+  final codec = await ui.instantiateImageCodecWithSize(
+    buffer,
+    getTargetSize: (w, h) {
+      const limit = 2560;
+      if (math.max(w, h) <= limit) return const ui.TargetImageSize();
+      return w >= h
+          ? const ui.TargetImageSize(width: limit)
+          : const ui.TargetImageSize(height: limit);
+    },
+  );
+  late final ui.Image image;
+  try {
+    image = (await codec.getNextFrame()).image;
+  } finally {
+    codec.dispose();
+  }
+  final w = image.width, h = image.height;
+  late final ByteData data;
+  try {
+    data = (await image.toByteData(
+      format: ui.ImageByteFormat.rawStraightRgba,
+    ))!;
+  } finally {
+    image.dispose();
+  }
+  return _processPixels(
+    data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+    w,
+    h,
+  );
+}
+
+Future<SignatureMatte?> _processPixels(Uint8List pixels, int w, int h) =>
+    Isolate.run(() => extractSignature(pixels, w, h));
+
+class _TransparencyGrid extends CustomPainter {
+  const _TransparencyGrid();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = const Color(0xffeff0f4);
+    const side = 12.0;
+    for (int r = 0; r * side < size.height; r++) {
+      for (int c = r % 2; c * side < size.width; c += 2) {
+        canvas.drawRect(Rect.fromLTWH(c * side, r * side, side, side), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_TransparencyGrid oldDelegate) => false;
 }

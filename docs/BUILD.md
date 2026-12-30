@@ -104,3 +104,9 @@ The model needs structural checks. The Android classifier requires eligible text
 The 20M classifier by itself flagged 124 of 360 ordinary references in this test. Keep the Java checks in place. The Python command above reports unguarded results. Run `bash scripts/test_eraser.sh` from the repository root with the same Python dependencies for guarded results. These counts measure individual synthetic candidates. They cannot predict success on whole PDFs. Larger weights increase memory and per-candidate latency. The app caches repeated candidates within each job.
 
 All links mode removes PDF Link annotations, including internal page links, through the document engine. Printed text and URLs embedded in images can remain. The classifier does not reconstruct pixels. The separate image restoration model is unchanged. With desktop MuPDF JNI available, run `TestPageRecovery` with the classifier path and assertions enabled to verify both link modes, repeated stamps, protected text and the unchanged source in a generated six-page PDF.
+
+### Signature photo cleanup
+
+The small ink opacity network ships as Dart constants. Its two inputs measure darkness relative to nearby paper and the support of adjacent pixels. A lookup table keeps inference independent of image size per pixel. Image decoding limits the long edge to 2,560 pixels. A worker isolate builds a transparent mask, which the editor recolours before PDF insertion.
+
+From `mobile/apps/database`, regenerate the parameters with `OPENBLAS_NUM_THREADS=1 python3 tool/train_signature.py` and NumPy 2.6.0. This uses generated numerical samples and reads no photos. The Flutter tests exercise both opaque and transparent input, cancellation, and the navigation buttons.

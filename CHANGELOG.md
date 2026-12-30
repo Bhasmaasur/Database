@@ -1,8 +1,16 @@
 # Changelog
 
+## 1.10.0 beta 1
+
+Android build 44 · [Release and verification notes](docs/RELEASE.md)
+
+- Home, Tools and Settings share a shorter navigation bar. Use **+** to create folders and pages.
+- Open **eSign → Gallery** to select a signature photo. Database separates the ink from light paper on the device, trims the margins and previews transparency. Choose black, blue or red before placing the signature.
+- Signatures remain available for additional pages of the open document. Closing the editor releases the temporary signatures.
+
 ## 1.9.9 beta 1
 
-Android build 43 · [Release and verification notes](docs/RELEASE.md)
+Android build 43 · [Release and verification notes](https://github.com/Bhasmaasur/Database/releases/tag/v1.9.9-beta.1)
 
 - Split every N pages, split each page separately or enter ranges such as `1-5, 7-8, 10`. Save each range separately or merge the ranges in the order entered. Pick visually still supports thumbnail selection and manual split points.
 - Use a 20-million-parameter offline classifier for candidate watermark text and promotional links. Keep the smaller classifier as a low-storage fallback. The image restoration model is unchanged.
@@ -10,7 +18,7 @@ Android build 43 · [Release and verification notes](docs/RELEASE.md)
 
 ## 1.9.8 beta 1
 
-Android build 42 · [Release and verification notes](docs/RELEASE.md)
+Android build 42 · [Release and verification notes](https://github.com/Bhasmaasur/Database/releases/tag/v1.9.8-beta.1)
 
 - Simplify Tools to 19 entries. Search suggestions and the PDF viewer use the same catalog. Passwords contains Lock PDF and Unlock PDF.
 - Recover risky edits page by page so a single ambiguous watermark need not block an entire PDF.

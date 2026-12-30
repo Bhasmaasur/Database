@@ -11,8 +11,6 @@ import 'package:database/events/opened_settings_event.dart';
 import 'package:database/models/selected_collections.dart';
 import 'package:database/models/selected_files.dart';
 import 'package:database/pages/page_store.dart';
-import 'package:database/pages/ui/new_page_sheet.dart';
-import 'package:database/pages/ui/pages_tab.dart';
 import 'package:database/services/collections/collections_service.dart';
 import 'package:database/services/collections/models/collection.dart';
 import 'package:database/services/configuration.dart';
@@ -27,7 +25,6 @@ import "package:database/ui/components/save_to_database_empty_state_widget.dart"
 import 'package:database/ui/components/search_result_view.dart';
 import 'package:database/ui/components/selection_bar.dart';
 import 'package:database/ui/mixins/search_mixin.dart';
-import 'package:database/ui/pages/folders_page.dart';
 import 'package:database/ui/pages/save_page.dart';
 import 'package:database/ui/pages/uploader_page.dart';
 import 'package:database/ui/settings/settings_tab.dart';
@@ -58,9 +55,6 @@ class _HomePageState extends UploaderPageState<HomePage>
     with TickerProviderStateMixin, SearchMixin {
   final _selectedFiles = SelectedFiles();
   final _selectedCollections = SelectedCollections();
-
-  /// On the page of all folders.
-  final _selectedFolders = SelectedCollections();
 
   /// The search field moves to the top when it is used, with what is in it.
   final _searchFieldKey = GlobalKey();
@@ -214,7 +208,6 @@ class _HomePageState extends UploaderPageState<HomePage>
     _searchScrollController.dispose();
     _selectedFiles.dispose();
     _selectedCollections.dispose();
-    _selectedFolders.dispose();
     _triggerLogoutSubscription?.cancel();
     _collectionsUpdatedSubscription?.cancel();
     disposeSharing();
@@ -419,7 +412,6 @@ class _HomePageState extends UploaderPageState<HomePage>
 
   final _visited = {_MainPage.home};
   late final _tools = ToolsTab(onUploadFiles: uploadFiles);
-  late final _folderTab = FoldersPage(selectedFolders: _selectedFolders);
 
   Widget _tab(_MainPage page, Widget child) => TickerMode(
     enabled: page == _page,
@@ -430,15 +422,10 @@ class _HomePageState extends UploaderPageState<HomePage>
     if (page == _page) return;
     FocusScope.of(context).unfocus();
     dismissSearch();
-    _clearSelections();
+    onSearchFilterChanged();
     _visited.add(page);
     setState(() => _page = page);
     if (page == _MainPage.settings) Bus.instance.fire(OpenedSettingsEvent());
-  }
-
-  void _clearSelections() {
-    onSearchFilterChanged();
-    _selectedFolders.clearAll();
   }
 
   @override
@@ -446,22 +433,17 @@ class _HomePageState extends UploaderPageState<HomePage>
     final colors = context.componentColors;
     return UserDetailsStateWidget(
       child: ListenableBuilder(
-        listenable: Listenable.merge([
-          _selectedFiles,
-          _selectedCollections,
-          _selectedFolders,
-        ]),
+        listenable: Listenable.merge([_selectedFiles, _selectedCollections]),
         builder: (context, _) {
           final hasSelection =
               _selectedFiles.hasSelections ||
-              _selectedCollections.hasSelections ||
-              _selectedFolders.hasSelections;
+              _selectedCollections.hasSelections;
           return PopScope(
             canPop: !isSearchActive && !hasSelection && _page == _MainPage.home,
             onPopInvokedWithResult: (didPop, _) {
               if (didPop) return;
               if (hasSelection) {
-                _clearSelections();
+                onSearchFilterChanged();
               } else if (_page != _MainPage.home) {
                 _open(_MainPage.home);
               } else {
@@ -485,8 +467,6 @@ class _HomePageState extends UploaderPageState<HomePage>
                           _MainPage.home,
                           isSearchActive ? _searchPage() : _homePage(),
                         ),
-                        _tab(_MainPage.folders, _folderTab),
-                        _tab(_MainPage.pages, const PagesTab()),
                         _tab(_MainPage.tools, _tools),
                         _tab(_MainPage.settings, const SettingsTab()),
                       ],
@@ -526,64 +506,16 @@ class _HomePageState extends UploaderPageState<HomePage>
   }
 
   Widget _bar({required bool isShown}) {
-    final l10n = context.strings;
     return IgnorePointer(
       ignoring: !isShown,
       child: AnimatedSlide(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOutCubic,
         offset: isShown ? Offset.zero : const Offset(0, 1.1),
-        child: FloatingBarComponent(
+        child: DatabaseNavigationBar(
           selected: _page.index,
           onSelected: (index) => _open(_MainPage.values[index]),
-          items: [
-            FloatingBarItem(
-              icon: HugeIcons.strokeRoundedHome09,
-              label: l10n.homeScreen,
-            ),
-            FloatingBarItem(
-              icon: HugeIcons.strokeRoundedFolder01,
-              label: l10n.folders,
-            ),
-            const FloatingBarItem(
-              icon: HugeIcons.strokeRoundedNote01,
-              label: 'Pages',
-            ),
-            const FloatingBarItem(
-              icon: HugeIcons.strokeRoundedTools,
-              label: 'Tools',
-            ),
-            FloatingBarItem(
-              icon: HugeIcons.strokeRoundedSettings01,
-              label: l10n.settings,
-            ),
-          ],
-          action: RoundButtonComponent(
-            size: FloatingBarComponent.height,
-            isFilled: true,
-            tooltip: switch (_page) {
-              _MainPage.folders => l10n.createFolder,
-              _MainPage.pages => 'New page',
-              _ => l10n.addItem(count: 1),
-            },
-            icon: HugeIcon(
-              icon: switch (_page) {
-                _MainPage.folders => HugeIcons.strokeRoundedFolderAdd,
-                _MainPage.pages => HugeIcons.strokeRoundedNoteEdit,
-                _ => HugeIcons.strokeRoundedPlusSign,
-              },
-              color: context.componentColors.onPrimary,
-              size: 28,
-              strokeWidth: 2.1,
-            ),
-            onTap: switch (_page) {
-              _MainPage.folders => () => CollectionActions.createCollection(
-                context,
-              ),
-              _MainPage.pages => () => showNewPageSheet(context),
-              _ => _openSavePage,
-            },
-          ),
+          onAdd: _openSavePage,
         ),
       ),
     );
@@ -792,4 +724,57 @@ class _HomePageState extends UploaderPageState<HomePage>
   }
 }
 
-enum _MainPage { home, folders, pages, tools, settings }
+enum _MainPage { home, tools, settings }
+
+/// Keep navigation within reach on wide tablet screens.
+class DatabaseNavigationBar extends StatelessWidget {
+  const DatabaseNavigationBar({
+    super.key,
+    required this.selected,
+    required this.onSelected,
+    required this.onAdd,
+  });
+  final int selected;
+  final ValueChanged<int> onSelected;
+  final VoidCallback onAdd;
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.strings;
+    return Center(
+      heightFactor: 1,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 396),
+        child: FloatingBarComponent(
+          selected: selected,
+          onSelected: onSelected,
+          items: [
+            FloatingBarItem(
+              icon: HugeIcons.strokeRoundedHome09,
+              label: l10n.homeScreen,
+            ),
+            const FloatingBarItem(
+              icon: HugeIcons.strokeRoundedTools,
+              label: 'Tools',
+            ),
+            FloatingBarItem(
+              icon: HugeIcons.strokeRoundedSettings01,
+              label: l10n.settings,
+            ),
+          ],
+          action: RoundButtonComponent(
+            size: FloatingBarComponent.height,
+            isFilled: true,
+            tooltip: l10n.addItem(count: 1),
+            icon: HugeIcon(
+              icon: HugeIcons.strokeRoundedPlusSign,
+              color: context.componentColors.onPrimary,
+              size: 28,
+              strokeWidth: 2.1,
+            ),
+            onTap: onAdd,
+          ),
+        ),
+      ),
+    );
+  }
+}

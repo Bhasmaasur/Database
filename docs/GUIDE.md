@@ -14,6 +14,19 @@ Back up your files first. Open the new APK and choose **Update**. If Android rej
 
 Open a PDF from Files or **Tools → Open file**. Tap the pencil to draw or highlight, and use the tools icon for document actions. Use the page counter to jump to a page. Save a separate copy when trying annotations for the first time.
 
+## Folders and pages
+
+Open documents, folders and pages from **Home**. Use the **+** button for new folders and pages.
+
+## Sign a PDF
+
+1. Open **Tools → eSign** and select a PDF. You can draw, type or choose **Gallery**.
+2. Choose one signature photo from your device. A close photo of dark ink on plain, light paper works best. Avoid lines, printed text and hard shadows, which may appear as ink.
+3. Inspect the edges over the checkerboard. It shows the transparent areas. Pick black, blue or red ink. Use **Change** for another image.
+4. Tap **Use**, drag the signature into place and resize it with the corner handle. Tap **Sign** and review the result before saving.
+
+Database processes the image on the device. The original photo stays in place. This produces a visual signature without a digital certificate.
+
 ## Tools
 
 The 19 tools are grouped by task. Search shows the same tools. Opening a PDF in the viewer shows the actions available for that document.

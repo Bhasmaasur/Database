@@ -106,7 +106,7 @@ const aliases = <PdfTool, String>{
   PdfTool.split: 'extract separate ranges divide pages',
   PdfTool.compress: 'shrink reduce size smaller attachment mb kb',
   PdfTool.annotate: 'draw highlight pencil notes markup',
-  PdfTool.sign: 'sign e-sign handwritten signature',
+  PdfTool.sign: 'sign e-sign handwritten signature photo gallery transparent ink',
   PdfTool.wordToPdf: 'docx import',
   PdfTool.officePdf: 'odt ods odp',
   PdfTool.imageToPdf: 'photo jpg jpeg png import',
