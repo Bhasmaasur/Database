@@ -14,13 +14,23 @@ final class ScanEraser {
         final int page,mode;
         final float l,t,r,b;
         final double angle;
+        int anchor=-1;
+        String label;
+        boolean containsLabel(Rect line,Rect bounds){
+            float w=bounds.x1-bounds.x0,h=bounds.y1-bounds.y0;
+            float x0=(line.x0-bounds.x0)/w,x1=(line.x1-bounds.x0)/w;
+            float y0=(line.y0-bounds.y0)/h,y1=(line.y1-bounds.y0)/h;
+            return x0>=l-.003f && x1<=r+.003f && y0>=t-.004f && y1<=b+.004f &&
+                x1-x0>=(r-l)*.42f && y1-y0>=(b-t)*.24f;
+        }
         float cx,cy,dx,dy,band,red,green,blue,shade,half;
         Area(List<?> a) throws IOException {
             page=((Number)a.get(0)).intValue();
             mode=((Number)a.get(1)).intValue();
             // Interactive regions use centre, dimensions, clockwise degrees.
             // Automatic and legacy boxes retain their four edge coordinates.
-            if (a.size()==7 && ((mode>=0 && mode<=FILL)||mode==WatermarkRestore.MODE)) {
+            if ((a.size()==7 || (a.size()==8 && mode==FILL)) && ((mode>=0 && mode<=FILL)||mode==WatermarkRestore.MODE)) {
+                if(mode==FILL)anchor=page>=0?page:a.size()==8?((Number)a.get(7)).intValue():-1;
                 float x=coord(a,2),y=coord(a,3);
                 float hw=((Number)a.get(4)).floatValue()/2;
                 float hh=((Number)a.get(5)).floatValue()/2;
@@ -64,6 +74,7 @@ final class ScanEraser {
         Map<Integer,List<Area>> singles=new HashMap<>();
         for(Object row:(List<?>)args.get("regions")){
             Area area=new Area((List<?>)row);
+            if(area.anchor>=0)area.label=StampLabels.selected(pdf,area.anchor,area);
             if(area.page==-1) repeat.add(area);
             else singles.computeIfAbsent(area.page,k->new ArrayList<>()).add(area);
         }
@@ -99,8 +110,12 @@ final class ScanEraser {
                 }finally{page.destroy();}
             }
             if(repeat.isEmpty()&&!singles.containsKey(i))continue;
-            List<Area> regions=new ArrayList<>(repeat);
+            List<Area> regions=new ArrayList<>();
+            for(Area area:repeat){
+                if(area.label==null||area.label.equals(StampLabels.selected(pdf,i,area)))regions.add(area);
+            }
             if(singles.containsKey(i))regions.addAll(singles.get(i));
+            if(regions.isEmpty())continue;
             int added=edit(pdf,i,regions,restore,owner.promotions.get(i));
             if(added>0){visual++;changed.set(i);}
             singles.remove(i);
@@ -146,7 +161,7 @@ final class ScanEraser {
                 if(pix.getStride()!=3*w)throw new IOException("Unsupported page colour format");
                 data=pix.getSamples();
             }finally{pix.destroy();}
-            PageText.inspect(page,protectedPixels,w,h,promotional);
+            PageText.inspect(page,protectedPixels,w,h,promotional,null,regions);
         }finally{page.destroy();}
         // Keep a halo around dark printed strokes to account for sampling
         // differences when an image patch is viewed at a lower resolution.
@@ -161,7 +176,7 @@ final class ScanEraser {
                 ink.clear(y*w+l,y*w+r);
                 // Fill confirmed OCR strips continuously to avoid ghosts when
                 // the viewer downsamples the image and mask independently.
-                if(a.mode==8)solid.set(y*w+l,y*w+r);
+                if(a.mode==8||a.label!=null)solid.set(y*w+l,y*w+r);
             }
         }
         protectedPixels.or(ink);

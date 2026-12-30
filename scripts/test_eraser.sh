@@ -21,7 +21,7 @@ echo "c9535ab7449cc566c0a9509017db34644813af5fba59af0998e4194433c1a832  assets/m
 unzip -p "$work/ort.aar" classes.jar > "$work/ort.jar"
 cp="$work/ort.jar:$work/fitz.jar:android/app/libs/tesseract4android-4.8.jar:$ANDROID_HOME/platforms/android-36/android.jar"
 javac -proc:none -cp "$cp" -d "$work" "$src"/*.java \
-  tool/Test{Restore,GrayStamp,Eraser,OverlayIndex,Ink,Margin,OutlineStamp}.java
+  tool/Test{Restore,GrayStamp,Eraser,OverlayIndex,Ink,Margin,OutlineStamp,PageRecovery}.java
 for test in GrayStamp Eraser OverlayIndex Ink Margin OutlineStamp; do
   java -ea -Djava.awt.headless=true -cp "$work:$cp" "app.database.vault.Test$test"
 done

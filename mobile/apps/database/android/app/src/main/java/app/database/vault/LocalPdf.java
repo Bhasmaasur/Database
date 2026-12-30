@@ -27,6 +27,7 @@ public final class LocalPdf {
     private int links,marks,redactions,annotations,forms,images;
     final BitSet promotions=new BitSet(),preserved=new BitSet();
     private final BitSet otherChanges=new BitSet();
+    private final StampLabels stamps=new StampLabels();
     private long imageBytes;
     private PDFObject hiddenFont;
     private LocalPdf(PDFDocument p,Map<?,?> a){pdf=p;args=a;}
@@ -161,8 +162,8 @@ public final class LocalPdf {
     // Never infer that an arbitrary faded or diagonal sentence is disposable.
     private boolean retained(PDFDocument original,PDFDocument candidate,int i){
         boolean promo=promotions.get(i);
-        Map<String,Integer> remaining=PageText.read(candidate,i,promo);
-        if(PageText.retained(PageText.read(original,i,promo),remaining))return true;
+        Map<String,Integer> remaining=PageText.read(candidate,i,promo,stamps);
+        if(PageText.retained(PageText.read(original,i,promo,stamps),remaining))return true;
         LocalPdf reference=new LocalPdf(original,args);
         PDFObject page=original.findPage(i),old=page.get("Contents");
         // A page can share its Contents array with another page.
@@ -173,7 +174,7 @@ public final class LocalPdf {
         }
         try{
             reference.scanContents(page,true,false,i);
-            return reference.marks>0&&PageText.retained(PageText.read(original,i,promo),remaining);
+            return reference.marks>0&&PageText.retained(PageText.read(original,i,promo,stamps),remaining);
         }finally{
             if(old.isNull())page.delete("Contents");else page.put("Contents",old);
         }
@@ -247,6 +248,7 @@ public final class LocalPdf {
         PDFObject trailer=pdf.getTrailer(),root=trailer.get("Root");
         if(removeLinks||removeMarks||inspect||op.equals("tag")){
             final int pages=pdf.countPages();
+            if(findLayers&&!linksOnly)stamps.index(pdf);
             Map<Integer,Integer> logos=findLayers?Backdrop.index(this,pdf,pages,overlays,margins):Collections.emptyMap();
             for(int i=0;i<pages;i++){
                 if(erase)progress(12+(int)(48L*i/pages));

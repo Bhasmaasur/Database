@@ -14,7 +14,11 @@ double _degrees(double d) => ((d + 180) % 360) - 180;
 /// Positive rotation is clockwise in physical page space, never unit-square space.
 class EraseRegion {
   static const restore = 10;
-  const EraseRegion(this.page, this.mode, this.box, [this.angle = 0]);
+  const EraseRegion(this.page, this.mode, this.box, [
+    this.angle = 0,
+    this.sourcePage = 0,
+  ]);
+  final int sourcePage;
   final int page;
   final int mode;
   final Rect box;
@@ -29,6 +33,7 @@ class EraseRegion {
     box.width,
     box.height,
     angle,
+    if (page < 0 && mode == 2) sourcePage,
   ];
 
   Rect placed(Rect pageRect) => Rect.fromCenter(
@@ -86,6 +91,7 @@ class EraseRegion {
         height: rect.height * scale / sheet.height,
       ),
       _degrees(degrees),
+      sourcePage,
     );
   }
 }
@@ -162,7 +168,7 @@ class EraseSelection {
     mode = value;
     final r = active;
     if (r != null && value != r.mode) {
-      _replace(EraseRegion(r.page, value, r.box, r.angle));
+      _replace(EraseRegion(r.page, value, r.box, r.angle, r.sourcePage));
     }
   }
 
@@ -170,7 +176,7 @@ class EraseSelection {
     repeat = value;
     final r = active;
     if (r != null && value != (r.page < 0)) {
-      _replace(EraseRegion(value ? -1 : _page, r.mode, r.box, r.angle));
+      _replace(EraseRegion(value ? -1 : _page, r.mode, r.box, r.angle, _page));
     }
   }
 
@@ -233,7 +239,7 @@ class EraseSelection {
         ((p.dy - sheet.top) / sheet.height).clamp(0, 1),
       );
       final rect = Rect.fromPoints(unit(start), unit(point));
-      draft = EraseRegion(repeat ? -1 : _page, mode, rect);
+      draft = EraseRegion(repeat ? -1 : _page, mode, rect, 0, _page);
       return;
     }
     final rect = original.placed(sheet);
