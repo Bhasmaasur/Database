@@ -90,6 +90,13 @@ final class InkDetector {
                 }
             }
         }finally{text.destroy();}
+        // A few oblique edges on a selectable page are often a diagram.
+        // Retain only page-scale stamp detections and verified banners there.
+        if(!out.isEmpty()&&!PageText.inspect(page,null,0,0).isEmpty())
+            out.removeIf(row->{
+                int mode=row.get(1).intValue();
+                return mode>=3&&mode<=6;
+            });
         socialMargins(index,lines,out);
         return out;
     }
