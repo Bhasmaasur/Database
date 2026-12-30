@@ -30,14 +30,14 @@ void main() {
   ) async {
     await phone(tester, ToolsTab(onUploadFiles: (_) async => true));
     expect(find.text('AI eraser'), findsOneWidget);
-    expect(find.text('Billing'), findsNothing);
+    expect(find.text('Passwords'), findsNothing);
     await tester.scrollUntilVisible(
-      find.text('Billing'),
+      find.text('Passwords'),
       450,
       scrollable: find.byType(Scrollable).first,
     );
     await tester.pumpAndSettle();
-    expect(find.text('Billing'), findsOneWidget);
+    expect(find.text('Passwords'), findsOneWidget);
   });
 
   testWidgets('plus to New page opens repeatedly without live blur', (

@@ -411,7 +411,7 @@ class _EraseState extends PdfToolState<ErasePage> {
                         0 => 'Colour targets pale coloured ink on white paper.',
                         1 => 'Faint lightens grey ink and may lighten photos.',
                         _ =>
-                          'Box a mark or one margin label tightly. Erase hides it visually. Use Redact for private text.',
+                          'Box a mark or one margin label tightly. Erase hides it visually. Avoid using it for private information.',
                       },
               ),
               Row(
