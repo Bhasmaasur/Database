@@ -13,6 +13,7 @@ double _degrees(double d) => ((d + 180) % 360) - 180;
 /// Centre and unrotated dimensions are relative to the displayed page.
 /// Positive rotation is clockwise in physical page space, never unit-square space.
 class EraseRegion {
+  static const restore = 10;
   const EraseRegion(this.page, this.mode, this.box, [this.angle = 0]);
   final int page;
   final int mode;
@@ -307,11 +308,11 @@ class ErasePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     void draw(EraseRegion r, bool selected) {
       final rect = r.placed(sheet);
-      final ink = const [
-        Color(0xff007aff),
-        Color(0xff8852df),
-        Color(0xff007aff),
-      ][r.mode];
+      final ink = switch (r.mode) {
+        EraseRegion.restore => const Color(0xff00866a),
+        1 => const Color(0xff8852df),
+        _ => const Color(0xff007aff),
+      };
       final outline = Paint()
         ..color = ink
         ..style = PaintingStyle.stroke

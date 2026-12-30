@@ -16,6 +16,11 @@ The upstream authors do not develop, support or endorse Database. Third-party na
 
 ## Models
 
+- [FODUU AI Watermark Removal](https://huggingface.co/foduucom/Watermark_Removal/tree/e75b840dc74b7d213833c4ef5cc1cea63c19e81d),
+  [Apache 2.0](mobile/apps/database/assets/models/watermark-LICENSE.txt).
+  Converted to ONNX for 128-pixel tiles with per-channel 8-bit convolution weights.
+  Database applies the output only within selected regions and protects dark ink.
+
 - Document edges: [FairScan segmentation model](https://github.com/pynicolas/fairscan-segmentation-model)
   by Pierre-Yves Nicolas, GPL-3.0, converted to ONNX by Ente.
 - Text recognition: [PP-OCRv5](https://github.com/PaddlePaddle/PaddleOCR) by the PaddlePaddle

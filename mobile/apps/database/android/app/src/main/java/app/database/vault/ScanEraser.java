@@ -20,7 +20,7 @@ final class ScanEraser {
             mode=((Number)a.get(1)).intValue();
             // Interactive regions use centre, dimensions, clockwise degrees.
             // Automatic and legacy boxes retain their four edge coordinates.
-            if (a.size()==7 && mode>=0 && mode<=FILL) {
+            if (a.size()==7 && ((mode>=0 && mode<=FILL)||mode==WatermarkRestore.MODE)) {
                 float x=coord(a,2),y=coord(a,3);
                 float hw=((Number)a.get(4)).floatValue()/2;
                 float hh=((Number)a.get(5)).floatValue()/2;
@@ -44,7 +44,7 @@ final class ScanEraser {
                 red=coord(a,11);green=coord(a,12);blue=coord(a,13);
                 shade=((Number)a.get(14)).floatValue();
             }
-            if(page < -1 || mode<0 || mode>9 || !(l<r && t<b))
+            if(page < -1 || mode<0 || mode>WatermarkRestore.MODE || !(l<r && t<b))
                 throw new IOException("Invalid selection");
         }
         static float coord(List<?> a,int i) {
@@ -53,6 +53,13 @@ final class ScanEraser {
     }
 
     static void run(LocalPdf owner,PDFDocument pdf, Map<?,?> args,BitSet changed,int links,int marks,BitSet layers,BitSet wide,long bytes) throws IOException {
+        try(WatermarkRestore restore=new WatermarkRestore((String)args.get("restoreModel"))){
+            run(owner,pdf,args,changed,links,marks,layers,wide,bytes,restore);
+        }
+    }
+
+    private static void run(LocalPdf owner,PDFDocument pdf,Map<?,?> args,BitSet changed,
+            int links,int marks,BitSet layers,BitSet wide,long bytes,WatermarkRestore restore) throws IOException {
         List<Area> repeat=new ArrayList<>();
         Map<Integer,List<Area>> singles=new HashMap<>();
         for(Object row:(List<?>)args.get("regions")){
@@ -94,7 +101,7 @@ final class ScanEraser {
             if(repeat.isEmpty()&&!singles.containsKey(i))continue;
             List<Area> regions=new ArrayList<>(repeat);
             if(singles.containsKey(i))regions.addAll(singles.get(i));
-            int added=edit(pdf,i,regions);
+            int added=edit(pdf,i,regions,restore);
             if(added>0){visual++;changed.set(i);}
             singles.remove(i);
             bytes+=added;
@@ -110,7 +117,7 @@ final class ScanEraser {
         }
     }
 
-    private static int edit(PDFDocument doc,int index,List<Area> regions) throws IOException {
+    private static int edit(PDFDocument doc,int index,List<Area> regions,WatermarkRestore restore) throws IOException {
         PDFPage page=(PDFPage)doc.loadPage(index);
         Rect bounds;
         Matrix view;
@@ -139,7 +146,12 @@ final class ScanEraser {
             int left=(int)(a.l*w),right=Math.min(w,(int)Math.ceil(a.r*w));
             for(int y=(int)(a.t*h);y<h && y<a.b*h;y++)keep.set(y*w+left,y*w+right);
         }
-        for(Area a:regions)if(a.mode!=5)changed|=filter(data,w,h,a,keep);
+        for(Area a:regions){
+            if(a.mode==WatermarkRestore.MODE){
+                changed|=restore.apply(data,w,h,(a.l+a.r)*.5*w,(a.t+a.b)*.5*h,
+                    (a.r-a.l)*.5*w,(a.b-a.t)*.5*h,a.angle);
+            }else if(a.mode!=5)changed|=filter(data,w,h,a,keep);
+        }
         if(!changed)return 0;
 
         // Store monochrome pages as a single channel when it is lossless.

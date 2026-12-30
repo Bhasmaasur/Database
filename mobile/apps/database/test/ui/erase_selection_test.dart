@@ -30,6 +30,16 @@ void main() {
     ..down(const Offset(125, 335), sheet)
     ..move(const Offset(525, 375))
     ..finish();
+  test('Restore transmits a rotated region and undo returns to Erase', () {
+    final s = selection();
+    s.setMode(EraseRegion.restore);
+    s.rotate(25, sheet.size);
+    expect(s.active!.wire[1], 10);
+    expect(s.active!.wire.last, 25);
+    s.undo();
+    s.undo();
+    expect(s.active!.wire[1], 2);
+  });
   test('default Erase box moves and resizes with independent undo steps', () {
     final s = selection();
     expect(s.active!.mode, 2);

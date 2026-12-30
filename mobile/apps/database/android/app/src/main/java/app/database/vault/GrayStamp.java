@@ -10,22 +10,32 @@ final class GrayStamp {
     private static final int W=64, H=12;
 
     // Reject antialiasing at the edges of printed characters.
-    private static int tone(byte[] rgb,int i,int w){
+    private static int tone(byte[] rgb,int i,int w,boolean extended){
         int p=3*i, r=rgb[p]&255, g=rgb[p+1]&255, b=rgb[p+2]&255;
-        if(g<160 || g>239 || Math.abs(r-g)>4 || Math.abs(b-g)>4 ||
-           (rgb[p-2]&255)<136 || (rgb[p+4]&255)<136 ||
+        int shade=g;
+        if(extended){
+            shade=Math.min(r,Math.min(g,b));
+            int spread=Math.max(r,Math.max(g,b))-shade;
+            if(shade<138||shade>232||spread>=110||(shade>=160&&spread<9))return 0;
+        }else if(g<160||g>239||Math.abs(r-g)>4||Math.abs(b-g)>4)return 0;
+        if((rgb[p-2]&255)<136 || (rgb[p+4]&255)<136 ||
            (rgb[p+1-3*w]&255)<136 || (rgb[p+1+3*w]&255)<136)return 0;
-        return g;
+        return shade;
     }
 
     static List<Number> find(byte[] rgb,int w,int h,int page){
         if(w<400||h<400||rgb.length!=3L*w*h)return null;
+        List<Number> neutral=locate(rgb,w,h,page,false);
+        return neutral!=null?neutral:locate(rgb,w,h,page,true);
+    }
+
+    private static List<Number> locate(byte[] rgb,int w,int h,int page,boolean extended){
         int left=w/12, top=h/8;
         int[] hist=new int[256];
         for(int y=top;y<h-top;y++)for(int x=left;x<w-left;x++)
-            hist[tone(rgb,y*w+x,w)]++;
-        int shade=160;
-        for(int i=161;i<=239;i++)if(hist[i]>hist[shade])shade=i;
+            hist[tone(rgb,y*w+x,w,extended)]++;
+        int shade=extended?138:160;
+        for(int i=shade+1;i<=239;i++)if(hist[i]>hist[shade])shade=i;
         int n=0;
         for(int i=shade-6;i<=shade+6;i++)n+=hist[i];
         if(n<.0018*w*h || n>.046*w*h)return null;
@@ -34,7 +44,7 @@ final class GrayStamp {
         long sx=0,sy=0,xx=0,yy=0,xy=0;
         int at=0;
         for(int y=top;y<h-top;y++)for(int x=left;x<w-left;x++){
-            if(Math.abs(tone(rgb,y*w+x,w)-shade)>6)continue;
+            if(Math.abs(tone(rgb,y*w+x,w,extended)-shade)>6)continue;
             points[at++]=y*w+x;
             sx+=x; sy+=y; xx+=x*x; yy+=y*y; xy+=x*y;
         }
@@ -82,6 +92,9 @@ final class GrayStamp {
         double x=cx+dx*(u0+u1)/2-dy*(v0+v1)/2;
         double y=cy+dy*(u0+u1)/2+dx*(v0+v1)/2;
         double half=length*.5+4,band=height*.5+3;
+        // Use the U-Net on darker and tinted ink, never on the whole page.
+        if(extended)return Arrays.<Number>asList(page,WatermarkRestore.MODE,
+            x/w,y/h,2*half/w,2*band/h,Math.toDegrees(angle));
         double ex=Math.abs(dx)*half+Math.abs(dy)*band,ey=Math.abs(dy)*half+Math.abs(dx)*band;
         return Arrays.<Number>asList(page,9,(x-ex)/w,(y-ey)/h,(x+ex)/w,(y+ey)/h,
             x/w,y/h,dx,dy,band/w,half/w,shade);
