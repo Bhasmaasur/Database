@@ -59,8 +59,8 @@ final class InkDetector {
         }
     }
 
-    static List<List<Number>> detect(Page page,int index,boolean banners,boolean marginsOnly,boolean promotional){
-        List<List<Number>> out=marginsOnly?new ArrayList<>():detectPixels(page,index,banners);
+    static List<List<Number>> detect(Page page,int index,boolean banners,boolean marginsOnly,boolean promotional,CleanupModel model){
+        List<List<Number>> out=marginsOnly?new ArrayList<>():detectPixels(page,index,banners,model);
         Rect rect=page.getBounds();
         List<Fragment> lines=new ArrayList<>();
         // Prefer exact bounds of promotional lines in selectable page margins.
@@ -81,7 +81,8 @@ final class InkDetector {
                     StringBuilder buf=new StringBuilder();
                     for(StructuredText.TextChar ch:line.chars)buf.appendCodePoint(ch.c);
                     String s=buf.toString().trim().toLowerCase(Locale.ROOT);
-                    if(banners && MarginAd.edgeLabel(s,left,top,right,bottom,promotional)){
+                    if(banners && (MarginAd.edgeLabel(s,left,top,right,bottom,promotional)||
+                            (edge && right-left<.85f && model.margin(s,promotional)))){
                         out.add(Arrays.<Number>asList(index,2,left-.001,top,right+.001,bottom));
                         continue;
                     }
@@ -105,7 +106,7 @@ final class InkDetector {
         return out;
     }
 
-    private static List<List<Number>> detectPixels(Page page,int index,boolean banners){
+    private static List<List<Number>> detectPixels(Page page,int index,boolean banners,CleanupModel model){
         Rect rect=page.getBounds();
         float scale=Math.min(680f/(rect.x1-rect.x0),1350f/(rect.y1-rect.y0));
         Pixmap p=page.toPixmap(new Matrix(scale),ColorSpace.DeviceRGB,false,false);
@@ -118,7 +119,7 @@ final class InkDetector {
             // entire rectangles for confirmed invitations and OCR-checked ads.
             out.removeIf(row->row.get(1).intValue()==2);
             if(banners){
-                BannerReader.labels(rgb,w,h,index,out);
+                BannerReader.labels(rgb,w,h,index,out,model);
                 int top=BannerReader.edge(rgb,w,h,false),bottom=BannerReader.edge(rgb,w,h,true);
                 if(top>0)out.add(Arrays.<Number>asList(index,8,0,0,1,top/(double)h));
                 if(bottom>0)out.add(Arrays.<Number>asList(index,8,0,1-bottom/(double)h,1,1));

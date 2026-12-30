@@ -6,6 +6,9 @@ import java.util.*;
 /** Evidence for text overlays. Never use a repeated string alone as permission
  * to drop document text. A normal occurrence of the same words stays protected. */
 final class StampLabels {
+    final CleanupModel model;
+    StampLabels(CleanupModel model){this.model=model;}
+
     private final Map<String,List<Placement>> labels=new HashMap<>();
     private static final class Placement {
         final float x,y,angle,width;
@@ -82,11 +85,13 @@ final class StampLabels {
     }
 
     boolean confirmed(String value,StructuredText.TextLine line,Rect bounds){
-        List<Placement> group=labels.get(value);
-        if(group==null)return false;
         Placement p=placement(line,bounds);
-        if(p!=null)for(Placement known:group)if(known.near(p))return true;
-        return false;
+        if(p==null)return false;
+        List<Placement> group=labels.get(value);
+        if(group!=null)for(Placement known:group)if(known.near(p))return true;
+        // A single page cannot establish repetition. Require a strong model
+        // prediction as well as the geometry and transparency tests above.
+        return model.angled(value);
     }
 
     // An explicit Erase box may hide one complete margin label in the

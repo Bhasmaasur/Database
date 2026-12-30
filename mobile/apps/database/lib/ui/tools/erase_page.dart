@@ -123,6 +123,8 @@ class _EraseState extends PdfToolState<ErasePage> {
           try {
             await PdfEngine.instance.run<Object?>('local.erase', {
               'status': status.path,
+              if (_linksOnly || _auto)
+                'cleanupModel': await BuiltInModels.cleanupPath(),
               if (restoring || (_auto && !_linksOnly))
                 'restoreModel': await BuiltInModels.restorePath(),
               ...document.source,

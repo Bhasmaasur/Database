@@ -16,6 +16,10 @@ def check(path):
         if model not in paths or hashlib.sha256(archive.read(model)).hexdigest() != (
                 "c9535ab7449cc566c0a9509017db34644813af5fba59af0998e4194433c1a832"):
             errors.append("Missing or changed watermark model")
+        cleanup = "assets/flutter_assets/assets/models/cleanup-1m-v1.onnx"
+        if cleanup not in paths or hashlib.sha256(archive.read(cleanup)).hexdigest() != (
+                "567f4e8bd255c92bae549af3ee05e970dea5676a76ca834e07ad218956349db3"):
+            errors.append("Missing or changed cleanup classifier")
         for abi in ('arm64-v8a', 'armeabi-v7a'):
             prefix = f'lib/{abi}/'
             for name in ('libapp.so', 'libflutter.so', 'libdatabase_frb.so', 'libsodium.so',

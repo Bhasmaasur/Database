@@ -105,7 +105,7 @@ final class ScanEraser {
             if(auto && (!layers.get(i) || banners)){
                 Page page=pdf.loadPage(i);
                 try{
-                    for(List<Number> row:InkDetector.detect(page,i,banners,layers.get(i),owner.promotions.get(i)))
+                    for(List<Number> row:InkDetector.detect(page,i,banners,layers.get(i),owner.promotions.get(i),owner.stamps.model))
                         singles.computeIfAbsent(i,k->new ArrayList<>()).add(new Area(row));
                 }finally{page.destroy();}
             }
@@ -116,7 +116,7 @@ final class ScanEraser {
             }
             if(singles.containsKey(i))regions.addAll(singles.get(i));
             if(regions.isEmpty())continue;
-            int added=edit(pdf,i,regions,restore,owner.promotions.get(i));
+            int added=edit(pdf,i,regions,restore,owner.promotions.get(i),banners?owner.stamps:null);
             if(added>0){visual++;changed.set(i);}
             singles.remove(i);
             bytes+=added;
@@ -138,7 +138,7 @@ final class ScanEraser {
         }
     }
 
-    private static int edit(PDFDocument doc,int index,List<Area> regions,WatermarkRestore restore,boolean promotional) throws IOException {
+    private static int edit(PDFDocument doc,int index,List<Area> regions,WatermarkRestore restore,boolean promotional,StampLabels stamps) throws IOException {
         PDFPage page=(PDFPage)doc.loadPage(index);
         Rect bounds;
         Matrix view;
@@ -161,7 +161,7 @@ final class ScanEraser {
                 if(pix.getStride()!=3*w)throw new IOException("Unsupported page colour format");
                 data=pix.getSamples();
             }finally{pix.destroy();}
-            PageText.inspect(page,protectedPixels,w,h,promotional,null,regions);
+            PageText.inspect(page,protectedPixels,w,h,promotional,stamps,regions);
         }finally{page.destroy();}
         // Keep a halo around dark printed strokes to account for sampling
         // differences when an image patch is viewed at a lower resolution.
@@ -174,9 +174,9 @@ final class ScanEraser {
             if(l>=r)continue;
             for(int y=Math.max(0,(int)(a.t*h));y<h&&y<a.b*h;y++){
                 ink.clear(y*w+l,y*w+r);
-                // Fill confirmed OCR strips continuously to avoid ghosts when
+                // Fill axis-aligned boxes continuously to avoid ghosts when
                 // the viewer downsamples the image and mask independently.
-                if(a.mode==8||a.label!=null)solid.set(y*w+l,y*w+r);
+                if(a.mode==8||(a.mode==FILL&&a.angle==0))solid.set(y*w+l,y*w+r);
             }
         }
         protectedPixels.or(ink);
@@ -240,11 +240,14 @@ final class ScanEraser {
 
     private static byte[] mask(byte[] source,byte[] data,BitSet protectedPixels,BitSet solid){
         byte[] alpha=new byte[data.length/3];
+        byte background=solid.isEmpty()?0:(byte)255;
         boolean any=false;
         for(int i=0;i<alpha.length;i++){
             int p=3*i;
             if(protectedPixels.get(i)||(!solid.get(i)&&source[p]==data[p]&&source[p+1]==data[p+1]&&source[p+2]==data[p+2])){
-                data[p]=data[p+1]=data[p+2]=0;
+                // PDF viewers can interpolate the colour and alpha planes
+                // separately. Avoid a dark border around white label fills.
+                data[p]=data[p+1]=data[p+2]=background;
             }else{
                 alpha[i]=(byte)255;
                 any=true;

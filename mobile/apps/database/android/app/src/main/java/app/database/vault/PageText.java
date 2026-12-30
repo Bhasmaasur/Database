@@ -31,7 +31,7 @@ final class PageText {
                 for(StructuredText.TextLine line:block.lines){
                     if(line.chars==null)continue;
                     String s=StampLabels.text(line);
-                    if(s.isEmpty()||(stamps!=null&&stamps.confirmed(s,line,bounds)))continue;
+                    if(s.isEmpty()||(protectedPixels==null&&stamps!=null&&stamps.confirmed(s,line,bounds)))continue;
                     Rect box=line.bbox;
                     if(box!=null){
                         float top=(box.y0-bounds.y0)/height,bottom=(box.y1-bounds.y0)/height;
@@ -43,6 +43,12 @@ final class PageText {
                     }
                     lines.merge(s,1,Integer::sum);
                     if(protectedPixels==null)continue;
+                    // Only a visual cover may hide an AI-classified margin label.
+                    // It remains part of the text checked after reopening the PDF.
+                    if(stamps!=null&&box!=null&&(box.y1-box.y0)<=height*.04f&&
+                       (box.x1-box.x0)<width*.85f&&
+                       (box.y0-bounds.y0<=height*.12f||bounds.y1-box.y1<=height*.12f)&&
+                       stamps.model.margin(s,promotional))continue;
                     boolean selected=false;
                     if(box!=null)for(ScanEraser.Area area:regions)
                         if(s.equals(area.label)&&area.containsLabel(box,bounds)){selected=true;break;}

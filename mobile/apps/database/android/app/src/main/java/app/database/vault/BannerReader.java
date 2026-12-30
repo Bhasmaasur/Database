@@ -56,7 +56,7 @@ final class BannerReader {
 
     // A flattened print credit has no text stream. Crop only an isolated
     // line on white paper and require an exact OCR match before covering it.
-    static void labels(byte[] rgb,int w,int h,int page,java.util.List<java.util.List<Number>> out){
+    static void labels(byte[] rgb,int w,int h,int page,java.util.List<java.util.List<Number>> out,CleanupModel model){
         if(w<400||h<400)return;
         for(boolean red:new boolean[]{false,true}){
             int l=w,r=-1,t=h,b=-1;
@@ -101,7 +101,7 @@ final class BannerReader {
             if(!isolated)continue;
             try{
                 String s=NeuralReader.banner(pixels,tw,th);
-                if(s!=null && (red?MarginAd.cornerLabel(s):MarginAd.credit(s)))
+                if(s!=null && (red?MarginAd.cornerLabel(s):MarginAd.credit(s)||model.margin(s,false)))
                     out.add(java.util.Arrays.<Number>asList(page,8,(l-1.0)/w,(t-1.0)/h,
                         (r+2.0)/w,(b+2.0)/h));
             }catch(RuntimeException|IOException|LinkageError unavailable){ /* Leave unverified ink intact. */ }

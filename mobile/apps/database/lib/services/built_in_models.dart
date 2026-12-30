@@ -7,6 +7,13 @@ import 'package:path_provider/path_provider.dart';
 /// The models that find the edges of a scanned page and read text in pictures. They come with the
 /// app, and are copied to where the native code looks for them.
 abstract final class BuiltInModels {
+  static const cleanupName = 'cleanup-1m-v1.onnx';
+
+  static Future<String> cleanupPath() async {
+    final root = await install(const {cleanupName: cleanupName});
+    return p.join(root, 'models', cleanupName);
+  }
+
   static const restoreName = 'watermark-v1.onnx';
 
   static Future<String> restorePath() async {

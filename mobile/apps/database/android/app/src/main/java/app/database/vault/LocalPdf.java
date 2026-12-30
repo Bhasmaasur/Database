@@ -27,14 +27,18 @@ public final class LocalPdf {
     private int links,marks,redactions,annotations,forms,images;
     final BitSet promotions=new BitSet(),preserved=new BitSet();
     private final BitSet otherChanges=new BitSet();
-    private final StampLabels stamps=new StampLabels();
+    final StampLabels stamps;
     private long imageBytes;
     private PDFObject hiddenFont;
-    private LocalPdf(PDFDocument p,Map<?,?> a){pdf=p;args=a;}
+    private LocalPdf(PDFDocument p,Map<?,?> a){
+        pdf=p;args=a;
+        stamps=new StampLabels(new CleanupModel((String)a.get("cleanupModel")));
+    }
     public static void run(String op,Map<?,?> args) throws IOException {
         LocalPdf job=new LocalPdf(open((String)args.get("path"),args),args);
         try{job.apply(op);}
         finally{
+            job.stamps.model.close();
             job.pdf.destroy();
             if(job.checkpoint!=null)job.checkpoint.delete();
         }
@@ -240,7 +244,7 @@ public final class LocalPdf {
         boolean linksOnly=erase&&Boolean.TRUE.equals(args.get("linksOnly"));
         boolean allLinks=!erase||!Boolean.FALSE.equals(args.get("allLinks"));
         boolean findLayers=erase&&(linksOnly||Boolean.TRUE.equals(args.get("auto")));
-        OverlayIndex overlays=new OverlayIndex(pdf.countPages());
+        OverlayIndex overlays=new OverlayIndex(pdf.countPages(),stamps.model);
         boolean removeMarks=(erase&&!linksOnly)||op.equals("marks")||op.equals("clean");
         boolean inspect=op.equals("inspect");
         boolean margins=erase&&!linksOnly&&Boolean.TRUE.equals(args.get("auto"))&&!Boolean.FALSE.equals(args.get("banners"));
