@@ -103,6 +103,9 @@ final class InkDetector {
             byte[] rgb=p.getSamples();
             int w=p.getWidth(),h=p.getHeight();
             out=analyse(rgb,w,h,index);
+            // A gray running header alone may be a chapter title. Only clear
+            // entire rectangles for confirmed invitations and OCR-checked ads.
+            out.removeIf(row->row.get(1).intValue()==2);
             if(banners){
                 int top=BannerReader.edge(rgb,w,h,false),bottom=BannerReader.edge(rgb,w,h,true);
                 if(top>0)out.add(Arrays.<Number>asList(index,8,0,0,1,top/(double)h));

@@ -332,7 +332,7 @@ class _EraseState extends PdfToolState<ErasePage> {
             const SizedBox(height: 9),
             hint(
               _visual > 0
-                  ? '$_details. Text on edited images won’t be selectable.'
+                  ? '$_details. Check the cleaned areas before saving.'
                   : _allLinks
                   ? '$_details. Includes internal links.'
                   : '$_details. Internal links kept.',
@@ -404,7 +404,7 @@ class _EraseState extends PdfToolState<ErasePage> {
                         0 => 'Colour targets pale coloured ink on white paper.',
                         1 => 'Faint lightens grey ink and may lighten photos.',
                         _ =>
-                          'Erase clears everything inside, including printed links.',
+                          'Erase covers image content. Use Redact for sensitive text.',
                       },
               ),
               Row(

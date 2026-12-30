@@ -137,6 +137,12 @@ public final class LocalPdf {
         return total;
     }
 
+    public static final class TextLoss extends IOException {
+        TextLoss(int page){
+            super("Cleanup would remove document text on page "+page+". Your original is unchanged. Try Links only.");
+        }
+    }
+
     private static void verifyLinks(PDFObject notes) throws IOException {
         if(!notes.isArray())return;
         for(int i=notes.size()-1;i>=0;i--){
@@ -253,17 +259,21 @@ public final class LocalPdf {
             if(!changed.isEmpty()){
                 progress(98);
                 PDFDocument saved=open((String)args.get("out"),args);
+                PDFDocument original=null;
                 try{
+                    if(!linksOnly)original=open((String)args.get("path"),args);
                     if(saved.countPages()!=pdf.countPages() || saved.isUnencryptedPDF()!=pdf.isUnencryptedPDF())
                         throw new IOException("PDF verification failed");
                     for(int i=changed.nextSetBit(0);i>=0;i=changed.nextSetBit(i+1)){
+                        if(original!=null && !PageText.retained(PageText.read(original,i),PageText.read(saved,i)))
+                            throw new TextLoss(i+1);
                         PDFObject notes=saved.findPage(i).get("Annots");
                         if(notes.isArray())for(int j=0;j<notes.size();j++){
                             if("Link".equals(name(notes.get(j),"Subtype"))&&(allLinks||overlays.promotional(i,notes.get(j))))
                                 throw new IOException("Could not verify link removal");
                         }
                     }
-                }finally{saved.destroy();}
+                }finally{saved.destroy();if(original!=null)original.destroy();}
                 progress(99);
             }
             return;}

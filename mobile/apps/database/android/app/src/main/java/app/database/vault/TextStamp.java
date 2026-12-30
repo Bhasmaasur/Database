@@ -8,6 +8,10 @@ final class TextStamp {
     private static final Pattern LABEL=Pattern.compile(
         "(?i)(?:draft|sample|confidential|internal(?: use only)?|do not copy|preview|proof|specimen|not for distribution)");
 
+    static boolean label(String s){
+        return s.length()<=128 && LABEL.matcher(s).matches();
+    }
+
     static boolean matches(String source,boolean transparent){
         WatermarkContent lexer=new WatermarkContent(source,null);
         if(!"q".equals(lexer.token()))return false;
@@ -41,6 +45,9 @@ final class TextStamp {
                     case "BT":if(inText)return false;inText=true;break;
                     case "ET":if(!inText||!shown)return false;done=true;break;
                     case "gs":if(!previous.startsWith("/")||shown)return false;break;
+                    case "G":if(numbers!=1||shown)return false;break;
+                    case "RG":if(numbers!=3||shown)return false;break;
+                    case "K":if(numbers!=4||shown)return false;break;
                     case "g":if(numbers!=1||shown)return false;light=values[0]>=.65f;break;
                     case "rg":
                         if(numbers!=3||shown)return false;

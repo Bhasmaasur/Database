@@ -45,9 +45,18 @@ final class GrayStamp {
         int at=0;
         for(int y=top;y<h-top;y++)for(int x=left;x<w-left;x++){
             if(Math.abs(tone(rgb,y*w+x,w,extended)-shade)>6)continue;
+            // Single antialiased pixels far from the stamp can dominate the
+            // covariance on dense pages. Require a small cluster of like ink.
+            int neighbors=0;
+            for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++)
+                if(Math.abs(tone(rgb,(y+j)*w+x+i,w,extended)-shade)<=6)neighbors++;
+            if(neighbors<5)continue;
             points[at++]=y*w+x;
             sx+=x; sy+=y; xx+=x*x; yy+=y*y; xy+=x*y;
         }
+        if(at<.001*w*h)return null;
+        n=at;
+        points=Arrays.copyOf(points,n);
         double cx=(double)sx/n,cy=(double)sy/n;
         if(Math.abs(cx/w-.5)>.15 || Math.abs(cy/h-.5)>.16)return null;
         double a=(double)xx/n-cx*cx,b=(double)yy/n-cy*cy,c=(double)xy/n-cx*cy;
@@ -66,7 +75,7 @@ final class GrayStamp {
         int u0=edge(along,n,1)-mid,u1=edge(along,n,-1)-mid;
         int v0=edge(across,n,1)-mid,v1=edge(across,n,-1)-mid;
         int length=u1-u0+1,height=v1-v0+1;
-        if(length<w*.24 || length>w*1.15 || height<17 || height>length*.31)return null;
+        if(length<w*.21 || length>w*1.15 || height<17 || height>length*.31)return null;
         int[] cells=new int[W*H];
         for(int i:points){
             double x=i%w-cx,y=i/w-cy;
@@ -76,7 +85,8 @@ final class GrayStamp {
         // Also sample a lighter stroke threshold for thin or broken letters.
         double pixelsPerCell=(double)length*height/(W*H);
         if(!GrayModel.accepts(features(cells,Math.max(1,(int)Math.round(.38*pixelsPerCell)))) &&
-           !GrayModel.accepts(features(cells,Math.max(1,(int)Math.round(.25*pixelsPerCell)))))return null;
+           !GrayModel.accepts(features(cells,Math.max(1,(int)Math.round(.25*pixelsPerCell)))) &&
+           !GrayModel.accepts(features(cells,Math.max(1,(int)Math.round(.50*pixelsPerCell)))))return null;
 
         // Require dark foreground in separate parts of the line. A pale
         // standalone heading must not cause the page to be rasterized.
@@ -91,7 +101,7 @@ final class GrayStamp {
         if(Integer.bitCount(zones)<3 || dark<.005*length*height)return null;
         double x=cx+dx*(u0+u1)/2-dy*(v0+v1)/2;
         double y=cy+dy*(u0+u1)/2+dx*(v0+v1)/2;
-        double half=length*.5+4,band=height*.5+3;
+        double half=length*.5+6,band=height*.5+5;
         // Use the U-Net on darker and tinted ink, never on the whole page.
         if(extended)return Arrays.<Number>asList(page,WatermarkRestore.MODE,
             x/w,y/h,2*half/w,2*band/h,Math.toDegrees(angle));

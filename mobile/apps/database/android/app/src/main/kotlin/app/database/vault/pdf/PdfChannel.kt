@@ -109,6 +109,8 @@ class PdfChannel(activity: Activity, private val channel: MethodChannel) :
             { result.success(value) }
         } catch (e: PasswordNeeded) {
             { result.error(if (e.isWrong) "WRONG_PASSWORD" else "PASSWORD", null, null) }
+        } catch (e: app.database.vault.LocalPdf.TextLoss) {
+            { result.error("PROBLEM", e.message, null) }
         } catch (e: ToolProblem) {
             { result.error("PROBLEM", e.message, null) }
         } catch (e: OutOfMemoryError) {

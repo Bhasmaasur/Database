@@ -26,6 +26,8 @@ public final class TestGrayStamp {
             for(int y=440;y<=500;y+=15)g.fillRect(130,y,420,3);
         }
         g.rotate(Math.toRadians(-degrees),340,470);
+        // Antialiasing produces gray body pixels too. Score only known stamp ink.
+        int[] stamp=image.getRGB(0,0,w,h,null,0,w);
         if(body){
             g.setColor(Color.BLACK);
             g.setFont(new Font("Serif",Font.PLAIN,14));
@@ -48,7 +50,7 @@ public final class TestGrayStamp {
             for(int i=0;i<w*h;i++){
                 int before=original[i*3]&255,after=rgb[i*3]&255;
                 if(before<150)assert before==after : "damaged text";
-                if(before==212){ink++;if(after==255)cleared++;}
+                if(before==212 && (stamp[i]&255)==212){ink++;if(after==255)cleared++;}
             }
             assert ink>0 && cleared>.95*ink : label+" "+cleared+"/"+ink;
         }
