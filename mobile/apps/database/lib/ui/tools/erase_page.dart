@@ -30,7 +30,7 @@ class _EraseState extends PdfToolState<ErasePage> {
   bool _auto = true, _running = false;
   bool _miss = false, _banners = true, _allLinks = false;
   bool _linksOnly = false;
-  String _bannerPages = '';
+  String _bannerPages = '', _protectedPages = '';
   final _boxes = EraseSelection();
   List<EraseRegion> get _regions => _boxes.regions;
   OpenPdf? _after;
@@ -44,6 +44,8 @@ class _EraseState extends PdfToolState<ErasePage> {
     if (_visual > 0)
       '$_visual ${_visual == 1 ? "page image" : "page images"} edited',
     if (_bannerPages.isNotEmpty) 'Banner cleared on $_bannerPages',
+    if (_protectedPages.isNotEmpty)
+      'Some marks kept to protect text on pages $_protectedPages',
   ].join(' · ');
 
   @override
@@ -121,6 +123,8 @@ class _EraseState extends PdfToolState<ErasePage> {
           try {
             await PdfEngine.instance.run<Object?>('local.erase', {
               'status': status.path,
+              if (_linksOnly || _auto)
+                'cleanupModel': await BuiltInModels.cleanupPath(),
               if (restoring || (_auto && !_linksOnly))
                 'restoreModel': await BuiltInModels.restorePath(),
               ...document.source,
@@ -140,6 +144,7 @@ class _EraseState extends PdfToolState<ErasePage> {
           }
           final counts = await report.readAsLines();
           final n = int.parse(counts.first);
+          _protectedPages = counts.length > 6 ? counts[6].trim() : '';
           if (n == 0) return (0, 0, null as OpenPdf?);
           _links = int.parse(counts[2]);
           _marks = int.parse(counts[3]);
@@ -389,7 +394,9 @@ class _EraseState extends PdfToolState<ErasePage> {
                   height: 48,
                   child: Center(
                     child: hint(
-                      _miss
+                      _miss && _protectedPages.isNotEmpty
+                          ? 'Kept text on pages $_protectedPages. Select a smaller area.'
+                          : _miss
                           ? 'No match found. Draw a box over the remaining mark.'
                           : 'Draw a box to select an area. Pinch to zoom.',
                     ),
@@ -404,7 +411,7 @@ class _EraseState extends PdfToolState<ErasePage> {
                         0 => 'Colour targets pale coloured ink on white paper.',
                         1 => 'Faint lightens grey ink and may lighten photos.',
                         _ =>
-                          'Erase covers image content. Use Redact for sensitive text.',
+                          'Box a mark or one margin label tightly. Erase hides it visually. Avoid using it for private information.',
                       },
               ),
               Row(
@@ -435,7 +442,7 @@ class _EraseState extends PdfToolState<ErasePage> {
                 ],
               ),
               if (_boxes.repeat)
-                hint('Selected and new boxes apply to every page.'),
+                hint('Repeat on all pages. Selected margin text must match.'),
               if (_auto)
                 Row(
                   children: [

@@ -25,13 +25,20 @@ public final class LocalPdf {
         }catch(IOException ignored){ /* Display progress is optional. */ }
     }
     private int links,marks,redactions,annotations,forms,images;
+    final BitSet promotions=new BitSet(),preserved=new BitSet();
+    private final BitSet otherChanges=new BitSet();
+    final StampLabels stamps;
     private long imageBytes;
     private PDFObject hiddenFont;
-    private LocalPdf(PDFDocument p,Map<?,?> a){pdf=p;args=a;}
+    private LocalPdf(PDFDocument p,Map<?,?> a){
+        pdf=p;args=a;
+        stamps=new StampLabels(new CleanupModel((String)a.get("cleanupModel")));
+    }
     public static void run(String op,Map<?,?> args) throws IOException {
         LocalPdf job=new LocalPdf(open((String)args.get("path"),args),args);
         try{job.apply(op);}
         finally{
+            job.stamps.model.close();
             job.pdf.destroy();
             if(job.checkpoint!=null)job.checkpoint.delete();
         }
@@ -155,17 +162,89 @@ public final class LocalPdf {
         }
     }
 
+    // Compare against the source without explicitly tagged watermark blocks.
+    // Never infer that an arbitrary faded or diagonal sentence is disposable.
+    private boolean retained(PDFDocument original,PDFDocument candidate,int i){
+        boolean promo=promotions.get(i);
+        Map<String,Integer> remaining=PageText.read(candidate,i,promo,stamps);
+        if(PageText.retained(PageText.read(original,i,promo,stamps),remaining))return true;
+        LocalPdf reference=new LocalPdf(original,args);
+        PDFObject page=original.findPage(i),old=page.get("Contents");
+        // A page can share its Contents array with another page.
+        if(old.isArray()){
+            PDFObject copy=original.newArray();
+            for(int n=0;n<old.size();n++)copy.put(n,old.get(n));
+            page.put("Contents",copy);
+        }
+        try{
+            reference.scanContents(page,true,false,i);
+            return reference.marks>0&&PageText.retained(PageText.read(original,i,promo,stamps),remaining);
+        }finally{
+            if(old.isNull())page.delete("Contents");else page.put("Contents",old);
+        }
+    }
+
+    // Roll back only risky page artwork before image processing. Preserve the
+    // existing page object, annotations, link decisions, bookmarks and boxes.
+    // Graft the resources too, since a shared nested Form may have been edited.
+    private void recoverText(Map<Integer,Integer> edits,BitSet changed,BitSet layers,
+                             BitSet wide,boolean margins) throws IOException {
+        if(edits.isEmpty())return;
+        PDFDocument original=open((String)args.get("path"),args);
+        PDFGraftMap copies=null;
+        try{
+            int checked=0;
+            for(Map.Entry<Integer,Integer> edit:edits.entrySet()){
+                if(++checked%32==0)Context.emptyStore();
+                int i=edit.getKey();
+                if(retained(original,pdf,i))continue;
+                if(copies==null)copies=pdf.newPDFGraftMap();
+                PDFObject source=original.findPage(i),page=pdf.findPage(i);
+                PDFObject content=source.get("Contents"),resources=source.getInheritable("Resources");
+                if(content.isNull())page.delete("Contents");
+                else if(content.isArray()){
+                    PDFObject array=pdf.newArray();
+                    for(int k=0;k<content.size();k++)array.put(k,copies.graftObject(content.get(k)));
+                    page.put("Contents",array);
+                }else page.put("Contents",copies.graftObject(content));
+                if(resources.isDictionary())page.put("Resources",copies.graftObject(resources));
+                preserved.set(i);
+                wide.clear(i);
+                layers.clear(i);
+                marks-=edit.getValue();
+                // Retry only the narrow, isolated margin patterns. Text and
+                // OCR are still checked after the final copy is reopened.
+                int prior=marks;
+                scanContents(page,true,false,i);
+                PDFObject tagged=page.get("Contents");
+                if(margins && tagged.isArray()){
+                    PDFObject copy=pdf.newArray();
+                    for(int n=0;n<tagged.size();n++)copy.put(n,tagged.get(n));
+                    page.put("Contents",copy);
+                }
+                int safe=margins?cleanMargins(page,promotions.get(i),null):0;
+                if(safe>0&&!retained(original,pdf,i))page.put("Contents",tagged);
+                else marks+=safe;
+                if(prior==marks&&!otherChanges.get(i))changed.clear(i);
+            }
+        }finally{
+            if(copies!=null)copies.destroy();
+            original.destroy();
+        }
+    }
+
     private void apply(String op) throws IOException{
         if(op.equals("readBatch")){PageReader.read(pdf,args);return;}
         if(op.equals("scanBatch")){PageReader.images(pdf,args);return;}
         boolean erase=op.equals("erase");
         BitSet changed=new BitSet(), layers=new BitSet(), wide=new BitSet();
+        Map<Integer,Integer> edits=new LinkedHashMap<>();
         OverlayCleaner cleaner=new OverlayCleaner();
         boolean removeLinks=erase||op.equals("links")||op.equals("clean");
         boolean linksOnly=erase&&Boolean.TRUE.equals(args.get("linksOnly"));
         boolean allLinks=!erase||!Boolean.FALSE.equals(args.get("allLinks"));
         boolean findLayers=erase&&(linksOnly||Boolean.TRUE.equals(args.get("auto")));
-        OverlayIndex overlays=new OverlayIndex(pdf.countPages());
+        OverlayIndex overlays=new OverlayIndex(pdf.countPages(),stamps.model);
         boolean removeMarks=(erase&&!linksOnly)||op.equals("marks")||op.equals("clean");
         boolean inspect=op.equals("inspect");
         boolean margins=erase&&!linksOnly&&Boolean.TRUE.equals(args.get("auto"))&&!Boolean.FALSE.equals(args.get("banners"));
@@ -173,6 +252,7 @@ public final class LocalPdf {
         PDFObject trailer=pdf.getTrailer(),root=trailer.get("Root");
         if(removeLinks||removeMarks||inspect||op.equals("tag")){
             final int pages=pdf.countPages();
+            if(findLayers&&!linksOnly)stamps.index(pdf);
             Map<Integer,Integer> logos=findLayers?Backdrop.index(this,pdf,pages,overlays,margins):Collections.emptyMap();
             for(int i=0;i<pages;i++){
                 if(erase)progress(12+(int)(48L*i/pages));
@@ -203,6 +283,8 @@ public final class LocalPdf {
                     if(kind.equals("Widget"))forms++;
                 }
                 if(erase && allLinks)verifyLinks(notes);
+                if(promo)promotions.set(i);
+                int direct=marks;
                 if(findLayers){
                     int detached=overlays.strip(pdf,page,i,linksOnly);
                     if(detached>0){
@@ -215,7 +297,7 @@ public final class LocalPdf {
                     for(int n=notes.size()-1;n>=0;n--){
                         PDFObject item=notes.get(n);
                         if("Stamp".equals(name(item,"Subtype")) && PatternStamp.invitation(item)){
-                            notes.delete(n);marks++;
+                            notes.delete(n);marks++;direct++;
                         }
                     }
                 }
@@ -240,6 +322,8 @@ public final class LocalPdf {
                         extra+=cleaner.clean(stream,resources,promo,auto,mediaBox);
                     }
                     marks+=extra;
+                    if(marks>direct)edits.put(i,marks-direct);
+                    if(before!=links+direct)otherChanges.set(i);
                     if(extra>0)editBytes+=cleaner.editedBytes;
                     cleaner.editedBytes=0;
                     if(cleaner.wideForm)wide.set(i);
@@ -255,7 +339,9 @@ public final class LocalPdf {
                 if(subject.isString() && MarginAd.promotion(subject.asString(),true))info.delete("Subject");
             }
         }
-        if(erase){ScanEraser.run(this,pdf,args,changed,links,marks,layers,wide,editBytes);
+        if(erase){
+            if(!linksOnly)recoverText(edits,changed,layers,wide,margins);
+            ScanEraser.run(this,pdf,args,changed,links,marks,layers,wide,editBytes);
             if(!changed.isEmpty()){
                 progress(98);
                 PDFDocument saved=open((String)args.get("out"),args);
@@ -264,18 +350,10 @@ public final class LocalPdf {
                     if(!linksOnly)original=open((String)args.get("path"),args);
                     if(saved.countPages()!=pdf.countPages() || saved.isUnencryptedPDF()!=pdf.isUnencryptedPDF())
                         throw new IOException("PDF verification failed");
-                    for(int i=changed.nextSetBit(0);i>=0;i=changed.nextSetBit(i+1)){
-                        if(original!=null){
-                            Map<String,Integer> remaining=PageText.read(saved,i);
-                            if(!PageText.retained(PageText.read(original,i),remaining)){
-                                // Tagged watermark layers can contain arbitrary text.
-                                // Rebuild a reference without those explicit layers only.
-                                LocalPdf reference=new LocalPdf(original,args);
-                                reference.scanContents(original.findPage(i),true,false,i);
-                                if(reference.marks==0||!PageText.retained(PageText.read(original,i),remaining))
-                                    throw new TextLoss(i+1);
-                            }
-                        }
+                    BitSet verify=(BitSet)changed.clone();
+                    verify.or(preserved);
+                    for(int i=verify.nextSetBit(0);i>=0;i=verify.nextSetBit(i+1)){
+                        if(original!=null&&!retained(original,saved,i))throw new TextLoss(i+1);
                         PDFObject notes=saved.findPage(i).get("Annots");
                         if(notes.isArray())for(int j=0;j<notes.size();j++){
                             if("Link".equals(name(notes.get(j),"Subtype"))&&(allLinks||overlays.promotional(i,notes.get(j))))

@@ -23,12 +23,14 @@ final class OverlayCleaner {
     private static final class Paint {
         String state="";
         boolean diagonal;
+        float fontSize;
         int group = -1;
         boolean clippedInk;
         Paint(){}
         Paint(Paint other){
             state=other.state;
             diagonal=other.diagonal;
+            fontSize=other.fontSize;
             group=other.group;
             clippedInk=other.clippedInk;
         }
@@ -120,7 +122,7 @@ final class OverlayCleaner {
             String prev="",token;
             int last=0,bt=-1,numbers=0,dict=0,arr=0;
             float[] values=new float[6];
-            boolean diagonal=false,shown=false,margin=false;
+            boolean diagonal=false,shown=false,margin=false,smallPrint=false;
             while((token=tokens.token())!=null){
                 int start=tokens.offset(),end=tokens.end();
                 if(token.equals("BI"))return 0;
@@ -165,18 +167,23 @@ final class OverlayCleaner {
                 }else if(token.equals("cm")&&numbers==6){
                     paint.diagonal=tilted(values[0],values[1],values[2],values[3]);
                 }else if(token.equals("BT")){
-                    bt=start;diagonal=paint.diagonal;shown=false;margin=false;
+                    bt=start;diagonal=paint.diagonal;shown=false;margin=false;smallPrint=false;
+                }else if(token.equals("Tf")&&bt>=0&&numbers==1){
+                    paint.fontSize=Math.abs(values[0]);
                 }else if(token.equals("Tm")&&numbers==6&&bt>=0){
                     diagonal=paint.diagonal||tilted(values[0],values[1],values[2],values[3]);
                     margin=values[5]>600||values[5]<95;
                 }else if(bt>=0&&(token.equals("Tj")||token.equals("TJ"))){
                     shown=true;
+                    // A tilted note often shares the same transparency as a
+                    // large stamp. Never cut the whole BT/ET for small print.
+                    if(paint.fontSize<18)smallPrint=true;
                     if(auto&&promo&&margin&&prev.equals("literal")&&start-last<160&&
                         (PROMO.matcher(text.substring(last,start)).matches() ||
                          MarginAd.promotion(MarginAd.decode(text.substring(last,start).trim()),true)))
                         remove.add(new Op(last,end));
                 }else if(token.equals("ET")){
-                    if(auto&&bt>=0&&shown&&diagonal&&end-bt<1200&&faded(res,paint.state))
+                    if(auto&&bt>=0&&shown&&!smallPrint&&diagonal&&end-bt<1200&&faded(res,paint.state))
                         remove.add(new Op(bt,end));
                     bt=-1;
                 }else if(token.equals("Do")&&prev.startsWith("/")){

@@ -5,6 +5,8 @@ import 'package:dbui_components/dbui_components.dart';
 import 'package:vault_strings/vault_strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:database/services/pdf/pdf_engine.dart';
+import 'package:database/ui/tools/catalog.dart';
+import 'package:database/ui/tools/pdf_tool.dart';
 import 'package:database/ui/tools/page_images.dart';
 import 'package:database/ui/tools/tools_tab.dart';
 import 'package:database/utils/refresh_queue.dart';
@@ -32,6 +34,32 @@ class _Preview implements OpenPdf {
 }
 
 void main() {
+  test('Tools exposes exactly 19 cards, including both password actions', () {
+    final cards = Shelf.values.expand((group) => group.cards).toList();
+    expect(cards.map((card) => card.title), [
+      'Open file', 'Scan', 'AI eraser', 'Organize', 'Merge', 'Split',
+      'Crop & resize', 'Cut', 'Compress', 'Annotate', 'eSign', 'Watermark',
+      'Images to PDF', 'From Office', 'Web page', 'Text files', 'To Office',
+      'PDF to images', 'Passwords',
+    ]);
+    final passwords = cards.last;
+    expect(passwords.commands, [PdfTool.protect, PdfTool.unprotect]);
+    expect(passwords.filter('unlock', 'Privacy'), same(passwords));
+    expect(passwords.filter('lock', 'Privacy'), same(passwords));
+    expect(cards[6].commands, [PdfTool.crop, PdfTool.resize]);
+    for (final group in Shelf.values) {
+      for (final card in group.forViewer()) {
+        expect(cards, contains(card));
+      }
+      for (final card in group.cards) {
+        expect(card.filter('compare', group.title), isNull);
+        expect(card.filter('billing', group.title), isNull);
+        expect(card.filter('redact', group.title), isNull);
+      }
+    }
+  });
+
+
   testWidgets(
     'failed preview can be retried and a cached page avoids another render',
     (tester) async {

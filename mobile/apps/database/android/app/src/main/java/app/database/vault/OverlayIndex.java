@@ -107,7 +107,9 @@ final class OverlayIndex {
     private final Map<Integer,Mask> masks=new HashMap<>();
     private final Map<Integer,List<Placement>> accepted=new HashMap<>();
     private final int count;
-    OverlayIndex(int count){this.count=count;}
+    private final CleanupModel model;
+    OverlayIndex(int count){this(count,null);}
+    OverlayIndex(int count,CleanupModel model){this.count=count;this.model=model;}
     void observe(Placement draw,Mask mask,float w,float h){
         if(mask==null||draw==null)return;
         groups.computeIfAbsent(mask.key,k->new Group(mask)).add(draw,w,h);
@@ -239,7 +241,7 @@ final class OverlayIndex {
         float h=size[1]-size[0];
         if(!(h>0&&top>bottom&&top>size[0]&&bottom<size[1])||top-bottom>h*.10f||
            (bottom>size[0]+.115f*h && top<size[1]-.115f*h))return false;
-        return channel(uri);
+        return channel(uri)||(model!=null&&model.promotionUrl(uri));
     }
 
     static boolean channel(String uri){

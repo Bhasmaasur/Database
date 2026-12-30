@@ -389,7 +389,7 @@ class _Tiles extends StatelessWidget {
       final maxCols = (box.maxWidth / (roomy ? 143 : 94)).floor().clamp(1, 6);
       var columns = maxCols.clamp(1, cards.length);
       if (cards.length == 6 && columns > 3 && columns < 6) columns = 3;
-      if (cards.length == 5 && columns == 4) columns = 3;
+      if (cards.length == 4 && columns == 3) columns = 2;
       double tileWidth(int index) {
         final remaining = cards.length - index ~/ columns * columns;
         final count = remaining < columns ? remaining : columns;
@@ -600,14 +600,7 @@ class _ToolIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hue = switch (tool) {
-      PdfTool.erase || PdfTool.compare => const Color(0xFF8F35F4),
-      PdfTool.ask || PdfTool.view || PdfTool.analyse => const Color(0xff086BFA),
-      PdfTool.ocr || PdfTool.textFile => const Color(0xFF00AEC5),
-      PdfTool.invoice => const Color(0xff17B747),
-      PdfTool.pos => const Color(0xff5354F6),
-      PdfTool.inspect => const Color(0xffFE574A),
-      PdfTool.repair => const Color(0xffFF8105),
-      PdfTool.raw => const Color(0xff4C5265),
+      PdfTool.erase => const Color(0xFF8F35F4),
       _ => tool.tint(context.componentColors),
     };
     final corner = BorderRadius.circular(size * .29);

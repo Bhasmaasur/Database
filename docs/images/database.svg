@@ -12,7 +12,7 @@
 <rect width="1120" height="390" fill="url(#bg)"/>
 <circle cx="874" cy="132" r="324" fill="url(#halo)"/>
 <path d="M-15 323Q281 209 583 303T1140 267V400H-15Z" fill="#fff" opacity=".38"/>
-<text x="65" y="90" font-size="26" fill="#075ebb" font-weight="600">Android   ·   1.9.7 beta</text>
+<text x="65" y="90" font-size="26" fill="#075ebb" font-weight="600">Android   ·   1.9.8 beta</text>
 <text x="58" y="208" font-size="115" font-weight="bold" letter-spacing="-5" fill="#101116">Database</text>
 <text x="64" y="269" font-size="34" fill="#35363f">Read, mark up and scan PDFs.</text>
 <text x="66" y="329" font-size="23" fill="#575961">By Bhasmaasur</text>

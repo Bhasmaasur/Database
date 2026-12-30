@@ -17,6 +17,22 @@ public class TestMargin {
                 stamp.replace("ET Q","ET /Art Do Q"),stamp.replace("ET Q","ET")})
             assert !TextStamp.matches(keep,false):keep;
         String body="q BT /F 11 Tf 1 0 0 1 70 350 Tm (Notes) Tj ET Q\n";
+        String header="q BT /F 12 Tf 1 0 0 1 165 826 Tm (Made with Xodo PDF Reader and Editor) Tj ET Q";
+        String button="q BT /F 12 Tf 1 0 0 1 175 18 Tm (CLICK HERE - ALL SUBJECT PDF) Tj ET Q";
+        assert MarginAd.strip(body+header,600,840,false).trim().equals(body.trim());
+        assert MarginAd.strip(body+button,600,840,true).trim().equals(body.trim());
+        assert MarginAd.strip(body+button,600,840,false).equals(body+button);
+        for(String keep:new String[]{header.replace("826","425"),header.replace("Made","Notes made"),
+                button.replace("18 Tm","400 Tm"),button.replace("PDF","PDF answer key")}){
+            assert MarginAd.strip(body+keep,600,840,true).equals(body+keep);
+        }
+        String call="CLICK HERE — ALL SUBJECT PDF";
+        assert MarginAd.edgeLabel(call,.30f,.96f,.69f,.99f,true);
+        assert !MarginAd.edgeLabel(call,.30f,.96f,.69f,.99f,false);
+        assert !MarginAd.edgeLabel(call,.30f,.46f,.69f,.49f,true);
+        assert MarginAd.edgeLabel("ExamShip",.74f,.03f,.98f,.07f,false);
+        assert !MarginAd.edgeLabel("ExamShip",.74f,.21f,.98f,.25f,false);
+        assert !MarginAd.edgeLabel("Notes for ExamShip",.74f,.03f,.98f,.07f,false);
         String ad=band("Join \\100exam_sheets",818);
         String bottom=band("Follow us @examples",0);
         assert MarginAd.decode("(Join \\100exam_sheets)").equals("Join @exam_sheets");

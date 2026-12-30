@@ -119,6 +119,24 @@ void main() {
       ..finish();
     expect(s.active!.page, 23);
   });
+  test('repeating an Erase box keeps the page that supplied the label', () {
+    final s = EraseSelection()
+      ..changePage(6)
+      ..setRepeat(true)
+      ..down(const Offset(120, 40), sheet)
+      ..move(const Offset(320, 70))
+      ..finish()
+      ..changePage(10)
+      ..rotate(0, sheet.size)
+      ..setMode(1)
+      ..setMode(2);
+    expect(s.active!.wire, hasLength(8));
+    expect(s.active!.wire.last, 6);
+    s.setRepeat(false);
+    expect(s.active!.wire, hasLength(7));
+    expect(s.active!.wire.first, 10);
+  });
+
   test('rotated footer stays inside the sheet after an extreme drag', () {
     final s = selection()..rotate(35, sheet.size);
     s

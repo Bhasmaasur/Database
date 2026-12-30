@@ -9,16 +9,11 @@ const _examples = <PdfTool, String>{
   PdfTool.compress: 'shrink make smaller reduce file size attachment',
   PdfTool.split: 'separate extract individual pages range',
   PdfTool.erase: 'remove stamps watermarks links cleanup',
-  PdfTool.redact: 'hide confidential personal information mask sensitive data',
-  PdfTool.compare: 'changes differences revisions between two versions',
   PdfTool.organise: 'turn rotate sideways rearrange remove pages',
   PdfTool.protect: 'secure lock encrypt password',
   PdfTool.unprotect: 'unlock remove password protection',
-  PdfTool.pdfToText: 'read scanned documents copy text pictures recognition',
   PdfTool.imageToPdf: 'convert photos pictures to document',
   PdfTool.sign: 'handwritten signature sign contract',
-  PdfTool.repair: 'restore damaged broken corrupt document fix',
-  PdfTool.invoice: 'tax bill customer receipt invoice',
   PdfTool.scan: 'camera scan paper document',
 };
 Future<List<ToolCard>> suggestTools(String query) async {
@@ -28,9 +23,11 @@ Future<List<ToolCard>> suggestTools(String query) async {
   final results = await Isolate.run(
     () => rankTools(Potion(data.materialize().asByteData()), query),
   );
-  return [
-    for (final t in results) ToolCard(t.title, [t]),
-  ];
+  final cards = Shelf.values.expand((shelf) => shelf.cards);
+  return {
+    for (final t in results)
+      cards.firstWhere((card) => card.commands.contains(t)),
+  }.toList();
 }
 
 List<PdfTool> rankTools(Potion model, String query) {

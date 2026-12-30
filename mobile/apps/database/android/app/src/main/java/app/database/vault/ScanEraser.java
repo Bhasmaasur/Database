@@ -14,13 +14,23 @@ final class ScanEraser {
         final int page,mode;
         final float l,t,r,b;
         final double angle;
+        int anchor=-1;
+        String label;
+        boolean containsLabel(Rect line,Rect bounds){
+            float w=bounds.x1-bounds.x0,h=bounds.y1-bounds.y0;
+            float x0=(line.x0-bounds.x0)/w,x1=(line.x1-bounds.x0)/w;
+            float y0=(line.y0-bounds.y0)/h,y1=(line.y1-bounds.y0)/h;
+            return x0>=l-.003f && x1<=r+.003f && y0>=t-.004f && y1<=b+.004f &&
+                x1-x0>=(r-l)*.42f && y1-y0>=(b-t)*.24f;
+        }
         float cx,cy,dx,dy,band,red,green,blue,shade,half;
         Area(List<?> a) throws IOException {
             page=((Number)a.get(0)).intValue();
             mode=((Number)a.get(1)).intValue();
             // Interactive regions use centre, dimensions, clockwise degrees.
             // Automatic and legacy boxes retain their four edge coordinates.
-            if (a.size()==7 && ((mode>=0 && mode<=FILL)||mode==WatermarkRestore.MODE)) {
+            if ((a.size()==7 || (a.size()==8 && mode==FILL)) && ((mode>=0 && mode<=FILL)||mode==WatermarkRestore.MODE)) {
+                if(mode==FILL)anchor=page>=0?page:a.size()==8?((Number)a.get(7)).intValue():-1;
                 float x=coord(a,2),y=coord(a,3);
                 float hw=((Number)a.get(4)).floatValue()/2;
                 float hh=((Number)a.get(5)).floatValue()/2;
@@ -64,6 +74,7 @@ final class ScanEraser {
         Map<Integer,List<Area>> singles=new HashMap<>();
         for(Object row:(List<?>)args.get("regions")){
             Area area=new Area((List<?>)row);
+            if(area.anchor>=0)area.label=StampLabels.selected(pdf,area.anchor,area);
             if(area.page==-1) repeat.add(area);
             else singles.computeIfAbsent(area.page,k->new ArrayList<>()).add(area);
         }
@@ -94,14 +105,18 @@ final class ScanEraser {
             if(auto && (!layers.get(i) || banners)){
                 Page page=pdf.loadPage(i);
                 try{
-                    for(List<Number> row:InkDetector.detect(page,i,banners,layers.get(i)))
+                    for(List<Number> row:InkDetector.detect(page,i,banners,layers.get(i),owner.promotions.get(i),owner.stamps.model))
                         singles.computeIfAbsent(i,k->new ArrayList<>()).add(new Area(row));
                 }finally{page.destroy();}
             }
             if(repeat.isEmpty()&&!singles.containsKey(i))continue;
-            List<Area> regions=new ArrayList<>(repeat);
+            List<Area> regions=new ArrayList<>();
+            for(Area area:repeat){
+                if(area.label==null||area.label.equals(StampLabels.selected(pdf,i,area)))regions.add(area);
+            }
             if(singles.containsKey(i))regions.addAll(singles.get(i));
-            int added=edit(pdf,i,regions,restore);
+            if(regions.isEmpty())continue;
+            int added=edit(pdf,i,regions,restore,owner.promotions.get(i),banners?owner.stamps:null);
             if(added>0){visual++;changed.set(i);}
             singles.remove(i);
             bytes+=added;
@@ -112,12 +127,18 @@ final class ScanEraser {
         try(PrintWriter w=new PrintWriter((String)args.get("report"),"UTF-8")){
             w.println(changed.cardinality());w.println(changed.nextSetBit(0));
             w.println(links);w.println(marks);w.println(visual);
-            if(!cleared.isEmpty())w.println(String.join(", ",cleared.subList(0,Math.min(8,cleared.size())))+
+            w.println(String.join(", ",cleared.subList(0,Math.min(8,cleared.size())))+
                     (cleared.size()>8?" …":""));
+            List<String> protectedPages=new ArrayList<>();
+            for(int i=owner.preserved.nextSetBit(0);i>=0;i=owner.preserved.nextSetBit(i+1)){
+                if(protectedPages.size()==8){protectedPages.add("…");break;}
+                protectedPages.add(Integer.toString(i+1));
+            }
+            w.println(String.join(", ",protectedPages));
         }
     }
 
-    private static int edit(PDFDocument doc,int index,List<Area> regions,WatermarkRestore restore) throws IOException {
+    private static int edit(PDFDocument doc,int index,List<Area> regions,WatermarkRestore restore,boolean promotional,StampLabels stamps) throws IOException {
         PDFPage page=(PDFPage)doc.loadPage(index);
         Rect bounds;
         Matrix view;
@@ -140,18 +161,23 @@ final class ScanEraser {
                 if(pix.getStride()!=3*w)throw new IOException("Unsupported page colour format");
                 data=pix.getSamples();
             }finally{pix.destroy();}
-            PageText.inspect(page,protectedPixels,w,h);
+            PageText.inspect(page,protectedPixels,w,h,promotional,stamps,regions);
         }finally{page.destroy();}
         // Keep a halo around dark printed strokes to account for sampling
         // differences when an image patch is viewed at a lower resolution.
-        BitSet ink=new BitSet();
+        BitSet ink=new BitSet(),solid=new BitSet();
         protectInk(data,w,h,ink);
         // Explicit fills and verified promotional strips may contain dark
         // text. Never exempt the rest of a page from the ink guard.
         for(Area a:regions)if(a.mode==FILL||a.mode==8){
             int l=Math.max(0,(int)(a.l*w)),r=Math.min(w,(int)Math.ceil(a.r*w));
-            for(int y=Math.max(0,(int)(a.t*h));y<h&&y<a.b*h;y++)
-                if(l<r)ink.clear(y*w+l,y*w+r);
+            if(l>=r)continue;
+            for(int y=Math.max(0,(int)(a.t*h));y<h&&y<a.b*h;y++){
+                ink.clear(y*w+l,y*w+r);
+                // Fill axis-aligned boxes continuously to avoid ghosts when
+                // the viewer downsamples the image and mask independently.
+                if(a.mode==8||(a.mode==FILL&&a.angle==0))solid.set(y*w+l,y*w+r);
+            }
         }
         protectedPixels.or(ink);
         byte[] original=data.clone();
@@ -171,7 +197,7 @@ final class ScanEraser {
 
         // Only paint changed pixels. Keep the original text, OCR, vector graphics,
         // fonts and page resources intact even on mixed scan/text pages.
-        byte[] alpha=mask(original,data,protectedPixels);
+        byte[] alpha=mask(original,data,protectedPixels,solid);
         if(alpha==null)return 0;
         int[] size={0};
         PDFObject opacity=image(doc,w,h,alpha,true,null,size);
@@ -209,12 +235,19 @@ final class ScanEraser {
     }
 
     static byte[] mask(byte[] source,byte[] data,BitSet protectedPixels){
+        return mask(source,data,protectedPixels,new BitSet());
+    }
+
+    private static byte[] mask(byte[] source,byte[] data,BitSet protectedPixels,BitSet solid){
         byte[] alpha=new byte[data.length/3];
+        byte background=solid.isEmpty()?0:(byte)255;
         boolean any=false;
         for(int i=0;i<alpha.length;i++){
             int p=3*i;
-            if(protectedPixels.get(i)||(source[p]==data[p]&&source[p+1]==data[p+1]&&source[p+2]==data[p+2])){
-                data[p]=data[p+1]=data[p+2]=0;
+            if(protectedPixels.get(i)||(!solid.get(i)&&source[p]==data[p]&&source[p+1]==data[p+1]&&source[p+2]==data[p+2])){
+                // PDF viewers can interpolate the colour and alpha planes
+                // separately. Avoid a dark border around white label fills.
+                data[p]=data[p+1]=data[p+2]=background;
             }else{
                 alpha[i]=(byte)255;
                 any=true;
