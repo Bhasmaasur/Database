@@ -40,6 +40,17 @@ public final class TestEraser {
         assert checked>10000;
     }
     public static void main(String[] args)throws Exception{
+        BitSet guard=new BitSet();
+        byte[] dark=new byte[5*5*3];
+        Arrays.fill(dark,(byte)255);
+        dark[36]=dark[37]=dark[38]=12;
+        ScanEraser.protectInk(dark,5,5,guard);
+        assert guard.cardinality()==9 && guard.get(12) && !guard.get(0);
+        byte[] edited=dark.clone();
+        Arrays.fill(edited,(byte)255);
+        assert ScanEraser.mask(dark,edited,guard)==null;
+        assert PageText.retained(Collections.singletonMap("Receipt",2),Collections.singletonMap("Receipt",2));
+        assert !PageText.retained(Collections.singletonMap("Receipt",2),Collections.singletonMap("Receipt",1));
         for(double a:new double[]{0,30,-45,91.5,90,180,-160.2})
             for(int mode=0;mode<3;mode++)angle(a,mode);
         assert InkDetector.social("Telegram - https://t.me/iaspcspathshala");
@@ -57,6 +68,11 @@ public final class TestEraser {
         InkDetector.socialMargins(23,lines,out);
         assert out.size()==2;
         for(List<Number> row:out)assert row.get(4).doubleValue()<.81 && row.get(0).intValue()==23;
+        List<List<Number>> citations=new ArrayList<>();
+        InkDetector.socialMargins(23,new ArrayList<>(Arrays.asList(
+            new Fragment(.2f,.93f,.34f,.95f,"See the source "),
+            new Fragment(.35f,.93f,.64f,.95f,"https://t.me/Example"))),citations);
+        assert citations.isEmpty();
         byte[] pixels=new byte[300*400*3];
         Arrays.fill(pixels,(byte)255);
         for(int y:new int[]{376,388})for(int x=63;x<185;x++){

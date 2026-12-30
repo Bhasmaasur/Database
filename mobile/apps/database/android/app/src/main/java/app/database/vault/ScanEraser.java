@@ -14,13 +14,13 @@ final class ScanEraser {
         final int page,mode;
         final float l,t,r,b;
         final double angle;
-        float cx,cy,dx,dy,band,red,green,blue,shade;
+        float cx,cy,dx,dy,band,red,green,blue,shade,half;
         Area(List<?> a) throws IOException {
             page=((Number)a.get(0)).intValue();
             mode=((Number)a.get(1)).intValue();
             // Interactive regions use centre, dimensions, clockwise degrees.
             // Automatic and legacy boxes retain their four edge coordinates.
-            if (a.size()==7 && mode>=0 && mode<=FILL) {
+            if (a.size()==7 && ((mode>=0 && mode<=FILL)||mode==WatermarkRestore.MODE)) {
                 float x=coord(a,2),y=coord(a,3);
                 float hw=((Number)a.get(4)).floatValue()/2;
                 float hh=((Number)a.get(5)).floatValue()/2;
@@ -32,15 +32,19 @@ final class ScanEraser {
                 angle=0;
                 l=coord(a,2); t=coord(a,3); r=coord(a,4); b=coord(a,5);
             }
-            if(mode==6 || mode==7){
+            if(mode==6 || mode==7 || mode==9){
                 cx=coord(a,6);cy=coord(a,7);dx=((Number)a.get(8)).floatValue();
                 dy=((Number)a.get(9)).floatValue();band=coord(a,10);
+            }
+            if(mode==9){
+                half=coord(a,11);
+                shade=((Number)a.get(12)).floatValue();
             }
             if(mode==7){
                 red=coord(a,11);green=coord(a,12);blue=coord(a,13);
                 shade=((Number)a.get(14)).floatValue();
             }
-            if(page < -1 || mode<0 || mode>8 || !(l<r && t<b))
+            if(page < -1 || mode<0 || mode>WatermarkRestore.MODE || !(l<r && t<b))
                 throw new IOException("Invalid selection");
         }
         static float coord(List<?> a,int i) {
@@ -49,6 +53,13 @@ final class ScanEraser {
     }
 
     static void run(LocalPdf owner,PDFDocument pdf, Map<?,?> args,BitSet changed,int links,int marks,BitSet layers,BitSet wide,long bytes) throws IOException {
+        try(WatermarkRestore restore=new WatermarkRestore((String)args.get("restoreModel"))){
+            run(owner,pdf,args,changed,links,marks,layers,wide,bytes,restore);
+        }
+    }
+
+    private static void run(LocalPdf owner,PDFDocument pdf,Map<?,?> args,BitSet changed,
+            int links,int marks,BitSet layers,BitSet wide,long bytes,WatermarkRestore restore) throws IOException {
         List<Area> repeat=new ArrayList<>();
         Map<Integer,List<Area>> singles=new HashMap<>();
         for(Object row:(List<?>)args.get("regions")){
@@ -71,7 +82,7 @@ final class ScanEraser {
             }
             // A separate banner can be removed without changing page order.
             // Only clear when the rest of the page is empty and OCR confirms an ad.
-            if(banners&&wide.get(i)&&pages>1&&BannerReader.matches(pdf,i)){
+            if(banners&&wide.get(i)&&pages>1&&BannerReader.matches(pdf,i)&&PageText.read(pdf,i).isEmpty()){
                 PDFObject sheet=pdf.findPage(i);
                 sheet.put("Contents",pdf.addStream("q Q\n"));
                 sheet.put("Resources",pdf.newDictionary());
@@ -90,7 +101,7 @@ final class ScanEraser {
             if(repeat.isEmpty()&&!singles.containsKey(i))continue;
             List<Area> regions=new ArrayList<>(repeat);
             if(singles.containsKey(i))regions.addAll(singles.get(i));
-            int added=edit(pdf,i,regions);
+            int added=edit(pdf,i,regions,restore);
             if(added>0){visual++;changed.set(i);}
             singles.remove(i);
             bytes+=added;
@@ -106,12 +117,13 @@ final class ScanEraser {
         }
     }
 
-    private static int edit(PDFDocument doc,int index,List<Area> regions) throws IOException {
+    private static int edit(PDFDocument doc,int index,List<Area> regions,WatermarkRestore restore) throws IOException {
         PDFPage page=(PDFPage)doc.loadPage(index);
         Rect bounds;
         Matrix view;
         int w,h;
         byte[] data;
+        BitSet protectedPixels=new BitSet();
         try{
             bounds=page.getBounds();
             view=page.getTransform();
@@ -128,22 +140,97 @@ final class ScanEraser {
                 if(pix.getStride()!=3*w)throw new IOException("Unsupported page colour format");
                 data=pix.getSamples();
             }finally{pix.destroy();}
+            PageText.inspect(page,protectedPixels,w,h);
         }finally{page.destroy();}
+        // Keep a halo around dark printed strokes to account for sampling
+        // differences when an image patch is viewed at a lower resolution.
+        BitSet ink=new BitSet();
+        protectInk(data,w,h,ink);
+        // Explicit fills and verified promotional strips may contain dark
+        // text. Never exempt the rest of a page from the ink guard.
+        for(Area a:regions)if(a.mode==FILL||a.mode==8){
+            int l=Math.max(0,(int)(a.l*w)),r=Math.min(w,(int)Math.ceil(a.r*w));
+            for(int y=Math.max(0,(int)(a.t*h));y<h&&y<a.b*h;y++)
+                if(l<r)ink.clear(y*w+l,y*w+r);
+        }
+        protectedPixels.or(ink);
+        byte[] original=data.clone();
         boolean changed=false;
         BitSet keep=new BitSet();
         for(Area a:regions)if(a.mode==5){
             int left=(int)(a.l*w),right=Math.min(w,(int)Math.ceil(a.r*w));
             for(int y=(int)(a.t*h);y<h && y<a.b*h;y++)keep.set(y*w+left,y*w+right);
         }
-        for(Area a:regions)if(a.mode!=5)changed|=filter(data,w,h,a,keep);
+        for(Area a:regions){
+            if(a.mode==WatermarkRestore.MODE){
+                changed|=restore.apply(data,w,h,(a.l+a.r)*.5*w,(a.t+a.b)*.5*h,
+                    (a.r-a.l)*.5*w,(a.b-a.t)*.5*h,a.angle);
+            }else if(a.mode!=5)changed|=filter(data,w,h,a,keep);
+        }
         if(!changed)return 0;
 
-        // Store monochrome pages as a single channel when it is lossless.
-        boolean grey=true;
-        for(int k=0;k<data.length;k+=3){
-            if(data[k]!=data[k+1]||data[k]!=data[k+2]){grey=false;break;}
+        // Only paint changed pixels. Keep the original text, OCR, vector graphics,
+        // fonts and page resources intact even on mixed scan/text pages.
+        byte[] alpha=mask(original,data,protectedPixels);
+        if(alpha==null)return 0;
+        int[] size={0};
+        PDFObject opacity=image(doc,w,h,alpha,true,null,size);
+        PDFObject patch=image(doc,w,h,data,false,opacity,size);
+        PDFObject p=doc.findPage(index);
+        PDFObject res=copy(doc,p.getInheritable("Resources"));
+        PDFObject objects=copy(doc,res.get("XObject"));
+        String name="DbRestore"+patch.asIndirect();
+        while(!objects.get(name).isNull())name+="x";
+        objects.put(name,patch);
+        res.put("XObject",objects);
+        p.put("Resources",res);
+        p.delete("Thumb");
+        Matrix m=new Matrix(bounds.x1-bounds.x0,0,0,bounds.y0-bounds.y1,
+            bounds.x0,bounds.y1).concat(view.invert());
+        String content=String.format(Locale.ROOT,
+            "\nQ\nq %.6f %.6f %.6f %.6f %.6f %.6f cm /%s Do Q\n",m.a,m.b,m.c,m.d,m.e,m.f,name);
+        PDFObject prior=p.get("Contents"),next=doc.newArray();
+        next.put(0,doc.addStream("q\n"));
+        if(prior.isArray()){
+            for(int k=0;k<prior.size();k++)next.put(next.size(),prior.get(k));
+        }else if(prior.isStream())next.put(next.size(),prior);
+        next.put(next.size(),doc.addStream(content));
+        p.put("Contents",next);
+        return size[0];
+    }
+
+    static void protectInk(byte[] rgb,int w,int h,BitSet keep){
+        for(int y=0;y<h;y++)for(int x=0;x<w;x++){
+            int k=3*(y*w+x);
+            if(Math.max(rgb[k]&255,Math.max(rgb[k+1]&255,rgb[k+2]&255))>=120)continue;
+            for(int j=Math.max(0,y-1);j<=Math.min(h-1,y+1);j++)
+                keep.set(j*w+Math.max(0,x-1),j*w+Math.min(w,x+2));
         }
-        if(grey)for(int k=0;k<w*h;k++)data[k]=data[k*3];
+    }
+
+    static byte[] mask(byte[] source,byte[] data,BitSet protectedPixels){
+        byte[] alpha=new byte[data.length/3];
+        boolean any=false;
+        for(int i=0;i<alpha.length;i++){
+            int p=3*i;
+            if(protectedPixels.get(i)||(source[p]==data[p]&&source[p+1]==data[p+1]&&source[p+2]==data[p+2])){
+                data[p]=data[p+1]=data[p+2]=0;
+            }else{
+                alpha[i]=(byte)255;
+                any=true;
+            }
+        }
+        return any?alpha:null;
+    }
+
+    private static PDFObject copy(PDFDocument doc,PDFObject source){
+        PDFObject result=doc.newDictionary();
+        if(source.isDictionary())for(PDFObject key:source)result.put(key,source.get(key));
+        return result;
+    }
+
+    private static PDFObject image(PDFDocument doc,int w,int h,byte[] data,boolean grey,
+                                   PDFObject mask,int[] size){
         PDFObject image=doc.newDictionary();
         image.put("Type",doc.newName("XObject"));
         image.put("Subtype",doc.newName("Image"));
@@ -151,34 +238,20 @@ final class ScanEraser {
         image.put("Width",w); image.put("Height",h);
         image.put("BitsPerComponent",8);
         image.put("Filter",doc.newName("FlateDecode"));
-        PDFObject res=doc.newDictionary(),objects=doc.newDictionary();
+        if(mask!=null)image.put("SMask",mask);
         Buffer buffer=new Buffer();
         Deflater zip=new Deflater(3);
-        int size=0;
         try{
-            zip.setInput(data,0,w*h*(grey?1:3));
+            zip.setInput(data);
             zip.finish();
             byte[] block=new byte[32768];
             while(!zip.finished()){
                 int n=zip.deflate(block);
                 buffer.writeBytesFrom(block,0,n);
-                size+=n;
+                size[0]+=n;
             }
-            objects.put("Clean",doc.addRawStream(buffer,image));
+            return doc.addRawStream(buffer,image);
         }finally{zip.end();buffer.destroy();}
-        res.put("XObject",objects);
-        PDFObject p=doc.findPage(index);
-        p.put("Resources",res);
-        p.delete("Thumb");
-        p.delete("Group");
-        // LocalPdf removes link annotations before rendering and verifies the saved copy.
-        // Transform the upright image back into original PDF coordinates.
-        Matrix m=new Matrix(bounds.x1-bounds.x0,0,0,bounds.y0-bounds.y1,
-            bounds.x0,bounds.y1).concat(view.invert());
-        String content=String.format(Locale.ROOT,
-            "q %.6f %.6f %.6f %.6f %.6f %.6f cm /Clean Do Q\n",m.a,m.b,m.c,m.d,m.e,m.f);
-        p.put("Contents",doc.addStream(content));
-        return size;
     }
 
     static boolean filter(byte[] data,int width,int height,Area a,BitSet keep){
@@ -228,10 +301,16 @@ final class ScanEraser {
             int r,g,b;
             if(a.mode==FILL){
                 r=paper[0];g=paper[1];b=paper[2];
+            }else if(a.mode==9){
+                double u=x-a.cx*width,v=y-a.cy*height;
+                if(keep.get(k/3)||high-low>6||low<a.shade-9||
+                   Math.abs(u*a.dy-v*a.dx)>width*a.band||
+                   Math.abs(u*a.dx+v*a.dy)>width*a.half)continue;
+                r=g=b=255;
             }else if(a.mode==8){
                 r=g=b=255;
             }else if(a.mode==7){
-                if(keep.get(k/3)||high-low<4||high-low>115||
+                if(low<120||keep.get(k/3)||high-low<4||high-low>115||
                    Math.abs((x-a.cx*width)*a.dy-(y-a.cy*height)*a.dx)>width*a.band||
                    !DiagonalInk.sameHue(red-low,green-low,blue-low,a.red,a.green,a.blue))continue;
                 // Estimate paper from the mode of the coloured strokes. Dark

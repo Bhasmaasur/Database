@@ -9,13 +9,13 @@ import 'package:material_ui/material_ui.dart';
 
 /// Pictures of the pages of one document. The latest ones are kept.
 class PageImages {
-  PageImages(this.document);
+  PageImages(this.document, {this.maxBytes = 48 * 1024 * 1024});
 
   final OpenPdf document;
   final _images = <(int, int), Future<ui.Image>>{};
   bool _isClosed = false;
 
-  static const _most = 48 * 1024 * 1024;
+  final int maxBytes;
   int _bytes = 0;
 
   // Rendering makes a native pixmap and a platform-channel copy in addition
@@ -63,11 +63,11 @@ class PageImages {
     final (page, width) = key;
     final size = document.pages[page];
     final bytes = width * width * size.height / size.width * 4;
-    return bytes.isFinite && bytes > 0 ? bytes.ceil() : _most;
+    return bytes.isFinite && bytes > 0 ? bytes.ceil() : maxBytes;
   }
 
   void _tidy() {
-    while (_bytes > _most && _images.length > 1) {
+    while (_bytes > maxBytes && _images.length > 1) {
       final oldest = _images.keys.first;
       _bytes -= _sizeOf(oldest);
       _drop(_images.remove(oldest)!);
@@ -86,6 +86,18 @@ class PageImages {
   }
 }
 
+/// Android has one preview worker. Keep waiting work here so disposed
+/// rows can drop their requests before submitting another native render.
+class PreviewQueue {
+  Future<void> _tail = Future<void>.value();
+
+  Future<void> schedule(Future<void> Function() task) {
+    final next = _tail.then((_) => task());
+    _tail = next.catchError((Object _) {});
+    return next;
+  }
+}
+
 /// A page of a document, as sharp as the space it has.
 class PagePicture extends StatefulWidget {
   const PagePicture({
@@ -93,6 +105,7 @@ class PagePicture extends StatefulWidget {
     required this.images,
     required this.page,
     this.sharpness = 1,
+    this.queue,
   });
 
   final PageImages images;
@@ -100,6 +113,7 @@ class PagePicture extends StatefulWidget {
 
   /// More for a page that is looked at closely.
   final double sharpness;
+  final PreviewQueue? queue;
 
   @override
   State<PagePicture> createState() => _PagePictureState();
@@ -133,12 +147,28 @@ class _PagePictureState extends State<PagePicture> {
     _wanted = key;
     _failed = false;
     try {
-      final image = await widget.images.of(widget.page, width);
-      if (!mounted || _wanted != key) return image.dispose();
-      setState(() {
-        _image?.dispose();
-        _image = image;
-      });
+      final queue = widget.queue;
+      Future<void> render() async {
+        if (!mounted || _wanted != key) return;
+        final image = await widget.images.of(widget.page, width);
+        if (!mounted || _wanted != key) return image.dispose();
+        setState(() {
+          _image?.dispose();
+          _image = image;
+        });
+      }
+
+      if (queue == null || widget.images._images.containsKey((key.$2, width))) {
+        await render();
+      } else {
+        // Defer cache misses during fast flings, but show cached pages at once.
+        while (mounted &&
+            _wanted == key &&
+            Scrollable.recommendDeferredLoadingForContext(context)) {
+          await Future<void>.delayed(const Duration(milliseconds: 50));
+        }
+        if (mounted && _wanted == key) await queue.schedule(render);
+      }
     } catch (_) {
       if (mounted && _wanted == key) setState(() => _failed = true);
     }

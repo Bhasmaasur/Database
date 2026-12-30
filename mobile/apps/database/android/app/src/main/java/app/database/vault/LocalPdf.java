@@ -137,6 +137,12 @@ public final class LocalPdf {
         return total;
     }
 
+    public static final class TextLoss extends IOException {
+        TextLoss(int page){
+            super("Cleanup would remove document text on page "+page+". Your original is unchanged. Try Links only.");
+        }
+    }
+
     private static void verifyLinks(PDFObject notes) throws IOException {
         if(!notes.isArray())return;
         for(int i=notes.size()-1;i>=0;i--){
@@ -184,16 +190,10 @@ public final class LocalPdf {
                     String kind=name(item,"Subtype");
                     annotations++;
                     if(kind.equals("Link")){
-                        boolean selected=allLinks||overlays.promotional(i,item);
+                        boolean promotion=erase&&overlays.promotional(i,item);
+                        boolean selected=allLinks||promotion;
                         if(selected)links++;
-                        if(erase){
-                            PDFObject action=item.get("A");
-                            if(action.isDictionary()&&action.get("URI").isString()){
-                                String uri=action.get("URI").asString().toLowerCase(Locale.ROOT);
-                                promo|=uri.contains("://t.me/")||uri.contains("://telegram.me/")||
-                                    uri.contains("://chat.whatsapp.com/")||uri.contains("://wa.me/");
-                            }
-                        }
+                        promo|=promotion;
                         if(removeLinks&&selected)notes.delete(n);
                     }
                     if(!linksOnly && (kind.equals("Watermark")||(kind.equals("Stamp")&&(name(item,"Name").equalsIgnoreCase("Watermark")||stamped(item))))){
@@ -259,17 +259,30 @@ public final class LocalPdf {
             if(!changed.isEmpty()){
                 progress(98);
                 PDFDocument saved=open((String)args.get("out"),args);
+                PDFDocument original=null;
                 try{
+                    if(!linksOnly)original=open((String)args.get("path"),args);
                     if(saved.countPages()!=pdf.countPages() || saved.isUnencryptedPDF()!=pdf.isUnencryptedPDF())
                         throw new IOException("PDF verification failed");
                     for(int i=changed.nextSetBit(0);i>=0;i=changed.nextSetBit(i+1)){
+                        if(original!=null){
+                            Map<String,Integer> remaining=PageText.read(saved,i);
+                            if(!PageText.retained(PageText.read(original,i),remaining)){
+                                // Tagged watermark layers can contain arbitrary text.
+                                // Rebuild a reference without those explicit layers only.
+                                LocalPdf reference=new LocalPdf(original,args);
+                                reference.scanContents(original.findPage(i),true,false,i);
+                                if(reference.marks==0||!PageText.retained(PageText.read(original,i),remaining))
+                                    throw new TextLoss(i+1);
+                            }
+                        }
                         PDFObject notes=saved.findPage(i).get("Annots");
                         if(notes.isArray())for(int j=0;j<notes.size();j++){
                             if("Link".equals(name(notes.get(j),"Subtype"))&&(allLinks||overlays.promotional(i,notes.get(j))))
                                 throw new IOException("Could not verify link removal");
                         }
                     }
-                }finally{saved.destroy();}
+                }finally{saved.destroy();if(original!=null)original.destroy();}
                 progress(99);
             }
             return;}

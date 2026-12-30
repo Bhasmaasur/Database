@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:dbui_components/dbui_components.dart';
 import 'package:dbui_components/hugeicons.dart';
+import 'package:database/services/built_in_models.dart';
 import 'package:database/services/files/phone_files.dart';
 import 'package:database/services/files/working_copies.dart';
 import 'package:database/services/pdf/pdf_engine.dart';
@@ -76,6 +77,8 @@ class _EraseState extends PdfToolState<ErasePage> {
   Future<void> _preview() async {
     if (_running || _after != null) return;
     _running = true;
+    final restoring = !_linksOnly &&
+        _regions.any((r) => r.mode == EraseRegion.restore);
     final target = File(newPdfPath('cleaned.pdf'));
     final report = File('${target.path}.txt');
     final status = File('${target.path}.progress');
@@ -85,6 +88,8 @@ class _EraseState extends PdfToolState<ErasePage> {
         context,
         _linksOnly
             ? 'Checking links…'
+            : restoring
+            ? 'Restoring selected areas offline…'
             : _auto
             ? 'Finding repeated stamps and links…'
             : 'Cleaning selected areas…',
@@ -116,6 +121,8 @@ class _EraseState extends PdfToolState<ErasePage> {
           try {
             await PdfEngine.instance.run<Object?>('local.erase', {
               'status': status.path,
+              if (restoring || (_auto && !_linksOnly))
+                'restoreModel': await BuiltInModels.restorePath(),
               ...document.source,
               'regions': [
                 if (!_linksOnly)
@@ -325,7 +332,7 @@ class _EraseState extends PdfToolState<ErasePage> {
             const SizedBox(height: 9),
             hint(
               _visual > 0
-                  ? '$_details. Text on edited images won’t be selectable.'
+                  ? '$_details. Check the cleaned areas before saving.'
                   : _allLinks
                   ? '$_details. Includes internal links.'
                   : '$_details. Internal links kept.',
@@ -362,9 +369,17 @@ class _EraseState extends PdfToolState<ErasePage> {
               ),
             if (!_linksOnly) ...[
               SegmentedComponent<int>(
-                segments: const [(2, 'Erase'), (0, 'Colour'), (1, 'Faint')],
+                segments: const [
+                  (2, 'Erase'),
+                  (EraseRegion.restore, 'Restore'),
+                  (0, 'Colour'),
+                  (1, 'Faint'),
+                ],
                 selected: _boxes.mode,
-                onChanged: (v) => setState(() => _boxes.setMode(v)),
+                onChanged: (v) => setState(() {
+                  _boxes.setMode(v);
+                  if (v == EraseRegion.restore) _auto = false;
+                }),
               ),
               const SizedBox(height: 6),
               if (_boxes.active case final box?)
@@ -384,10 +399,12 @@ class _EraseState extends PdfToolState<ErasePage> {
                 _boxes.active != null
                     ? 'Drag inside to move, corners to resize or the circle to rotate. Tap degrees for an exact angle.'
                     : switch (_boxes.mode) {
+                        EraseRegion.restore =>
+                          'Draw a tight box over a pale mark. Check restored text and artwork before saving.',
                         0 => 'Colour targets pale coloured ink on white paper.',
                         1 => 'Faint lightens grey ink and may lighten photos.',
                         _ =>
-                          'Erase clears everything inside, including printed links.',
+                          'Erase covers image content. Use Redact for sensitive text.',
                       },
               ),
               Row(
@@ -443,12 +460,20 @@ class _EraseState extends PdfToolState<ErasePage> {
           : _linksOnly
           ? (_allLinks ? 'Remove all links' : 'Remove promotional links')
           : _regions.isEmpty
-          ? 'Scan automatically'
+          ? (_boxes.mode == EraseRegion.restore && !_auto
+                ? 'Draw a box to restore'
+                : 'Scan automatically')
           : 'Preview ${_regions.length} ${_regions.length == 1 ? "box" : "boxes"}',
       onAction: preview
           ? _save
           : () async {
-              if (!_linksOnly && _regions.isEmpty) setState(() => _auto = true);
+              if (!_linksOnly && _regions.isEmpty) {
+                if (_boxes.mode == EraseRegion.restore && !_auto) {
+                  setState(() => _miss = true);
+                  return;
+                }
+                setState(() => _auto = true);
+              }
               await _preview();
             },
       body: PagedCanvas(

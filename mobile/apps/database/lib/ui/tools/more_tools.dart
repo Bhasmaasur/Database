@@ -10,6 +10,7 @@ import 'package:image/image.dart' as img;
 import 'package:database/services/files/working_copies.dart';
 import 'package:database/services/pdf/pdf_engine.dart';
 import 'package:database/services/workbench/office.dart';
+import 'package:database/ui/tools/compare_pages.dart';
 import 'package:database/ui/tools/compare_text.dart';
 import 'package:database/ui/tools/file_picker_page.dart';
 import 'package:database/ui/tools/file_studio.dart';
@@ -85,10 +86,10 @@ Future<void> moreTools(
     try {
       other = await openPdf(context, second);
       if (other == null || !context.mounted) return;
-      final images = [PageImages(pdf), PageImages(other)];
-      final count = pdf.pages.length > other.pages.length
-          ? pdf.pages.length
-          : other.pages.length;
+      final images = [
+        PageImages(pdf, maxBytes: 24 * 1024 * 1024),
+        PageImages(other, maxBytes: 24 * 1024 * 1024),
+      ];
       try {
         await Navigator.of(context).push(
           MaterialPageRoute<void>(
@@ -121,47 +122,7 @@ Future<void> moreTools(
                       ),
                       child: const Text('Find text changes with AI'),
                     ),
-                    Expanded(
-                      child: ListView.builder(
-                        itemCount: count,
-                        itemBuilder: (ctx, index) => Column(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.all(8),
-                              child: Text('Page ${index + 1}'),
-                            ),
-                            InteractiveViewer(
-                              maxScale: 5,
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  for (final image in images)
-                                    Expanded(
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(4),
-                                        child:
-                                            index >= image.document.pages.length
-                                            ? const Text('No page')
-                                            : AspectRatio(
-                                                aspectRatio: image
-                                                    .document
-                                                    .pages[index]
-                                                    .aspectRatio,
-                                                child: PagePicture(
-                                                  images: image,
-                                                  page: index,
-                                                  sharpness: 2,
-                                                ),
-                                              ),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                    Expanded(child: ComparePages(images: images)),
                   ],
                 ),
               ),

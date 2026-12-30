@@ -1,0 +1,57 @@
+package app.database.vault;
+
+import com.artifex.mupdf.fitz.*;
+import java.util.*;
+
+/** Protect readable text, including invisible OCR, independently of image cleanup. */
+final class PageText {
+    static Map<String,Integer> read(PDFDocument doc,int page){
+        Page sheet=doc.loadPage(page);
+        try{return inspect(sheet,null,0,0);}
+        finally{sheet.destroy();}
+    }
+
+    static Map<String,Integer> inspect(Page page,BitSet protectedPixels,int w,int h){
+        Map<String,Integer> lines=new HashMap<>();
+        Rect bounds=page.getBounds();
+        float width=bounds.x1-bounds.x0,height=bounds.y1-bounds.y0;
+        StructuredText text=page.toStructuredText();
+        try{
+            for(StructuredText.TextBlock block:text.getBlocks()){
+                if(block.lines==null)continue;
+                for(StructuredText.TextLine line:block.lines){
+                    if(line.chars==null)continue;
+                    StringBuilder label=new StringBuilder();
+                    for(StructuredText.TextChar ch:line.chars)label.appendCodePoint(ch.c);
+                    String s=label.toString().trim();
+                    if(s.isEmpty())continue;
+                    Rect box=line.bbox;
+                    if(box!=null){
+                        float top=(box.y0-bounds.y0)/height,bottom=(box.y1-bounds.y0)/height;
+                        boolean margin=top<=.13f||bottom>=.87f;
+                        if((margin && (InkDetector.social(s)||MarginAd.promotion(s,true)))||
+                           (box.y1-box.y0>=24 && TextStamp.label(s)))continue;
+                    }
+                    lines.merge(s,1,Integer::sum);
+                    if(protectedPixels==null)continue;
+                    for(StructuredText.TextChar ch:line.chars){
+                        if(Character.isWhitespace(ch.c))continue;
+                        Rect r=ch.quad.toRect();
+                        int l=Math.max(0,(int)Math.floor((r.x0-bounds.x0)*w/width)-1);
+                        int t=Math.max(0,(int)Math.floor((r.y0-bounds.y0)*h/height)-1);
+                        int right=Math.min(w,(int)Math.ceil((r.x1-bounds.x0)*w/width)+1);
+                        int b=Math.min(h,(int)Math.ceil((r.y1-bounds.y0)*h/height)+1);
+                        if(l<right)for(int y=t;y<b;y++)protectedPixels.set(y*w+l,y*w+right);
+                    }
+                }
+            }
+        }finally{text.destroy();}
+        return lines;
+    }
+
+    static boolean retained(Map<String,Integer> before,Map<String,Integer> after){
+        for(Map.Entry<String,Integer> line:before.entrySet())
+            if(after.getOrDefault(line.getKey(),0)<line.getValue())return false;
+        return true;
+    }
+}

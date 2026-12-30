@@ -120,13 +120,16 @@ final class MarginAd {
             }
             n=0;
         }
-        return !array&&!rect&&!inText&&shown==1&&(band||linked)&&promotion(label.toString(),linked);
+        if(array||rect||inText||shown!=1)return false;
+        String text=label.toString();
+        return InkDetector.social(text)||((band||linked)&&promotion(text,linked));
     }
     static String strip(String text,float w,float h,boolean linked){
         if(w<20||h<20||(!text.contains("Tj")&&!text.contains("TJ")))return text;
         // Quickly reject ordinary body pages. Accept octal, hex and plain handles.
         if(!linked&&!text.contains("@")&&!text.contains("\\100")&&!text.contains("t.me/")
-                &&!(text.contains("<")&&text.contains("40"))&&!text.contains("telegram.me/"))return text;
+                &&!text.contains("<")&&!text.contains("telegram.me/")&&!text.contains("://")&&
+                !text.contains("youtube.com/"))return text;
         WatermarkContent input=new WatermarkContent(text,null);
         int[] stack=new int[128];
         int depth=0,last=0,bt=0,dict=0,array=0;

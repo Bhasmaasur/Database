@@ -1,8 +1,17 @@
 # Changelog
 
+## 1.9.7 beta 1
+
+Android build 41 · [Release and verification notes](docs/RELEASE.md)
+
+- In Compare PDFs, skip previews for pages scrolled past, sharpen after zooming and avoid computing text embeddings for unchanged runs.
+- Find pale stamps on scanned pages and run offline restoration on selected regions.
+- Preserve selectable text and OCR layers during visual edits. Check the saved copy for lost document text.
+- Recognize more channel invitations and printed promotional links. Keep internal page links in Promotional links mode.
+
 ## 1.9.6 beta 1
 
-Android build 40 · [Release and verification notes](docs/RELEASE.md)
+Android build 40 · [Release and verification notes](https://github.com/Bhasmaasur/Database/releases/tag/v1.9.6-beta.1)
 
 - Open directly into the app or the lock screen after Android finishes startup.
 - Keep the swipe-back gesture and shorten page transitions to 210 ms on entry and 170 ms on exit.

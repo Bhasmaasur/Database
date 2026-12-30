@@ -148,6 +148,12 @@ final class OverlayCleaner {
                         patternFound=true;
                         if(id>0)patterned.add(id);
                     }
+                    if(auto && bt<0 && paint.group>=0 && end-paint.group<=1536 && prev.equals("ET") &&
+                       TextStamp.matches(text.substring(paint.group,end),faded(res,paint.state))){
+                        remove.add(new Op(paint.group,end));
+                        patternFound=true;
+                        if(id>0)patterned.add(id);
+                    }
                     if(!stack.isEmpty())paint=stack.pop();
                 }else if(token.equals("gs")&&prev.startsWith("/")){
                     paint.state=prev.substring(1);

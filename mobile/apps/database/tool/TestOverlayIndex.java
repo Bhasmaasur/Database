@@ -16,6 +16,13 @@ public final class TestOverlayIndex {
         assert invite("https://www.youtube.com/@sample?sub_confirmation=1");
         assert invite("https://chat.whatsapp.com/ExampleCode");
         assert invite("https://discord.gg/example");
+        assert invite("tg://join?invite=Invite_123");
+        assert invite("https://telegram.dog/+SampleCode");
+        assert invite("https://discordapp.com/invite/Example");
+        assert !invite("tg://resolve?domain=Example");
+        assert !invite("https://youtube.com/watch?v=123%26sub_confirmation=1");
+        assert !invite("https://example.org@t.me/+SampleCode");
+        assert !invite("tg://join?text=invite=Invite_123");
         for(String link:Arrays.asList("https://t.me/channel/238","https://t.me.example.com/+sample",
               "mailto:test@sample.org","https://www.youtube.com/watch?v=chapter1",
               "https://example.org?ref=https://t.me/+abc123","file:///tmp/test","#page=23"))

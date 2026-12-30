@@ -19,6 +19,13 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/check_source.py
       - run: bash -n scripts/test_flutter.sh
+      - name: Verify the trained gray stamp model
+        working-directory: mobile/apps/database
+        run: |
+          node tool/train_gray.cjs
+          git diff --exit-code -- android/app/src/main/java/app/database/vault/GrayModel.java
+      - name: Compile the Android eraser and test rendered pages and links
+        run: bash scripts/test_eraser.sh
 
   android:
     if: github.event_name == 'workflow_dispatch'
@@ -62,3 +69,11 @@ jobs:
           apk=build/app/outputs/flutter-apk/app-release.apk
           python3 tool/check_android_apk.py "$apk"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk"
+      - name: Retain the test-signed APK for offline release signing
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: database-test-signed
+          path: mobile/apps/database/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1

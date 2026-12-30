@@ -4,7 +4,7 @@ Database can be used locally. Files, previews, preferences and edits use app sto
 
 ## When data leaves the device
 
-- Scanning and bundled OCR run locally. Opening a web address or converting a web page requires network access. The website receives a request.
+- Scanning, bundled OCR and the AI eraser run locally. The eraser uses models installed with the app. Opening a web address or converting a web page requires network access. The website receives a request.
 - With Google Drive backup enabled, Database uses the folder or Google account you authorize. Telegram backup uses your account and Saved Messages. Backup contents are encrypted by the app. A service can still observe account activity, transfer times and file sizes.
 - Sharing or exporting sends a copy to the selected destination. Its own storage and retention rules apply.
 - Diagnostic logs can contain filenames, paths or errors. Review and redact them before sharing. Never post an unedited log or a private document in a public issue.

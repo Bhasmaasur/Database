@@ -14,8 +14,14 @@ final class InkDetector {
         "|youtube[:|–—·-]*(?:https?://)?(?:www\\.|m\\.)?(?:youtube\\.com|youtu\\.be)/)"+
         "[a-z0-9@_+./?=&%#-]{2,160}$");
     static boolean social(String s){
-        return s.length()<=220 && SOCIAL.matcher(s.toLowerCase(Locale.ROOT)
-            .replaceAll("[\\s\\u00a0\\u200b]+","")).matches();
+        if(s.length()>220)return false;
+        String label=s.trim().toLowerCase(Locale.ROOT);
+        if(label.contains("://")&&(OverlayIndex.channel(label)||OverlayIndex.invite(label)))return true;
+        if(label.startsWith("t.me/")||label.startsWith("telegram.me/")){
+            String url="https://"+label;
+            if(OverlayIndex.channel(url)||OverlayIndex.invite(url))return true;
+        }
+        return SOCIAL.matcher(label.replaceAll("[\\s\\u00a0\\u200b]+","")).matches();
     }
 
     static final class Fragment {
@@ -28,7 +34,9 @@ final class InkDetector {
 
     static void socialMargins(int page,List<Fragment> lines,List<List<Number>> out){
         lines.sort(Comparator.comparingDouble(a->a.l));
+        BitSet joined=new BitSet();
         for(int i=0;i<lines.size();i++){
+            if(joined.get(i))continue;
             Fragment a=lines.get(i);
             if(a.b-a.t>.04f || (a.t>.12f && a.b<.88f) || a.text.length()>220)continue;
             float right=a.r,top=a.t,bottom=a.b;
@@ -41,6 +49,8 @@ final class InkDetector {
                 if(b.l<right-.003f || b.b-b.t>.04f ||
                     Math.abs((a.t+a.b)-(b.t+b.b))>.7f*(a.b-a.t))continue;
                 if(social(text) && b.l-right>.008f)break;
+                // A URL joined to a label or citation isn't a second standalone ad.
+                joined.set(j);
                 text+=b.text;
                 right=b.r;top=Math.min(top,b.t);bottom=Math.max(bottom,b.b);
             }
@@ -80,6 +90,13 @@ final class InkDetector {
                 }
             }
         }finally{text.destroy();}
+        // A few oblique edges on a selectable page are often a diagram.
+        // Retain only page-scale stamp detections and verified banners there.
+        if(!out.isEmpty()&&!PageText.inspect(page,null,0,0).isEmpty())
+            out.removeIf(row->{
+                int mode=row.get(1).intValue();
+                return mode>=3&&mode<=6;
+            });
         socialMargins(index,lines,out);
         return out;
     }
@@ -93,6 +110,9 @@ final class InkDetector {
             byte[] rgb=p.getSamples();
             int w=p.getWidth(),h=p.getHeight();
             out=analyse(rgb,w,h,index);
+            // A gray running header alone may be a chapter title. Only clear
+            // entire rectangles for confirmed invitations and OCR-checked ads.
+            out.removeIf(row->row.get(1).intValue()==2);
             if(banners){
                 int top=BannerReader.edge(rgb,w,h,false),bottom=BannerReader.edge(rgb,w,h,true);
                 if(top>0)out.add(Arrays.<Number>asList(index,8,0,0,1,top/(double)h));
@@ -113,6 +133,8 @@ final class InkDetector {
                 header(rgb,w,h,page,focused);
                 return focused;
             }
+            List<Number> gray=GrayStamp.find(rgb,w,h,page);
+            if(gray!=null)return new ArrayList<>(Collections.singletonList(gray));
         }
         List<List<Number>> out=windows(rgb,w,h,page);
         // Very large letters can fill the normal model window. Try a wider

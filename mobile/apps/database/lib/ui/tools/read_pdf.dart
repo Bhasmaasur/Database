@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:database/services/files/working_copies.dart';
 import 'package:database/services/ocr/document_ocr.dart';
@@ -136,6 +137,24 @@ Future<List<List<Object>>> scanLines(
   }
 }
 
+// Normalizing every page of a long document can block the UI isolate.
+// Only return normalized strings for pages that actually need OCR.
+Future<Map<int, String>> _ocrCandidates(
+  List<String> text,
+  List<bool> raster,
+  bool forSearch,
+) => Isolate.run(() {
+  final candidates = <int, String>{};
+  for (int i = 0; i < text.length; i++) {
+    final plain = _normalized(text[i]);
+    // Short selectable headers should not conceal a scanned page.
+    if (!forSearch && plain.length >= (raster[i] ? 220 : 40)) continue;
+    if (forSearch && !raster[i] && plain.length >= 100) continue;
+    candidates[i] = plain;
+  }
+  return candidates;
+});
+
 Future<PdfReading> readPdf(
   OpenPdf pdf,
   PdfProgress progress, {
@@ -166,12 +185,10 @@ Future<PdfReading> readPdf(
   int failed = 0;
   ScanReader? reader;
   try {
-    for (int i = 0; i < text.length; i++) {
+    final candidates = await _ocrCandidates(text, raster, forSearch);
+    for (final entry in candidates.entries) {
+      final i = entry.key, plain = entry.value;
       progress(i + 1, text.length);
-      final plain = _normalized(text[i]);
-      // Short selectable headers should not conceal a scanned page.
-      if (!forSearch && plain.length >= (raster[i] ? 220 : 40)) continue;
-      if (forSearch && !raster[i] && plain.length >= 100) continue;
       try {
         final found = await scanLines(
           pdf,
@@ -204,6 +221,7 @@ Future<PdfReading> readPdf(
         failed++;
       }
     }
+    progress(text.length, text.length);
   } finally {
     await reader?.close();
   }

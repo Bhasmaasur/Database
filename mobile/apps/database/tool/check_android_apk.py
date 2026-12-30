@@ -11,9 +11,15 @@ def check(path):
     errors = []
     with ZipFile(path) as archive:
         paths = set(archive.namelist())
+        import hashlib
+        model = "assets/flutter_assets/assets/models/watermark-v1.onnx"
+        if model not in paths or hashlib.sha256(archive.read(model)).hexdigest() != (
+                "c9535ab7449cc566c0a9509017db34644813af5fba59af0998e4194433c1a832"):
+            errors.append("Missing or changed watermark model")
         for abi in ('arm64-v8a', 'armeabi-v7a'):
             prefix = f'lib/{abi}/'
-            for name in ('libapp.so', 'libflutter.so', 'libdatabase_frb.so', 'libsodium.so'):
+            for name in ('libapp.so', 'libflutter.so', 'libdatabase_frb.so', 'libsodium.so',
+                         'libonnxruntime.so', 'libonnxruntime4j_jni.so'):
                 if prefix + name not in paths:
                     errors.append(f'Missing {prefix}{name}')
             if prefix + 'libapp.so' not in paths:
