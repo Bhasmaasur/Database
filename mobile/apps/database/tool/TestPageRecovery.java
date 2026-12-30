@@ -32,8 +32,9 @@ public final class TestPageRecovery {
                 String content=text("Lesson "+i+" total 1234.56",150,400,16)
                     +text("Made with Xodo PDF Reader and Editor",180,825,12);
                 if(i==0)content+="q /Button Do Q\n";
-                if(i==1)content+="q /Pale gs BT /F 16 Tf .84 .54 -.54 .84 100 240 Tm (Retain my notes) Tj ET Q\n";
+                if(i==1)content+="q /Pale gs BT /F 24 Tf .84 .54 -.54 .84 100 240 Tm (Retain my notes) Tj ET Q\n";
                 if(i>1)content+="q /Pale gs BT /F 48 Tf .84 .54 -.54 .84 130 290 Tm (READING CLUB) Tj ET Q\n";
+                if(i==2)content+="q /Pale gs BT /F 12 Tf .84 .54 -.54 .84 90 230 Tm (Small caption) Tj ET Q\n";
                 PDFObject page=doc.addPage(PAPER,0,res,content);
                 if(i==0){
                     PDFObject link=doc.newDictionary(),action=doc.newDictionary(),notes=doc.newArray();
@@ -71,6 +72,7 @@ public final class TestPageRecovery {
                             String text=sheet.asText();
                             assert text.contains("Lesson "+i+" total 1234.56"):text;
                             assert i!=1||text.contains("Retain my notes"):text;
+                            assert i!=2||text.contains("Small caption"):text;
                             assert !text.contains("Xodo")&&!text.contains("CLICK HERE")&&!text.contains("READING CLUB"):text;
                         }finally{sheet.destroy();}
                     }finally{page.destroy();}
