@@ -10,8 +10,11 @@ Use Linux, Git, Python 3.11 or newer, Flutter 3.50.3 with its bundled Dart SDK, 
 flutter doctor -v
 rustup target add aarch64-linux-android armv7-linux-androideabi
 python3 scripts/check_source.py
+bash scripts/prepare_model.sh
 bash scripts/test_flutter.sh
 ```
+
+The full release source ZIP includes the offline classifier. In a Git checkout, run `bash scripts/prepare_model.sh` before building. It downloads the 80 MB model from this repository’s 1.9.9 beta 1 release and checks its SHA-256. Both test scripts also perform this step. The app ships with the model and uses it offline.
 
 The Flutter script fetches workspace dependencies, generates localizations and runs the selected tests. The first build needs network access for Flutter, Cargo, Gradle, the Android runtime packages and MuPDF. The GitHub workflow runs the source checks on pushes to main and pull requests. Running **Database checks** manually adds the Android job with a disposable signing key. The job retains a test-signed APK for one day. Only distribute a release signed with the original key.
 
@@ -79,19 +82,25 @@ The Java source check compiles `tool/TestPageRecovery.java` with the Android cla
 
 ### Offline watermark and link classifier
 
-From `mobile/apps/database` run `OPENBLAS_NUM_THREADS=2 python3 tool/train_cleanup.py` with Python 3.12, NumPy 2.6.0 and ONNX 1.24.0. The script overwrites `assets/models/cleanup-1m-v1.onnx`. The training set contains 30,783 synthetic candidates. No user documents or links are read. A separate set of 4,284 synthetic inputs excludes strings seen during training. The development set was used to tune the model. Its counts do not estimate performance on arbitrary PDFs.
+The 1.9.9 preview uses a 20,000,000-parameter ONNX classifier. It starts with the 1.9.8 checkpoint, widens the first two layers, adds a hidden layer and fine-tunes all four layers on 40,986 synthetic rows for four epochs. The second stage trains a low-rank correction and the output layers on 22,000 rows, including examples reused from the first stage. It folds the correction into the second weight matrix for export. The layer widths are 1,536 → 9,293 → 605 → 154 → 3, including 19,989,945 weights and 10,055 biases. The three classes are ordinary content, watermark and promotion.
 
-The network uses 1,530 hashed character features and six features for location, angle, appearance, destination, link context and length. The fully connected layers have widths of 591, 154 and 3 for a total of 1,000,000 trained weights and biases. The output classes are ordinary content, watermark and promotion. Predictions below 0.995 default to keeping the content. The Android code also requires evidence such as transparency, location or a matching invitation path. Ordinary page navigation is outside this model's scope.
+Run these commands in `mobile/apps/database` with Python 3.12. Keep the 1.9.8 checkpoint unchanged.
 
-The packaged SHA-256 is `567f4e8bd255c92bae549af3ee05e970dea5676a76ca834e07ad218956349db3`. Different math libraries can produce different bytes. Before updating the pinned hashes in `scripts/test_eraser.sh` and `tool/check_android_apk.py`, run the desktop model tests, check the confusion matrix and test both removal and preservation on sample PDFs. The separate image restoration model is unchanged.
+```sh
+python3 -m pip install numpy==2.6.0 scipy==1.17.0 onnx==1.24.0 onnxruntime==1.32.0
+OPENBLAS_NUM_THREADS=4 python3 tool/train_cleanup_20m.py
+python3 tool/evaluate_cleanup.py
+```
 
-### Model size comparison
+Training uses synthetic text and URLs only. The script writes `assets/models/cleanup-20m-v2.onnx`. Its packaged SHA-256 is `39fdf27282999d5f24a7598037ac07d8ac43be1c37bc806721cd9b7e6c20c16f`. Math libraries can change the exported bytes. Check the results before updating the hash pins in the Android package checker and the eraser tests. The previous 4 MB model is available when the 80 MB model cannot be copied to local storage.
 
-Both models trained for nine epochs on the same generated examples. The comparison used the same 0.995 threshold, CPU ONNX Runtime with one inference thread, and seven runs of 128 single-candidate predictions. Timings are desktop medians per candidate. The larger experimental model used hidden layers of 3,528 and 1,296 units.
+The model needs structural checks. The Android classifier requires eligible text geometry, labels or URL paths and a model score of at least 0.995. The development set and stress cases informed calibration. The separate 900-example validation set includes generator credits, invitation paths, follow prompts, references and handbook URLs. With the Java eligibility checks enabled, results were as follows.
 
-| Classifier | Watermarks flagged | Promotions flagged | Ordinary examples flagged | Median prediction |
-| --- | ---: | ---: | ---: | ---: |
-| 1,000,000 parameters · 4 MB | 850/989 | 1,022/1,098 | 0/2,197 | 0.10 ms |
-| 10,000,011 parameters · 40 MB | 923/989 | 1,059/1,098 | 0/2,197 | 1.68 ms |
+| Classifier | Credits detected | Promotions detected | Ordinary references flagged |
+| --- | ---: | ---: | ---: |
+| 1.9.8 | 171/180 | 155/360 | 0/360 |
+| 1.9.9 | 180/180 | 223/360 | 0/360 |
 
-A separate 20-page generated PDF used different angled stamps with identical words printed normally in the body. Each page also included an external promotional link, the same URL in the body, a documentation link and internal navigation. With either model the eraser removed 20 stamps and 16 promotional links while retaining all three control links on every page and the ordinary text. Only the 4 MB model ships in the app.
+The 20M classifier by itself flagged 124 of 360 ordinary references in this test. Keep the Java checks in place. The Python command above reports unguarded results. Run `bash scripts/test_eraser.sh` from the repository root with the same Python dependencies for guarded results. These counts measure individual synthetic candidates. They cannot predict success on whole PDFs. Larger weights increase memory and per-candidate latency. The app caches repeated candidates within each job.
+
+All links mode removes PDF Link annotations, including internal page links, through the document engine. Printed text and URLs embedded in images can remain. The classifier does not reconstruct pixels. The separate image restoration model is unchanged. With desktop MuPDF JNI available, run `TestPageRecovery` with the classifier path and assertions enabled to verify both link modes, repeated stamps, protected text and the unchanged source in a generated six-page PDF.

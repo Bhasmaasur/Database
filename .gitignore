@@ -67,3 +67,6 @@ android/key.properties.*
 **/android/app/*.ks
 *.pdf
 !mobile/apps/database/test/fixtures/Practice document.pdf
+
+# Published classifier, installed by scripts/prepare_model.sh
+/mobile/apps/database/assets/models/cleanup-20m-v2.onnx

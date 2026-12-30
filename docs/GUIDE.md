@@ -39,13 +39,22 @@ For an isolated label at the top or bottom, choose **Adjust → Erase** and draw
 
 For a missed mark, tap **Adjust**, choose **Restore** and draw a tight box around the mark. Restore runs offline and can take longer on large selections. It lightens pale marks and protects dark ink. It cannot recover letters hidden completely by opaque ink.
 
-**Links only** targets clickable links and matching image banners. The app uses a local classifier to check external invitations near the top and bottom of a page. A link in the middle of a paragraph may remain clickable. **Promotional links** keeps internal navigation. Choose **All links** to remove page links too.
+**All links** is the default. It removes clickable PDF links, including links in the table of contents. To keep internal navigation, choose **Adjust → Promotional links** and preview the result again. **Links only** skips watermark cleanup and targets matching links and image banners.
 
 Automatic cleanup can remove real artwork or leave marks behind. A printed address may survive hyperlink removal. Visual changes can leave the original content in the PDF. Use a dedicated redaction tool for sensitive content and independently verify the saved file before sharing.
 
 ## Organize
 
 Use **Organize** to rotate, reorder or delete pages. Use **Merge** to combine documents, **Split** for separate PDFs or **Crop & resize** to adjust the visible area. Large documents need temporary storage.
+
+### Split PDF
+
+Select **Tools → Split** and open your PDF. The panel shows the page count.
+
+- **Every N pages** makes groups of the size you enter. The last group can be shorter.
+- **Custom ranges** accepts entries such as `1-5, 7-8, 10`. Tap **Split** to save three files or merge the eight pages in the order entered. Each page can appear only once.
+- **Every page** saves each page as its own PDF.
+- **Pick visually** lets you select thumbnails to extract or choose where each part begins.
 
 ## Export
 

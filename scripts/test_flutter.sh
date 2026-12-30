@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+bash "$(dirname "$0")/prepare_model.sh"
 cd "$(dirname "$0")/../mobile"
 flutter pub get
 (cd packages/strings && flutter gen-l10n)
@@ -8,6 +9,7 @@ cd apps/database
 flutter test -j 1 \
   test/startup_registration_test.dart \
   test/ui/reader_tools_test.dart \
+  test/ui/split_plan_test.dart \
   test/ui/navigation_performance_test.dart \
   test/ui/compare_pages_test.dart \
   test/ui/pages/pdf_viewer_page_test.dart \

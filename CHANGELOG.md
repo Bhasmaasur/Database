@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.9 beta 1
+
+Android build 43 · [Release and verification notes](docs/RELEASE.md)
+
+- Split every N pages, split each page separately or enter ranges such as `1-5, 7-8, 10`. Save each range separately or merge the ranges in the order entered. Pick visually still supports thumbnail selection and manual split points.
+- Use a 20-million-parameter offline classifier for candidate watermark text and promotional links. Keep the smaller classifier as a low-storage fallback. The image restoration model is unchanged.
+- AI eraser now previews removal of all clickable links, including internal navigation. Choose **Adjust → Promotional links** to preserve internal links. Review the copy before saving.
+
 ## 1.9.8 beta 1
 
 Android build 42 · [Release and verification notes](docs/RELEASE.md)

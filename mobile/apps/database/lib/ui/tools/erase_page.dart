@@ -28,7 +28,7 @@ class ErasePage extends PdfToolPage {
 class _EraseState extends PdfToolState<ErasePage> {
   int _page = 0;
   bool _auto = true, _running = false;
-  bool _miss = false, _banners = true, _allLinks = false;
+  bool _miss = false, _banners = true, _allLinks = true;
   bool _linksOnly = false;
   String _bannerPages = '', _protectedPages = '';
   final _boxes = EraseSelection();
@@ -336,11 +336,14 @@ class _EraseState extends PdfToolState<ErasePage> {
             ),
             const SizedBox(height: 9),
             hint(
-              _visual > 0
-                  ? '$_details. Check the cleaned areas before saving.'
-                  : _allLinks
-                  ? '$_details. Includes internal links.'
-                  : '$_details. Internal links kept.',
+              [
+                _details,
+                if (_links > 0)
+                  _allLinks
+                      ? 'This includes page navigation. Tap Adjust to keep internal links.'
+                      : 'Internal links kept.',
+                if (_visual > 0) 'Review edited images before saving.',
+              ].join(' '),
             ),
           ] else ...[
             SegmentedComponent<bool>(

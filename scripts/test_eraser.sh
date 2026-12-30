@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # JVM tests for the actual Android eraser classes. No emulator or OCR session.
 set -euo pipefail
+bash "$(dirname "$0")/prepare_model.sh"
 cd "$(dirname "$0")/../mobile/apps/database"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
@@ -18,13 +19,19 @@ curl -fsSL --retry 2 --max-time 180 \
 echo "e1a55bd0fe8f03c7c0a2ee4e1f9e90fd0630302bed79cba5cb78418450749f48  $work/ort.aar" | sha256sum -c -
 echo "e0ab4a1af57d2da09097202f2dfd691e390c82e81183314788ccde4cf7c3cc38  $work/cpu.jar" | sha256sum -c -
 echo "c9535ab7449cc566c0a9509017db34644813af5fba59af0998e4194433c1a832  assets/models/watermark-v1.onnx" | sha256sum -c -
-echo "567f4e8bd255c92bae549af3ee05e970dea5676a76ca834e07ad218956349db3  assets/models/cleanup-1m-v1.onnx" | sha256sum -c -
+echo "39fdf27282999d5f24a7598037ac07d8ac43be1c37bc806721cd9b7e6c20c16f  assets/models/cleanup-20m-v2.onnx" | sha256sum -c -
 unzip -p "$work/ort.aar" classes.jar > "$work/ort.jar"
 cp="$work/ort.jar:$work/fitz.jar:android/app/libs/tesseract4android-4.8.jar:$ANDROID_HOME/platforms/android-36/android.jar"
 javac -proc:none -cp "$cp" -d "$work" "$src"/*.java \
-  tool/Test{Restore,GrayStamp,Eraser,OverlayIndex,Ink,Margin,OutlineStamp,PageRecovery,CleanupModel}.java
+  tool/Test{CandidateGuards,Restore,GrayStamp,Eraser,OverlayIndex,Ink,Margin,OutlineStamp,PageRecovery,CleanupModel}.java
 for test in GrayStamp Eraser OverlayIndex Ink Margin OutlineStamp; do
   java -ea -Djava.awt.headless=true -cp "$work:$cp" "app.database.vault.Test$test"
 done
 java -ea -cp "$work:$work/cpu.jar:$cp" app.database.vault.TestRestore assets/models/watermark-v1.onnx
-java -ea -cp "$work:$work/cpu.jar:$cp" app.database.vault.TestCleanupModel assets/models/cleanup-1m-v1.onnx
+java -ea -cp "$work:$work/cpu.jar:$cp" app.database.vault.TestCleanupModel assets/models/cleanup-20m-v2.onnx
+# Optional generated classification suite when the training dependencies exist.
+if python3 -c 'import numpy, scipy, onnx, onnxruntime' 2>/dev/null; then
+  python3 tool/evaluate_cleanup.py --tsv > "$work/candidates.tsv"
+  java -ea -cp "$work:$work/cpu.jar:$cp" app.database.vault.TestCandidateGuards \
+    assets/models/cleanup-20m-v2.onnx < "$work/candidates.tsv"
+fi

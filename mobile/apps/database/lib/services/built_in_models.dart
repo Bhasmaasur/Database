@@ -7,11 +7,18 @@ import 'package:path_provider/path_provider.dart';
 /// The models that find the edges of a scanned page and read text in pictures. They come with the
 /// app, and are copied to where the native code looks for them.
 abstract final class BuiltInModels {
-  static const cleanupName = 'cleanup-1m-v1.onnx';
+  static const cleanupName = 'cleanup-20m-v2.onnx';
 
   static Future<String> cleanupPath() async {
-    final root = await install(const {cleanupName: cleanupName});
-    return p.join(root, 'models', cleanupName);
+    try {
+      final root = await install(const {cleanupName: cleanupName});
+      return p.join(root, 'models', cleanupName);
+    } on FileSystemException {
+      // A low-storage phone may already have the smaller 1.9.8 model.
+      const fallback = 'cleanup-1m-v1.onnx';
+      final root = await install(const {fallback: fallback});
+      return p.join(root, 'models', fallback);
+    }
   }
 
   static const restoreName = 'watermark-v1.onnx';
@@ -51,11 +58,16 @@ abstract final class BuiltInModels {
       final data = await rootBundle.load('assets/models/$asset');
       // Renamed when complete, so that a crash cannot leave half a model.
       final partial = File('${target.path}.partial');
-      await partial.writeAsBytes(
-        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
-        flush: true,
-      );
-      await partial.rename(target.path);
+      try {
+        await partial.writeAsBytes(
+          data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+          flush: true,
+        );
+        await partial.rename(target.path);
+      } on FileSystemException {
+        if (await partial.exists()) await partial.delete();
+        rethrow;
+      }
     }
     if (refresh) await revision.create();
     return root;

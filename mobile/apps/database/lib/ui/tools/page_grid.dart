@@ -10,6 +10,7 @@ class PageGrid extends StatelessWidget {
     required this.images,
     required this.onTap,
     this.chosen,
+    this.isSelected,
     this.padding = const EdgeInsets.all(16),
   });
 
@@ -18,6 +19,7 @@ class PageGrid extends StatelessWidget {
 
   /// Those with a check mark. Null if only one is wanted.
   final Set<int>? chosen;
+  final bool Function(int page)? isSelected;
   final EdgeInsets padding;
 
   @override
@@ -34,7 +36,7 @@ class PageGrid extends StatelessWidget {
       images: images,
       page: page,
       number: page + 1,
-      isChosen: chosen?.contains(page),
+      isChosen: isSelected?.call(page) ?? chosen?.contains(page),
       onTap: () => onTap(page),
     ),
   );

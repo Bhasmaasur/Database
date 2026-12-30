@@ -43,6 +43,14 @@ public final class TestPageRecovery {
                     link.put("Rect",new Rect(150,10,475,40));notes.put(0,doc.addObject(link));
                     page.put("Annots",notes);
                 }
+                if(i==3){
+                    PDFObject link=doc.newDictionary(),action=doc.newDictionary(),notes=doc.newArray();
+                    action.put("S",doc.newName("URI"));
+                    action.put("URI",doc.newString("https://library.example.org/research/invite/reference"));
+                    link.put("Subtype",doc.newName("Link"));link.put("A",action);
+                    link.put("Rect",new Rect(150,395,320,415));notes.put(0,doc.addObject(link));
+                    page.put("Annots",notes);
+                }
                 doc.insertPage(i,page);
             }
             doc.save(path.toString(),"compress");
@@ -56,29 +64,38 @@ public final class TestPageRecovery {
             byte[] before=Files.readAllBytes(input);
             Map<String,Object> job=new HashMap<>();
             job.put("path",input.toString());job.put("out",out.toString());job.put("report",report.toString());
-            job.put("auto",true);job.put("allLinks",false);job.put("regions",Collections.emptyList());
-            LocalPdf.run("erase",job);
-            assert Arrays.equals(before,Files.readAllBytes(input));
-            List<String> stats=Files.readAllLines(report);
-            assert stats.get(0).equals("6")&&stats.get(2).equals("1")&&stats.get(6).equals("2"):stats;
-            PDFDocument saved=(PDFDocument)Document.openDocument(out.toString());
-            try{
-                assert saved.countPages()==6;
-                for(int i=0;i<6;i++){
-                    Page page=saved.loadPage(i);
-                    try{
-                        StructuredText sheet=page.toStructuredText();
+            job.put("auto",true);job.put("regions",Collections.emptyList());
+            if(args.length>0)job.put("cleanupModel",args[0]);
+            for(boolean all:new boolean[]{false,true}){
+                job.put("allLinks",all);
+                LocalPdf.run("erase",job);
+                assert Arrays.equals(before,Files.readAllBytes(input));
+                List<String> stats=Files.readAllLines(report);
+                assert stats.get(0).equals("6")&&stats.get(2).equals(all?"2":"1")&&stats.get(6).equals("2"):stats;
+                PDFDocument saved=(PDFDocument)Document.openDocument(out.toString());
+                try{
+                    assert saved.countPages()==6;
+                    for(int i=0;i<6;i++){
+                        PDFObject notes=saved.findPage(i).get("Annots");
+                        int left=notes.isArray()?notes.size():0;
+                        assert left==(!all&&i==3?1:0):"Wrong links left on page "+i;
+                        Page page=saved.loadPage(i);
                         try{
-                            String text=sheet.asText();
-                            assert text.contains("Lesson "+i+" total 1234.56"):text;
-                            assert i!=1||text.contains("Retain my notes"):text;
-                            assert i!=2||text.contains("Small caption"):text;
-                            assert !text.contains("Xodo")&&!text.contains("CLICK HERE")&&!text.contains("READING CLUB"):text;
-                        }finally{sheet.destroy();}
-                    }finally{page.destroy();}
-                }
-            }finally{saved.destroy();}
-            System.out.println("Promotion, repeated stamps, rollback, body text and source integrity passed.");
+                            StructuredText sheet=page.toStructuredText();
+                            try{
+                                String text=sheet.asText();
+                                assert text.contains("Lesson "+i+" total 1234.56"):text;
+                                assert i!=1||text.contains("Retain my notes"):text;
+                                assert i!=2||text.contains("Small caption"):text;
+                                assert !text.contains("Xodo")&&!text.contains("CLICK HERE")&&!text.contains("READING CLUB"):text;
+                            }finally{sheet.destroy();}
+                        }finally{page.destroy();}
+                    }
+                }finally{saved.destroy();}
+                Files.delete(out);
+                Files.delete(report);
+            }
+            System.out.println("Both link modes, promotion, repeated stamps, rollback, body text and source integrity passed.");
         }finally{
             for(Path path:Arrays.asList(input,out,report,dir))Files.deleteIfExists(path);
         }
