@@ -238,8 +238,13 @@ final class OverlayIndex {
         float h=size[1]-size[0];
         if(!(h>0&&top>bottom&&top>size[0]&&bottom<size[1])||top-bottom>h*.10f||
            (bottom>size[0]+.115f*h && top<size[1]-.115f*h))return false;
-        return uri.toLowerCase(Locale.ROOT).matches(
-            "https?://(?:www\\.)?(?:(?:t\\.me|telegram\\.me)/[a-z0-9_]{4,}|youtube\\.com/(?:@|c/|channel/|user/)[a-z0-9_.-]{3,})/?(?:\\?.*)?");
+        return channel(uri);
+    }
+
+    static boolean channel(String uri){
+        if(uri==null||uri.length()>512)return false;
+        return uri.trim().toLowerCase(Locale.ROOT).matches(
+            "https?://(?:www\\.)?(?:(?:t\\.me|telegram\\.me|telegram\\.dog)/[a-z0-9_]{4,}|youtube\\.com/(?:@|c/|channel/|user/)[a-z0-9_.-]{3,})/?(?:\\?.*)?");
     }
 
     boolean markedLink(int page,PDFObject link){

@@ -8,6 +8,14 @@ public class TestMargin {
                "BT 1 0 0 1 209 "+(y+7)+" Tm ("+label+") Tj T* ET Q";
     }
     public static void main(String[] args){
+        String stamp="q .82 g BT /F1 48 Tf 1 0 0 1 200 420 Tm [(DRA) -12 (FT)] TJ ET Q";
+        assert TextStamp.matches(stamp,false);
+        assert TextStamp.matches(stamp.replace(".82 g","/GS1 gs"),true);
+        assert TextStamp.matches(stamp.replace("[(DRA) -12 (FT)] TJ","<53414D504C45> Tj"),false);
+        for(String keep:new String[]{stamp.replace(".82 g","0 g"),stamp.replace("48 Tf","12 Tf"),
+                stamp.replace("DRA","Chapter "),stamp.replace("ET Q","(body) Tj ET Q"),
+                stamp.replace("ET Q","ET /Art Do Q"),stamp.replace("ET Q","ET")})
+            assert !TextStamp.matches(keep,false):keep;
         String body="q BT /F 11 Tf 1 0 0 1 70 350 Tm (Notes) Tj ET Q\n";
         String ad=band("Join \\100exam_sheets",818);
         String bottom=band("Follow us @examples",0);
@@ -22,6 +30,14 @@ public class TestMargin {
         }){
             String input=body+negative;
             assert MarginAd.strip(input,600,840,true).equals(input):negative;
+        }
+        String channel="q BT /F 10 Tf 1 0 0 1 70 21 Tm [(https://t.me/) -10 (examplechannel)] TJ ET Q";
+        assert MarginAd.strip(body+channel,600,840,false).trim().equals(body.trim());
+        for(String keep:new String[]{channel.replace("21 Tm","420 Tm"),
+                channel.replace("examplechannel","examplechannel/123"),
+                channel.replace("t.me/","t.me.example.org/"),
+                channel.replace("https","Read https")}){
+            assert MarginAd.strip(body+keep,600,840,false).equals(body+keep);
         }
         assert PatternStamp.invitationText("BT (CLICK HERE - ALL SUBJECT PDF) Tj ET");
         assert PatternStamp.invitationText("BT (Join now - Notes!) Tj ET");

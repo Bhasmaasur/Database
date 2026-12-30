@@ -14,8 +14,14 @@ final class InkDetector {
         "|youtube[:|–—·-]*(?:https?://)?(?:www\\.|m\\.)?(?:youtube\\.com|youtu\\.be)/)"+
         "[a-z0-9@_+./?=&%#-]{2,160}$");
     static boolean social(String s){
-        return s.length()<=220 && SOCIAL.matcher(s.toLowerCase(Locale.ROOT)
-            .replaceAll("[\\s\\u00a0\\u200b]+","")).matches();
+        if(s.length()>220)return false;
+        String label=s.trim().toLowerCase(Locale.ROOT);
+        if(OverlayIndex.channel(label)||OverlayIndex.invite(label))return true;
+        if(label.startsWith("t.me/")||label.startsWith("telegram.me/")){
+            String url="https://"+label;
+            if(OverlayIndex.channel(url)||OverlayIndex.invite(url))return true;
+        }
+        return SOCIAL.matcher(label.replaceAll("[\\s\\u00a0\\u200b]+","")).matches();
     }
 
     static final class Fragment {

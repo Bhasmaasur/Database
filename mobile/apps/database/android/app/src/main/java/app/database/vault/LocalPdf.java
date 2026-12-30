@@ -184,9 +184,10 @@ public final class LocalPdf {
                     String kind=name(item,"Subtype");
                     annotations++;
                     if(kind.equals("Link")){
-                        boolean selected=allLinks||overlays.promotional(i,item);
+                        boolean promotion=erase&&overlays.promotional(i,item);
+                        boolean selected=allLinks||promotion;
                         if(selected)links++;
-                        if(erase&&selected&&overlays.promotional(i,item))promo=true;
+                        promo|=promotion;
                         if(removeLinks&&selected)notes.delete(n);
                     }
                     if(!linksOnly && (kind.equals("Watermark")||(kind.equals("Stamp")&&(name(item,"Name").equalsIgnoreCase("Watermark")||stamped(item))))){
