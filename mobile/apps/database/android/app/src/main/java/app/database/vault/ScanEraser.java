@@ -14,7 +14,7 @@ final class ScanEraser {
         final int page,mode;
         final float l,t,r,b;
         final double angle;
-        float cx,cy,dx,dy,band,red,green,blue,shade;
+        float cx,cy,dx,dy,band,red,green,blue,shade,half;
         Area(List<?> a) throws IOException {
             page=((Number)a.get(0)).intValue();
             mode=((Number)a.get(1)).intValue();
@@ -32,15 +32,19 @@ final class ScanEraser {
                 angle=0;
                 l=coord(a,2); t=coord(a,3); r=coord(a,4); b=coord(a,5);
             }
-            if(mode==6 || mode==7){
+            if(mode==6 || mode==7 || mode==9){
                 cx=coord(a,6);cy=coord(a,7);dx=((Number)a.get(8)).floatValue();
                 dy=((Number)a.get(9)).floatValue();band=coord(a,10);
+            }
+            if(mode==9){
+                half=coord(a,11);
+                shade=((Number)a.get(12)).floatValue();
             }
             if(mode==7){
                 red=coord(a,11);green=coord(a,12);blue=coord(a,13);
                 shade=((Number)a.get(14)).floatValue();
             }
-            if(page < -1 || mode<0 || mode>8 || !(l<r && t<b))
+            if(page < -1 || mode<0 || mode>9 || !(l<r && t<b))
                 throw new IOException("Invalid selection");
         }
         static float coord(List<?> a,int i) {
@@ -228,6 +232,12 @@ final class ScanEraser {
             int r,g,b;
             if(a.mode==FILL){
                 r=paper[0];g=paper[1];b=paper[2];
+            }else if(a.mode==9){
+                double u=x-a.cx*width,v=y-a.cy*height;
+                if(keep.get(k/3)||high-low>6||low<a.shade-9||
+                   Math.abs(u*a.dy-v*a.dx)>width*a.band||
+                   Math.abs(u*a.dx+v*a.dy)>width*a.half)continue;
+                r=g=b=255;
             }else if(a.mode==8){
                 r=g=b=255;
             }else if(a.mode==7){

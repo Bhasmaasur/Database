@@ -107,10 +107,11 @@ final class InkDetector {
         boolean paper=w>=400 && h>=400 && paperScan(rgb,w,h);
         if(paper){
             List<Number> diagonal=DiagonalInk.find(rgb,w,h,page);
+            if(diagonal==null)diagonal=GrayStamp.find(rgb,w,h,page);
             if(diagonal!=null){
                 List<List<Number>> focused=new ArrayList<>();
                 focused.add(diagonal);
-                header(rgb,w,h,page,focused);
+                if(diagonal.get(1).intValue()==7)header(rgb,w,h,page,focused);
                 return focused;
             }
         }
