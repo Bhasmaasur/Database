@@ -1,31 +1,35 @@
-# Database 1.9.6 beta 1 for Android
+# Database 1.9.7 beta 1 for Android
 
-**Android 8.0 or newer · ARM64 and ARMv7 · Build 40**
+**Android 8.0 or newer · ARM64 and ARMv7 · Build 41**
 
-[Download Database 1.9.6 for Android (168 MB)](https://github.com/Bhasmaasur/Database/releases/download/v1.9.6-beta.1/Database-1.9.6.apk)
+[Download Database 1.9.7 for Android](https://github.com/Bhasmaasur/Database/releases/download/v1.9.7-beta.1/Database-1.9.7.apk)
 
 ### What changed
 
-- Android opens straight to Home or the lock screen, skipping the extra 1.7-second logo animation.
-- Pages slide in over 210 ms and out over 170 ms. You can still swipe back.
-- The plus menu, New page sheet and navigation controls use simpler effects. Menus follow the keyboard without a second animation.
-- Tools loads sections as you scroll. In a 390 × 840 layout test, it built 21 icons on opening instead of 36.
-- Typing in Note and Thing updates the Save button without rebuilding the entire form.
+- Compare PDFs skips pages you scroll past and sharpens previews after zooming. Text comparison avoids computing embeddings for long runs of identical pages.
+- AI eraser now detects faint stamps across printed text and removes more separate PDF watermark layers. It uses a bundled neural network for selected darker and tinted marks.
+- To treat a missed mark, choose **Adjust → Restore** and draw a tight box. Processing stays on your phone.
+- Visual edits preserve the PDF text layer. Database checks the saved copy and stops if it detects missing document text.
+- Promotional link removal recognizes more invitations and keeps internal navigation. **All links** also removes page links.
 
 ### Install or update
 
-Back up your documents first. Open **Database-1.9.6.apk** and choose **Update** if you have Database installed. If Android rejects the update, keep your current installation and storage intact.
+Back up your documents. Open **Database-1.9.7.apk** and choose **Update**. If Android rejects the update, keep your existing installation and app data.
+
+### Before sharing
+
+Compare Original and Cleaned, especially on faint print, diagrams and scans. A watermark can remain where it overlaps letters. Restore cannot reconstruct text hidden by opaque ink. Visual cleanup can leave recoverable content in a PDF. Use **Redact** for sensitive material.
+
+### Verification
+
+The [Android build and checks](https://github.com/Bhasmaasur/Database/actions/runs/52735835204) covered the eraser, the bundled model, scrolling and zooming in a simulated 500-page comparison, 63 Flutter app tests and the ARM APK. The release was signed separately and its certificate matches 1.9.6. Desktop PDF tests covered selectable text, scans, cropped and rotated pages, promotional and internal links, and password protection. Physical-device upgrades and performance have not been tested.
+
+In a desktop test on 37 pages, reducing preview width from 1,140 to 600 pixels at the default zoom cut pixel data by 72%. Median rendering time across nine runs fell from 628 to 388 ms. These figures cover PDF rendering and copying pixels into Java. Scrolling on a phone also depends on the display and hardware.
 
 APK SHA-256
 
 ```text
-a93c26069dc2c487a108ca9d11896afc4c37a2933e10b0b941ead97781f7b09c
+9acea947f7c90d3b6a656c099e2cdb6d6005d25dac951aa6e20d08efc8c9c000
 ```
 
-### Verification
-
-The signed APK uses updated Flutter code with the Android host and native libraries from 1.9.5. Its signing certificate matches the previous release. A fresh source build will differ from this APK.
-
-All 62 local Flutter checks passed, including a comparison of the menu layouts, repeated menu opening, scrolling to the last tool and form validation. Frame rates on physical devices, upgrades, cloud restore and camera scans still need testing. Keep original documents when trying automatic erasing.
-
-If you notice stutter, please report your device model, Android version, refresh rate and the steps that triggered it. Use sample files and keep private documents and credentials out of reports.
+[Source archive](https://github.com/Bhasmaasur/Database/releases/download/v1.9.7-beta.1/Database-1.9.7-beta.1-source.zip) · [Checksums](https://github.com/Bhasmaasur/Database/releases/download/v1.9.7-beta.1/SHA256SUMS.txt)

@@ -14,6 +14,10 @@ Back up your files first. Open the new APK and choose **Update**. If Android rej
 
 Open a PDF from Files or **Tools → Open file**. Tap the pencil to draw or highlight, and use the tools icon for document actions. Use the page counter to jump to a page. Save a separate copy when trying annotations for the first time.
 
+## Compare PDFs
+
+Choose **Compare PDFs** and open both files. Scroll through paired pages and pinch to zoom. The app sharpens the previews when you finish zooming. Tap **Find text changes with AI** to check additions, removals and changed numbers. Scanned pages can take longer because the app reads them with OCR. Compare the original pages to check layout and images.
+
 ## Scan
 
 Choose **Scan** and hold the camera parallel to the paper. Include the corners in the frame. Review the detected edges, correct them if necessary and split book spreads into pages. Check page order and legibility before saving.
@@ -22,9 +26,13 @@ Choose **Scan** and hold the camera parallel to the paper. Include the corners i
 
 Open **AI eraser** and compare Original with Cleaned. Use **Adjust** to refine a selection. Drag the middle of a box to move it, a corner to resize it or the round handle to rotate it. Check the repeat setting before applying a box to every page.
 
-**Full cleanup** looks for separate watermark layers, faint stamps across dark print and promotional text in the margins. Check small print and diagrams in the preview. Editing a page image can make its text unselectable. **Links only** targets clickable links and matching image banners. **Promotional links** keeps internal navigation. Choose **All links** to remove page links too.
+**Full cleanup** looks for separate watermark layers, faint stamps across dark print and promotional text in the margins. Check small print and diagrams in the preview. The eraser preserves existing text layers and checks the saved copy for missing document text. It can leave a mark in place when it overlaps letters. A scan without a text layer still needs OCR for search.
 
-Automatic cleanup can remove real artwork or leave marks behind. A printed address may survive hyperlink removal. Use **Redact** for sensitive content and independently verify the saved file before sharing.
+For a missed mark, tap **Adjust**, choose **Restore** and draw a tight box around the mark. Restore runs offline and can take longer on large selections. It lightens pale marks and protects dark ink. It cannot recover letters hidden completely by opaque ink.
+
+**Links only** targets clickable links and matching image banners. **Promotional links** keeps internal navigation. Choose **All links** to remove page links too.
+
+Automatic cleanup can remove real artwork or leave marks behind. A printed address may survive hyperlink removal. Visual changes can leave the original content in the PDF. Use **Redact** for sensitive content and independently verify the saved file before sharing.
 
 ## Organize
 

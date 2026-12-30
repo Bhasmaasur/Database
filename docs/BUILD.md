@@ -1,6 +1,6 @@
 # Building Database for Android
 
-The app targets Android API 36, with API 26 as the minimum. The packaged native dependencies support ARM64 and ARMv7. The native runtime and host in the 1.9.6 development APK came from the 1.9.5 build. A source build recompiles them and is expected to differ from that APK.
+The app targets Android API 36, with API 26 as the minimum. The packaged native dependencies support ARM64 and ARMv7. The eraser runs in the Android host. Rebuild the host together with the Flutter app.
 
 ## Tools
 
@@ -13,7 +13,7 @@ python3 scripts/check_source.py
 bash scripts/test_flutter.sh
 ```
 
-The Flutter script fetches workspace dependencies, generates localizations and runs the selected tests. The first build needs network access for Flutter, Cargo, Gradle, the Android runtime packages and MuPDF. The GitHub workflow runs the source checks on pushes to main and pull requests. Running **Database checks** manually adds the Android job with a disposable signing key. That job publishes nothing.
+The Flutter script fetches workspace dependencies, generates localizations and runs the selected tests. The first build needs network access for Flutter, Cargo, Gradle, the Android runtime packages and MuPDF. The GitHub workflow runs the source checks on pushes to main and pull requests. Running **Database checks** manually adds the Android job with a disposable signing key. The job retains a test-signed APK for one day. Only distribute a release signed with the original key.
 
 ## Development build
 
@@ -68,5 +68,7 @@ The document end-to-end test uses [a desktop PDF host](../mobile/apps/database/t
 Run `bash scripts/test_eraser.sh` from the repository root with JDK 21, curl, unzip and Android SDK platform 36 under `ANDROID_HOME`. It compiles the Android Java sources against the app's MuPDF version and tests the detector, pixel filter, PDF operators and link matching on the JVM. These checks do not load the native PDF engine or exercise the Android UI.
 
 To regenerate the offline gray stamp classifier, run `node tool/train_gray.cjs` from `mobile/apps/database` with Node 18 or later. The script uses a fixed seed, 16,000 synthetic letter and graphics masks and a separate 4,800-mask validation set. It prints a confusion matrix and writes `GrayModel.java`. Those counts describe the binary mask classifier only. The page detector also checks tone, position, geometry and overlapping print.
+
+For the restoration network, download [FODUU’s original weights](https://huggingface.co/foduucom/Watermark_Removal/resolve/e75b840dc74b7d213833c4ef5cc1cea63c19e81d/model.pth) outside the checkout. From `mobile/apps/database` run `python3 tool/convert_watermark.py /path/to/model.pth assets/models/watermark-v1.onnx` with Python 3.12, NumPy and ONNX 1.24.0. The converter checks the upstream digest, reads weight arrays directly, stores convolution weights at 8 bits per channel value and uses 128 × 128 tiles. Check the result with `bash scripts/test_eraser.sh` from the repository root. The test uses the desktop ONNX runtime for CPU inference and the APK packages the Android runtime for both ARM architectures.
 
 For device testing, compare Original and Cleaned on a mix of scans, digital PDFs, cropped pages and documents with internal links. Reopen the saved copy and verify text selection, page count, retained citations and any intended link removals. Include clean control pages to check for unintended edits.
