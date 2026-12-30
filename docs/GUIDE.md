@@ -14,9 +14,16 @@ Back up your files first. Open the new APK and choose **Update**. If Android rej
 
 Open a PDF from Files or **Tools → Open file**. Tap the pencil to draw or highlight, and use the tools icon for document actions. Use the page counter to jump to a page. Save a separate copy when trying annotations for the first time.
 
-## Compare PDFs
+## Tools
 
-Choose **Compare PDFs** and open both files. Scroll through paired pages and pinch to zoom. The app sharpens the previews when you finish zooming. Tap **Find text changes with AI** to check additions, removals and changed numbers. Scanned pages can take longer because the app reads them with OCR. Compare the original pages to check layout and images.
+The 19 tools are grouped by task. Search shows the same tools. Opening a PDF in the viewer shows the actions available for that document.
+
+- **Quick access** includes Open file, Scan and AI eraser.
+- **Pages** includes Organize, Merge, Split, Crop & resize, Cut and Compress.
+- **Edit & sign** includes Annotate, eSign and Watermark.
+- **Create PDF** includes Images to PDF, From Office, Web page and Text files.
+- **Export PDF** includes To Office and PDF to images.
+- **Privacy** includes Passwords. Choose **Lock PDF** to add a password or **Unlock PDF** to save a copy without one. You need the original password to open a protected file.
 
 ## Scan
 
@@ -26,13 +33,15 @@ Choose **Scan** and hold the camera parallel to the paper. Include the corners i
 
 Open **AI eraser** and compare Original with Cleaned. Use **Adjust** to refine a selection. Drag the middle of a box to move it, a corner to resize it or the round handle to rotate it. Check the repeat setting before applying a box to every page.
 
-**Full cleanup** looks for separate watermark layers, faint stamps across dark print and promotional text in the margins. Check small print and diagrams in the preview. The eraser preserves existing text layers and checks the saved copy for missing document text. It can leave a mark in place when it overlaps letters. A scan without a text layer still needs OCR for search.
+**Full cleanup** checks for watermark layers, large translucent diagonal text repeated at the same position and angle, and faint stamps across dark print. Keep **Clear ad banners and strips** on to check for print credits and promotional labels along the edges. If removing a layer would lose readable text, Database restores the affected page artwork and retries safer edits. Review any pages listed in the preview. Database also checks the saved copy for missing text.
+
+For an isolated label at the top or bottom, choose **Adjust → Erase** and draw a tight, unrotated box around the whole label. Turn on **Repeat box** to match the same selectable label in the same place. A different heading there stays visible. On image-only pages or if the app cannot identify a single label, the box applies at the same position on all pages. Check for page numbers or headings in that area.
 
 For a missed mark, tap **Adjust**, choose **Restore** and draw a tight box around the mark. Restore runs offline and can take longer on large selections. It lightens pale marks and protects dark ink. It cannot recover letters hidden completely by opaque ink.
 
-**Links only** targets clickable links and matching image banners. **Promotional links** keeps internal navigation. Choose **All links** to remove page links too.
+**Links only** targets clickable links and matching image banners. The app uses a local classifier to check external invitations near the top and bottom of a page. A link in the middle of a paragraph may remain clickable. **Promotional links** keeps internal navigation. Choose **All links** to remove page links too.
 
-Automatic cleanup can remove real artwork or leave marks behind. A printed address may survive hyperlink removal. Visual changes can leave the original content in the PDF. Use **Redact** for sensitive content and independently verify the saved file before sharing.
+Automatic cleanup can remove real artwork or leave marks behind. A printed address may survive hyperlink removal. Visual changes can leave the original content in the PDF. Use a dedicated redaction tool for sensitive content and independently verify the saved file before sharing.
 
 ## Organize
 
@@ -40,7 +49,7 @@ Use **Organize** to rotate, reorder or delete pages. Use **Merge** to combine do
 
 ## Export
 
-Choose **Text & OCR** to extract text from a scan. Review the result for recognition errors, especially in numbers and tables. **Page images** exports a picture of each page.
+Choose **To Office** to export a Word, Excel, PowerPoint or CSV file. Review the result for recognition errors, especially in numbers and tables. **PDF to images** exports pictures of the pages.
 
 ## Backup
 

@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.9.7-beta.1/Database-1.9.7.apk"><img src="docs/images/releases.svg" width="352" alt="Download Database v1.9.7 Beta 1 APK for Android"></a>
+  <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.9.8-beta.1/Database-1.9.8.apk"><img src="docs/images/releases.svg" width="352" alt="Download Database v1.9.8 Beta 1 APK for Android"></a>
   <br>
-  Android 8.0+ · ARM 32/64-bit · 195 MB
+  Android 8.0+ · ARM 32/64-bit · 199 MB
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 <p align="center">
   <a href="docs/images/database-preview.png"><img src="docs/images/database-preview.png" width="100%" alt="Database on Android. The Tools menu, a travel journal open in Annotate, and the Pages grid with two pages selected."></a>
   <br>
-  <sub>App preview · Tools, Annotate and Pages · Sample document</sub>
+  <sub>Earlier app preview · Tools, Annotate and Pages · Sample document</sub>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
   <a href="docs/GUIDE.md#scan"><img src="docs/images/cards/scan.svg" width="374" alt="Scan a book — Capture a spread, adjust the edges and split the pages."></a>
   <a href="docs/GUIDE.md#erase"><img src="docs/images/cards/erase.svg" width="374" alt="AI eraser — Preview marks and promo links before saving a clean copy."></a>
   <a href="docs/GUIDE.md#organize"><img src="docs/images/cards/organize.svg" width="374" alt="Organize pages — Merge, split, crop or reorder pages in a document."></a>
-  <a href="docs/GUIDE.md#export"><img src="docs/images/cards/export.svg" width="374" alt="Text and OCR — Get text from a scanned page or export pages as images."></a>
+  <a href="docs/GUIDE.md#export"><img src="docs/images/cards/export.svg" width="374" alt="Export PDF — Save as Office files or page images."></a>
   <a href="docs/GUIDE.md#backup"><img src="docs/images/cards/backup.svg" width="374" alt="Back up your files — Keep files on your phone or connect Drive or Telegram."></a>
 </p>
 

@@ -1,8 +1,19 @@
 # Changelog
 
+## 1.9.8 beta 1
+
+Android build 42 · [Release and verification notes](docs/RELEASE.md)
+
+- Simplify Tools to 19 entries. Search suggestions and the PDF viewer use the same catalog. Passwords contains Lock PDF and Unlock PDF.
+- Recover risky edits page by page so a single ambiguous watermark need not block an entire PDF.
+- Add a one-million-parameter offline classifier for candidate watermarks and promotional links.
+- Detect repeated translucent diagonal stamps, isolated print credits and more promotional labels.
+- Use a tight **Erase** box on one margin label. **Repeat box** checks for the same selectable text before covering it on another page.
+- Keep small tilted captions and check the saved PDF for missing text.
+
 ## 1.9.7 beta 1
 
-Android build 41 · [Release and verification notes](docs/RELEASE.md)
+Android build 41 · [Release and verification notes](https://github.com/Bhasmaasur/Database/releases/tag/v1.9.7-beta.1)
 
 - In Compare PDFs, skip previews for pages scrolled past, sharpen after zooming and avoid computing text embeddings for unchanged runs.
 - Find pale stamps on scanned pages and run offline restoration on selected regions.
