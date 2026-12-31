@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.2 beta 1
+
+Android build 46
+
+- Rotate each drawn, typed or imported signature through a full turn. Drag the curved arrow, tap for a quarter turn or enter the exact angle. The saved PDF uses the same position and rotation as the preview.
+
 ## 1.10.1 beta 1
 
 Android build 45 · [Release and verification notes](docs/RELEASE.md)

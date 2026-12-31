@@ -10,7 +10,9 @@ import 'package:dbui_components/hugeicons.dart';
 import 'package:vault_ui/utils/toast_util.dart';
 import 'package:database/services/files/phone_files.dart';
 import 'package:database/services/pdf/signature_matte.dart';
+import 'package:database/ui/components/text_input_sheet.dart';
 import 'package:database/ui/tools/pdf_tool.dart';
+import 'package:database/ui/tools/signature_placement.dart';
 import 'package:database/ui/tools/tool_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,13 +31,12 @@ class Signature {
   }
 }
 
-class _Placed {
+class _Placed extends SignaturePlacement {
   final Signature signature;
   final int page;
-  Offset middle;
-  double width;
 
-  _Placed(this.signature, this.page, this.middle, this.width);
+  _Placed(this.signature, this.page, Offset middle, Size size)
+    : super(size, signature.shape, middle);
 }
 
 /// Signs a document by hand.
@@ -53,6 +54,8 @@ class _SignPageState extends PdfToolState<SignPage> {
   int _page = 0;
   final _placed = <_Placed>[];
   _Placed? _chosen;
+  Offset _rotationArm = Offset.zero;
+  double _armStart = 0;
   Signature? _lastSignature;
   final _signatures = <Signature>{};
 
@@ -92,9 +95,8 @@ class _SignPageState extends PdfToolState<SignPage> {
   }
 
   void _place(Signature signature, Offset middle) {
-    final width = math.min(.34, .16 / signature.shape);
     setState(() {
-      _chosen = _Placed(signature, _page, middle, width);
+      _chosen = _Placed(signature, _page, middle, document.pages[_page]);
       _placed.add(_chosen!);
     });
   }
@@ -115,15 +117,20 @@ class _SignPageState extends PdfToolState<SignPage> {
           onTap: _draw,
         ),
       ],
-      settings: Text(
-        _placed.isEmpty
-            ? _lastSignature == null
-                  ? 'Tap the pen to draw, type or import a signature.'
-                  : 'Tap where you want to sign'
-            : 'Drag it to its place, and its corner to change the size. Tap to sign once more.',
-        textAlign: TextAlign.center,
-        style: TextStyles.mini.copyWith(color: colors.textLight),
-      ),
+      settings: _chosen == null
+          ? ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Center(
+                child: Text(
+                  _lastSignature == null
+                      ? 'Tap the pen to draw, type or import a signature.'
+                      : 'Tap a signature to edit it or a blank area to sign again.',
+                  textAlign: TextAlign.center,
+                  style: TextStyles.mini.copyWith(color: colors.textLight),
+                ),
+              ),
+            )
+          : _rotationControls(_chosen!),
       actionLabel: 'Sign',
       onAction: _placed.isEmpty ? null : _save,
       body: PagedCanvas(
@@ -148,14 +155,84 @@ class _SignPageState extends PdfToolState<SignPage> {
           clipBehavior: Clip.none,
           children: [
             for (final placed in _placed)
-              if (placed.page == _page) _signature(placed, page),
+              if (placed.page == _page && placed != _chosen)
+                ..._signature(placed, page),
+            if (_chosen case final chosen?) ..._signature(chosen, page),
           ],
         ),
       ),
     );
   }
 
-  Widget _signature(_Placed placed, Rect page) {
+  void _quarterTurn(_Placed placed) => setState(() {
+    placed.degrees = (placed.degrees + 90) % 360;
+  });
+
+  Widget _rotationControls(_Placed placed) {
+    final colors = context.componentColors;
+    return Row(
+      children: [
+        IconButton(
+          tooltip: 'Rotate 90° clockwise',
+          icon: HugeIcon(
+            icon: HugeIcons.strokeRoundedRotateClockwise,
+            color: colors.primary,
+            size: 22,
+          ),
+          onPressed: () => _quarterTurn(placed),
+        ),
+        Expanded(
+          child: Semantics(
+            label: 'Signature rotation',
+            child: GlassSlider(
+              value: placed.degrees.toDouble(),
+              max: 360,
+              semanticFormatterCallback: (v) => '${v.round()} degrees',
+              onChanged: (v) => setState(() => placed.degrees = v.round()),
+            ),
+          ),
+        ),
+        Tooltip(
+          message: 'Enter angle',
+          child: TextButton(
+            onPressed: () => showTextInputSheet(
+              context,
+              title: 'Signature angle',
+              hintText: '0–360°',
+              submitButtonLabel: 'Apply',
+              initialValue: placed.degrees.toString(),
+              selectInitialValue: true,
+              keyboardType: TextInputType.number,
+              validator: (text) {
+                final angle = int.tryParse(text);
+                return angle == null || angle < 0 || angle > 360
+                    ? 'Enter a whole number from 0 to 360.'
+                    : null;
+              },
+              onSubmit: (text) async {
+                if (mounted) setState(() => placed.degrees = int.parse(text));
+              },
+            ),
+            child: Text(
+              '${placed.degrees}°',
+              style: TextStyles.miniBold.copyWith(color: colors.primary),
+            ),
+          ),
+        ),
+        IconButton(
+          tooltip: 'Reset rotation',
+          icon: HugeIcon(
+            icon: HugeIcons.strokeRoundedRotateTopLeft,
+            color: colors.textBase,
+            size: 22,
+          ),
+          onPressed: () => setState(() => placed.degrees = 0),
+        ),
+      ],
+    );
+  }
+
+  List<Widget> _signature(_Placed placed, Rect page) {
     const edge = 18.0;
     final colors = context.componentColors;
     final isChosen = placed == _chosen;
@@ -168,140 +245,139 @@ class _SignPageState extends PdfToolState<SignPage> {
     Offset fraction(Offset by) =>
         Offset(by.dx / page.width, by.dy / page.height);
     Widget handle(
+      Offset corner,
       String label,
       Color color,
       List<List<dynamic>> icon, {
       VoidCallback? onTap,
+      VoidCallback? onStart,
       void Function(Offset by)? onDrag,
-    }) => Semantics(
-      button: true,
-      label: label,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        onPanUpdate: onDrag == null ? null : (details) => onDrag(details.delta),
-        child: Container(
-          width: edge * 2,
-          height: edge * 2,
-          alignment: Alignment.center,
+    }) => Positioned.fromRect(
+      key: ValueKey((placed, label)),
+      rect: Rect.fromCenter(
+        center: middle + placed.rotate(corner),
+        width: edge * 2,
+        height: edge * 2,
+      ),
+      child: Semantics(
+        button: true,
+        label: label,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          onPanStart: onStart == null ? null : (_) => onStart(),
+          onPanUpdate: onDrag == null
+              ? null
+              : (details) => onDrag(details.delta),
           child: Container(
-            width: 26,
-            height: 26,
+            width: edge * 2,
+            height: edge * 2,
             alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: color,
-              border: Border.all(color: Colors.white, width: 2),
-              boxShadow: Shadows.soft,
-            ),
-            child: HugeIcon(
-              icon: icon,
-              color: Colors.white,
-              size: 13,
-              strokeWidth: 2.6,
+            child: Container(
+              width: 26,
+              height: 26,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: color,
+                border: Border.all(color: Colors.white, width: 2),
+                boxShadow: Shadows.soft,
+              ),
+              child: HugeIcon(
+                icon: icon,
+                color: Colors.white,
+                size: 13,
+                strokeWidth: 2.6,
+              ),
             ),
           ),
         ),
       ),
     );
-    return Positioned(
-      left: middle.dx - width / 2 - edge,
-      top: middle.dy - height / 2 - edge,
-      width: width + 2 * edge,
-      height: height + 2 * edge,
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: Padding(
-              padding: const EdgeInsets.all(edge),
-              child: Semantics(
-                label: 'Signature',
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () =>
-                      setState(() => _chosen = isChosen ? null : placed),
-                  onPanStart: (_) => setState(() => _chosen = placed),
-                  onPanUpdate: (details) => setState(() {
-                    final next = placed.middle + fraction(details.delta);
-                    placed.middle = Offset(
-                      next.dx.clamp(0, 1),
-                      next.dy.clamp(0, 1),
-                    );
-                  }),
-                  child: DecoratedBox(
-                    position: DecorationPosition.foreground,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(
-                        color: colors.primary.withValues(
-                          alpha: isChosen ? 1 : 0,
-                        ),
-                        width: 1.6,
-                      ),
-                    ),
-                    child: RawImage(
-                      image: placed.signature.image,
-                      fit: BoxFit.fill,
-                    ),
+    final x = math.max(width / 2, edge + 2);
+    final y = math.max(height / 2, edge + 2);
+    final arm = Offset(-x, -y);
+    return [
+      Positioned.fromRect(
+        key: ObjectKey(placed),
+        rect: Rect.fromCenter(center: middle, width: width, height: height),
+        child: Transform.rotate(
+          angle: placed.radians,
+          child: Semantics(
+            label: 'Signature',
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => setState(() => _chosen = isChosen ? null : placed),
+              onPanStart: (_) => setState(() => _chosen = placed),
+              // The detector receives local deltas in the rotated frame.
+              onPanUpdate: (details) => setState(() {
+                placed.move(fraction(placed.rotate(details.delta)));
+              }),
+              child: DecoratedBox(
+                position: DecorationPosition.foreground,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(
+                    color: colors.primary.withValues(alpha: isChosen ? 1 : 0),
+                    width: 1.6,
                   ),
+                ),
+                child: RawImage(
+                  image: placed.signature.image,
+                  fit: BoxFit.fill,
                 ),
               ),
             ),
           ),
-          if (isChosen) ...[
-            Positioned(
-              right: 0,
-              top: 0,
-              child: handle(
-                'Remove signature',
-                colors.warning,
-                HugeIcons.strokeRoundedCancel01,
-                onTap: () => setState(() {
-                  _placed.remove(placed);
-                  _chosen = null;
-                }),
-              ),
-            ),
-            Positioned(
-              right: 0,
-              bottom: 0,
-              child: handle(
-                'Change size',
-                colors.primary,
-                HugeIcons.strokeRoundedArrowDiagonal,
-                onDrag: (by) => setState(() {
-                  // The upper left corner stays where it is.
-                  final before = placed.width;
-                  placed.width = (before + by.dx / page.width).clamp(.08, .95);
-                  final more = placed.width - before;
-                  placed.middle += Offset(
-                    more / 2,
-                    more *
-                        placed.signature.shape /
-                        2 *
-                        page.width /
-                        page.height,
-                  );
-                }),
-              ),
-            ),
-          ],
-        ],
+        ),
       ),
-    );
+      if (isChosen) ...[
+        handle(
+          arm,
+          'Rotate signature',
+          colors.primary,
+          HugeIcons.strokeRoundedRotateClockwise,
+          onTap: () => _quarterTurn(placed),
+          onStart: () {
+            _rotationArm = placed.rotate(arm);
+            _armStart = arm.direction;
+          },
+          onDrag: (by) {
+            _rotationArm += by;
+            if (_rotationArm.distance < 6) return;
+            setState(() {
+              placed.degrees =
+                  ((_rotationArm.direction - _armStart) * 180 / math.pi)
+                      .round() %
+                  360;
+            });
+          },
+        ),
+        handle(
+          Offset(x, -y),
+          'Remove signature',
+          colors.warning,
+          HugeIcons.strokeRoundedCancel01,
+          onTap: () => setState(() {
+            _placed.remove(placed);
+            _chosen = null;
+          }),
+        ),
+        handle(
+          Offset(x, y),
+          'Change size',
+          colors.primary,
+          HugeIcons.strokeRoundedArrowDiagonal,
+          onDrag: (by) => setState(() => placed.resize(by / page.width)),
+        ),
+      ],
+    ];
   }
 
   Future<void> _save() => make('stamp', {
     'stamps': [
       for (final placed in _placed)
-        {
-          'image': placed.signature.file.path,
-          'pages': [placed.page],
-          'x': placed.middle.dx,
-          'y': placed.middle.dy,
-          'width': placed.width,
-          'height': placed.width * placed.signature.shape,
-        },
+        placed.stamp(placed.signature.file.path, placed.page),
     ],
   });
 }

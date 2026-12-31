@@ -23,7 +23,9 @@ Open documents, folders and pages from **Home**. Tap **+** to scan a document, i
 1. Open **Tools → eSign** and select a PDF. You can draw, type or choose **Gallery**.
 2. Choose one signature photo from your device. A close photo of dark ink on plain, light paper works best. Avoid lines, printed text and hard shadows, which may appear as ink.
 3. Inspect the edges over the checkerboard. It shows the transparent areas. Pick black, blue or red ink. Use **Change** for another image.
-4. Tap **Use**, drag the signature into place and resize it with the corner handle. Tap **Sign** and review the result before saving.
+4. Tap **Use**, drag the signature into place and resize it with the corner handle. Drag the curved arrow to rotate. Tap it for a 90° turn.
+5. For a precise angle, move the slider or tap the degree value and enter a whole number from 0 to 360. The reset button returns that signature to 0°. Each copy rotates independently.
+6. Tap **Sign** and review the result before saving.
 
 Database processes the image on the device. The original photo stays in place. This produces a visual signature without a digital certificate.
 
