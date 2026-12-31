@@ -1,22 +1,24 @@
 import "dart:async";
+import 'dart:io';
 import 'dart:math' as math;
 
-import "package:dbui_components/dbui_components.dart";
-import 'package:dbui_components/hugeicons.dart';
-import "package:dbui_pdf_renderer/dbui_pdf_renderer.dart";
-import "package:vault_strings/vault_strings.dart";
-import "package:flutter/foundation.dart";
 import "package:database/services/documents/document.dart";
 import "package:database/services/ocr/document_ocr.dart";
 import 'package:database/ui/components/text_input_sheet.dart';
 import "package:database/ui/viewer/copy_recognized_text.dart";
+import 'package:database/ui/viewer/document_paper.dart';
 import "package:database/ui/viewer/document_text_selection.dart";
 import "package:database/ui/viewer/pdf_page_layout.dart";
 import 'package:database/ui/viewer/reading_pen.dart';
 import "package:database/ui/viewer/viewer_states.dart";
 import "package:database/ui/viewer/viewer_toolbar.dart";
+import "package:dbui_components/dbui_components.dart";
+import 'package:dbui_components/hugeicons.dart';
+import "package:dbui_pdf_renderer/dbui_pdf_renderer.dart";
+import "package:flutter/foundation.dart";
 import "package:logging/logging.dart";
 import "package:material_ui/material_ui.dart";
+import "package:vault_strings/vault_strings.dart";
 
 enum _Status { loading, ready, locked, unsupported, failed }
 
@@ -78,7 +80,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
   double _lastTop = 0;
   int _first = 0, _last = -1;
   int _visibleStart = 0, _visibleEnd = -1;
-  (int, int, int, int, bool, int)? _window;
+  (int, int, int, int, bool, int, bool)? _window;
   final _soft = <(int, int)>{};
   int _revision = 0;
   bool _toolbarVisible = true;
@@ -157,6 +159,16 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
     }
 
     final source = widget.document;
+    if (source is StoredDocument && Platform.isAndroid) {
+      final stream = await source.stream();
+      if (!mounted) throw StateError('Viewer closed');
+      return VaultPdfRenderer.openRange(
+        length: stream.size,
+        read: stream.readAt,
+        password: password,
+        maxPages: _rendererPageRange,
+      );
+    }
     if (source is StoredDocument &&
         (await source.stream()).size <= _maxInMemory) {
       final bytes = _bytes ??= await source.original(onProgress: received);
@@ -250,7 +262,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
   // Rebuild the queue only when the visible range or target detail changes.
   // Always render missing visible pages before sharpening or prefetching.
   void _requestTiles(int first, int last, int start, int end) {
-    final window = (first, last, start, end, _moving, _renderScale);
+    final window = (first, last, start, end, _moving, _renderScale, _forward);
     if (_window == window) return;
     _window = window;
     _first = first;
@@ -292,7 +304,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
       while (_queue.isNotEmpty && mounted) {
         final index = _queue.first;
         _queue.remove(index);
-        final width = _wantedWidth(index);
+        var width = _wantedWidth(index);
         if ((_tiles[index]?.$2 ?? 0) >= width ||
             _failed.contains(index) ||
             _soft.contains((index, width))) {
@@ -310,6 +322,22 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
           height: _layout!.renderHeight(index, w),
         );
         try {
+          if (await _document!.measure(index) && mounted) {
+            // The initial layout uses page one as an estimate for distant pages.
+            final layout = _layout!;
+            final matrix = _transformation.value.clone();
+            final scale = matrix.storage[5];
+            final top = -matrix.storage[13] / scale;
+            final shift = layout.measured(index, top);
+            matrix.storage[13] = layout.clampTranslationY(
+              matrix.storage[13] - shift * scale,
+              scale,
+            );
+            _transformation.value = matrix;
+            setState(() => _window = null);
+          }
+          if (!relevant()) continue;
+          width = _wantedWidth(index);
           var actual = width;
           Uint8List bytes;
           try {
@@ -373,15 +401,18 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
   void _updateCurrentPage() {
     final layout = _layout;
     if (layout == null) return;
-    final top = _transformation.toScene(Offset.zero).dy;
-    final bottom = _transformation.toScene(Offset(0, layout.viewportHeight)).dy;
+    // InteractiveViewer applies uniform scale and translation only.
+    // Avoid inverting its matrix twice on every animation tick.
+    final matrix = _transformation.value.storage;
+    final top = -matrix[13] / matrix[5];
+    final bottom = top + layout.viewportHeight / matrix[5];
     final delta = top - _lastTop;
     _lastTop = top;
     if (delta != 0) _forward = delta > 0;
     if (delta.abs() > 5 || (_moving && delta.abs() > 1)) {
       _moving = true;
       _settle?.cancel();
-      _settle = Timer(const Duration(milliseconds: 110), () {
+      _settle = Timer(const Duration(milliseconds: 85), () {
         if (mounted) setState(() => _moving = false);
       });
     }
@@ -541,7 +572,11 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
     );
     switch (_status) {
       case _Status.loading:
-        return ViewerLoading(preview: _preview, progress: _progress);
+        return ViewerLoading(
+          preview: _preview,
+          progress: _progress,
+          paper: true,
+        );
       case _Status.failed:
         return ViewerError(
           error: _error,
@@ -594,21 +629,20 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
       onScrollDown: () => _scrollBy(1),
       child: InteractiveViewer.builder(
         transformationController: _transformation,
-        interactionEndFrictionCoefficient: .0025,
+        // Flutter uses exponential drag. A larger base carries the fling farther.
+        interactionEndFrictionCoefficient: .014,
         minScale: 1,
         maxScale: _maxScale,
         onInteractionEnd: (_) => _updateRenderScale(),
         builder: (context, viewport) {
-          final (first, last) = layout.visibleRange(
-            viewport.point0.y,
-            viewport.point2.y,
-            margin: _renderScale == 1 ? 1 : 0,
-          );
+          final margin = _renderScale == 1 ? 1 : 0;
           final (start, end) = layout.visibleRange(
             viewport.point0.y,
             viewport.point2.y,
             margin: 0,
           );
+          final first = math.max(0, start - margin);
+          final last = math.min(layout.pageCount - 1, end + margin);
           _requestTiles(first, last, start, end);
           // InteractiveViewer moves this subtree every frame. The page widgets
           // need rebuilding only on a range change or parent state update.
@@ -639,7 +673,11 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
   Widget _pageTile(int index, PdfPageLayout layout) {
     final image = _tiles[index]?.$1;
     final tile = CustomPaint(
-      foregroundPainter: InkLayer(_ink, index),
+      foregroundPainter: InkLayer(
+        _ink,
+        index,
+        dark: DocumentPaper.isDark(context),
+      ),
       child: RepaintBoundary(
         child: _PageTile(
           image: image,
@@ -795,7 +833,7 @@ class _PageTile extends StatelessWidget {
     final colors = context.componentColors;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: DocumentPaper.background(context),
         boxShadow: [
           BoxShadow(
             color: colors.specialScrim.withValues(alpha: 0.2),
@@ -842,11 +880,14 @@ class _PageTile extends StatelessWidget {
                 ),
               ),
             )
-          : Image(
-              image: image!,
-              fit: BoxFit.fill,
-              gaplessPlayback: true,
-              filterQuality: FilterQuality.low,
+          : DocumentPaper.display(
+              context,
+              Image(
+                image: image!,
+                fit: BoxFit.fill,
+                gaplessPlayback: true,
+                filterQuality: FilterQuality.low,
+              ),
             ),
     );
   }

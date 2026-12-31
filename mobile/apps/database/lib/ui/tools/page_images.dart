@@ -2,9 +2,10 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:database/services/pdf/pdf_engine.dart';
+import 'package:database/ui/viewer/document_paper.dart';
 import 'package:dbui_components/dbui_components.dart';
 import 'package:dbui_components/hugeicons.dart';
-import 'package:database/services/pdf/pdf_engine.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Pictures of the pages of one document. The latest ones are kept.
@@ -187,7 +188,7 @@ class _PagePictureState extends State<PagePicture> {
       unawaited(_load(pixels));
       return CustomPaint(
         size: Size.infinite,
-        painter: _PicturePainter(_image),
+        painter: _PicturePainter(_image, DocumentPaper.isDark(context)),
         child: _image != null
             ? null
             : Center(
@@ -214,26 +215,33 @@ class _PagePictureState extends State<PagePicture> {
 }
 
 class _PicturePainter extends CustomPainter {
-  _PicturePainter(this.image);
+  _PicturePainter(this.image, this.dark);
+  final bool dark;
 
   final ui.Image? image;
 
   @override
   void paint(Canvas canvas, Size size) {
     final all = Offset.zero & size;
-    canvas.drawRect(all, Paint()..color = Colors.white);
+    canvas.drawRect(
+      all,
+      Paint()..color = dark ? DocumentPaper.night : Colors.white,
+    );
     if (image case final image?) {
       canvas.drawImageRect(
         image,
         Offset.zero & Size(image.width.toDouble(), image.height.toDouble()),
         all,
-        Paint()..filterQuality = FilterQuality.medium,
+        Paint()
+          ..filterQuality = FilterQuality.medium
+          ..colorFilter = dark ? DocumentPaper.filter : null,
       );
     }
   }
 
   @override
-  bool shouldRepaint(_PicturePainter oldDelegate) => oldDelegate.image != image;
+  bool shouldRepaint(_PicturePainter oldDelegate) =>
+      oldDelegate.image != image || oldDelegate.dark != dark;
 }
 
 /// A page as a small sheet of paper, with its number.
@@ -265,7 +273,7 @@ class PageSheet extends StatelessWidget {
       ),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: DocumentPaper.background(context),
           borderRadius: BorderRadius.circular(radius),
           boxShadow: Shadows.soft,
         ),

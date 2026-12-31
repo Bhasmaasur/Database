@@ -1,10 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:math';
 
-import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:database/pages/page_store.dart';
 import 'package:database/services/collections/collections_service.dart';
 import 'package:database/services/configuration.dart';
@@ -15,6 +12,8 @@ import 'package:database/services/files/sync/models/file.dart';
 import 'package:database/services/info_file_service.dart';
 import 'package:database/vault/remote_store.dart';
 import 'package:database/vault/vault.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:logging/logging.dart';
 import 'package:path/path.dart' as p;
 
@@ -36,13 +35,8 @@ class PreviewService {
   /// Photos that are smaller than this are just as quick to open themselves.
   static const _viewCopyFrom = 600 * 1024;
 
-  /// Files from before there were previews are fetched once to make one, unless they are larger.
-  /// Those get theirs when they are opened.
+  /// Limit automatic thumbnail generation to small local or cached files.
   static const _fetchUpTo = 8 * 1024 * 1024;
-
-  /// Mobile data can be expensive. The rest waits for Wi-Fi.
-  static const _fetchUpToOnMobileData = 1024 * 1024;
-  int _mobileDataLeft = 20 * 1024 * 1024;
 
   /// These would lose their movement or their sharp edges.
   static const _withoutViewCopy = {'.gif', '.webp', '.bmp'};
@@ -169,6 +163,7 @@ class PreviewService {
 
   /// Makes the previews of files that were saved before there were any, one after the other.
   Future<void> fillIn(Iterable<DatabaseFile> files) async {
+    // A missing thumbnail must not trigger an unsolicited full cloud read.
     if (_isFillingIn) return;
     _isFillingIn = true;
     var isShown = true;
@@ -181,15 +176,13 @@ class PreviewService {
             size > _fetchUpTo) {
           continue;
         }
-        if (await _usesMobileData()) {
-          if (size > min(_fetchUpToOnMobileData, _mobileDataLeft)) continue;
-          _mobileDataLeft -= size;
-        }
+        final cached = DocumentMemory.instance.forPreview(file.uploadedFileID!);
+        if (cached == null && !Vault.instance.isPhoneOnly) continue;
         final state = WidgetsBinding.instance.lifecycleState;
         if (state != null && state != AppLifecycleState.resumed) return;
         final document = StoredDocument(file);
         try {
-          final content = await (await document.stream()).bytes();
+          final content = cached ?? await (await document.stream()).bytes();
           if (await _learn(file, {'bytes': content})) isShown = false;
           // Not after every one, as that reads the whole list again.
           if (!isShown && sinceShown.elapsed > const Duration(seconds: 4)) {
@@ -211,16 +204,6 @@ class PreviewService {
     } finally {
       if (!isShown) await _showNew();
       _isFillingIn = false;
-    }
-  }
-
-  Future<bool> _usesMobileData() async {
-    if (Vault.instance.isPhoneOnly) return false;
-    try {
-      return await _channel.invokeMethod<bool>('isMetered') ?? false;
-    } catch (e) {
-      _logger.info('Could not tell what kind of connection there is', e);
-      return true;
     }
   }
 

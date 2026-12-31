@@ -1,11 +1,5 @@
 import "dart:io";
 
-import "package:vault_accounts/services/user_service.dart";
-import "package:dbui_components/dbui_components.dart";
-import "package:dbui_components/hugeicons.dart";
-import "package:vault_strings/vault_strings.dart";
-import "package:vault_ui/models/settings_search_item.dart";
-import "package:flutter/foundation.dart";
 import "package:database/services/configuration.dart";
 import "package:database/ui/settings/pages/account_settings_page.dart";
 import "package:database/ui/settings/pages/general_settings_page.dart";
@@ -14,7 +8,13 @@ import "package:database/ui/settings/pages/theme_settings_page.dart";
 import "package:database/utils/bottom_sheet_illustration.dart";
 import "package:database/vault/ui/backup_page.dart";
 import 'package:database/vault/vault.dart';
+import "package:dbui_components/dbui_components.dart";
+import "package:dbui_components/hugeicons.dart";
+import "package:flutter/foundation.dart";
 import "package:material_ui/material_ui.dart";
+import "package:vault_accounts/services/user_service.dart";
+import "package:vault_strings/vault_strings.dart";
+import "package:vault_ui/models/settings_search_item.dart";
 
 class SettingsSearchRegistry {
   static List<SettingsSearchItem> getSearchableItems(BuildContext context) {
@@ -115,6 +115,14 @@ class SettingsSearchRegistry {
         tint: gray,
         routeBuilder: (_) => const GeneralSettingsPage(),
       ),
+      if (Platform.isAndroid)
+        SettingsSearchItem(
+          title: 'Check for updates',
+          sectionPath: l10n.general,
+          icon: HugeIcons.strokeRoundedRefresh,
+          tint: colors.primary,
+          routeBuilder: (_) => const GeneralSettingsPage(),
+        ),
       SettingsSearchItem(
         title: l10n.selectLanguage,
         sectionPath: l10n.general,

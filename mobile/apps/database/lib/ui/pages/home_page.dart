@@ -1,11 +1,7 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoActivityIndicator;
-import "package:dbui_components/dbui_components.dart";
-import "package:dbui_components/hugeicons.dart";
-import 'package:vault_events/event_bus.dart';
-import "package:vault_events/models/trigger_logout_event.dart";
-import 'package:vault_strings/vault_strings.dart';
 import 'package:database/events/collections_updated_event.dart';
 import 'package:database/events/opened_settings_event.dart';
 import 'package:database/models/selected_collections.dart';
@@ -18,9 +14,10 @@ import 'package:database/services/documents/preview_service.dart';
 import 'package:database/services/files/phone_files.dart';
 import 'package:database/services/files/sync/models/file.dart';
 import "package:database/states/user_details_state.dart";
+import 'package:database/ui/components/app_update_dialog.dart';
+import "package:database/ui/components/database_progress_dialog.dart";
 import "package:database/ui/components/empty_state_widget.dart";
 import 'package:database/ui/components/item_list_view.dart';
-import "package:database/ui/components/database_progress_dialog.dart";
 import "package:database/ui/components/save_to_database_empty_state_widget.dart";
 import 'package:database/ui/components/search_result_view.dart';
 import 'package:database/ui/components/selection_bar.dart';
@@ -39,8 +36,13 @@ import 'package:database/utils/folder_tree.dart';
 import 'package:database/utils/refresh_queue.dart';
 import 'package:database/vault/ui/backup_page.dart';
 import 'package:database/vault/vault.dart';
+import "package:dbui_components/dbui_components.dart";
+import "package:dbui_components/hugeicons.dart";
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vault_events/event_bus.dart';
+import "package:vault_events/models/trigger_logout_event.dart";
+import 'package:vault_strings/vault_strings.dart';
 
 class HomePage extends UploaderPage {
   final String? initialSearchQuery;
@@ -53,6 +55,20 @@ class HomePage extends UploaderPage {
 
 class _HomePageState extends UploaderPageState<HomePage>
     with TickerProviderStateMixin, SearchMixin {
+  Timer? _checkTimer;
+  AppLifecycleListener? _updatesLifecycle;
+
+  void _scheduleCheck() {
+    _checkTimer?.cancel();
+    _checkTimer = Timer(const Duration(seconds: 4), () {
+      if (!mounted) return;
+      unawaited(checkForUpdates(context));
+      _checkTimer = Timer.periodic(const Duration(hours: 1), (_) {
+        if (mounted) unawaited(checkForUpdates(context));
+      });
+    });
+  }
+
   final _selectedFiles = SelectedFiles();
   final _selectedCollections = SelectedCollections();
 
@@ -158,6 +174,13 @@ class _HomePageState extends UploaderPageState<HomePage>
   @override
   void initState() {
     super.initState();
+    if (Platform.isAndroid) {
+      _updatesLifecycle = AppLifecycleListener(
+        onResume: _scheduleCheck,
+        onPause: () => _checkTimer?.cancel(),
+      );
+      _scheduleCheck();
+    }
 
     _loadCollections();
 
@@ -203,6 +226,8 @@ class _HomePageState extends UploaderPageState<HomePage>
 
   @override
   void dispose() {
+    _checkTimer?.cancel();
+    _updatesLifecycle?.dispose();
     _keyboardFocusNode.dispose();
     _scrollController.dispose();
     _searchScrollController.dispose();

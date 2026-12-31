@@ -28,6 +28,92 @@ void main() {
         .setMockMethodCallHandler(channel, null);
   });
 
+  test(
+    'a range callback serves the requested offset only while open',
+    () async {
+      respond(
+        (call) async => call.method == 'open'
+            ? {
+                'id': 9,
+                'count': 1,
+                'widths': [595.0],
+                'heights': [842.0],
+              }
+            : null,
+      );
+      final doc = await VaultPdfRenderer.openRange(
+        length: 8192,
+        maxPages: 100,
+        read: (offset, count) async {
+          expect(offset, 4096);
+          expect(count, 2);
+          return Uint8List.fromList([11, 12]);
+        },
+      );
+      final source = calls.single.arguments['source'];
+      Future<Object?> read() async {
+        const codec = StandardMethodCodec();
+        ByteData? reply;
+        await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .handlePlatformMessage(
+              channel.name,
+              codec.encodeMethodCall(
+                MethodCall('read', {
+                  'source': source,
+                  'offset': 4096,
+                  'count': 2,
+                }),
+              ),
+              (data) => reply = data,
+            );
+        return codec.decodeEnvelope(reply!);
+      }
+
+      expect(await read(), [11, 12]);
+      await doc.close();
+      await expectLater(
+        read(),
+        throwsA(
+          isA<PlatformException>().having(
+            (error) => error.code,
+            'code',
+            'closed',
+          ),
+        ),
+      );
+    },
+  );
+
+  test("range opens without a file and measures distant pages once", () async {
+    respond((call) async {
+      if (call.method == 'open') {
+        return {
+          'id': 8,
+          'count': 2000,
+          'widths': [595.0],
+          'heights': [842.0],
+        };
+      }
+      if (call.method == 'pageSize') return [842.0, 595.0];
+      return null;
+    });
+    final doc = await VaultPdfRenderer.openRange(
+      length: 90000000,
+      read: (offset, count) async => Uint8List(count),
+      maxPages: 2000,
+    );
+    expect(calls.single.arguments['path'], isNull);
+    expect(calls.single.arguments['bytes'], isNull);
+    expect(doc.pageCount, 2000);
+    expect(await doc.measure(0), isFalse);
+    expect(await doc.measure(1999), isTrue);
+    expect(await doc.measure(1999), isFalse);
+    expect(doc.pageSizes.last, const Size(842, 595));
+    expect(calls.last.arguments['page'], 2000);
+    await doc.close();
+    expect(calls.map((c) => c.method), ['open', 'pageSize', 'close']);
+  });
+
   test("open maps page sizes and renders through the document id", () async {
     respond((call) async {
       switch (call.method) {

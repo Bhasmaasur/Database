@@ -1,19 +1,22 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
-import 'package:image/image.dart' as img;
 import 'package:database/pages/page_print.dart';
+import 'package:database/services/documents/document.dart';
 import 'package:database/services/documents/document_kind.dart';
+import 'package:database/services/documents/document_stream.dart';
 import 'package:database/services/pdf/pdf_engine.dart';
 import 'package:database/services/workbench/office.dart';
 import 'package:database/ui/tools/clip_page.dart';
 import 'package:database/ui/tools/result_page.dart';
 import 'package:database/ui/tools/tool_file.dart';
 import 'package:database/ui/tools/tool_page.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
+import 'package:image/image.dart' as img;
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
@@ -52,7 +55,61 @@ Future<void> fileStudio(
   bool raw = false,
   VoidCallback? external,
 }) async {
+  final stored = source.stored;
+  final document =
+      stored != null && DocumentKind.of(source.name) == DocumentKind.other
+      ? StoredDocument(stored)
+      : null;
   try {
+    if (document != null) {
+      final ext = p.extension(source.name).toLowerCase();
+      final result = await runJob(context, 'Opening…', (progress) async {
+        final stream = await document.stream();
+        Object data = 'bytes';
+        // The ZIP reader needs a complete archive. Keep the existing size
+        // limit, but parse it from authenticated memory instead of a temp file.
+        if (!raw &&
+            officeKinds.contains(ext) &&
+            stream.size <= 16 * 1024 * 1024) {
+          final bytes = await stream.bytes(onProgress: progress);
+          data = await _officeFromBytes(bytes, ext);
+        } else if (!raw && stream.size <= 2 * 1024 * 1024) {
+          final bytes = await stream.bytes(onProgress: progress);
+          try {
+            final text = utf8.decode(bytes);
+            if (!text.contains('\x00')) {
+              data = (
+                text,
+                bytes.length >= 3 &&
+                    bytes[0] == 239 &&
+                    bytes[1] == 187 &&
+                    bytes[2] == 191,
+              );
+            }
+          } on FormatException {
+            // Use the byte viewer.
+          }
+        }
+        final first = data == 'bytes'
+            ? await stream.readAt(0, math.min(256, stream.size))
+            : null;
+        return (data, stream, first);
+      });
+      if (result == null || !context.mounted) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => _Studio(
+            source,
+            null,
+            result.$1,
+            external,
+            stream: result.$2,
+            first: result.$3,
+          ),
+        ),
+      );
+      return;
+    }
     final file = await runJob(
       context,
       'Opening…',
@@ -116,14 +173,32 @@ Future<void> fileStudio(
       ),
     );
   } finally {
+    document?.close();
     source.close();
   }
 }
 
+Future<Object> _officeFromBytes(Uint8List bytes, String ext) => Isolate.run(() {
+  try {
+    return OfficeFile(bytes, ext.substring(1));
+  } catch (_) {
+    return 'bytes';
+  }
+});
+
 class _Studio extends StatefulWidget {
-  const _Studio(this.source, this.file, this.data, this.external);
+  const _Studio(
+    this.source,
+    this.file,
+    this.data,
+    this.external, {
+    this.stream,
+    this.first,
+  });
   final ToolFile source;
-  final File file;
+  final File? file;
+  final DocumentStream? stream;
+  final Uint8List? first;
   final Object data;
   final VoidCallback? external;
   @override
@@ -139,15 +214,15 @@ class _StudioState extends State<_Studio> {
   final _edits = <int, String>{};
   final _patch = <int, int>{};
   int _offset = 0;
-  late final _length = widget.file.lengthSync();
-  late Uint8List _page = _read();
+  late final _length = widget.stream?.size ?? widget.file!.lengthSync();
+  late Uint8List _page = widget.first ?? _read();
   int _turn = 0;
   bool _mirror = false, _gray = false, _square = false;
   String _search = '';
   bool _changed = false;
   static const _chunk = 256;
   Uint8List _read() {
-    final input = widget.file.openSync();
+    final input = widget.file!.openSync();
     try {
       return (input..setPositionSync(_offset)).readSync(_chunk);
     } finally {
@@ -192,7 +267,7 @@ class _StudioState extends State<_Studio> {
         ], ext);
       }
       if (data == 'image') {
-        final file = await PdfEngine.instance.prepareImage(widget.file);
+        final file = await PdfEngine.instance.prepareImage(widget.file!);
         try {
           final bytes = await _transform(
             file.path,
@@ -203,12 +278,13 @@ class _StudioState extends State<_Studio> {
           );
           return await writtenCopy(bytes, ext);
         } finally {
-          if (file.path != widget.file.path) {
+          if (file.path != widget.file!.path) {
             await ToolResult(file, '').delete();
           }
         }
       }
-      final copy = await widget.file.copy((await writtenCopy([], ext)).path);
+      final original = widget.file ?? await widget.source.content();
+      final copy = await original.copy((await writtenCopy([], ext)).path);
       final out = await copy.open(mode: FileMode.append);
       try {
         for (final entry in _patch.entries) {
@@ -346,10 +422,28 @@ class _StudioState extends State<_Studio> {
     ),
   );
   Widget _bytes(double inset) {
-    void move(int value) => setState(() {
-      _offset = value;
-      _page = _read();
-    });
+    Future<void> move(int value) async {
+      final stream = widget.stream;
+      if (stream == null) {
+        setState(() {
+          _offset = value;
+          _page = _read();
+        });
+        return;
+      }
+      final next = await runJob(
+        context,
+        'Reading…',
+        (_) => stream.readAt(value, math.min(_chunk, _length - value)),
+      );
+      if (mounted && next != null) {
+        setState(() {
+          _offset = value;
+          _page = next;
+        });
+      }
+    }
+
     return ListView(
       padding: EdgeInsets.fromLTRB(16, 0, 16, inset + 24),
       children: [
@@ -423,7 +517,7 @@ class _StudioState extends State<_Studio> {
 
   Widget _image(double inset) {
     Widget photo = Image.file(
-      widget.file,
+      widget.file!,
       cacheWidth: 1200,
       fit: BoxFit.contain,
       errorBuilder: (_, e, s) => const Text('Preview unavailable'),

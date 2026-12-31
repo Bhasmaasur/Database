@@ -1,7 +1,7 @@
 import "dart:ui";
 
-import "package:flutter_test/flutter_test.dart";
 import "package:database/ui/viewer/pdf_page_layout.dart";
+import "package:flutter_test/flutter_test.dart";
 
 void main() {
   PdfPageLayout layout(List<Size> pages, {double viewportHeight = 800}) {
@@ -21,6 +21,16 @@ void main() {
     expect(pages.pageHeight(0), 736);
     expect(pages.pageHeight(1), 184);
     expect(pages.contentHeight, 1052);
+  });
+
+  test("late measurement keeps the visible page anchored", () {
+    final sizes = List.filled(4, const Size(1, 1));
+    final pages = layout(sizes);
+    final top = pages.pageTop(2) + 5;
+    sizes[1] = const Size(1, 2);
+    final shift = pages.measured(1, top);
+    expect(pages.pageTop(2) + 5, top + shift);
+    expect(pages.measured(1, top), 0);
   });
 
   test("content height never drops below the viewport", () {

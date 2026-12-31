@@ -2,16 +2,17 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:vault_crypto_api/vault_crypto_api.dart';
-import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
-    show ExternalLibrary;
-import 'package:flutter_test/flutter_test.dart';
 import 'package:database/services/documents/document.dart';
 import 'package:database/services/documents/document_server.dart';
 import 'package:database/services/documents/document_stream.dart';
 import 'package:database/services/files/working_copies.dart';
 import 'package:database/src/rust/api/stream_api.dart';
 import 'package:database/src/rust/frb_generated.dart';
+import 'package:database/vault/remote_store.dart';
+import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
+    show ExternalLibrary;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:vault_crypto_api/vault_crypto_api.dart';
 
 import '../../test_utils/configuration_test_util.dart';
 import '../../vault/vault_test_util.dart';
@@ -33,9 +34,10 @@ class Film extends Document {
 
   static Future<Film> make(Directory directory, int size) async {
     final random = Random(4);
-    final content = Uint8List.fromList(
-      List.generate(size, (_) => random.nextInt(256)),
-    );
+    final content = Uint8List(size);
+    for (var i = 0; i < size; ++i) {
+      content[i] = random.nextInt(256);
+    }
     final plain = File('${directory.path}/plain')..writeAsBytesSync(content);
     final encrypted = File('${directory.path}/encrypted');
     final key = CryptoUtil.generateKey();
@@ -151,6 +153,23 @@ void main() {
     // From there back to the start
     expect(await read(stream, 10, 20), part(10, 20));
     expect(await stream.bytes(), film.content);
+  });
+
+  test('PDF seeks fetch only the required authenticated chunks', () async {
+    final stream = film.open();
+    const start = chunkSize * 2 + 1000;
+    expect(await stream.readAt(start, 2048), part(start, start + 2048));
+    expect(await stream.readAt(start, 512), part(start, start + 512));
+    expect(film.fetched, hasLength(1));
+    expect(
+      await stream.readAt(chunkSize * 2 - 17, 256),
+      part(chunkSize * 2 - 17, chunkSize * 2 + 239),
+    );
+    expect(film.fetched, hasLength(2));
+    await expectLater(stream.readAt(stream.size - 1, 2), throwsRangeError);
+    expect(File(newStreamPath()).parent.listSync(), isEmpty);
+    stream.close();
+    await expectLater(stream.readAt(0, 1), throwsA(isA<TransferCancelled>()));
   });
 
   test('reads across chunks', () async {

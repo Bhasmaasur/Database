@@ -1,0 +1,228 @@
+import 'package:database/service_locator.dart';
+import 'package:database/services/app_updates.dart';
+import 'package:database/ui/components/app_logo.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:vault_strings/vault_strings.dart';
+
+final appUpdates = AppUpdates(
+  ServiceLocator.instance.prefs,
+  ServiceLocator.instance.packageInfo.version,
+);
+
+bool _showing = false;
+
+Future<void> checkForUpdates(
+  BuildContext context, {
+  bool manual = false,
+}) async {
+  bool visible() =>
+      context.mounted &&
+      ModalRoute.of(context)?.isCurrent == true &&
+      WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
+  if (_showing || !visible()) return;
+  AppRelease? release;
+  try {
+    release = await appUpdates.check(manual: manual);
+  } catch (_) {
+    if (context.mounted && manual && visible()) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not check for updates. Try again later.'),
+        ),
+      );
+    }
+    return;
+  }
+  if (!context.mounted ||
+      _showing ||
+      !visible() ||
+      (!manual && !appUpdates.automatic)) {
+    return;
+  }
+  if (release == null) {
+    if (manual) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No newer stable release found.')),
+      );
+    }
+    return;
+  }
+  _showing = true;
+  try {
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      barrierColor: Colors.black.withValues(alpha: .32),
+      builder: (_) => AppUpdateDialog(release: release!),
+    );
+  } finally {
+    _showing = false;
+  }
+}
+
+class AppUpdateDialog extends StatefulWidget {
+  const AppUpdateDialog({super.key, required this.release, this.transfer});
+  final AppRelease release;
+  final UpdateDownload? transfer;
+
+  @override
+  State<AppUpdateDialog> createState() => _AppUpdateDialogState();
+}
+
+class _AppUpdateDialogState extends State<AppUpdateDialog> {
+  late final _transfer = widget.transfer ?? UpdateDownload();
+  int? _percent;
+  bool _ready = false;
+  bool _verifying = false;
+  String? _notice;
+
+  @override
+  void dispose() {
+    _transfer.cancel();
+    super.dispose();
+  }
+
+  Future<void> _download() async {
+    if (_percent != null) return;
+    setState(() {
+      _notice = null;
+      _percent = 0;
+    });
+    try {
+      await _transfer.download(widget.release, (value) {
+        if (mounted) setState(() => _percent = value);
+      });
+      if (mounted) setState(() => _ready = true);
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => _notice =
+              'Download failed. Check your connection and available storage.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _percent = null);
+    }
+  }
+
+  Future<void> _install() async {
+    if (_verifying) return;
+    setState(() {
+      _notice = null;
+      _verifying = true;
+    });
+    try {
+      final result = await _transfer.install(widget.release);
+      if (!mounted) return;
+      if (result == 'installer') {
+        Navigator.pop(context);
+      } else {
+        _notice =
+            'Allow installs from Database in Android settings, then return and tap Install.';
+      }
+    } catch (e) {
+      if (e is PlatformException && e.code == 'INVALID_APK') {
+        _ready = false;
+        _notice = 'This update could not be verified. The APK was discarded.';
+      } else {
+        _notice = 'Unable to start installation. Try again.';
+      }
+    } finally {
+      if (mounted) setState(() => _verifying = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.componentColors;
+    final strings = context.strings;
+    final percent = _percent;
+    final release = widget.release;
+    final size = (release.size / 1000000).toStringAsFixed(1);
+    return PopScope(
+      canPop: !_verifying,
+      child: Dialog(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        insetPadding: const EdgeInsets.all(24),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 368),
+          child: RawGlass(
+            radius: 32,
+            stationary: true,
+            look: GlassLook.of(context, GlassKind.panel),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 26, 24, 12),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const AppLogo(size: 64),
+                  const SizedBox(height: 18),
+                  Text(
+                    strings.updateAvailable,
+                    textAlign: TextAlign.center,
+                    style: TextStyles.display2.copyWith(color: colors.textBase),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Database ${release.version}  ·  $size MB',
+                    textAlign: TextAlign.center,
+                    style: TextStyles.body.copyWith(color: colors.textBase),
+                  ),
+                  const SizedBox(height: 22),
+                  if (_notice case final notice?)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: Text(
+                        notice,
+                        textAlign: TextAlign.center,
+                        style: TextStyles.body.copyWith(color: colors.textBase),
+                      ),
+                    ),
+                  if (percent != null || _verifying) ...[
+                    LinearProgressIndicator(
+                      value: percent == null ? null : percent / 100,
+                      color: colors.primary,
+                      borderRadius: BorderRadius.circular(5),
+                      minHeight: 6,
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      _verifying ? 'Verifying update…' : '$percent%',
+                      style: TextStyles.bodyBold.copyWith(
+                        color: colors.textBase,
+                      ),
+                    ),
+                  ] else
+                    ButtonComponent(
+                      label: _ready
+                          ? 'Install'
+                          : strings.downloadApplicationUpdate,
+                      shouldSurfaceExecutionStates: false,
+                      onTap: _ready ? _install : _download,
+                    ),
+                  if (!_verifying)
+                    TextButton(
+                      onPressed: () {
+                        _transfer.cancel();
+                        Navigator.pop(context);
+                      },
+                      child: Text(
+                        percent != null ? strings.cancel : 'Later',
+                        style: TextStyles.large.copyWith(
+                          color: colors.textBase,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -43,6 +43,19 @@ class PdfPageLayout {
 
   double pageHeight(int index) => offsets[index + 1] - offsets[index] - gap;
 
+  /// Apply the actual page size, keeping the same point at the viewport top.
+  double measured(int index, double top) {
+    final before = pageHeight(index);
+    final after = contentWidth / _aspect(pageSizes[index]);
+    final delta = after - before;
+    if (delta.abs() < .001) return 0;
+    final fraction = ((top - pageTop(index)) / before).clamp(0.0, 1.0);
+    for (var i = index + 1; i < offsets.length; i++) {
+      offsets[i] += delta;
+    }
+    return fraction * delta;
+  }
+
   int pageAt(double y) {
     var low = 0, high = pageCount;
     while (low + 1 < high) {

@@ -1,13 +1,6 @@
 import 'dart:async';
 
 import 'package:adaptive_theme/adaptive_theme.dart';
-import 'package:vault_accounts/services/user_service.dart';
-import 'package:dbui_components/dbui_components.dart';
-import 'package:vault_events/event_bus.dart';
-import 'package:vault_events/models/signed_in_event.dart';
-import 'package:vault_events/models/signed_out_event.dart';
-import 'package:vault_strings/vault_strings.dart';
-import 'package:vault_ui/theme/material_compatibility.dart';
 import 'package:database/core/locale.dart';
 import 'package:database/services/app_colors.dart';
 import 'package:database/services/collections/collections_service.dart';
@@ -17,7 +10,14 @@ import 'package:database/ui/components/system_bars.dart';
 import 'package:database/ui/pages/home_page.dart';
 import 'package:database/ui/pages/onboarding_page.dart';
 import 'package:database/vault/vault.dart';
+import 'package:dbui_components/dbui_components.dart';
 import "package:material_ui/material_ui.dart";
+import 'package:vault_accounts/services/user_service.dart';
+import 'package:vault_events/event_bus.dart';
+import 'package:vault_events/models/signed_in_event.dart';
+import 'package:vault_events/models/signed_out_event.dart';
+import 'package:vault_strings/vault_strings.dart';
+import 'package:vault_ui/theme/material_compatibility.dart';
 
 class App extends StatefulWidget {
   final Locale? locale;
@@ -77,10 +77,11 @@ class _AppState extends State<App> with WidgetsBindingObserver {
 
   @override
   void dispose() {
-    super.dispose();
+    WidgetsBinding.instance.removeObserver(this);
     AppColors.instance.removeListener(_onColorsChanged);
     _signedOutEvent.cancel();
     _signedInEvent.cancel();
+    super.dispose();
   }
 
   @override

@@ -48,11 +48,19 @@ class DbuiPdfRendererPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
       try {
         val reply: Any? = when (call.method) {
           "open" -> open(
+            call.argument<Int>("source"),
+            call.argument<Number>("length")?.toLong(),
             call.argument<String>("path"),
             call.argument<ByteArray>("bytes"),
             call.argument<String>("password"),
             call.argument<Int>("maxPages")!!,
           )
+          "pageSize" -> {
+            val renderer = documents.getValue(call.argument<Int>("id")!!)
+            renderer.openPage(call.argument<Int>("page")!! - 1).use {
+              listOf(it.width.toDouble(), it.height.toDouble())
+            }
+          }
           "render" -> render(
             call.argument<Int>("id")!!,
             call.argument<Int>("page")!!,
@@ -78,12 +86,16 @@ class DbuiPdfRendererPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
   }
 
   private fun open(
+    source: Int?,
+    length: Long?,
     path: String?,
     bytes: ByteArray?,
     password: String?,
     maxPages: Int,
   ): Map<String, Any> {
-    val descriptor = if (bytes != null) {
+    val descriptor = if (source != null) {
+      RangeDescriptor(channel, source, requireNotNull(length)).open(context)
+    } else if (bytes != null) {
       MemoryDescriptor.open(context, bytes)
     } else {
       ParcelFileDescriptor.open(File(path!!), ParcelFileDescriptor.MODE_READ_ONLY)
@@ -109,7 +121,9 @@ class DbuiPdfRendererPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
       if (renderer.pageCount > maxPages) {
         throw PdfError("too_many_pages", "PDF has ${renderer.pageCount} pages")
       }
-      for (index in 0 until renderer.pageCount) {
+      // Walking every page here would force a full cloud transfer before first paint.
+      val measure = if (source == null) renderer.pageCount else minOf(1, renderer.pageCount)
+      for (index in 0 until measure) {
         renderer.openPage(index).use {
           widths.add(it.width.toDouble())
           heights.add(it.height.toDouble())
@@ -121,7 +135,7 @@ class DbuiPdfRendererPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     }
     val id = nextId++
     documents[id] = renderer
-    return mapOf("id" to id, "widths" to widths, "heights" to heights)
+    return mapOf("id" to id, "count" to renderer.pageCount, "widths" to widths, "heights" to heights)
   }
 
   private fun render(id: Int, page: Int, width: Int, height: Int): ByteArray {

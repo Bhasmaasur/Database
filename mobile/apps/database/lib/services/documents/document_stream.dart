@@ -3,10 +3,10 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:vault_crypto_api/vault_crypto_api.dart';
 import 'package:database/services/files/working_copies.dart';
 import 'package:database/src/rust/api/stream_api.dart';
 import 'package:database/vault/remote_store.dart';
+import 'package:vault_crypto_api/vault_crypto_api.dart';
 
 typedef StreamProgress = void Function(int received, int total);
 
@@ -70,6 +70,11 @@ class DocumentStream {
        _source = source,
        chunkCount = (cipherSize / _cipherChunkSize).ceil(),
        size = cipherSize - (cipherSize / _cipherChunkSize).ceil() * _overhead {
+    if (cipherSize < _overhead ||
+        (cipherSize - 1) % _cipherChunkSize + 1 < _overhead ||
+        atOnce < 1) {
+      throw const DocumentDamagedException();
+    }
     if (macs != null && macs.length == (chunkCount - 1) * _macPart) {
       for (var i = 0; i < chunkCount - 1; i++) {
         _macs[i] = Uint8List.sublistView(
@@ -101,7 +106,10 @@ class DocumentStream {
 
   /// The decrypted chunk number [index].
   Future<Uint8List> chunk(int index, {StreamProgress? onProgress}) {
-    if (onProgress != null) _listeners[index] = onProgress;
+    if (_control.isCancelled) throw const TransferCancelled();
+    if (onProgress != null && !_chunks.containsKey(index)) {
+      _listeners[index] = onProgress;
+    }
     final existing = _chunks.remove(index);
     final chunk = existing ?? _load(index);
     // The most recently used come last.
@@ -131,13 +139,6 @@ class DocumentStream {
       min(start + _cipherChunkSize, _cipherSize),
       onProgress: (done, total) => _listeners[index]?.call(done, total),
     );
-    _macs[index] ??= Uint8List.fromList(
-      Uint8List.sublistView(
-        cipher,
-        cipher.length - _macSize,
-        cipher.length - _macSize + _macPart,
-      ),
-    );
     final opened = await decryptStreamChunk(
       key: _key,
       header: _header,
@@ -148,6 +149,16 @@ class DocumentStream {
     if (opened == null || opened.isLast != (index == chunkCount - 1)) {
       throw const DocumentDamagedException();
     }
+    final expected = min(chunkSize, size - index * chunkSize);
+    if (opened.data.length != expected) throw const DocumentDamagedException();
+    // Never carry a failed chunk's authentication state into a later read.
+    _macs[index] ??= Uint8List.fromList(
+      Uint8List.sublistView(
+        cipher,
+        cipher.length - _macSize,
+        cipher.length - _macSize + _macPart,
+      ),
+    );
     return opened.data;
   }
 
@@ -190,12 +201,37 @@ class DocumentStream {
         onProgress: onProgress,
         control: _control,
       );
+      if (_control.isCancelled) throw const TransferCancelled();
+      if (await file.length() != end - from) {
+        throw const DocumentDamagedException();
+      }
       final bytes = await file.readAsBytes();
       if (bytes.length != end - from) throw const DocumentDamagedException();
       return Uint8List.sublistView(bytes, start - from);
     } finally {
       await deleteWorkingCopy(file);
     }
+  }
+
+  /// Serve a bounded random read without prefetching unrelated data.
+  Future<Uint8List> readAt(int offset, int count) async {
+    if (offset < 0 || count < 0 || count > chunkSize || offset + count > size) {
+      throw RangeError('Invalid document range');
+    }
+    if (count == 0) return Uint8List(0);
+    final index = offset ~/ chunkSize;
+    final start = offset % chunkSize;
+    final first = await chunk(index);
+    if (_control.isCancelled) throw const TransferCancelled();
+    if (start + count <= first.length) {
+      return Uint8List.sublistView(first, start, start + count);
+    }
+    final split = first.length - start;
+    final second = await chunk(index + 1);
+    if (_control.isCancelled) throw const TransferCancelled();
+    return Uint8List(count)
+      ..setRange(0, split, first, start)
+      ..setRange(split, count, second);
   }
 
   /// The decrypted bytes from [start] up to [end], as they arrive. The next chunk is fetched while

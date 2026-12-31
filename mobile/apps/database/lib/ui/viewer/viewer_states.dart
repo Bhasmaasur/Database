@@ -1,8 +1,9 @@
-import "package:dbui_components/dbui_components.dart";
-import "package:vault_strings/vault_strings.dart";
+import 'package:database/ui/viewer/document_paper.dart';
 import "package:database/ui/viewer/viewer_toolbar.dart";
 import "package:database/vault/remote_store.dart";
+import "package:dbui_components/dbui_components.dart";
 import "package:material_ui/material_ui.dart";
+import "package:vault_strings/vault_strings.dart";
 
 /// The picture that stands in for a document until its content is there, and how far that is.
 class ViewerLoading extends StatelessWidget {
@@ -10,8 +11,10 @@ class ViewerLoading extends StatelessWidget {
     super.key,
     required this.preview,
     required this.progress,
+    this.paper = false,
   });
 
+  final bool paper;
   final ImageProvider? preview;
 
   /// From 0 to 1.
@@ -20,16 +23,19 @@ class ViewerLoading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final preview = this.preview;
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        if (preview != null)
-          Image(
+    final image = preview == null
+        ? null
+        : Image(
             image: preview,
             fit: BoxFit.contain,
             filterQuality: FilterQuality.medium,
             excludeFromSemantics: true,
-          ),
+          );
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (image != null)
+          paper ? DocumentPaper.display(context, image) : image,
         if (preview == null) const Center(child: LoadingComponent()),
         ViewerProgress(progress: progress),
       ],

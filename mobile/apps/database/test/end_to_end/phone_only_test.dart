@@ -5,9 +5,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:dbui_components/dbui_components.dart';
-import 'package:vault_lock_screen/lock_screen_settings.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:database/main.dart' as app;
 import 'package:database/services/collections/collections_service.dart';
 import 'package:database/services/configuration.dart';
@@ -19,7 +16,10 @@ import 'package:database/ui/components/file_preview_icon.dart';
 import 'package:database/vault/remote_store.dart';
 import 'package:database/vault/stores/telegram_store.dart';
 import 'package:database/vault/vault.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vault_lock_screen/lock_screen_settings.dart';
 
 import '../vault/fake_drive_app.dart';
 import 'app_driver.dart';
@@ -74,7 +74,7 @@ void main() {
     final photo = await takePhoto('${phone.directory.path}/Holiday.png');
     pickNext([file, photo]);
     await phone.tap(find.byTooltip('Add item'));
-    await phone.tap('Upload important files');
+    await phone.tap('Import file');
     await phone.see(picture, seconds: 5);
     await phone.shot('picked');
     await phone.tap('Save', last: true);
@@ -96,7 +96,11 @@ void main() {
     await tester.tapAt(const Offset(200, 400));
     await phone.wait(60);
     await tester.tapAt(const Offset(200, 400));
-    await phone.wait(3000);
+    // Wait for authenticated decryption, which can outlast a fixed sleep
+    // on a busy host. Still require the exact original after zoom.
+    for (var i = 0; i < 60 && DocumentMemory.instance[photoID] == null; i++) {
+      await phone.wait(250);
+    }
     expect(DocumentMemory.instance[photoID], photo.readAsBytesSync());
     await phone.shot('photo_closer');
     await phone.back();

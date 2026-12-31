@@ -8,11 +8,19 @@ Open [Android releases](https://github.com/Bhasmaasur/Database/releases), select
 
 ## Update
 
-Back up your files first. Open the new APK and choose **Update**. If Android rejects it, leave your current installation and its storage intact. Check the version, package name and signing certificate. Clearing app data can erase a local vault.
+From 1.11.0, Database checks GitHub for stable releases once a day when you use Home. Open **Settings → General** to disable automatic checks or select **Check for updates**. Tap **Download**, then **Install**. If Android asks for permission, allow installs from Database, return and tap **Install** again. Confirm the update in Android.
+
+Older builds need one manual update. Back up your files first. Open the new APK and choose **Update**. If Android rejects it, leave your current installation and its storage intact. Check the version, package name and signing certificate. Clearing app data can erase a local vault.
 
 ## Read
 
 Open a PDF from Files or **Tools → Open file**. Tap the pencil to draw or highlight, and use the tools icon for document actions. Use the page counter to jump to a page. Save a separate copy when trying annotations for the first time.
+
+In dark mode, page colors change on screen only. Switch to light mode to check the original colors before printing or sharing.
+
+Open a backed-up document from the vault as usual. On Android, Database requests encrypted portions of PDFs and text from Telegram or Google Drive as you read. You can jump ahead without saving a separate copy. Reading still uses data. Small files can fit in one encrypted chunk. Some PDF layouts and folder providers may require the entire file. Office and EPUB previews read the archive in memory up to 16 MiB. Larger archives open in the byte viewer. Images, editing, sharing and exporting can require the full document.
+
+Update all linked devices before changing the vault password. Older clients cannot authenticate new password changes. Keep your recovery information and a separate copy of important files.
 
 ## Folders and pages
 
@@ -82,6 +90,6 @@ With a local-only vault, losing the device or clearing storage can lose your fil
 - Google Drive can use a selected folder on supported devices. Direct sign-in requires a registered Google Android OAuth client matching the app package and signing certificate.
 - Telegram uses your own API ID and API hash. It stores backup files in Saved Messages. Keep credentials and login codes private.
 
-**Move to Trash** keeps a recoverable copy for 30 days. With a connected Drive backup, **Delete from both** requests permanent removal. Wait for sync and verify the result in Drive. Use disposable files to test these actions during the beta.
+**Move to Trash** keeps a recoverable copy for 30 days. With a connected Drive backup, **Delete from both** requests permanent removal. Wait for sync and verify the result in Drive. Use disposable files to test these actions.
 
 [Privacy](../PRIVACY.md) · [Build instructions](BUILD.md) · [Report a problem](../SECURITY.md)

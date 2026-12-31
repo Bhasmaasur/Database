@@ -1,16 +1,16 @@
 import "dart:convert";
 import "dart:io";
 
-import "package:dbui_components/dbui_components.dart";
-import "package:vault_strings/vault_strings.dart";
-import "package:flutter/services.dart";
-import "package:flutter_test/flutter_test.dart";
 import "package:database/services/documents/document.dart";
 import "package:database/services/documents/document_stream.dart";
 import "package:database/ui/pages/pdf_viewer_page.dart";
 import "package:database/ui/viewer/viewer_toolbar.dart";
 import "package:database/vault/remote_store.dart";
+import "package:dbui_components/dbui_components.dart";
+import "package:flutter/services.dart";
+import "package:flutter_test/flutter_test.dart";
 import "package:material_ui/material_ui.dart";
+import "package:vault_strings/vault_strings.dart";
 
 class _Pdf extends Document {
   final Future<Uint8List> Function()? load;
@@ -87,10 +87,13 @@ void main() {
   Future<void> pumpViewer(
     WidgetTester tester, {
     Future<Uint8List> Function()? load,
+    bool dark = false,
   }) async {
     await tester.pumpWidget(
       MaterialApp(
-        theme: ComponentTheme.lightTheme(app: ComponentApp.database),
+        theme: dark
+            ? ComponentTheme.darkTheme(app: ComponentApp.database)
+            : ComponentTheme.lightTheme(app: ComponentApp.database),
         localizationsDelegates: StringsLocalizations.localizationsDelegates,
         supportedLocales: const [Locale("en")],
         home: PdfViewerPage(
@@ -110,6 +113,23 @@ void main() {
     await tester.tapAt(position);
     await tester.pumpAndSettle();
   }
+
+  testWidgets("night mode filters paper and keeps the same open renderer", (
+    tester,
+  ) async {
+    await pumpViewer(tester);
+    final filter = find.descendant(
+      of: find.byType(InteractiveViewer),
+      matching: find.byType(ColorFiltered),
+    );
+    expect(filter, findsNothing);
+    await pumpViewer(tester, dark: true);
+    expect(filter, findsWidgets);
+    await pumpViewer(tester);
+    expect(filter, findsNothing);
+    expect(calls.where((c) => c.method == 'open'), hasLength(1));
+    expect(calls.where((c) => c.method == 'render'), hasLength(1));
+  });
 
   testWidgets("More offers Copy page text for an open PDF", (tester) async {
     await pumpViewer(tester);

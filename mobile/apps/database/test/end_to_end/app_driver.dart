@@ -3,21 +3,22 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:ui' as ui;
 
+import 'package:database/main.dart' as app;
+import 'package:database/src/rust/frb_generated.dart';
+import 'package:database/ui/components/app_logo.dart';
+import 'package:database/ui/opening/opening_animation.dart';
 import 'package:dbui_components/dbui_components.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show ExternalLibrary;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:database/main.dart' as app;
-import 'package:database/src/rust/frb_generated.dart';
-import 'package:database/ui/components/app_logo.dart';
-import 'package:database/ui/opening/opening_animation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+import 'package:sqflite/sqflite.dart' show databaseFactory;
 
 import '../vault/vault_test_util.dart';
 
@@ -36,6 +37,9 @@ Future<Directory> preparePhone() async {
   await useHostLibraries();
   mockSecureStorage();
   final root = await Directory.systemTemp.createTemp('database_app_');
+  // Each simulated phone owns its vault. Concurrent tests and failed runs
+  // must never share the default SQLite database.
+  await databaseFactory.setDatabasesPath('${root.path}/databases');
   mockPlugin('plugins.flutter.io/path_provider', (call) {
     final directory = Directory('${root.path}/${call.method}')
       ..createSync(recursive: true);
@@ -317,8 +321,10 @@ class AppDriver {
     await wait(200);
     expect(
       texts().where(
-        (text) =>
-            RegExp(r'\b(vault_|dbui_|locker)\b', caseSensitive: false).hasMatch(text),
+        (text) => RegExp(
+          r'\b(vault_|dbui_|locker)\b',
+          caseSensitive: false,
+        ).hasMatch(text),
       ),
       isEmpty,
       reason: 'The app has a name of its own',
