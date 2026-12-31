@@ -2,13 +2,13 @@
 
 ## 1.10.3 beta 1
 
-Android build 47
+Android build 47 · [Release and verification notes](docs/RELEASE.md)
 
 - The Database logo now animates while your files load. The sheets fan out, the lock opens and the front sheet reveals the app. Tap to skip. With reduced motion enabled, the logo stays still until the app is ready.
 
 ## 1.10.2 beta 1
 
-Android build 46 · [Release and verification notes](docs/RELEASE.md)
+Android build 46
 
 - Rotate each drawn, typed or imported signature through a full turn. Drag the curved arrow, tap for a quarter turn or enter the exact angle. The saved PDF uses the same position and rotation as the preview.
 
