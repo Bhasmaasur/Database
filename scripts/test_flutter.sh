@@ -8,6 +8,7 @@ flutter pub get
 cd apps/database
 flutter test -j 1 \
   test/startup_registration_test.dart \
+  test/ui/opening_animation_test.dart \
   test/ui/reader_tools_test.dart \
   test/ui/split_plan_test.dart \
   test/ui/signature_gallery_test.dart \

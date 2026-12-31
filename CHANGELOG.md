@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.3 beta 1
+
+Android build 47
+
+- The Database logo now animates while your files load. The sheets fan out, the lock opens and the front sheet reveals the app. Tap to skip. With reduced motion enabled, the logo stays still until the app is ready.
+
 ## 1.10.2 beta 1
 
 Android build 46 · [Release and verification notes](docs/RELEASE.md)

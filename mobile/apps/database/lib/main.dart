@@ -81,29 +81,41 @@ Future<void> _runInForeground() async {
   final savedThemeMode = _themeMode(adaptiveThemeMode);
   return await _runWithLogs(() async {
     _logger.info("Starting app in foreground");
+    // Paint the logo while storage opens. AppLock must only be built after
+    // the vault and its privacy preferences are ready.
+    final loaded = Completer<Widget>();
+    final visible = Completer<void>();
+    runApp(
+      FutureBuilder<Widget>(
+        future: loaded.future,
+        builder: (context, snapshot) {
+          final child = snapshot.data;
+          if (child is _StartupFailure) return child;
+          return OpeningAnimation(
+            onShown: () => visible.complete(),
+            child: child,
+          );
+        },
+      ),
+    );
     var stage = 'runtime';
+    final Locale? locale;
     try {
       await _ensureRustInitialized();
       await _init((value) => stage = value);
+      stage = 'locale';
+      locale = await getLocale(noFallback: true);
     } catch (e, s) {
       _logger.severe("Startup failed at $stage", e, s);
-      // Never construct AppLock or mount the vault with partial settings.
-      runApp(_StartupFailure(stage));
+      loaded.complete(_StartupFailure(stage));
       return;
     }
-    final Locale? locale = await getLocale(noFallback: true);
-    // Android already covers initialization with its native splash screen.
-    // Keep authentication gated on a visible frame without a second intro.
-    final direct = Platform.isAndroid;
-    final visible = direct
-        ? WidgetsBinding.instance.waitUntilFirstFrameRasterized
-        : OpeningAnimation.shown;
     final app = ListenableBuilder(
       listenable: AppColors.instance,
       builder: (context, _) => AppLock(
         builder: (args) =>
             App(locale: locale, savedThemeMode: adaptiveThemeMode),
-        lockScreen: LockScreen(Configuration.instance, visible: visible),
+        lockScreen: LockScreen(Configuration.instance, visible: visible.future),
         locale: locale,
         lightTheme: AppColors.instance.themeFor(Brightness.light),
         darkTheme: AppColors.instance.themeFor(Brightness.dark),
@@ -113,7 +125,7 @@ Future<void> _runInForeground() async {
         localeListResolutionCallback: localResolutionCallBack,
       ),
     );
-    runApp(direct ? app : OpeningAnimation(child: app));
+    loaded.complete(app);
   });
 }
 

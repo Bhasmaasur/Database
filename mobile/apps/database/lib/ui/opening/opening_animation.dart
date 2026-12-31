@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -7,24 +6,17 @@ import 'package:database/ui/components/system_bars.dart';
 import 'package:database/ui/opening/logo_drawing.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Fans out the sheets of the logo when the app is opened, unlocks them, and lets the front one
-/// become the app.
-///
-/// It begins on the plain colour that Android shows while the app starts, so there is no jump.
+/// Runs once per foreground launch. A null child means the vault is loading.
 class OpeningAnimation extends StatefulWidget {
-  final Widget child;
+  const OpeningAnimation({
+    super.key,
+    required this.child,
+    required this.onShown,
+  });
 
-  /// The animation waits for this, by default until the app can be seen.
-  final Future<void>? ready;
-
-  const OpeningAnimation({super.key, required this.child, this.ready});
-
-  static const duration = Duration(milliseconds: 1700);
-
-  static final _shown = Completer<void>();
-
-  /// Completes when the app is visible for the first time.
-  static Future<void> get shown => _shown.future;
+  final Widget? child;
+  final VoidCallback onShown;
+  static const duration = Duration(milliseconds: 750);
 
   @override
   State<OpeningAnimation> createState() => _OpeningAnimationState();
@@ -32,74 +24,56 @@ class OpeningAnimation extends StatefulWidget {
 
 class _OpeningAnimationState extends State<OpeningAnimation>
     with SingleTickerProviderStateMixin {
-  /// The app is still loading behind this, so some frames are late. The animation waits for them
-  /// rather than leave a part out, but not for longer than this in all.
-  static const _longestStep = Duration(milliseconds: 34);
-  static const _patience = Duration(seconds: 4);
+  late final _time = AnimationController(
+    vsync: this,
+    duration: OpeningAnimation.duration,
+    animationBehavior: AnimationBehavior.preserve,
+  );
 
-  /// The longest that Android's own start screen should still cover the app.
-  static const _startScreenTime = Duration(milliseconds: 700);
-
-  /// From 0 to 1.
-  final _time = ValueNotifier<double>(0);
-  late final _ticker = createTicker(_onTick);
-  Duration _last = Duration.zero;
-  bool _isDone = false;
+  bool _started = false;
+  bool _skip = false;
+  bool _done = false;
 
   @override
-  void initState() {
-    super.initState();
-    unawaited(_start());
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) _skip = true;
+    _advance();
   }
 
-  Future<void> _start() async {
-    await (widget.ready ?? _untilVisible());
-    if (!mounted) return;
-    if (WidgetsBinding
-        .instance
-        .platformDispatcher
-        .accessibilityFeatures
-        .disableAnimations) {
+  @override
+  void didUpdateWidget(OpeningAnimation oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.child == null && widget.child != null) _advance();
+  }
+
+  void _advance() {
+    if (_done) return;
+    if (_skip) {
       _time.value = LogoOpening.complete;
+      if (widget.child != null) _finish();
+      return;
     }
-    unawaited(_ticker.start());
-  }
-
-  static Future<void> _untilVisible() async {
-    await WidgetsBinding.instance.waitUntilFirstFrameRasterized;
-    try {
-      await const MethodChannel(
-        'app.database.vault/start_screen',
-      ).invokeMethod<void>('waitUntilGone').timeout(_startScreenTime);
-    } catch (_) {
-      // Then there was none, or it is gone by now.
+    if (!_started) {
+      _started = true;
+      _time.animateTo(LogoOpening.complete).then((_) => _advance());
+    } else if (!_time.isAnimating && widget.child != null) {
+      // On slow starts the complete logo rests here without ticking.
+      _time.forward().then((_) => _finish());
     }
   }
 
-  void _onTick(Duration elapsed) {
-    var step = elapsed - _last;
-    _last = elapsed;
-    if (step > _longestStep && elapsed < _patience) step = _longestStep;
-    _time.value = min(
-      1,
-      _time.value +
-          step.inMicroseconds / OpeningAnimation.duration.inMicroseconds,
-    );
-    if (_time.value >= LogoOpening.reveal &&
-        !OpeningAnimation._shown.isCompleted) {
-      OpeningAnimation._shown.complete();
-    }
-    if (_time.value >= 1) {
-      _ticker.stop();
-      setState(() => _isDone = true);
-    }
+  void _finish() {
+    if (!mounted || _done) return;
+    setState(() => _done = true);
+    // Keep biometric prompts behind the first unobscured frame.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onShown();
+    });
   }
-
-  void _skip() => _time.value = max(_time.value, LogoOpening.reveal);
 
   @override
   void dispose() {
-    _ticker.dispose();
     _time.dispose();
     super.dispose();
   }
@@ -109,13 +83,19 @@ class _OpeningAnimationState extends State<OpeningAnimation>
     textDirection: TextDirection.ltr,
     fit: StackFit.expand,
     children: [
-      widget.child,
-      if (!_isDone)
+      ExcludeSemantics(
+        excluding: !_done,
+        child: widget.child ?? const SizedBox.expand(),
+      ),
+      if (!_done)
         AnnotatedRegion<SystemUiOverlayStyle>(
           value: systemBarsOn(context, const Color(0xFF0057F0), isDark: true),
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: _skip,
+            onTap: () {
+              _skip = true;
+              _advance();
+            },
             excludeFromSemantics: true,
             child: RepaintBoundary(
               child: CustomPaint(painter: LogoOpening(_time)),
@@ -129,8 +109,8 @@ class _OpeningAnimationState extends State<OpeningAnimation>
 /// The pictures of the opening, for a time from 0 to 1.
 class LogoOpening extends CustomPainter {
   /// When the logo is complete, and when the app begins to show in its front sheet.
-  static final complete = _at(960);
-  static final reveal = _at(1240);
+  static final complete = _at(420);
+  static final reveal = _at(540);
 
   final ValueListenable<double> time;
 
@@ -151,8 +131,12 @@ class LogoOpening extends CustomPainter {
   /// They begin as one sheet that stands straight.
   static const _together = SheetPlace(LogoDrawing.middle, 0);
 
+  static final _closedLock = LogoDrawing.lock();
+  static final _openLock = LogoDrawing.lock(opened: 1);
+
   @override
   void paint(Canvas canvas, Size size) {
+    if (time.value >= 1 || size.isEmpty) return;
     final screen = Offset.zero & size;
     final unit = min(size.shortestSide * .47, 215.0) / LogoDrawing.height;
     final places = [
@@ -160,27 +144,32 @@ class LogoOpening extends CustomPainter {
         SheetPlace.between(
           _together,
           place,
-          _step(250 + 45 * i, 760 + 45 * i, _land),
+          _step(65 + 20 * i, 325 + 20 * i, _land),
         ),
     ];
-    final visible = _step(0, 180, Curves.easeOut);
-    final lock = LogoDrawing.lock(opened: _step(1090, 1240, _land));
+    final visible = _step(0, 100, Curves.easeOut);
+    final opening = _step(445, 540, _land);
+    final lock = opening == 0
+        ? _closedLock
+        : opening == 1
+        ? _openLock
+        : LogoDrawing.lock(opened: opening);
     // Lands on the sheet as if it was put there.
-    final locked = _step(560, 860, _land);
+    final locked = _step(175, 370, _land);
 
     final toScreen = Matrix4.identity()
       ..translateByDouble(size.width / 2, size.height / 2, 0, 1)
       ..scaleByDouble(
-        unit * (.82 + .18 * _step(0, 480, _land)),
-        unit * (.82 + .18 * _step(0, 480, _land)),
+        unit * (.82 + .18 * _step(0, 230, _land)),
+        unit * (.82 + .18 * _step(0, 230, _land)),
         1,
         1,
       )
       ..translateByDouble(-LogoDrawing.middle.dx, -LogoDrawing.middle.dy, 0, 1);
 
     void paintGround() {
-      canvas.drawRect(screen, Paint()..color = logoGround);
-      final light = _step(0, 420, Curves.easeOut);
+      final light = _step(0, 200, Curves.easeOut);
+      if (light < 1) canvas.drawRect(screen, Paint()..color = logoGround);
       if (light <= 0) return;
       canvas.drawRect(
         screen,
@@ -198,7 +187,7 @@ class LogoOpening extends CustomPainter {
       LogoDrawing.paintBehind(
         canvas,
         places,
-        opacity: _step(230, 330),
+        opacity: _step(65, 145),
         shadow: visible,
       );
       LogoDrawing.paintFront(
@@ -214,7 +203,7 @@ class LogoOpening extends CustomPainter {
     }
 
     // The front sheet stands up straight and grows until it is the screen.
-    final grown = _step(1240, 1700, const Cubic(.45, 0, .12, 1));
+    final grown = _step(540, 750, const Cubic(.45, 0, .12, 1));
     final front = places.first;
     final box = Rect.lerp(
       Rect.fromCenter(
@@ -241,7 +230,7 @@ class LogoOpening extends CustomPainter {
         1,
       )
       ..rotateZ(
-        front.turn * pi / 180 * (1 - _step(1240, 1460, Curves.easeInOut)),
+        front.turn * pi / 180 * (1 - _step(540, 645, Curves.easeInOut)),
       );
 
     canvas
@@ -262,8 +251,8 @@ class LogoOpening extends CustomPainter {
     LogoDrawing.paintBehind(
       canvas,
       places,
-      opacity: 1 - _step(1240, 1420),
-      shadow: 1 - _step(1240, 1360),
+      opacity: 1 - _step(540, 625),
+      shadow: 1 - _step(540, 600),
     );
     canvas
       ..restore()
@@ -271,7 +260,7 @@ class LogoOpening extends CustomPainter {
       ..transform(place.storage);
 
     // It turns from paper into the app.
-    final paper = 1 - _step(1340, 1620, Curves.easeInOut);
+    final paper = 1 - _step(580, 724, Curves.easeInOut);
     if (paper > 0) {
       canvas.drawPath(
         LogoDrawing.softBox(box, corner),
@@ -280,7 +269,7 @@ class LogoOpening extends CustomPainter {
           ..color = Color.fromRGBO(0, 0, 0, paper),
       );
     }
-    final ink = 1 - _step(1240, 1440, Curves.easeOut);
+    final ink = 1 - _step(540, 635, Curves.easeOut);
     if (ink > 0) {
       final grownLock = unit * (1 + .9 * grown);
       canvas
