@@ -2,13 +2,13 @@
 
 ## 1.10.2 beta 1
 
-Android build 46
+Android build 46 · [Release and verification notes](docs/RELEASE.md)
 
 - Rotate each drawn, typed or imported signature through a full turn. Drag the curved arrow, tap for a quarter turn or enter the exact angle. The saved PDF uses the same position and rotation as the preview.
 
 ## 1.10.1 beta 1
 
-Android build 45 · [Release and verification notes](docs/RELEASE.md)
+Android build 45
 
 - Tools keeps visited sections ready for return scrolls and draws the icon outlines from cached paths. Tap the fixed Tools title to return to the top.
 - The floating **+** menu puts scanning and importing up front. It uses a translucent glass surface with touch highlights and shorter transitions. Small screens and large text switch to a single list.

@@ -1,31 +1,27 @@
-# Database 1.10.1 Beta 1 for Android
+# Database 1.10.2 Beta 1 for Android
 
-**Android 8.0 or newer · ARM64 and ARMv7 · Build 45 · 273 MB**
+**Android 8.0 or newer · ARM64 and ARMv7 · Build 46 · 273 MB**
 
-[Download Database 1.10.1 APK](https://github.com/Bhasmaasur/Database/releases/download/v1.10.1-beta.1/Database-1.10.1.apk)
+[Download Database 1.10.2 APK](https://github.com/Bhasmaasur/Database/releases/download/v1.10.2-beta.1/Database-1.10.2.apk)
 
-### Tools
+### Rotate a signature
 
-Scroll back to a section without rebuilding its cards. Database now reuses icon outlines and keeps the Tools title in place. Tap it to return to the top.
+Draw, type or import a signature in **Tools → eSign**. Drag the curved arrow to rotate it freely or tap for a 90° turn. You can also move the slider or tap the angle to enter any whole degree from 0 to 360.
 
-### A new Add menu
-
-Tap **+** to scan a document or import a file. The floating glass menu has new icons and shorter transitions. It switches to a single list on narrow screens or with larger text and respects reduced motion.
-
-[Light preview](https://github.com/Bhasmaasur/Database/blob/v1.10.1-beta.1/docs/images/database-preview.webp) · [Dark preview](https://github.com/Bhasmaasur/Database/blob/v1.10.1-beta.1/docs/images/database-preview-dark.webp)
+Each signature keeps its own angle. Drag to move it, use the corner to resize it or tap reset to return to 0°. Tap **Sign** to review the result before saving.
 
 ### Install or update
 
-Back up your documents, open **Database-1.10.1.apk** and choose **Update**. If Android rejects the update, keep your current installation and data.
+Back up your documents, open **Database-1.10.2.apk** and choose **Update**. If Android rejects the update, keep your current installation and data.
 
 ### Verification
 
-The APK uses the same signing certificate and native runtime as 1.10.0. All 80 automated tests and two additional rendering and scrolling checks passed. In a simulated scroll, widget builds fell from 290 to 82 on the first pass and to zero on repeated passes. These counts measure Flutter work. Frame rates and installation on physical Android devices remain untested.
+The APK uses the same signing certificate and Android native runtime as 1.10.1. All 83 app tests passed. A separate PDF rendering check verified placement and direction on 32 pages at eight signature angles and four page rotations. Physical Android device testing remains pending.
 
 APK SHA-256
 
 ```text
-a1143ed56848b91eb2edfdccdfc2082eae8d75e7234f4d35b0ad42bbc7571bfa
+107882f03f3e05953ec8ec917a426d1df034fee68ca6012869972aff3e2d7ebe
 ```
 
-[Full source with offline models](https://github.com/Bhasmaasur/Database/releases/download/v1.10.1-beta.1/Database-1.10.1-beta.1-source.zip) · [Checksums](https://github.com/Bhasmaasur/Database/releases/download/v1.10.1-beta.1/SHA256SUMS.txt)
+[Full source with offline models](https://github.com/Bhasmaasur/Database/releases/download/v1.10.2-beta.1/Database-1.10.2-beta.1-source.zip) · [Checksums](https://github.com/Bhasmaasur/Database/releases/download/v1.10.2-beta.1/SHA256SUMS.txt)

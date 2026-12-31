@@ -22,7 +22,7 @@
 <path d="M258 422C643 409 795 53 1106 110C1039 202 994 249 862 288S413 433 258 422Z" fill="url(#light)" opacity=".55"/>
 <path d="M-10 340C438 470 627 315 858 318Q1008 321 1140 176V400H-10Z" fill="url(#wave)" stroke="url(#light)" stroke-width="3"/>
 <path d="M123 407C616 319 870 449 1142 242V430H123Z" fill="url(#light)" opacity=".76"/>
-<text x="65" y="90" font-size="26" fill="#075ebb" font-weight="600">Android · 1.10.1 Beta 1</text>
+<text x="65" y="90" font-size="26" fill="#075ebb" font-weight="600">Android · 1.10.2 Beta 1</text>
 <text x="58" y="208" font-size="115" font-weight="bold" letter-spacing="-5" fill="#081c36">Database</text>
 <text x="64" y="269" font-size="34" fill="#223e59">Read, mark up and scan PDFs.</text>
 <text x="66" y="329" font-size="23" fill="#3a536e">By Bhasmaasur</text>
