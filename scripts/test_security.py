@@ -37,4 +37,8 @@ assert 'addJavascriptInterface' not in web and 'allowContentAccess = false' in w
 assert 'MIXED_CONTENT_NEVER_ALLOW' in web and 'allowFileAccess = false' in web
 assert 'FLAG_SECURE' in (native / 'MainActivity.kt').read_text()
 assert 'FLAG_GRANT_WRITE_URI_PERMISSION' not in (native / 'FileOpener.kt').read_text()
+gradle = (main.parents[1] / 'build.gradle').read_text()
+assert 'com.artifex.mupdf:fitz:' not in gradle
+assert "new File(fitz, 'Android.mk')" in gradle
+assert "sourceSets.main.java.srcDir new File(fitz, 'src')" in gradle
 print('Android source configuration checks passed')

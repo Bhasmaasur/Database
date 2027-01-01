@@ -102,9 +102,7 @@ dependencies {
     implementation 'com.google.errorprone:error_prone_annotations:2.24.0'
     // Loaded at runtime via dlopen by the Rust document scanner.
     implementation 'io.ente.onnxruntime:onnxruntime-webgpu-android:1.31.0-r1@aar'
-    // Reads, changes and draws PDF files. AGPL, like this app.
     implementation files('libs/tesseract4android-4.8.jar')
-    implementation 'com.artifex.mupdf:fitz:1.28.6'
 
     testImplementation 'junit:junit:4.13.2'
 }
