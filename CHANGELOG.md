@@ -1,8 +1,17 @@
 # Changelog
 
+## 1.12.0
+
+Android build 49 · [Stable release and verification notes](docs/RELEASE.md)
+
+- Share text, links and attachments together from Android. Database now keeps the text and offers it on the save screen.
+- Zoom into SVG and SVGZ drawings, edit their source and save a copy. Preview standalone Android vector paths and groups.
+- View more image formats and export edits as a flat PNG. The text reader recognizes 60 more file extensions. UTF-16 edits preserve byte order.
+- Discard prompts, menus and tool panels now follow the selected theme. Android uses glass effects on supported hardware and a lighter treatment for scrolling controls.
+
 ## 1.11.0
 
-Android build 48 · [Stable release and verification notes](docs/RELEASE.md)
+Android build 48 · [Stable release and verification notes](https://github.com/Bhasmaasur/Database/releases/tag/v1.11.0)
 
 - PDF pages, thumbnails and document previews follow the app theme. Flicks travel farther, and the reader prioritizes pages in the direction of travel.
 - Read encrypted vault PDFs and text on demand from Telegram and Google Drive. The Android PDF reader measures pages as they come into view.

@@ -12,6 +12,25 @@ From 1.11.0, Database checks GitHub for stable releases once a day when you use 
 
 Older builds need one manual update. Back up your files first. Open the new APK and choose **Update**. If Android rejects it, leave your current installation and its storage intact. Check the version, package name and signing certificate. Clearing app data can erase a local vault.
 
+## Share to Database
+
+In another Android app, select text, a link or one or more files. Tap **Share → Database**, review the items, choose a destination and tap **Save**. You can rename or remove an item before saving.
+
+Database saves a link as an editable text file, including its query string and fragment. Sharing a URL saves the address without fetching the web page. Plain text takes priority when an app also sends HTML. If it sends only HTML, Database saves the source as an HTML file.
+
+## File formats
+
+Open a file in the vault or use **Tools → Open file**. Keep the original when experimenting with edits.
+
+| Format | What you can do |
+| --- | --- |
+| SVG, SVGZ | Pinch to zoom, pan, change the canvas color or switch between **Preview** and **Source**. Use **Save a copy** to keep the original. SVGZ stays compressed. |
+| Android vector XML | Preview simple standalone paths, groups and literal colors. App-specific resources and complex fills may require a separate editor. |
+| TIFF, TGA, PSD, PNM, PPM, PGM, PBM | View the first image, rotate, mirror or crop it, then export a flat PNG. Layers and extra pages stay in the original. |
+| Text, code and structured data | Read by section and edit smaller files. Examples include Markdown, JSON Lines, TOML, Dart, GPX and vCard. UTF-8 and byte-order-marked UTF-16 are supported. |
+
+Vector previews are for static drawings. Scripts, external resources and embedded images can prevent a preview. Switch to **Source** to inspect the markup. File Studio accepts drawings up to 4 MiB including decompressed SVGZ content. The new image decoders limit input to 16 MiB and 8 million pixels. Text editing is limited to 2 MiB. Unsupported or oversized files may open in the byte viewer.
+
 ## Read
 
 Open a PDF from Files or **Tools → Open file**. Tap the pencil to draw or highlight, and use the tools icon for document actions. Use the page counter to jump to a page. Save a separate copy when trying annotations for the first time.

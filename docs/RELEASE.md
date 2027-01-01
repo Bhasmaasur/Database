@@ -1,33 +1,35 @@
-# Database 1.11.0 for Android
+# Database 1.12.0 for Android
 
-**Stable · Android 8.0 or newer · ARM64 and ARMv7 · Build 48**
+**Stable · Android 8.0 or newer · ARM64 and ARMv7 · Build 49**
 
-[Download Database 1.11.0 APK](https://github.com/Bhasmaasur/Database/releases/download/v1.11.0/Database-1.11.0.apk)
+[Download Database 1.12.0 APK](https://github.com/Bhasmaasur/Database/releases/download/v1.12.0/Database-1.12.0.apk) · [Complete source with offline models](https://github.com/Bhasmaasur/Database/releases/download/v1.12.0/Database-1.12.0-source.zip) · [Checksums](https://github.com/Bhasmaasur/Database/releases/download/v1.12.0/SHA256SUMS.txt)
 
-### Reading and scrolling
+### Save text and links from other apps
 
-PDF pages and previews follow your theme. Dark mode changes only the display. Flick through pages faster, with pages ahead loaded first.
+Select a passage, URL or group of files and choose **Share → Database**. Review the items and tap **Save**. The text now reaches the save screen even when there is no attachment. Database keeps the complete address without opening the link.
 
-Open encrypted PDFs and text from Telegram or Google Drive without saving a separate copy. Database fetches sections as needed. Reading still uses data. Small files, some PDF layouts, images and Office archives can require the entire file. Editing, sharing and opening in another app may create a working copy.
+### Preview and edit more files
 
-### Backup protection
+- Zoom and pan through SVG and SVGZ drawings. Switch to **Source**, edit the markup and return to **Preview** before saving a copy.
+- Preview simple Android vector XML. View TIFF, TGA, PSD and portable bitmap images and export edits as a flat PNG.
+- Read 60 more text and code extensions and preserve UTF-16 byte order when editing.
 
-New backup key records are authenticated. Database retries damaged index reads without skipping changes. Update all linked phones before changing your vault password. Keep recovery information outside the app.
+See the [format guide](https://github.com/Bhasmaasur/Database/blob/v1.12.0/docs/GUIDE.md#file-formats) for preview and size limits.
+
+### Liquid Glass
+
+Discard confirmations, including the PDF handwriting prompt, now follow your light or dark theme. Menus, progress dialogs, tool panels and navigation use the same glass treatment. Scrolling controls use lighter effects. High contrast reduces transparency for readability.
 
 ### Install or update
 
-Back up your files, open **Database-1.11.0.apk** and choose **Update**. If Android rejects the update, keep your current installation and data.
-
-Starting with this version, Database checks GitHub for stable updates daily while in use. Tap **Download update** in the glass dialog, then **Install**. Android asks for permission and confirmation. You can also check manually or turn off automatic checks in **Settings → General**.
+Back up important files first. In Database 1.11.0, open **Settings → General → Check for updates**, then tap **Download update** and **Install**. You can also open the APK above and choose **Update**. If Android rejects the update, keep your existing installation and data.
 
 ### Verification
 
-The APK uses the same signing certificate as 1.10.3. Automated tests included encrypted reads, interrupted transfers, password recovery and simulated Drive and Telegram restores. A physical Android upgrade has not been tested.
+The APK uses the same signing certificate as 1.11.0. Automated checks covered sharing, file decoding, vector edits, dialog actions and PDF navigation. A physical Android upgrade and device-specific glass effects have not been tested.
 
 APK SHA-256
 
 ```text
-733e052a0bbf55c06e53edb26b120faf9fa7255ff4f41617369a82e2c5337a36
+6bc9820740a85dd3c4c35a80299859c3ec21caf854efbba7d4ed6b8f5669e847
 ```
-
-[Complete source with offline models](https://github.com/Bhasmaasur/Database/releases/download/v1.11.0/Database-1.11.0-source.zip) · [Checksums](https://github.com/Bhasmaasur/Database/releases/download/v1.11.0/SHA256SUMS.txt)
