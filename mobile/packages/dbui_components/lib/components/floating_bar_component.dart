@@ -56,7 +56,8 @@ class FloatingBarComponent extends StatelessWidget {
                 count: items.length,
                 selected: selected,
                 onSelected: onSelected,
-                surface: (context, items) => GlassSurface(child: items),
+                surface: (context, items) =>
+                    GlassSurface(stationary: true, child: items),
                 itemBuilder: (context, i, isSelected) =>
                     _FloatingBarIcon(item: items[i], isSelected: isSelected),
               ),

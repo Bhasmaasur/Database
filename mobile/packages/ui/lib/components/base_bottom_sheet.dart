@@ -1,6 +1,8 @@
+import 'package:dbui_components/dbui_components.dart'
+    show GlassKind, GlassSurface;
+import "package:material_ui/material_ui.dart";
 import "package:vault_ui/components/close_icon_button.dart";
 import "package:vault_ui/theme/vault_theme.dart";
-import "package:material_ui/material_ui.dart";
 
 Future<T?> showBaseBottomSheet<T>(
   BuildContext context, {
@@ -80,41 +82,49 @@ class BaseBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = getVaultColorScheme(context);
     final textTheme = getVaultTextTheme(context);
     final bottomInset = isKeyboardAware
         ? MediaQuery.of(context).viewInsets.bottom
         : 0.0;
 
-    return Container(
-      decoration: BoxDecoration(
-        color: backgroundColor ?? colorScheme.backgroundElevated2,
-        borderRadius: borderRadius,
-        border: border,
-      ),
-      child: Padding(
-        padding: EdgeInsets.only(bottom: bottomInset),
-        child: SafeArea(
-          top: false,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(10, 0, 10, 10),
+      child: GlassSurface(
+        kind: GlassKind.sheet,
+        tint: backgroundColor,
+        borderRadius: BorderRadius.circular(
+          borderRadius.resolve(Directionality.of(context)).topLeft.x,
+        ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(borderRadius: borderRadius, border: border),
           child: Padding(
-            padding: padding,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: crossAxisAlignment,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            padding: EdgeInsets.only(bottom: bottomInset),
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: padding,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: crossAxisAlignment,
                   children: [
-                    Text(title, style: titleTextStyle ?? textTheme.largeBold),
-                    if (showCloseButton)
-                      CloseIconButton(onTap: onClose)
-                    else
-                      const SizedBox.shrink(),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          title,
+                          style: titleTextStyle ?? textTheme.largeBold,
+                        ),
+                        if (showCloseButton)
+                          CloseIconButton(onTap: onClose)
+                        else
+                          const SizedBox.shrink(),
+                      ],
+                    ),
+                    if (headerSpacing > 0) SizedBox(height: headerSpacing),
+                    child,
                   ],
                 ),
-                if (headerSpacing > 0) SizedBox(height: headerSpacing),
-                child,
-              ],
+              ),
             ),
           ),
         ),

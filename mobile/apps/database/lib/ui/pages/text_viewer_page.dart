@@ -2,6 +2,8 @@ import "dart:async";
 
 import "package:database/services/documents/document.dart";
 import "package:database/services/documents/text_window.dart";
+import "package:database/services/workbench/vector_art.dart";
+import "package:database/ui/viewer/vector_preview.dart";
 import "package:database/ui/viewer/viewer_states.dart";
 import "package:database/ui/viewer/viewer_toolbar.dart";
 import "package:dbui_components/dbui_components.dart";
@@ -79,7 +81,7 @@ class _TextViewerPageState extends State<TextViewerPage> {
     }
     if (lines == null) return const ViewerLoading(preview: null, progress: 0);
     final colors = context.componentColors;
-    return SelectionArea(
+    final reader = SelectionArea(
       child: Scrollbar(
         child: ListView.builder(
           key: ValueKey(_page),
@@ -115,5 +117,15 @@ class _TextViewerPageState extends State<TextViewerPage> {
         ),
       ),
     );
+    if (widget.document.name.toLowerCase().endsWith('.xml') &&
+        _page == 0 &&
+        !_window.hasNext(0) &&
+        looksLikeVector(lines.take(64).join('\n'))) {
+      return Padding(
+        padding: const EdgeInsets.all(12),
+        child: VectorPreview(source: () => lines.join('\n'), editor: reader),
+      );
+    }
+    return reader;
   }
 }

@@ -1,5 +1,8 @@
 import 'dart:math';
 
+import 'package:dbui_components/dbui_components.dart'
+    show GlassKind, GlassSurface;
+import 'package:material_ui/material_ui.dart';
 import 'package:vault_base/typedefs.dart';
 import 'package:vault_strings/vault_strings.dart';
 import 'package:vault_ui/components/buttons/button_widget.dart';
@@ -9,9 +12,7 @@ import 'package:vault_ui/components/components_constants.dart';
 import 'package:vault_ui/components/separators.dart';
 import 'package:vault_ui/components/text_input_widget.dart';
 import "package:vault_ui/theme/colors.dart";
-import "package:vault_ui/theme/effects.dart";
 import 'package:vault_ui/theme/vault_theme.dart';
-import 'package:material_ui/material_ui.dart';
 
 Future<ButtonResult?> showDialogWidget({
   required BuildContext context,
@@ -33,6 +34,8 @@ Future<ButtonResult?> showDialogWidget({
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: isMobileSmall ? 8 : 0),
         child: Dialog(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
           insetPadding: EdgeInsets.zero,
           child: DialogWidget(
             title: title,
@@ -63,29 +66,24 @@ class DialogWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final widthOfScreen = MediaQuery.of(context).size.width;
     final isMobileSmall = widthOfScreen <= mobileSmallThreshold;
-    final colorScheme = getVaultColorScheme(context);
-    return Container(
-      width: min(widthOfScreen, 320),
-      padding: isMobileSmall
-          ? const EdgeInsets.all(0)
-          : const EdgeInsets.fromLTRB(6, 8, 6, 6),
-      decoration: BoxDecoration(
-        color: colorScheme.backgroundElevated2,
-        boxShadow: shadowFloatLight,
-        borderRadius: const BorderRadius.all(Radius.circular(8)),
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ContentContainer(title: title, body: body, icon: icon),
-                const SizedBox(height: 36),
-                Actions(buttons),
-              ],
+    return SizedBox(
+      width: min(widthOfScreen, isMobileSmall ? 320 : 360),
+      child: GlassSurface(
+        kind: GlassKind.panel,
+        borderRadius: BorderRadius.circular(28),
+        child: Material(
+          color: Colors.transparent,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ContentContainer(title: title, body: body, icon: icon),
+                  const SizedBox(height: 36),
+                  Actions(buttons),
+                ],
+              ),
             ),
           ),
         ),
@@ -203,73 +201,68 @@ class _TextInputDialogState extends State<TextInputDialog> {
   Widget build(BuildContext context) {
     final widthOfScreen = MediaQuery.of(context).size.width;
     final isMobileSmall = widthOfScreen <= mobileSmallThreshold;
-    final colorScheme = getVaultColorScheme(context);
-    return Container(
-      width: min(widthOfScreen, 320),
-      padding: isMobileSmall
-          ? const EdgeInsets.all(0)
-          : const EdgeInsets.fromLTRB(6, 8, 6, 6),
-      decoration: BoxDecoration(
-        color: colorScheme.backgroundElevated2,
-        boxShadow: shadowFloatLight,
-        borderRadius: const BorderRadius.all(Radius.circular(8)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ContentContainer(
-              title: widget.title,
-              body: widget.body,
-              icon: widget.icon,
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 19),
-              child: TextInputWidget(
-                label: widget.label,
-                message: widget.message,
-                hintText: widget.hintText,
-                prefixIcon: widget.prefixIcon,
-                initialValue: widget.initialValue,
-                alignMessage: widget.alignMessage,
-                autoFocus: true,
-                maxLength: widget.maxLength,
-                submitNotifier: _submitNotifier,
-                onSubmit: widget.onSubmit,
-                popNavAfterSubmission: true,
-                showOnlyLoadingState: widget.showOnlyLoadingState,
-                textCapitalization: widget.textCapitalization,
-                alwaysShowSuccessState: widget.alwaysShowSuccessState,
-                isPasswordInput: widget.isPasswordInput,
+    return SizedBox(
+      width: min(widthOfScreen, isMobileSmall ? 320 : 360),
+      child: GlassSurface(
+        kind: GlassKind.panel,
+        borderRadius: BorderRadius.circular(28),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ContentContainer(
+                title: widget.title,
+                body: widget.body,
+                icon: widget.icon,
               ),
-            ),
-            const SizedBox(height: 36),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Expanded(
-                  child: ButtonWidget(
-                    buttonType: ButtonType.secondary,
-                    buttonSize: ButtonSize.small,
-                    labelText: context.strings.cancel,
-                    isInAlert: true,
-                  ),
+              Padding(
+                padding: const EdgeInsets.only(top: 19),
+                child: TextInputWidget(
+                  label: widget.label,
+                  message: widget.message,
+                  hintText: widget.hintText,
+                  prefixIcon: widget.prefixIcon,
+                  initialValue: widget.initialValue,
+                  alignMessage: widget.alignMessage,
+                  autoFocus: true,
+                  maxLength: widget.maxLength,
+                  submitNotifier: _submitNotifier,
+                  onSubmit: widget.onSubmit,
+                  popNavAfterSubmission: true,
+                  showOnlyLoadingState: widget.showOnlyLoadingState,
+                  textCapitalization: widget.textCapitalization,
+                  alwaysShowSuccessState: widget.alwaysShowSuccessState,
+                  isPasswordInput: widget.isPasswordInput,
                 ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: ButtonWidget(
-                    buttonSize: ButtonSize.small,
-                    buttonType: ButtonType.neutral,
-                    labelText: widget.submitButtonLabel,
-                    onTap: () async {
-                      _submitNotifier.value = !_submitNotifier.value;
-                    },
+              ),
+              const SizedBox(height: 36),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Expanded(
+                    child: ButtonWidget(
+                      buttonType: ButtonType.secondary,
+                      buttonSize: ButtonSize.small,
+                      labelText: context.strings.cancel,
+                      isInAlert: true,
+                    ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: ButtonWidget(
+                      buttonSize: ButtonSize.small,
+                      buttonType: ButtonType.neutral,
+                      labelText: widget.submitButtonLabel,
+                      onTap: () async {
+                        _submitNotifier.value = !_submitNotifier.value;
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

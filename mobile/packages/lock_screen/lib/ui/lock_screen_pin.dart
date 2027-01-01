@@ -1,14 +1,15 @@
 import "dart:io";
 
 import "package:dbui_components/dbui_components.dart";
+import "package:flutter/services.dart";
+import "package:logging/logging.dart";
+import "package:material_ui/material_ui.dart";
 import "package:vault_lock_screen/lock_screen_settings.dart";
 import "package:vault_lock_screen/ui/custom_pin_keypad.dart";
 import "package:vault_lock_screen/ui/lock_screen_confirm_pin.dart";
 import "package:vault_lock_screen/ui/lock_screen_pin_input.dart";
 import "package:vault_strings/vault_strings.dart";
-import "package:flutter/services.dart";
-import "package:logging/logging.dart";
-import "package:material_ui/material_ui.dart";
+import 'package:vault_ui/utils/toast_util.dart' show showToast;
 
 class LockScreenPin extends StatefulWidget {
   const LockScreenPin({super.key, this.verify = false});
@@ -75,9 +76,7 @@ class _LockScreenPinState extends State<LockScreenPin> {
         Logger("AppLock").warning("Could not verify the PIN", error, stack);
         if (mounted) {
           _pinController.clear();
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(context.strings.somethingWentWrong)),
-          );
+          showToast(context, context.strings.somethingWentWrong);
         }
       } finally {
         _submitting = false;

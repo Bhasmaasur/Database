@@ -81,6 +81,7 @@ class PhoneFiles(private val activity: ComponentActivity) : MethodChannel.Method
 
     /** Shared to the app, and not yet asked for. */
     private val shared = LinkedHashSet<Uri>()
+    private val sharedText = mutableListOf<Map<String, String>>()
 
     private val picker = activity.registerForActivityResult(PickFiles()) { uris ->
         val result = picking ?: return@registerForActivityResult
@@ -107,8 +108,10 @@ class PhoneFiles(private val activity: ComponentActivity) : MethodChannel.Method
             }
             "takeShared" -> {
                 val uris = shared.toList()
+                val texts = sharedText.toList()
                 shared.clear()
-                run(result) { uris.map(::describe) }
+                sharedText.clear()
+                run(result) { uris.map(::describe) + texts }
             }
             "fetch" -> run(result) { fetch(Uri.parse(text("uri")), File(text("path"))) }
             "save" -> {
@@ -146,37 +149,53 @@ class PhoneFiles(private val activity: ComponentActivity) : MethodChannel.Method
     }
 
     /** Takes note of what another app shares with this one. */
+    @Suppress("DEPRECATION") // Inspect the actual type before accepting single or multi extras.
     fun receive(intent: Intent?) {
-        val streams = when (intent?.action) {
-            Intent.ACTION_SEND -> listOfNotNull(stream(intent))
-            Intent.ACTION_SEND_MULTIPLE -> streams(intent)
-            else -> return
+        if (intent == null || (intent.action != Intent.ACTION_SEND &&
+                intent.action != Intent.ACTION_SEND_MULTIPLE)) return
+
+        val files = linkedSetOf<Uri>()
+        val text = SharedText()
+        fun addUri(uri: Uri?, attachment: Boolean = true) {
+            when (uri?.scheme) {
+                "https", "http" -> text.add(uri.toString())
+                ContentResolver.SCHEME_CONTENT -> {
+                    val authority = uri.authority?.substringAfterLast('@') ?: return
+                    if (attachment && authority.isNotBlank() &&
+                        !authority.startsWith(activity.packageName)) files.add(uri)
+                }
+            }
         }
-        // Anything else could point to this app's own files.
-        val files = streams.filter {
-            it.scheme == ContentResolver.SCHEME_CONTENT &&
-                it.authority?.startsWith(activity.packageName) != true
+        try {
+            val extras = intent.extras
+            when (val streams = extras?.get(Intent.EXTRA_STREAM)) {
+                is Uri -> addUri(streams)
+                is List<*> -> streams.filterIsInstance<Uri>().forEach { addUri(it) }
+                is Array<*> -> streams.filterIsInstance<Uri>().forEach { addUri(it) }
+            }
+            text.add(extras?.get(Intent.EXTRA_TEXT))
+            text.add(extras?.get(Intent.EXTRA_HTML_TEXT), rich = true)
+            addUri(intent.data)
+            // A text share can include a preview thumbnail just for the Sharesheet.
+            val preview = intent.action == Intent.ACTION_SEND && files.isEmpty() &&
+                intent.type?.startsWith("text/") == true && text.items().isNotEmpty()
+            intent.clipData?.let { clip ->
+                for (i in 0 until clip.itemCount) {
+                    val item = clip.getItemAt(i)
+                    text.add(item.text)
+                    text.add(item.htmlText, rich = true)
+                    addUri(item.uri, attachment = !preview)
+                }
+            }
+        } catch (_: RuntimeException) {
+            Log.w(TAG, "Invalid share payload")
         }
-        if (files.isEmpty()) return
+        val texts = text.items()
+        if (files.isEmpty() && texts.isEmpty()) return
         shared.addAll(files)
+        sharedText.addAll(texts)
         channel?.invokeMethod("shared", null)
     }
-
-    @Suppress("DEPRECATION")
-    private fun stream(intent: Intent): Uri? =
-        if (Build.VERSION.SDK_INT >= 33) {
-            intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
-        } else {
-            intent.getParcelableExtra(Intent.EXTRA_STREAM)
-        }
-
-    @Suppress("DEPRECATION")
-    private fun streams(intent: Intent): List<Uri> =
-        (if (Build.VERSION.SDK_INT >= 33) {
-            intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)
-        } else {
-            intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)
-        }).orEmpty().filterNotNull()
 
     /** Runs [action] in the background, and answers with what it returns or throws. */
     private fun run(result: MethodChannel.Result, action: () -> Any?) {

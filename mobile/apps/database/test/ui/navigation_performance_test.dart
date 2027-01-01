@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:database/ui/pages/personal_note_page.dart';
 import 'package:database/ui/pages/physical_records_page.dart';
 import 'package:database/ui/pages/save_page.dart';
@@ -62,7 +64,7 @@ void main() {
   );
 
   testWidgets(
-    'glass Add menu preserves folder and import actions without live blur',
+    'glass Add menu preserves folder and import actions with one shared filter',
     (tester) async {
       await phone(tester, const SizedBox());
       final context = tester.element(find.byType(Scaffold));
@@ -83,7 +85,11 @@ void main() {
 
       open();
       await tester.pumpAndSettle();
-      expect(find.byType(BackdropFilter), findsNothing);
+      expect(find.byType(BackdropFilter), findsOneWidget);
+      expect(
+        tester.widget<BackdropFilter>(find.byType(BackdropFilter)).enabled,
+        isTrue,
+      );
       expect(find.byType(GlassSurface), findsOneWidget);
       for (final label in [
         'Scan document',
@@ -120,10 +126,12 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await tester.pumpAndSettle();
     final context = tester.element(find.byType(Scaffold));
-    showSaveBottomSheet(
-      context,
-      onUploadFiles: (_) async => true,
-      onUploadDocument: () async => true,
+    unawaited(
+      showSaveBottomSheet(
+        context,
+        onUploadFiles: (_) async => true,
+        onUploadDocument: () async => true,
+      ),
     );
     await tester.pumpAndSettle();
     final sheet = tester.element(find.byType(SaveBottomSheet));
@@ -136,27 +144,31 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('plus to New page opens repeatedly without live blur', (
-    tester,
-  ) async {
-    await phone(tester, const SizedBox());
-    final context = tester.element(find.byType(Scaffold));
-    for (var i = 0; i < 3; i++) {
-      showSaveBottomSheet(
-        context,
-        onUploadFiles: (_) async => true,
-        onUploadDocument: () async => true,
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Page'));
-      await tester.pumpAndSettle();
-      expect(find.text('Empty page'), findsOneWidget);
-      expect(find.byType(BackdropFilter), findsNothing);
-      Navigator.pop(context);
-      await tester.pumpAndSettle();
-      expect(find.text('Empty page'), findsNothing);
-    }
-  });
+  testWidgets(
+    'plus to New page uses one shared glass surface and releases it on close',
+    (tester) async {
+      await phone(tester, const SizedBox());
+      final context = tester.element(find.byType(Scaffold));
+      for (var i = 0; i < 3; i++) {
+        unawaited(
+          showSaveBottomSheet(
+            context,
+            onUploadFiles: (_) async => true,
+            onUploadDocument: () async => true,
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Page'));
+        await tester.pumpAndSettle();
+        expect(find.text('Empty page'), findsOneWidget);
+        expect(find.byType(BackdropFilter), findsOneWidget);
+        Navigator.pop(context);
+        await tester.pumpAndSettle();
+        expect(find.text('Empty page'), findsNothing);
+        expect(find.byType(BackdropFilter), findsNothing);
+      }
+    },
+  );
 
   for (final (name, page, index) in [
     ('Note', const PersonalNotePage(), 1),

@@ -256,13 +256,14 @@ class RawGlass extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final shape = BorderRadius.circular(radius);
-    // Moving a backdrop filter requires sampling the page behind it on
-    // each frame. Android uses a tinted surface with the same rim instead.
-    // Keep the selector lens transparent so its label stays visible.
-    if (!stationary && Theme.of(context).platform == TargetPlatform.android) {
+    final android = Theme.of(context).platform == TargetPlatform.android;
+    final contrast = MediaQuery.highContrastOf(context);
+    // Avoid a live filter on every button, especially in scrolling lists.
+    // A transparent selector lens must leave the label underneath visible.
+    if (contrast || (!stationary && android)) {
       final tint = look.blur == 0
           ? look.tint
-          : look.tint.withValues(alpha: .86 + .14 * look.tint.a);
+          : look.tint.withValues(alpha: contrast ? 1 : .54 + .46 * look.tint.a);
       return ClipRRect(
         borderRadius: shape,
         child: CustomPaint(
@@ -270,7 +271,13 @@ class RawGlass extends StatelessWidget {
             radius: radius,
             strength: look.rim,
           ),
-          child: ColoredBox(color: tint, child: child),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: tint,
+              gradient: _sheen(contrast || look.blur == 0),
+            ),
+            child: child,
+          ),
         ),
       );
     }
@@ -289,18 +296,44 @@ class RawGlass extends StatelessWidget {
         ),
       );
     }
+    final sigma = math.max(look.blur, look.zoom > 1 ? 2.0 : 9.0);
+    final filter = _frost(android ? math.min(sigma, 14.0) : sigma);
+    final content = CustomPaint(
+      foregroundPainter: GlassRimPainter(radius: radius, strength: look.rim),
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: look.tint, gradient: _sheen(false)),
+        child: child,
+      ),
+    );
+    final animation = android ? ModalRoute.of(context)?.animation : null;
     return ClipRRect(
       borderRadius: shape,
-      child: BackdropFilter(
-        filter: _frost(math.max(look.blur, look.zoom > 1 ? 2 : 9)),
-        child: CustomPaint(
-          foregroundPainter: GlassRimPainter(
-            radius: radius,
-            strength: look.rim,
-          ),
-          child: ColoredBox(color: look.tint, child: child),
-        ),
-      ),
+      child: animation == null
+          ? BackdropFilter(filter: filter, child: content)
+          : AnimatedBuilder(
+              animation: animation,
+              child: content,
+              builder: (_, child) => BackdropFilter(
+                enabled: animation.isCompleted,
+                filter: filter,
+                child: child,
+              ),
+            ),
+    );
+  }
+
+  LinearGradient? _sheen(bool disabled) {
+    if (disabled) return null;
+    return LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      stops: const [0, .34, .78, 1],
+      colors: [
+        Colors.white.withValues(alpha: look.glow),
+        Colors.white.withValues(alpha: 0),
+        Colors.black.withValues(alpha: look.shade * .26),
+        Colors.white.withValues(alpha: look.glow * .58),
+      ],
     );
   }
 }

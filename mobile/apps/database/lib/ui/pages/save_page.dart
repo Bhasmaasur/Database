@@ -1,18 +1,18 @@
 import 'dart:async';
 import 'dart:io';
 
-import "package:dbui_components/dbui_components.dart";
-import 'package:dbui_components/hugeicons.dart';
-import 'package:vault_strings/vault_strings.dart';
-import 'package:vault_ui/utils/toast_util.dart';
 import 'package:database/pages/ui/new_page_sheet.dart';
-import 'package:database/ui/components/action_glyph.dart';
 import 'package:database/services/collections/models/collection.dart';
+import 'package:database/ui/components/action_glyph.dart';
 import 'package:database/ui/pages/account_credentials_page.dart';
 import 'package:database/ui/pages/personal_note_page.dart';
 import 'package:database/ui/pages/physical_records_page.dart';
 import 'package:database/ui/pages/scanner/scanner_capture_page.dart';
+import "package:dbui_components/dbui_components.dart";
+import 'package:dbui_components/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vault_strings/vault_strings.dart';
+import 'package:vault_ui/utils/toast_util.dart';
 
 enum SaveOptionType {
   scanDocument,
@@ -241,7 +241,6 @@ class SaveBottomSheet extends StatelessWidget {
         MediaQuery.sizeOf(context).width < 370 ||
         MediaQuery.textScalerOf(context).scale(15) > 18;
     final featured = includeScanner && !compact;
-    final glass = GlassLook.of(context, GlassKind.sheet);
     final rowFill = colors.fillLight.withValues(
       alpha: highContrast
           ? 1
@@ -282,13 +281,6 @@ class SaveBottomSheet extends StatelessWidget {
           child: GlassSurface(
             kind: GlassKind.sheet,
             borderRadius: BorderRadius.circular(34),
-            look: GlassLook(
-              blur: 0,
-              rim: glass.rim,
-              tint: glass.tint.withValues(
-                alpha: highContrast ? 1 : (.64 + glass.tint.a * .36),
-              ),
-            ),
             child: DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(

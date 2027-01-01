@@ -1,8 +1,8 @@
-import "package:dbui_components/dbui_components.dart";
-import "package:vault_strings/vault_strings.dart";
 import "package:database/services/app_colors.dart";
 import "package:database/ui/settings/components/choice_mark.dart";
+import "package:dbui_components/dbui_components.dart";
 import "package:material_ui/material_ui.dart";
+import "package:vault_strings/vault_strings.dart";
 
 /// How much can be seen through the glass, with a real piece of each to look at.
 class GlassCard extends StatelessWidget {
@@ -74,6 +74,7 @@ class _Sample extends StatelessWidget {
                   painter: _Scene(colors.primary),
                   child: Center(
                     child: GlassSurface(
+                      stationary: true,
                       look: GlassLook.of(
                         context,
                         GlassKind.control,
