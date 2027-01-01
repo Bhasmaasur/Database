@@ -33,6 +33,21 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(GlassAlert), findsOneWidget);
         expect(find.byType(BackdropFilter), findsOneWidget);
+        final surface =
+            tester
+                    .widgetList<DecoratedBox>(
+                      find.descendant(
+                        of: find.byType(BackdropFilter),
+                        matching: find.byType(DecoratedBox),
+                      ),
+                    )
+                    .first
+                    .decoration
+                as BoxDecoration;
+        final stops = surface.gradient!.colors;
+        final tint = GlassLook.of(context, GlassKind.panel).tint;
+        expect(stops, contains(tint));
+        expect(stops.every((color) => color.a >= tint.a), isTrue);
         final title = tester.element(find.text('Leave without saving?'));
         expect(Theme.of(title).brightness, brightness);
         expect(

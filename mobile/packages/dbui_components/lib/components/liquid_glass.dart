@@ -272,10 +272,9 @@ class RawGlass extends StatelessWidget {
             strength: look.rim,
           ),
           child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: tint,
-              gradient: _sheen(contrast || look.blur == 0),
-            ),
+            decoration: contrast || look.blur == 0
+                ? BoxDecoration(color: tint)
+                : _surface(tint),
             child: child,
           ),
         ),
@@ -300,10 +299,7 @@ class RawGlass extends StatelessWidget {
     final filter = _frost(android ? math.min(sigma, 14.0) : sigma);
     final content = CustomPaint(
       foregroundPainter: GlassRimPainter(radius: radius, strength: look.rim),
-      child: DecoratedBox(
-        decoration: BoxDecoration(color: look.tint, gradient: _sheen(false)),
-        child: child,
-      ),
+      child: DecoratedBox(decoration: _surface(look.tint), child: child),
     );
     final animation = android ? ModalRoute.of(context)?.animation : null;
     return ClipRRect(
@@ -322,20 +318,24 @@ class RawGlass extends StatelessWidget {
     );
   }
 
-  LinearGradient? _sheen(bool disabled) {
-    if (disabled) return null;
-    return LinearGradient(
+  // BoxDecoration ignores its color when a gradient is present. Include the
+  // selected tint in every stop, even where the highlight fades to zero.
+  BoxDecoration _surface(Color tint) => BoxDecoration(
+    gradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
       stops: const [0, .34, .78, 1],
       colors: [
-        Colors.white.withValues(alpha: look.glow),
-        Colors.white.withValues(alpha: 0),
-        Colors.black.withValues(alpha: look.shade * .26),
-        Colors.white.withValues(alpha: look.glow * .58),
+        Color.alphaBlend(Colors.white.withValues(alpha: look.glow), tint),
+        tint,
+        Color.alphaBlend(
+          Colors.black.withValues(alpha: look.shade * .26),
+          tint,
+        ),
+        Color.alphaBlend(Colors.white.withValues(alpha: look.glow * .58), tint),
       ],
-    );
-  }
+    ),
+  );
 }
 
 /// The light on the edge of glass, where no lens can be used.
