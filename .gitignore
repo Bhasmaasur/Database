@@ -70,3 +70,4 @@ android/key.properties.*
 
 # Published classifier, installed by scripts/prepare_model.sh
 /mobile/apps/database/assets/models/cleanup-20m-v2.onnx
+/.deps/

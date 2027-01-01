@@ -22,7 +22,7 @@ def check(path):
             errors.append("Missing or changed cleanup classifier")
         for abi in ('arm64-v8a', 'armeabi-v7a'):
             prefix = f'lib/{abi}/'
-            for name in ('libapp.so', 'libflutter.so', 'libdatabase_frb.so', 'libsodium.so',
+            for name in ('libapp.so', 'libflutter.so', 'libmupdf_java.so', 'libdatabase_frb.so', 'libsodium.so',
                          'libonnxruntime.so', 'libonnxruntime4j_jni.so'):
                 if prefix + name not in paths:
                     errors.append(f'Missing {prefix}{name}')

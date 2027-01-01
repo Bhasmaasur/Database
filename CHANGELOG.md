@@ -7,7 +7,7 @@ Android build 51 · Release candidate
 - Archive uploaded documents, media and folders from Home or a folder. Browse, open and search inside [Archive](docs/GUIDE.md#archive). Restore items without copying their contents.
 - Protect account records with Android Keystore, reduce sensitive details in new logs and prevent screenshots on private Android screens.
 - Tighten browser cleanup, website checks, file sharing and verification of downloaded updates.
-- Update the PDF engine to MuPDF 1.28.6.
+- Update the PDF engine to MuPDF 1.28.7.
 
 ## 1.12.0
 

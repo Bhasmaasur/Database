@@ -51,6 +51,8 @@ jobs:
           rustup target add aarch64-linux-android armv7-linux-androideabi
           git clone --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Prepare pinned MuPDF source and native dependencies
+        run: bash scripts/prepare_mupdf.sh
       - name: Exercise the Flutter tests
         run: bash scripts/test_flutter.sh
       - name: Build and verify an ARM APK with a disposable test key

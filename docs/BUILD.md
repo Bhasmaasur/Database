@@ -17,8 +17,11 @@ flutter doctor -v
 rustup target add aarch64-linux-android armv7-linux-androideabi
 python3 scripts/check_source.py
 bash scripts/prepare_model.sh
+bash scripts/prepare_mupdf.sh
 bash scripts/test_flutter.sh
 ```
+
+The Android build compiles the Java bindings and native engine from the pinned MuPDF 1.28.7 source. Keep the checkout under `.deps/mupdf` next to the app source. The JVM tests use the same Java code.
 
 The full release source ZIP includes the offline classifier. In a Git checkout, run `bash scripts/prepare_model.sh` before building. It downloads the 80 MB model from this repository’s 1.9.9 beta 1 release and checks its SHA-256. Both test scripts also perform this step. The app ships with the model and uses it offline.
 

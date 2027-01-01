@@ -2,14 +2,14 @@
 # JVM tests for the actual Android eraser classes. No emulator or OCR session.
 set -euo pipefail
 bash "$(dirname "$0")/prepare_model.sh"
+bash "$(dirname "$0")/prepare_mupdf.sh" --java-only
 cd "$(dirname "$0")/../mobile/apps/database"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 src=android/app/src/main/java/app/database/vault
-version=$(sed -n "s/.*implementation 'com.artifex.mupdf:fitz:\([^']*\)'.*/\1/p" android/app/build.gradle)
-curl -fsSL --retry 2 --max-time 60 \
-  "https://maven.ghostscript.com/com/artifex/mupdf/fitz/$version/fitz-$version.aar" -o "$work/fitz.aar"
-unzip -p "$work/fitz.aar" classes.jar > "$work/fitz.jar"
+fitz=../../../.deps/mupdf/platform/java/src
+find "$fitz" -name '*.java' > "$work/fitz.sources"
+javac -proc:none -cp "$ANDROID_HOME/platforms/android-36/android.jar" -d "$work/fitz" @"$work/fitz.sources"
 # Compile against the same JNI bindings as Android, then exercise the model
 # on Linux with the desktop CPU runtime. Verify both downloads before use.
 curl -fsSL --retry 2 --max-time 180 \
@@ -21,7 +21,7 @@ echo "e0ab4a1af57d2da09097202f2dfd691e390c82e81183314788ccde4cf7c3cc38  $work/cp
 echo "c9535ab7449cc566c0a9509017db34644813af5fba59af0998e4194433c1a832  assets/models/watermark-v1.onnx" | sha256sum -c -
 echo "39fdf27282999d5f24a7598037ac07d8ac43be1c37bc806721cd9b7e6c20c16f  assets/models/cleanup-20m-v2.onnx" | sha256sum -c -
 unzip -p "$work/ort.aar" classes.jar > "$work/ort.jar"
-cp="$work/ort.jar:$work/fitz.jar:android/app/libs/tesseract4android-4.8.jar:$ANDROID_HOME/platforms/android-36/android.jar"
+cp="$work/ort.jar:$work/fitz:android/app/libs/tesseract4android-4.8.jar:$ANDROID_HOME/platforms/android-36/android.jar"
 javac -proc:none -cp "$cp" -d "$work" "$src"/*.java \
   tool/Test{CandidateGuards,Restore,GrayStamp,Eraser,OverlayIndex,Ink,Margin,OutlineStamp,PageRecovery,CleanupModel}.java
 for test in GrayStamp Eraser OverlayIndex Ink Margin OutlineStamp; do

@@ -26,23 +26,33 @@ repositories {
         }
         filter { includeGroup 'io.ente.onnxruntime' }
     }
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = 'mupdf'
-                url = 'https://maven.ghostscript.com'
-            }
-        }
-        filter { includeGroup 'com.artifex.mupdf' }
-    }
+}
+
+// Artifex publishes this maintenance release as source only.
+def fitz = rootProject.file('../../../../.deps/mupdf/platform/java')
+if (!new File(fitz, 'Android.mk').isFile()) {
+    throw new GradleException('Run bash scripts/prepare_mupdf.sh from the repository root.')
 }
 
 android {
     namespace = "app.database.vault"
+    ndkVersion = "28.2.13676358"
+    sourceSets.main.java.srcDir new File(fitz, 'src')
+    externalNativeBuild {
+        ndkBuild {
+            path = new File(fitz, 'Android.mk')
+        }
+    }
 
     defaultConfig {
         applicationId = "app.database.vault"
         minSdk = 26
+        externalNativeBuild {
+            ndkBuild {
+                arguments '-j3'
+                abiFilters 'armeabi-v7a', 'arm64-v8a'
+            }
+        }
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }

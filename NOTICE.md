@@ -45,8 +45,7 @@ For pages, with fewer letters and under names of their own, both SIL Open Font L
 
 ## PDF tools
 
-- [MuPDF](https://mupdf.com) 1.28 by Artifex Software, GNU AGPL 3.0, as published in Artifex's Maven
-  repository. Its source is at <https://github.com/ArtifexSoftware/mupdf-android-fitz>.
+- [MuPDF](https://mupdf.com) 1.28.7 by Artifex Software, GNU AGPL 3.0, built from [upstream source](https://github.com/ArtifexSoftware/mupdf/tree/7f219ad862f17bb33eb1f4f716a8c03c1b588d9e) and its pinned submodules.
 - [docx-preview](https://github.com/VolodymyrBaydalka/docxjs) by Volodymyr Baydalka, Apache-2.0, and
   [JSZip](https://stuk.github.io/jszip/) by Stuart Knightley and others, MIT, for *Word to PDF*. Both
   were translated for older browsers with esbuild (`mobile/apps/database/assets/web`).
