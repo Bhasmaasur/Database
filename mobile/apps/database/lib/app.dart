@@ -6,6 +6,7 @@ import 'package:database/services/app_colors.dart';
 import 'package:database/services/collections/collections_service.dart';
 import 'package:database/services/configuration.dart';
 import 'package:database/services/files/working_copies.dart';
+import 'package:database/ui/components/app_update_dialog.dart';
 import 'package:database/ui/components/system_bars.dart';
 import 'package:database/ui/pages/home_page.dart';
 import 'package:database/ui/pages/onboarding_page.dart';
@@ -139,7 +140,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
     return {
       "/": (context) => Configuration.instance.hasConfiguredAccount()
           ? const HomePage()
-          : const OnboardingPage(),
+          : const UpdateWatch(child: OnboardingPage()),
     };
   }
 }

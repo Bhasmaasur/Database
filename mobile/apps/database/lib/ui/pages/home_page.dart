@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoActivityIndicator;
 import 'package:database/events/collections_updated_event.dart';
@@ -55,20 +54,6 @@ class HomePage extends UploaderPage {
 
 class _HomePageState extends UploaderPageState<HomePage>
     with TickerProviderStateMixin, SearchMixin {
-  Timer? _checkTimer;
-  AppLifecycleListener? _updatesLifecycle;
-
-  void _scheduleCheck() {
-    _checkTimer?.cancel();
-    _checkTimer = Timer(const Duration(seconds: 4), () {
-      if (!mounted) return;
-      unawaited(checkForUpdates(context));
-      _checkTimer = Timer.periodic(const Duration(hours: 1), (_) {
-        if (mounted) unawaited(checkForUpdates(context));
-      });
-    });
-  }
-
   final _selectedFiles = SelectedFiles();
   final _selectedCollections = SelectedCollections();
 
@@ -174,14 +159,6 @@ class _HomePageState extends UploaderPageState<HomePage>
   @override
   void initState() {
     super.initState();
-    if (Platform.isAndroid) {
-      _updatesLifecycle = AppLifecycleListener(
-        onResume: _scheduleCheck,
-        onPause: () => _checkTimer?.cancel(),
-      );
-      _scheduleCheck();
-    }
-
     _loadCollections();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -226,8 +203,6 @@ class _HomePageState extends UploaderPageState<HomePage>
 
   @override
   void dispose() {
-    _checkTimer?.cancel();
-    _updatesLifecycle?.dispose();
     _keyboardFocusNode.dispose();
     _scrollController.dispose();
     _searchScrollController.dispose();
@@ -460,7 +435,9 @@ class _HomePageState extends UploaderPageState<HomePage>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => UpdateWatch(child: _content(context));
+
+  Widget _content(BuildContext context) {
     final colors = context.componentColors;
     return UserDetailsStateWidget(
       child: ListenableBuilder(

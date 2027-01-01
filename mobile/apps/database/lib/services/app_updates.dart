@@ -64,37 +64,81 @@ class AppUpdates {
   final String installed;
   final Future<AppRelease?> Function(String) fetch;
   static const _auto = 'updates.auto';
-  static const _next = 'updates.next';
+  static const _next = 'updates.next.v2';
+  static const _later = 'updates.later';
+  static const _until = 'updates.until';
+  static const _interval = Duration(hours: 1);
+  AppRelease? _pending;
+  DateTime? _fetched;
   static const _day = Duration(days: 1);
   Future<AppRelease?>? _checking;
 
   bool get automatic => prefs.getBool(_auto) ?? true;
   Future<void> toggle() async {
     await prefs.setBool(_auto, !automatic);
+    if (automatic) await prefs.remove(_next);
   }
 
-  Future<AppRelease?> check({bool manual = false}) {
-    final now = DateTime.now().millisecondsSinceEpoch;
-    final wait = (prefs.getInt(_next) ?? 0) - now;
-    if (!manual && (!automatic || (wait > 0 && wait <= _day.inMilliseconds))) {
-      return Future.value();
+  // Finding an update is not the same as showing it. Never start a cooldown
+  // for a release that arrived while Home was covered or the app was paused.
+  Future<AppRelease?> check({bool manual = false}) async {
+    if (!manual && !automatic) return null;
+    final now = DateTime.now();
+    final wait = (prefs.getInt(_next) ?? 0) - now.millisecondsSinceEpoch;
+    if (!manual && _checking == null) {
+      final age = _fetched == null ? null : now.difference(_fetched!);
+      if (_pending != null &&
+          age != null &&
+          !age.isNegative &&
+          age < _interval) {
+        return _pending;
+      }
+      if (wait > 0 && wait <= _interval.inMilliseconds) return null;
     }
-    return _checking ??= _check().whenComplete(() => _checking = null);
+    final result = await (_checking ??= _check().whenComplete(
+      () => _checking = null,
+    ));
+    if (!manual && (!automatic || _snoozed(result))) return null;
+    return result;
+  }
+
+  bool _snoozed(AppRelease? release) {
+    if (release == null || prefs.getString(_later) != release.version) {
+      return false;
+    }
+    final remaining =
+        (prefs.getInt(_until) ?? 0) - DateTime.now().millisecondsSinceEpoch;
+    return remaining > 0 && remaining <= _day.inMilliseconds;
+  }
+
+  Future<void> presented(AppRelease release) async {
+    _pending = null;
+    final now = DateTime.now();
+    await prefs.setString(_later, release.version);
+    await prefs.setInt(_until, now.add(_day).millisecondsSinceEpoch);
+    await prefs.setInt(_next, now.add(_interval).millisecondsSinceEpoch);
   }
 
   Future<AppRelease?> _check() async {
-    var delay = const Duration(hours: 1);
     try {
       final result = await fetch(
         installed,
       ).timeout(const Duration(seconds: 20));
-      delay = _day;
+      final now = DateTime.now();
+      _fetched = now;
+      _pending = _snoozed(result) ? null : result;
+      if (_pending == null) {
+        await prefs.setInt(_next, now.add(_interval).millisecondsSinceEpoch);
+      } else {
+        await prefs.remove(_next);
+      }
       return result;
-    } finally {
+    } catch (_) {
       await prefs.setInt(
         _next,
-        DateTime.now().add(delay).millisecondsSinceEpoch,
+        DateTime.now().add(const Duration(minutes: 10)).millisecondsSinceEpoch,
       );
+      rethrow;
     }
   }
 

@@ -98,6 +98,8 @@ void main() {
       );
       final first = checker();
       await Future.wait([first.check(), first.check()]);
+      expect(await first.check(), next);
+      await first.presented(next);
       expect(await checker().check(), isNull);
       expect(calls, 1);
       await first.toggle();
@@ -106,6 +108,80 @@ void main() {
       expect(calls, 2);
     },
   );
+
+  test(
+    'a missed popup survives restart and Later only snoozes that version',
+    () async {
+      SharedPreferences.setMockInitialValues({
+        'updates.next': DateTime.now()
+            .add(const Duration(days: 1))
+            .millisecondsSinceEpoch,
+      });
+      final prefs = await SharedPreferences.getInstance();
+      var latest = next;
+      AppUpdates open() =>
+          AppUpdates(prefs, '1.10.3', fetch: (_) async => latest);
+      expect(await open().check(), next);
+      final restarted = open();
+      expect(await restarted.check(), next);
+      await restarted.presented(next);
+      await prefs.remove('updates.next.v2');
+      expect(await open().check(), isNull);
+      latest = AppRelease.newer(release('1.13.0'), '1.10.3')!;
+      await prefs.remove('updates.next.v2');
+      expect(await open().check(), latest);
+    },
+  );
+
+  testWidgets('returning Home shows a missed update exactly once', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final completed = Completer<AppRelease?>();
+    var checks = 0;
+    final checker = AppUpdates(
+      prefs,
+      '1.10.3',
+      fetch: (_) {
+        checks++;
+        return completed.future;
+      },
+    );
+    final nav = GlobalKey<NavigatorState>();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpWidget(
+      MaterialApp(
+        navigatorKey: nav,
+        theme: ComponentTheme.lightTheme(app: ComponentApp.database),
+        localizationsDelegates: StringsLocalizations.localizationsDelegates,
+        home: UpdateWatch(checker: checker, child: const Scaffold()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 3));
+    expect(checks, 1);
+    unawaited(
+      nav.currentState!.push(
+        MaterialPageRoute<void>(builder: (_) => const Scaffold()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    completed.complete(next);
+    await tester.pumpAndSettle();
+    expect(find.byType(AppUpdateDialog), findsNothing);
+    nav.currentState!.pop();
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppUpdateDialog), findsOneWidget);
+    await tester.tap(find.text('Later'));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.byType(AppUpdateDialog), findsNothing);
+    expect(checks, 1);
+    await tester.pumpWidget(const SizedBox());
+  });
 
   for (final dark in [false, true]) {
     testWidgets(

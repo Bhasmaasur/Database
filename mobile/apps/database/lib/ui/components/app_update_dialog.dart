@@ -1,9 +1,13 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:database/service_locator.dart';
 import 'package:database/services/app_updates.dart';
 import 'package:database/ui/components/app_logo.dart';
 import 'package:dbui_components/dbui_components.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vault_lock_screen/ui/app_lock.dart';
 import 'package:vault_strings/vault_strings.dart';
 import 'package:vault_ui/utils/toast_util.dart' show showToast;
 
@@ -14,18 +18,76 @@ final appUpdates = AppUpdates(
 
 bool _showing = false;
 
+/// Watches the foreground route, including the first page before sign-in.
+class UpdateWatch extends StatefulWidget {
+  const UpdateWatch({super.key, required this.child, this.checker});
+  final Widget child;
+  final AppUpdates? checker;
+  @override
+  State<UpdateWatch> createState() => _UpdateWatchState();
+}
+
+class _UpdateWatchState extends State<UpdateWatch> {
+  Timer? _timer;
+  AppLifecycleListener? _lifecycle;
+  bool _current = false;
+  @override
+  void initState() {
+    super.initState();
+    if (Platform.isAndroid || widget.checker != null) {
+      _lifecycle = AppLifecycleListener(onResume: _schedule, onPause: _stop);
+    }
+  }
+
+  void _stop() => _timer?.cancel();
+
+  void _schedule() {
+    _stop();
+    if (!_current || _lifecycle == null) return;
+    _timer = Timer(const Duration(seconds: 2), _tick);
+  }
+
+  void _tick() {
+    if (!mounted || !_current) return;
+    _timer = Timer(const Duration(minutes: 1), _tick);
+    unawaited(checkForUpdates(context, checker: widget.checker));
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final active = ModalRoute.isCurrentOf(context) == true;
+    if (_current != active) {
+      _current = active;
+      _schedule();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+  @override
+  void dispose() {
+    _stop();
+    _lifecycle?.dispose();
+    super.dispose();
+  }
+}
+
 Future<void> checkForUpdates(
   BuildContext context, {
   bool manual = false,
+  AppUpdates? checker,
 }) async {
+  final updates = checker ?? appUpdates;
   bool visible() =>
       context.mounted &&
-      ModalRoute.of(context)?.isCurrent == true &&
+      ModalRoute.isCurrentOf(context) == true &&
+      !(AppLock.of(context)?.isHidingContent ?? false) &&
       WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
   if (_showing || !visible()) return;
   AppRelease? release;
   try {
-    release = await appUpdates.check(manual: manual);
+    release = await updates.check(manual: manual);
   } catch (_) {
     if (context.mounted && manual && visible()) {
       showToast(context, 'Could not check for updates. Try again later.');
@@ -35,7 +97,7 @@ Future<void> checkForUpdates(
   if (!context.mounted ||
       _showing ||
       !visible() ||
-      (!manual && !appUpdates.automatic)) {
+      (!manual && !updates.automatic)) {
     return;
   }
   if (release == null) {
@@ -48,10 +110,12 @@ Future<void> checkForUpdates(
   try {
     await showDialog<void>(
       context: context,
+      useRootNavigator: false,
       barrierDismissible: false,
       barrierColor: Colors.black.withValues(alpha: .32),
       builder: (_) => AppUpdateDialog(release: release!),
     );
+    if (context.mounted) await updates.presented(release);
   } finally {
     _showing = false;
   }
