@@ -4,13 +4,13 @@ Please keep sensitive reports private. Use the repository's **Security** tab to 
 
 Include the app build, Android version, affected feature and a minimal example using made-up data. Exclude documents, login codes, passwords, API credentials, signing keys, recovery keys and account identifiers.
 
-The current test target is the latest Android beta. Device testing and an independent security review are still pending.
+The current test target is Database 1.11.0 for Android. Device testing and an independent security review are still pending.
 
 ## Checking a build
 
-The Database 1.10.3 Android application ID is `app.database.vault`. The release APK supports ARM64 and ARMv7. Compare the downloaded APK's SHA-256 with the value in the [release notes](docs/RELEASE.md). If it differs, discard the download.
+The Database 1.11.0 Android application ID is `app.database.vault`. The release APK supports ARM64 and ARMv7. Compare the downloaded APK's SHA-256 with the value in the [release notes](docs/RELEASE.md). If it differs, discard the download.
 
-The signing certificate SHA-256 for the 1.10.3 beta is
+The signing certificate SHA-256 for the 1.11.0 release is
 
 ```text
 8e713e839f600eb6dfdc4b693283375c50a22be669491cb7ca8a859ed43cb5f9
@@ -19,8 +19,8 @@ The signing certificate SHA-256 for the 1.10.3 beta is
 With the Android SDK Build Tools available, run
 
 ```sh
-apksigner verify --verbose --print-certs Database-1.10.3.apk
-sha256sum Database-1.10.3.apk
+apksigner verify --verbose --print-certs Database-1.11.0.apk
+sha256sum Database-1.11.0.apk
 ```
 
-For phone troubleshooting, include build number 47 and the Android version. Keep your current installation intact if the signature differs.
+For phone troubleshooting, include build number 48 and the Android version. Keep your current installation intact if the signature differs.
