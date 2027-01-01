@@ -9,6 +9,8 @@ environment:
 dependencies:
   vault_base:
     path: ../base
+  dbui_screen_cover:
+    path: ../../packages/screen_cover
   dbui_components:
     path: ../dbui_components
   vault_configuration:

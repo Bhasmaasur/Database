@@ -2,7 +2,7 @@ name: Database checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'verify/**']
   pull_request:
   workflow_dispatch:
 
@@ -28,7 +28,7 @@ jobs:
         run: bash scripts/test_eraser.sh
 
   android:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/verify/'))
     needs: source
     runs-on: ubuntu-24.04
     timeout-minutes: 100

@@ -323,7 +323,11 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
           height: _layout!.renderHeight(index, w),
         );
         try {
-          if (await _document!.measure(index) && mounted) {
+          final currentDocument = _document!;
+          if (await currentDocument.measure(index) &&
+              mounted &&
+              identical(_document, currentDocument) &&
+              _layout != null) {
             // The initial layout uses page one as an estimate for distant pages.
             final layout = _layout!;
             final matrix = _transformation.value.clone();

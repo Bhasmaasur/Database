@@ -1,5 +1,6 @@
 import "package:dbui_components/dbui_components.dart";
 import 'package:dbui_components/hugeicons.dart';
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
 import "package:flutter/services.dart";
 import "package:logging/logging.dart";
 import "package:material_ui/material_ui.dart";
@@ -17,7 +18,8 @@ class LockScreenPassword extends StatefulWidget {
   State<LockScreenPassword> createState() => _LockScreenPasswordState();
 }
 
-class _LockScreenPasswordState extends State<LockScreenPassword> {
+class _LockScreenPasswordState extends State<LockScreenPassword>
+    with PrivateScreen {
   final _passwordController = TextEditingController(text: null);
   final _focusNode = FocusNode();
   final _isFormValid = ValueNotifier<bool>(false);

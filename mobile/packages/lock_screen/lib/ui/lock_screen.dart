@@ -1,9 +1,13 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:vault_accounts/vault_accounts.dart';
 import 'package:dbui_components/dbui_components.dart';
 import 'package:dbui_components/hugeicons.dart';
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:vault_accounts/vault_accounts.dart';
 import 'package:vault_lock_screen/auth_util.dart';
 import 'package:vault_lock_screen/lock_screen_host.dart';
 import 'package:vault_lock_screen/lock_screen_settings.dart';
@@ -12,9 +16,6 @@ import 'package:vault_lock_screen/ui/local_authentication_unavailable_dialog.dar
 import 'package:vault_strings/vault_strings.dart';
 import 'package:vault_ui/utils/dialog_util.dart';
 import 'package:vault_ui/utils/toast_util.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:logging/logging.dart';
-import 'package:material_ui/material_ui.dart';
 
 class LockScreen extends StatefulWidget {
   final LockScreenHost config;
@@ -40,7 +41,8 @@ class LockScreen extends StatefulWidget {
 
 enum _ResumePrompt { none, pending, suppressed }
 
-class _LockScreenState extends State<LockScreen> with WidgetsBindingObserver {
+class _LockScreenState extends State<LockScreen>
+    with WidgetsBindingObserver, PrivateScreen {
   final _logger = Logger("LockScreen");
   final _settings = LockScreenSettings.instance;
   bool _prompting = false;

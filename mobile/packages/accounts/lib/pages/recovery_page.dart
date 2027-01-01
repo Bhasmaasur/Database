@@ -1,6 +1,8 @@
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vault_accounts/vault_accounts.dart';
 import 'package:vault_base/models/user_facing_error.dart';
-import 'package:dbui_components/dbui_components.dart';
 import 'package:vault_configuration/base_configuration.dart';
 import 'package:vault_strings/vault_strings.dart';
 import "package:vault_ui/components/alert_bottom_sheet.dart";
@@ -10,7 +12,6 @@ import 'package:vault_ui/theme/vault_theme.dart';
 import 'package:vault_ui/utils/dialog_util.dart';
 import 'package:vault_ui/utils/toast_util.dart';
 import "package:vault_utils/email_util.dart";
-import 'package:material_ui/material_ui.dart';
 
 class RecoveryPage extends StatefulWidget {
   final BaseConfiguration config;
@@ -22,7 +23,7 @@ class RecoveryPage extends StatefulWidget {
   State<RecoveryPage> createState() => _RecoveryPageState();
 }
 
-class _RecoveryPageState extends State<RecoveryPage> {
+class _RecoveryPageState extends State<RecoveryPage> with PrivateScreen {
   final _recoveryKey = TextEditingController();
 
   Future<void> onPressed() async {

@@ -1,9 +1,9 @@
 import 'dart:io';
 import 'dart:math';
 
-import 'package:flutter_test/flutter_test.dart';
 import 'package:database/vault/remote_store.dart';
 import 'package:database/vault/stores/drive_store.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_drive.dart';
 import 'vault_test_util.dart';
@@ -45,6 +45,13 @@ void main() {
   tearDown(() async {
     store.dispose();
     await drive.stop();
+  });
+
+  test('sign out forgets the token and blocks silent reuse', () async {
+    await store.account();
+    await store.signOut();
+    expect(authorizer.forgotten, ['token-1']);
+    await expectLater(store.account(), throwsA(isA<StoreSignedOut>()));
   });
 
   File file(String name, int size) {

@@ -1,6 +1,11 @@
 import 'dart:io';
 
 import 'package:archive/archive_io.dart';
+import "package:file_saver/file_saver.dart";
+import "package:intl/intl.dart";
+import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:vault_logging/logging.dart';
 import 'package:vault_pure_utils/vault_pure_utils.dart' as pure_utils;
 import 'package:vault_strings/extensions.dart';
@@ -10,11 +15,6 @@ import 'package:vault_ui/components/dialog_widget.dart';
 import 'package:vault_ui/pages/log_file_viewer.dart';
 import 'package:vault_utils/file_saver_util.dart';
 import 'package:vault_utils/share_utils.dart';
-import "package:file_saver/file_saver.dart";
-import "package:intl/intl.dart";
-import 'package:material_ui/material_ui.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 bool isValidEmail(String? email) {
   if (email == null) {
@@ -38,7 +38,12 @@ Future<void> sendLogs(BuildContext context) async {
         shouldSurfaceExecutionStates: false,
         onTap: () async {
           final zipFilePath = await getZippedLogsFile();
-          await exportLogs(null, zipFilePath);
+          try {
+            await exportLogs(null, zipFilePath);
+          } finally {
+            final copy = File(zipFilePath);
+            if (await copy.exists()) await copy.delete();
+          }
         },
       ),
       ButtonWidget(
@@ -63,7 +68,7 @@ Future<void> sendLogs(BuildContext context) async {
   );
 }
 
-Future<String> getZippedLogsFile({String logsSubPath = "logs"}) async {
+Future<String> getZippedLogsFile({String logsSubPath = "safe_logs"}) async {
   final logsPath = (await getApplicationSupportDirectory()).path;
   final logsDirectory = Directory("$logsPath/$logsSubPath");
   final tempPath = (await pure_utils.DirectoryUtils.getTempsDir()).path;

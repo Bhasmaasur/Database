@@ -1,9 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import "package:vault_base/models/database.dart";
-import 'package:vault_crypto_api/vault_crypto_api.dart';
-import 'package:flutter/foundation.dart';
 import 'package:database/models/file_type.dart';
 import 'package:database/services/collections/models/collection.dart';
 import 'package:database/services/collections/models/public_url.dart';
@@ -11,9 +8,12 @@ import "package:database/services/collections/models/user.dart";
 import 'package:database/services/configuration.dart';
 import 'package:database/services/files/sync/models/file.dart';
 import 'package:database/utils/crypto_helper.dart';
+import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
+import "package:vault_base/models/database.dart";
+import 'package:vault_crypto_api/vault_crypto_api.dart';
 
 class VaultDB extends VaultBaseDatabase {
   VaultDB._privateConstructor();
@@ -87,7 +87,7 @@ class VaultDB extends VaultBaseDatabase {
     await _deleteObsoleteDatabases(documentsDirectory.path);
     final path = join(documentsDirectory.path, databaseName);
     if (kDebugMode) {
-      debugPrint('VaultDB path: $path');
+      debugPrint('Opening local database');
     }
 
     return await openDatabase(

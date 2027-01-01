@@ -1,12 +1,13 @@
 import "dart:io";
 
 import "package:dbui_components/dbui_components.dart";
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
+import "package:flutter/services.dart";
+import "package:material_ui/material_ui.dart";
 import "package:vault_lock_screen/lock_screen_settings.dart";
 import "package:vault_lock_screen/ui/custom_pin_keypad.dart";
 import "package:vault_lock_screen/ui/lock_screen_pin_input.dart";
 import "package:vault_strings/vault_strings.dart";
-import "package:flutter/services.dart";
-import "package:material_ui/material_ui.dart";
 
 class LockScreenConfirmPin extends StatefulWidget {
   const LockScreenConfirmPin({super.key, required this.pin});
@@ -15,7 +16,8 @@ class LockScreenConfirmPin extends StatefulWidget {
   State<LockScreenConfirmPin> createState() => _LockScreenConfirmPinState();
 }
 
-class _LockScreenConfirmPinState extends State<LockScreenConfirmPin> {
+class _LockScreenConfirmPinState extends State<LockScreenConfirmPin>
+    with PrivateScreen {
   final _confirmPinController = TextEditingController(text: null);
   bool isConfirmPinValid = false;
   bool isPlatformDesktop = false;

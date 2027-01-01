@@ -1,18 +1,18 @@
 import "dart:async";
 import "dart:convert";
 
-import "package:vault_frb/lock.dart" as policy;
-import "package:vault_lock_screen/boot_clock.dart";
-import "package:vault_lock_screen/lock_screen_host.dart";
-import "package:vault_pure_utils/vault_pure_utils.dart";
 import "package:dbui_screen_cover/dbui_screen_cover.dart";
-import "package:vault_secure_storage/secure_storage.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/widgets.dart";
 import "package:flutter_secure_storage/flutter_secure_storage.dart";
 import "package:local_auth/local_auth.dart";
 import "package:logging/logging.dart";
 import "package:shared_preferences/shared_preferences.dart";
+import "package:vault_frb/lock.dart" as policy;
+import "package:vault_lock_screen/boot_clock.dart";
+import "package:vault_lock_screen/lock_screen_host.dart";
+import "package:vault_pure_utils/vault_pure_utils.dart";
+import "package:vault_secure_storage/secure_storage.dart";
 
 export "package:vault_frb/lock.dart" show LockMethod;
 
@@ -261,7 +261,7 @@ class LockScreenSettings extends ChangeNotifier {
   }
 
   Future<void> _write(String key, String value) async {
-    await _storage.write(key: key, value: value);
+    await _storage.writeChecked(key: key, value: value);
     if (await _storage.readChecked(key: key) != value) {
       throw StateError("App lock write failed: $key");
     }
@@ -331,7 +331,9 @@ class LockScreenSettings extends ChangeNotifier {
     bool persist = true,
   }) async {
     if (PlatformDetector.isDesktop()) return;
-    !hideContent ? VaultScreenCover.disable() : await VaultScreenCover.enable();
+    await (hideContent
+        ? VaultScreenCover.enable()
+        : VaultScreenCover.disable());
     if (persist) {
       await _preferences.setBool(keyHideAppContent, hideContent);
     }

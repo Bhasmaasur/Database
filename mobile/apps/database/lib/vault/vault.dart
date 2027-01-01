@@ -14,6 +14,7 @@ import 'package:logging/logging.dart';
 import 'package:synchronized/synchronized.dart';
 import 'package:uuid/uuid.dart';
 import 'package:vault_crypto_api/vault_crypto_api.dart';
+import 'package:vault_secure_storage/secure_storage.dart';
 
 /// What is needed to use the cloud account again after a restart. Kept in the phone's secure
 /// storage, because it gives access to the account.
@@ -167,8 +168,8 @@ class Vault {
     if (keys != null) {
       _keys = VaultKeyRecord.fromMap(jsonDecode(keys) as Map<String, dynamic>);
     }
-    final connection = await _secureStorage.read(key: connectionKey);
-    final indexKey = await _secureStorage.read(key: _indexKeyKey);
+    final connection = await _secureStorage.readChecked(key: connectionKey);
+    final indexKey = await _secureStorage.readChecked(key: _indexKeyKey);
     if (indexKey != null) _indexKey = CryptoUtil.base642bin(indexKey);
     if (connection != null) {
       _connection = VaultConnection.fromJson(connection);
@@ -204,7 +205,7 @@ class Vault {
     final connection = _connection;
     if (connection == null || isPhoneOnly) return;
     _connection = connection.withCredentials(credentials);
-    await _secureStorage.write(
+    await _secureStorage.writeChecked(
       key: connectionKey,
       value: _connection!.toJson(),
     );
@@ -236,7 +237,10 @@ class Vault {
     if (!identical(_store, store)) _store?.dispose();
     _store = store;
     _connection = connection;
-    await _secureStorage.write(key: connectionKey, value: connection.toJson());
+    await _secureStorage.writeChecked(
+      key: connectionKey,
+      value: connection.toJson(),
+    );
     if (wasUnlocked) {
       _failures = 0;
       unawaited(syncNow());
@@ -322,7 +326,7 @@ class Vault {
         _store = target.store;
         _connection = _target!.connection;
         _target = null;
-        await _secureStorage.write(
+        await _secureStorage.writeChecked(
           key: connectionKey,
           value: _connection!.toJson(),
         );
@@ -385,7 +389,7 @@ class Vault {
     _keys = keys;
     _indexKey = indexKey;
     await _db.setMeta(_keysMeta, jsonEncode(keys.toMap()));
-    await _secureStorage.write(
+    await _secureStorage.writeChecked(
       key: _indexKeyKey,
       value: CryptoUtil.bin2base64(indexKey),
     );
@@ -604,6 +608,13 @@ class Vault {
   Future<StoreAccount> account() => _openedStore.account();
 
   // Leaving
+  bool _unconfirmedLogout = false;
+
+  bool takeLogoutWarning() {
+    final value = _unconfirmedLogout;
+    _unconfirmedLogout = false;
+    return value;
+  }
 
   /// Deletes the backup from the cloud. The caller then has to log out.
   Future<void> deleteEverything() => _lock.synchronized(() async {
@@ -626,6 +637,7 @@ class Vault {
   Future<void> disconnect() => _lock.synchronized(() async {
     _pushTimer?.cancel();
     final store = _store;
+    if (_connection != null) _unconfirmedLogout = store == null;
     _store = null;
     _connection = null;
     _indexKey = null;
@@ -634,13 +646,14 @@ class Vault {
     _pendingPull = false;
     _failures = 0;
     for (final key in secureStorageKeys) {
-      await _secureStorage.delete(key: key);
+      await _secureStorage.deleteChecked(key: key);
     }
     await _db.clear();
     status.value = const BackupStatus(BackupState.idle);
     try {
-      await store?.signOut();
+      await store?.signOut().timeout(const Duration(seconds: 12));
     } catch (e, s) {
+      _unconfirmedLogout = true;
       _logger.warning('Could not end the cloud session', e, s);
     }
     store?.dispose();

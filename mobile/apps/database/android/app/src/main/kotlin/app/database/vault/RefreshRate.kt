@@ -54,7 +54,7 @@ class RefreshRate(private val activity: Activity) {
             askWindow(mode)
             askSurface()
         } catch (e: RuntimeException) {
-            Log.w("RefreshRate", "The phone keeps its own rate", e)
+            Log.w("RefreshRate", "The phone keeps its own rate")
         }
     }
 
@@ -100,7 +100,7 @@ class RefreshRate(private val activity: Activity) {
         try {
             surface.setFrameRate(rate, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT)
         } catch (e: RuntimeException) {
-            Log.w("RefreshRate", "The surface keeps its own rate", e)
+            Log.w("RefreshRate", "The surface keeps its own rate")
         }
     }
 

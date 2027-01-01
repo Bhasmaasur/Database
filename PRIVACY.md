@@ -9,7 +9,10 @@ Database can be used locally. Files, previews, preferences and edits use app sto
 - Automatic update checks send an HTTPS request to GitHub for public release metadata. GitHub can see your IP address and request time. The updater sends no vault credentials or documents. You can turn off automatic checks under Settings → General. APK downloads start only on request.
 - The vault encrypts content, previews and index entries on the device. The backup also carries a public unlock record with password-protected keys and key derivation settings. New records include an authentication proof checked after unlock. Older records remain readable for recovery. This protection does not cover exported copies, the unlocked screen or every local setting.
 - Sharing or exporting sends a copy to the selected destination. Its own storage and retention rules apply.
-- Diagnostic logs can contain filenames, paths or errors. Review and redact them before sharing. Never post an unedited log or a private document in a public issue.
+- New diagnostic exports use fixed categories and timestamps. The export excludes logs made by older versions. Keep earlier exports private.
+- On Android the app migrates account keys, Telegram session data, profile details and app-lock records to AES-256-GCM with an Android Keystore key. It verifies a new record before removing its old copy. Cloud backups retain the existing portable encryption format.
+- Web to PDF accepts HTTPS sites. Search words go to DuckDuckGo. Browser data is cleared when starting and closing the browser and at logout. Explicit copies to the clipboard, exports and shares can outlive the app.
+- Signing out removes the local account. Database clears the current Google access token without revoking Drive access to the backup. Review connected apps and Telegram sessions in your provider settings if cleanup fails.
 
 ## Android access
 

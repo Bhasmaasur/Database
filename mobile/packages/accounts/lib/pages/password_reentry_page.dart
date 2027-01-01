@@ -1,8 +1,11 @@
 import 'dart:async';
 
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
+import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vault_accounts/vault_accounts.dart';
 import 'package:vault_base/models/user_facing_error.dart';
-import 'package:dbui_components/dbui_components.dart';
 import 'package:vault_configuration/base_configuration.dart';
 import 'package:vault_strings/vault_strings.dart';
 import "package:vault_ui/components/alert_bottom_sheet.dart";
@@ -11,8 +14,6 @@ import 'package:vault_ui/pages/base_home_page.dart';
 import 'package:vault_ui/theme/vault_theme.dart';
 import 'package:vault_ui/utils/dialog_util.dart';
 import 'package:vault_utils/email_util.dart';
-import 'package:logging/logging.dart';
-import 'package:material_ui/material_ui.dart';
 
 class PasswordReentryPage extends StatefulWidget {
   final BaseConfiguration config;
@@ -24,7 +25,8 @@ class PasswordReentryPage extends StatefulWidget {
   State<PasswordReentryPage> createState() => _PasswordReentryPageState();
 }
 
-class _PasswordReentryPageState extends State<PasswordReentryPage> {
+class _PasswordReentryPageState extends State<PasswordReentryPage>
+    with PrivateScreen {
   final _logger = Logger((_PasswordReentryPageState).toString());
   final _passwordController = TextEditingController();
   String? email;

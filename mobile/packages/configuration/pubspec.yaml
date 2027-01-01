@@ -13,6 +13,8 @@ dependencies:
     path: ../vault_crypto_api
   vault_events:
     path: ../../packages/events
+  vault_secure_storage:
+    path: ../../packages/secure_storage
   vault_logging:
     path: ../../packages/logging
   flutter:

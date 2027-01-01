@@ -1,12 +1,13 @@
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
-import 'package:vault_strings/vault_strings.dart';
 import 'package:database/ui/components/database_progress_dialog.dart';
 import 'package:database/vault/ui/connect_flow.dart';
 import 'package:database/vault/ui/connect_scaffold.dart';
 import 'package:database/vault/ui/telegram_connect_page.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vault_strings/vault_strings.dart';
 
 /// Asks for the password of Telegram's two-step verification, which this app never stores.
 class TelegramPasswordPage extends StatefulWidget {
@@ -19,7 +20,8 @@ class TelegramPasswordPage extends StatefulWidget {
   State<TelegramPasswordPage> createState() => _TelegramPasswordPageState();
 }
 
-class _TelegramPasswordPageState extends State<TelegramPasswordPage> {
+class _TelegramPasswordPageState extends State<TelegramPasswordPage>
+    with PrivateScreen {
   final _logger = Logger('TelegramPasswordPage');
   final _password = TextEditingController();
   bool _isBusy = false;

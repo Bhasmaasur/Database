@@ -114,6 +114,9 @@ Future<void> _runInForeground() async {
     final app = ListenableBuilder(
       listenable: AppColors.instance,
       builder: (context, _) => AppLock(
+        onLockStateChanged: (locked) {
+          if (locked) unawaited(clearViewerCopies());
+        },
         builder: (args) =>
             App(locale: locale, savedThemeMode: adaptiveThemeMode),
         lockScreen: LockScreen(Configuration.instance, visible: visible.future),
@@ -184,7 +187,7 @@ ThemeMode _themeMode(AdaptiveThemeMode? savedThemeMode) {
 Future _runWithLogs(Function() function, {String prefix = ""}) async {
   String dir = "";
   try {
-    dir = "${(await getApplicationSupportDirectory()).path}/logs";
+    dir = "${(await getApplicationSupportDirectory()).path}/safe_logs";
   } catch (_) {}
   await SuperLogging.main(
     LogConfig(
@@ -244,13 +247,13 @@ Future<void> _init(void Function(String) stage) async {
   stage('settings');
   final SharedPreferences preferences = await SharedPreferences.getInstance();
   AppColors.instance.init(preferences);
-  await components.LiquidGlass.load();
-  final PackageInfo packageInfo = await PackageInfo.fromPlatform();
+  stage('services');
+  final (_, packageInfo, _) = await (
+    components.LiquidGlass.load(),
+    PackageInfo.fromPlatform(),
+    CryptoUtil.init(),
+  ).wait;
 
-  stage('crypto');
-  await CryptoUtil.init();
-
-  // Before the configuration, which may find that it has to log out.
   stage('cache');
   final cache = await getApplicationCacheDirectory();
   final vaultDirectory = Directory("${cache.path}/vault");
@@ -304,7 +307,9 @@ Future<void> _init(void Function(String) stage) async {
   await CollectionService.instance.init(preferences);
   await FavoritesService.instance.init();
   stage('files');
+  await clearViewerCopies(afterRestart: true);
   await deleteLeftoverCopies();
+  deleteHandedOverCopiesLater();
   await TrashService.instance.init(preferences);
   await FileUploader.instance.init(preferences, false);
   stage('pages');

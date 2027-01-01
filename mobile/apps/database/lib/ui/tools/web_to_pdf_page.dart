@@ -1,14 +1,16 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
-import 'package:flutter/services.dart';
 import 'package:database/services/pdf/pdf_engine.dart';
+import 'package:database/services/web_policy.dart';
 import 'package:database/ui/tools/result_page.dart';
 import 'package:database/ui/tools/tool_file.dart';
 import 'package:database/ui/tools/tool_page.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vault_ui/utils/toast_util.dart';
 
 /// Shows a page of the internet, and saves it as a PDF.
 class WebToPdfPage extends StatefulWidget {
@@ -16,19 +18,6 @@ class WebToPdfPage extends StatefulWidget {
 
   @override
   State<WebToPdfPage> createState() => _WebToPdfPageState();
-}
-
-/// What was typed as an address, or a search if it cannot be one.
-Uri webAddress(String text) {
-  final words = text.trim();
-  final uri = Uri.tryParse(words.contains('://') ? words : 'https://$words');
-  final isAddress =
-      uri != null &&
-      const {'http', 'https'}.contains(uri.scheme) &&
-      uri.host.contains('.') &&
-      !uri.host.endsWith('.') &&
-      !words.contains(' ');
-  return isAddress ? uri : Uri.https('duckduckgo.com', '/', {'q': words});
 }
 
 class _WebToPdfPageState extends State<WebToPdfPage> {
@@ -46,10 +35,14 @@ class _WebToPdfPageState extends State<WebToPdfPage> {
   }
 
   void _open(String text) {
-    if (text.trim().isEmpty) return;
+    final target = webDestination(text);
+    if (target == null) {
+      showToast(context, insecureNotice);
+      return;
+    }
     FocusScope.of(context).unfocus();
     setState(() {
-      _opened = webAddress(text);
+      _opened = target;
       _error = null;
       _progress = 0;
     });

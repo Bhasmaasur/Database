@@ -1,10 +1,11 @@
 import "package:dbui_components/dbui_components.dart";
 import 'package:dbui_components/hugeicons.dart';
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
+import "package:flutter/services.dart";
+import "package:material_ui/material_ui.dart";
 import "package:vault_lock_screen/lock_screen_settings.dart";
 import "package:vault_lock_screen/ui/lock_screen_submit_fab.dart";
 import "package:vault_strings/vault_strings.dart";
-import "package:flutter/services.dart";
-import "package:material_ui/material_ui.dart";
 
 class LockScreenConfirmPassword extends StatefulWidget {
   const LockScreenConfirmPassword({super.key, required this.password});
@@ -15,7 +16,8 @@ class LockScreenConfirmPassword extends StatefulWidget {
       _LockScreenConfirmPasswordState();
 }
 
-class _LockScreenConfirmPasswordState extends State<LockScreenConfirmPassword> {
+class _LockScreenConfirmPasswordState extends State<LockScreenConfirmPassword>
+    with PrivateScreen {
   final _confirmPasswordController = TextEditingController(text: null);
   final LockScreenSettings _lockscreenSetting = LockScreenSettings.instance;
   final _focusNode = FocusNode();

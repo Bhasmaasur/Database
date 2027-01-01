@@ -2,6 +2,8 @@ package app.database.vault.pdf
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.net.Uri
+import android.webkit.WebSettings
 import android.graphics.Bitmap
 import android.net.http.SslError
 import android.view.View
@@ -21,11 +23,19 @@ import io.flutter.plugin.platform.PlatformView
 import io.flutter.plugin.platform.PlatformViewFactory
 import java.io.File
 
-/** A page of the internet that can be saved as a PDF. It leaves no traces in the app. */
+/** A page of the internet that can be saved as a PDF. Clear browser state before reuse and on close. */
 class WebPageView(context: Context, messenger: BinaryMessenger, id: Int) :
     PlatformView, MethodChannel.MethodCallHandler {
     companion object {
         const val TYPE = "app.database.vault/web_page"
+        fun clearSession(done: () -> Unit) {
+            WebStorage.getInstance().deleteAllData()
+            val cookies = CookieManager.getInstance()
+            cookies.removeAllCookies {
+                cookies.flush()
+                done()
+            }
+        }
     }
 
     class Factory(private val messenger: BinaryMessenger) :
@@ -34,6 +44,12 @@ class WebPageView(context: Context, messenger: BinaryMessenger, id: Int) :
             WebPageView(context, messenger, viewId)
     }
 
+    private var disposed = false
+    private var ready = false
+    private var pending: String? = null
+    private fun allowed(uri: Uri) =
+        uri.scheme == "https" && !uri.host.isNullOrBlank() && uri.userInfo.isNullOrEmpty()
+
     private val channel = MethodChannel(messenger, "$TYPE/$id")
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -41,6 +57,9 @@ class WebPageView(context: Context, messenger: BinaryMessenger, id: Int) :
         settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
+            mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            cacheMode = WebSettings.LOAD_NO_CACHE
+            safeBrowsingEnabled = true
             allowFileAccess = false
             allowContentAccess = false
             useWideViewPort = true
@@ -48,6 +67,8 @@ class WebPageView(context: Context, messenger: BinaryMessenger, id: Int) :
             builtInZoomControls = true
             displayZoomControls = false
         }
+        importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+        CookieManager.getInstance().setAcceptThirdPartyCookies(this, false)
         webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(view: WebView, progress: Int) = tell("progress", progress)
 
@@ -55,8 +76,11 @@ class WebPageView(context: Context, messenger: BinaryMessenger, id: Int) :
         }
         webViewClient = object : WebViewClient() {
             // Only pages, and no other apps
-            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) =
-                request.url.scheme !in setOf("http", "https")
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                if (allowed(request.url)) return false
+                if (request.isForMainFrame) tell("failed", "Only secure HTTPS pages can open here.")
+                return true
+            }
 
             override fun onPageStarted(view: WebView, url: String, icon: Bitmap?) = tell("address", url)
 
@@ -80,6 +104,14 @@ class WebPageView(context: Context, messenger: BinaryMessenger, id: Int) :
 
     init {
         channel.setMethodCallHandler(this)
+        page.clearCache(true)
+        clearSession {
+            if (!disposed) {
+                ready = true
+                pending?.let { page.loadUrl(it) }
+                pending = null
+            }
+        }
     }
 
     private fun tell(what: String, value: Any?) = channel.invokeMethod(what, value)
@@ -87,7 +119,9 @@ class WebPageView(context: Context, messenger: BinaryMessenger, id: Int) :
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
             "load" -> {
-                page.loadUrl(call.arguments as String)
+                val url = call.arguments as String
+                if (!allowed(Uri.parse(url))) tell("failed", "Use a secure HTTPS address.")
+                else if (ready) page.loadUrl(url) else pending = url
                 result.success(null)
             }
             "back" -> {
@@ -115,11 +149,13 @@ class WebPageView(context: Context, messenger: BinaryMessenger, id: Int) :
     override fun getView(): View = page
 
     override fun dispose() {
+        disposed = true
+        pending = null
         channel.setMethodCallHandler(null)
+        page.clearHistory()
         page.stopLoading()
         page.clearCache(true)
         page.destroy()
-        CookieManager.getInstance().removeAllCookies(null)
-        WebStorage.getInstance().deleteAllData()
+        clearSession {}
     }
 }

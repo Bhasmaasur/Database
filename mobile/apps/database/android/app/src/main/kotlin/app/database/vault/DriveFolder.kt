@@ -134,7 +134,7 @@ class DriveFolder(private val activity: ComponentActivity) : MethodChannel.Metho
                     is FileNotFoundException -> "NOT_FOUND"
                     else -> "FAILED"
                 }
-                if (e !is Cancelled) Log.w(TAG, code, e)
+                if (e !is Cancelled) Log.w(TAG, code)
                 ({ result.error(code, e.message ?: e.javaClass.simpleName, null) })
             }
             main.post(answer)
@@ -193,7 +193,7 @@ class DriveFolder(private val activity: ComponentActivity) : MethodChannel.Metho
         try {
             resolver.refresh(children, null, null)
         } catch (e: RuntimeException) {
-            Log.i(TAG, "Cannot refresh the folder", e)
+            Log.i(TAG, "Cannot refresh the folder")
         }
         val deadline = SystemClock.elapsedRealtime() + LOADING_TIMEOUT
         while (true) {
@@ -241,7 +241,7 @@ class DriveFolder(private val activity: ComponentActivity) : MethodChannel.Metho
                 } catch (e: Cancelled) {
                     throw e
                 } catch (e: Exception) {
-                    Log.i(TAG, "Writing again", e)
+                    Log.i(TAG, "Writing again")
                     Thread.sleep(delay)
                 }
             }
@@ -273,7 +273,7 @@ class DriveFolder(private val activity: ComponentActivity) : MethodChannel.Metho
         try {
             DocumentsContract.deleteDocument(resolver, document)
         } catch (e: Exception) {
-            Log.i(TAG, "Cannot remove an incomplete file", e)
+            Log.i(TAG, "Cannot remove an incomplete file")
         }
     }
 
@@ -375,7 +375,7 @@ class DriveFolder(private val activity: ComponentActivity) : MethodChannel.Metho
         fun close() = try {
             input.close()
         } catch (e: IOException) {
-            Log.i(TAG, "Cannot close a document", e)
+            Log.i(TAG, "Cannot close a document")
         }
     }
 
@@ -394,7 +394,7 @@ class DriveFolder(private val activity: ComponentActivity) : MethodChannel.Metho
                 Os.lseek(input.fd, offset, OsConstants.SEEK_SET)
                 return Reader(input, offset)
             } catch (e: ErrnoException) {
-                Log.i(TAG, "Reading from the beginning", e)
+                Log.i(TAG, "Reading from the beginning")
             }
         }
         return Reader(input, 0)
@@ -432,7 +432,7 @@ class DriveFolder(private val activity: ComponentActivity) : MethodChannel.Metho
                 throw java.io.IOException("Drive did not confirm deletion")
             }
         } catch (e: FileNotFoundException) {
-            Log.i(TAG, "Already gone", e)
+            Log.i(TAG, "Already gone")
         }
     }
 
@@ -440,7 +440,7 @@ class DriveFolder(private val activity: ComponentActivity) : MethodChannel.Metho
         try {
             resolver.releasePersistableUriPermission(tree, ACCESS)
         } catch (e: SecurityException) {
-            Log.i(TAG, "Had no access any more", e)
+            Log.i(TAG, "Had no access any more")
         }
     }
 }

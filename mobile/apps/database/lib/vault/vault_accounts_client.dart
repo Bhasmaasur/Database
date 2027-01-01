@@ -2,15 +2,16 @@ import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:database/services/configuration.dart';
+import 'package:database/src/rust/third_party/vault_frb_lib/accounts.dart'
+    as rust;
+import 'package:database/vault/remote_store.dart';
+import 'package:database/vault/vault.dart';
+import 'package:database/vault/vault_http_adapter.dart';
 import 'package:vault_base/models/accounts.dart';
 import 'package:vault_base/models/user_facing_error.dart';
 import 'package:vault_crypto_api/vault_crypto_api.dart';
 import 'package:vault_frb/accounts.dart';
-import 'package:database/services/configuration.dart';
-import 'package:database/src/rust/third_party/vault_frb_lib/accounts.dart' as rust;
-import 'package:database/vault/remote_store.dart';
-import 'package:database/vault/vault.dart';
-import 'package:database/vault/vault_http_adapter.dart';
 
 /// Some changes only exist on this phone, so signing out now would lose them.
 class PendingChangesException implements UserFacingError {
@@ -124,7 +125,7 @@ class VaultAccountsClient implements AccountsClient {
   @override
   Future<void> logout({required String token}) async {
     final pending = await _vault.flush();
-    if (pending > 0 && _vault.status.value.state != BackupState.signedOut) {
+    if (pending > 0) {
       throw PendingChangesException(pending);
     }
     await _vault.disconnect();

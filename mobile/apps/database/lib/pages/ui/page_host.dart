@@ -2,9 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:dbui_components/dbui_components.dart';
-import 'package:vault_ui/utils/toast_util.dart';
-import 'package:flutter/widgets.dart';
 import 'package:database/pages/model/block.dart';
 import 'package:database/pages/model/smart_table.dart';
 import 'package:database/pages/page_store.dart';
@@ -13,11 +10,15 @@ import 'package:database/pages/ui/editor_session.dart';
 import 'package:database/pages/ui/page_screen.dart';
 import 'package:database/services/db/vault_db.dart';
 import 'package:database/services/files/sync/models/file.dart';
+import 'package:database/services/web_policy.dart';
 import 'package:database/ui/tools/file_picker_page.dart';
 import 'package:database/ui/tools/tool_file.dart';
 import 'package:database/ui/tools/tool_page.dart';
 import 'package:database/utils/file_util.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:flutter/widgets.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:vault_ui/utils/toast_util.dart';
 
 /// What the blocks of the page with the ID [page] can do in this app.
 class StoreHost implements PageHost {
@@ -96,8 +97,12 @@ class StoreHost implements PageHost {
   Future<void> openLink(BuildContext context, String link) async {
     if (link.startsWith('page:')) return openPage(context, link.substring(5));
     final address = Uri.tryParse(link);
+    if (address != null && address.isScheme('http')) {
+      return showToast(context, insecureNotice);
+    }
     if (address == null ||
-        !const {'http', 'https', 'mailto', 'tel'}.contains(address.scheme)) {
+        (!safeWebLink(address) &&
+            !const {'mailto', 'tel'}.contains(address.scheme))) {
       return showToast(context, 'This link cannot be opened');
     }
     final isOpen = await launchUrl(
@@ -211,11 +216,12 @@ class StoreHost implements PageHost {
   /// What a website calls itself, if it says so quickly.
   static Future<String?> titleOf(String url) async {
     final address = Uri.tryParse(url);
-    if (address == null || !address.isScheme('https')) return null;
+    if (address == null || !safeWebLink(address)) return null;
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 4);
     try {
       return await () async {
         final request = await client.getUrl(address);
+        request.followRedirects = false;
         request.headers.set(HttpHeaders.acceptHeader, 'text/html');
         final response = await request.close();
         if (response.statusCode != 200) return null;

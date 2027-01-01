@@ -1,6 +1,11 @@
 import 'dart:async';
 import 'dart:io' as io;
 
+import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vault_base/models/database.dart';
 import 'package:vault_base/models/key_attributes.dart';
 import 'package:vault_configuration/app_identity.dart';
@@ -10,11 +15,7 @@ import 'package:vault_events/event_bus.dart';
 import 'package:vault_events/models/endpoint_updated_event.dart';
 import 'package:vault_events/models/signed_out_event.dart';
 import 'package:vault_logging/logging.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vault_secure_storage/secure_storage.dart';
 
 export 'package:vault_configuration/app_identity.dart';
 
@@ -34,7 +35,47 @@ abstract class BaseConfiguration {
   static const userIDKey = "user_id";
   static const endPointKey = "endpoint";
   static const lastTempFolderClearTimeKey = "last_temp_folder_clear_time";
-  static const accountSecureStorageKeys = [keyKey, secretKeyKey, tokenKey];
+  static const _profileKeys = [
+    emailKey,
+    userIDKey,
+    'user_details',
+    keyAttributesKey,
+  ];
+  static const accountSecureStorageKeys = [
+    keyKey,
+    secretKeyKey,
+    tokenKey,
+    ..._profileKeys,
+  ];
+  final Map<String, String> _profile = {};
+
+  Future<void> _loadProfile() async {
+    _profile.clear();
+    for (final name in _profileKeys) {
+      final old = _preferences.get(name)?.toString();
+      final saved = await _secureStorage.readChecked(key: name);
+      if (saved != null) {
+        _profile[name] = saved;
+      } else if (old != null) {
+        await _saveProfile(name, old);
+      }
+      if (old != null && !await _preferences.remove(name)) {
+        throw StateError('Account migration incomplete');
+      }
+    }
+  }
+
+  Future<void> _saveProfile(String name, String value) async {
+    await _secureStorage.writeChecked(key: name, value: value);
+    if (await _secureStorage.readChecked(key: name) != value) {
+      throw StateError('Account data could not be verified');
+    }
+    _profile[name] = value;
+  }
+
+  String? get cachedDetails => _profile['user_details'];
+  Future<void> cacheDetails(String value) =>
+      _saveProfile('user_details', value);
 
   final kTempFolderDeletionTimeBuffer = const Duration(days: 1).inMicroseconds;
 
@@ -72,15 +113,17 @@ abstract class BaseConfiguration {
         accessibility: KeychainAccessibility.first_unlock_this_device,
       ),
     );
-    // Set up folders before keys so the cache directory is initialized before
-    // _setupKeys() can trigger an auto-logout whose cleanup needs it.
     await _setupFolders();
     await _setupKeys();
-    _logger.info("User ID: ${getUserID()}");
+    await _loadProfile();
   }
+
+  String? takeLogoutNotice() => null;
 
   Future<void> logout({bool autoLogout = false}) async {
     await _clearTempFolderOnLogout();
+    _profile.clear();
+    _volatilePassword = null;
     _cachedToken = null;
     _isTokenUnavailable = false;
     final savedEndpoint = _preferences.getString(endPointKey);
@@ -111,12 +154,13 @@ abstract class BaseConfiguration {
   }
 
   Future<void> resetSecureStorage() async {
+    _profile.clear();
     assert(
       secureStorageKeys.isNotEmpty,
       'secureStorageKeys must not be empty. Apps must explicitly define which keys to clear.',
     );
     for (final key in secureStorageKeys.toSet()) {
-      await _secureStorage.delete(key: key);
+      await _secureStorage.deleteChecked(key: key);
     }
   }
 
@@ -146,17 +190,22 @@ abstract class BaseConfiguration {
 
   Future<void> setToken(String token) async {
     await _storeTokenSecurely(token);
-    await _preferences.remove(tokenKey);
+    if (_preferences.containsKey(tokenKey) &&
+        !await _preferences.remove(tokenKey)) {
+      throw StateError('Could not finish token migration');
+    }
     _cachedToken = token;
     _isTokenUnavailable = false;
   }
 
   Future<void> _storeTokenSecurely(String token) async {
-    await _secureStorage.write(key: tokenKey, value: token);
-    if (await _secureStorage.read(key: tokenKey) != token) {
+    await _secureStorage.writeChecked(key: tokenKey, value: token);
+    if (await _secureStorage.readChecked(key: tokenKey) != token) {
       throw StateError("Token was not saved to secure storage");
     }
-    await _preferences.setBool(hasSecureTokenKey, true);
+    if (!await _preferences.setBool(hasSecureTokenKey, true)) {
+      throw StateError('Could not persist login status');
+    }
   }
 
   Future<void> setEncryptedToken(
@@ -188,27 +237,27 @@ abstract class BaseConfiguration {
   }
 
   String? getEmail() {
-    return _preferences.getString(emailKey);
+    return _profile[emailKey];
   }
 
   Future<void> setEmail(String email) async {
-    await _preferences.setString(emailKey, email);
+    await _saveProfile(emailKey, email);
   }
 
   int? getUserID() {
-    return _preferences.getInt(userIDKey);
+    return int.tryParse(_profile[userIDKey] ?? '');
   }
 
   Future<void> setUserID(int userID) async {
-    await _preferences.setInt(userIDKey, userID);
+    await _saveProfile(userIDKey, userID.toString());
   }
 
   Future<void> setKeyAttributes(KeyAttributes attributes) async {
-    await _preferences.setString(keyAttributesKey, attributes.toJson());
+    await _saveProfile(keyAttributesKey, attributes.toJson());
   }
 
   KeyAttributes? getKeyAttributes() {
-    final jsonValue = _preferences.getString(keyAttributesKey);
+    final jsonValue = _profile[keyAttributesKey];
     if (jsonValue == null) {
       return null;
     } else {
@@ -218,12 +267,12 @@ abstract class BaseConfiguration {
 
   Future<void> setKey(String key) async {
     _key = key;
-    await _secureStorage.write(key: keyKey, value: key);
+    await _secureStorage.writeChecked(key: keyKey, value: key);
   }
 
   Future<void> setSecretKey(String? secretKey) async {
     _secretKey = secretKey;
-    await _secureStorage.write(key: secretKeyKey, value: secretKey);
+    await _secureStorage.writeChecked(key: secretKeyKey, value: secretKey);
   }
 
   Uint8List? getKey() {
@@ -275,54 +324,44 @@ abstract class BaseConfiguration {
       if (_cachedToken != null) {
         try {
           final storedToken = _preferences.containsKey(hasSecureTokenKey)
-              ? await _secureStorage.read(key: tokenKey)
+              ? await _secureStorage.readChecked(key: tokenKey)
               : null;
-          if (storedToken == _cachedToken) {
-            await _preferences.remove(tokenKey);
-          } else {
+          if (storedToken == null) {
             await _storeTokenSecurely(_cachedToken!);
+          } else {
+            _cachedToken = storedToken;
+          }
+          if (!await _preferences.remove(tokenKey)) {
+            throw StateError('Could not finish token migration');
           }
         } catch (e, s) {
           _logger.warning("Failed to move token to secure storage", e, s);
+          rethrow;
         }
       } else if (_preferences.containsKey(hasSecureTokenKey)) {
         try {
-          _cachedToken = await _secureStorage.read(key: tokenKey);
+          _cachedToken = await _secureStorage.readChecked(key: tokenKey);
         } on PlatformException {
           _isTokenUnavailable = true;
           rethrow;
         }
         if (_cachedToken == null) {
           _logger.warning("No token found in secure storage");
-          await logout(autoLogout: true);
-          return;
+          throw StateError('Stored account unavailable');
         }
       } else {
-        await resetSecureStorage();
         return;
       }
-      _key = await _secureStorage.read(key: keyKey);
+      _key = await _secureStorage.readChecked(key: keyKey);
       if (_key == null) {
         _logger.warning("No key found in secure storage");
-        await logout(autoLogout: true);
+        throw StateError('Stored account key unavailable');
       }
-      _secretKey = await _secureStorage.read(key: secretKeyKey);
+      _secretKey = await _secureStorage.readChecked(key: secretKeyKey);
     } catch (e, s) {
       _logger.severe("Configuration init failed", e, s);
-      // BadPaddingException can mean Android secure storage is inaccessible.
-      // https://github.com/mogol/flutter_secure_storage/issues/541
-      if (e is PlatformException) {
-        final PlatformException error = e;
-        final bool isBadPaddingError =
-            error.toString().contains('BadPaddingException') ||
-            (error.message ?? '').contains('BadPaddingException');
-        if (isBadPaddingError) {
-          await logout(autoLogout: true);
-          return;
-        }
-      } else {
-        rethrow;
-      }
+      // A locked or unavailable keystore must never erase local-only data.
+      rethrow;
     }
   }
 

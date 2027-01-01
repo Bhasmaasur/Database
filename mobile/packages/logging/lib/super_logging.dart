@@ -3,7 +3,6 @@ import 'dart:collection';
 import 'dart:core';
 import 'dart:io';
 
-import "package:dio/dio.dart";
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
@@ -33,35 +32,41 @@ extension SuperString on String {
 
 extension SuperLogRecord on log.LogRecord {
   String toPrettyString([String? extraLines]) {
-    final header = "[$loggerName][$level] [$time]";
-
-    var msg = "$header $message";
-
-    if (error != null) {
-      if (error is DioException) {
-        final e = error as DioException;
-        final String? id = e.requestOptions.headers['x-request-id'] as String?;
-        if (id != null) {
-          msg += "\n⤷ id: $id ";
-        }
-        if (e.response?.data != null) {
-          msg += "\n⤷ type: ${e.type}\n⤷ error: ${e.response?.data}";
-        } else {
-          msg += "\n⤷ type: ${e.type}\n⤷ error: $error";
-        }
-      } else {
-        msg += "\n⤷ type: ${error.runtimeType}\n⤷ error: $error";
-      }
-    }
-    if (stackTrace != null) {
-      msg += "\n⤷ trace: $stackTrace";
-    }
-
-    for (var line in extraLines?.split('\n') ?? []) {
-      msg += '\n$header $line';
-    }
-
-    return msg;
+    // Allow only known component names and fixed labels. Never stringify
+    // exceptions, server responses, stack traces, or free-form log messages.
+    const known = {
+      'Vault',
+      'DriveStore',
+      'FileDownloader',
+      'FileUploader',
+      'Configuration',
+      'AppLock',
+      'WorkingCopies',
+      'DriveAuth',
+      'TelegramStore',
+      'rust',
+      'logging',
+      'UserService',
+      'PageStore',
+      'DocumentServer',
+      'PreviewService',
+      'AppUpdates',
+    };
+    final component = known.contains(loggerName) ? loggerName : 'Application';
+    final severity = level >= log.Level.SEVERE
+        ? 'SEVERE'
+        : level >= log.Level.WARNING
+        ? 'WARNING'
+        : 'INFO';
+    final type = switch (error) {
+      null => 'event',
+      TimeoutException() => 'timeout',
+      FileSystemException() => 'storage error',
+      SocketException() => 'network error',
+      FormatException() => 'format error',
+      _ => 'operation failed',
+    };
+    return '[$component][$severity] [$time] $type';
   }
 }
 
@@ -111,7 +116,7 @@ class SuperLogging {
       await setupLogDir();
     }
 
-    log.Logger.root.level = kDebugMode ? log.Level.ALL : log.Level.INFO;
+    log.Logger.root.level = kDebugMode ? log.Level.ALL : log.Level.WARNING;
     log.Logger.root.onRecord.listen(onLogRecord);
 
     if (!enable) {
@@ -124,21 +129,9 @@ class SuperLogging {
     await appConfig.body?.call();
   }
 
-  static String _lastExtraLines = '';
-
   static Future onLogRecord(log.LogRecord rec) async {
-    String? extraLines = "app version: '$appVersion'\n";
-    if (extraLines != _lastExtraLines) {
-      _lastExtraLines = extraLines;
-    } else {
-      extraLines = null;
-    }
-
-    final str = withoutPackagePrefix(
-      "${config.prefix} ${rec.toPrettyString(extraLines)}",
-    );
-
-    printLog(str);
+    final str = rec.toPrettyString();
+    if (kDebugMode) printLog(str);
 
     if (fileIsEnabled) {
       fileQueueEntries.add('$str\n');
@@ -164,11 +157,16 @@ class SuperLogging {
       return;
     }
     isFlushing = true;
-    final entry = fileQueueEntries.removeFirst();
-    await logFile!.writeAsString(entry, mode: FileMode.append, flush: true);
-    isFlushing = false;
-    if (fileQueueEntries.isNotEmpty) {
-      flushQueue();
+    try {
+      while (fileQueueEntries.isNotEmpty) {
+        final batch = fileQueueEntries.join();
+        fileQueueEntries.clear();
+        await logFile!.writeAsString(batch, mode: FileMode.append);
+      }
+    } on FileSystemException {
+      fileQueueEntries.clear();
+    } finally {
+      isFlushing = false;
     }
   }
 
@@ -188,8 +186,8 @@ class SuperLogging {
     var dirPath = config.logDirPath;
 
     if (dirPath == null || dirPath.isEmpty) {
-      final root = await getExternalStorageDirectory();
-      dirPath = join(root!.path, 'logs');
+      final root = await getApplicationSupportDirectory();
+      dirPath = join(root.path, 'safe_logs');
     }
 
     final dir = Directory(dirPath);

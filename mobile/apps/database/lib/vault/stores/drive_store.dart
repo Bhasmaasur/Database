@@ -3,11 +3,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:database/vault/remote_store.dart';
+import 'package:database/vault/vault.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
-import 'package:database/vault/remote_store.dart';
-import 'package:database/vault/vault.dart';
 import 'package:logging/logging.dart';
 
 /// Google refused because this build of the app is not registered in a Google Cloud project.
@@ -128,10 +128,16 @@ class DriveStore implements RemoteStore {
   @override
   int get maxObjectSize => 1900 * 1024 * 1024;
 
-  Future<String> _accessToken() async =>
-      _token ??= await (_tokenRequest ??= _authorizer
-          .authorize(email: _email, isInteractive: false)
-          .whenComplete(() => _tokenRequest = null));
+  bool _closed = false;
+  Future<String> _accessToken() async {
+    if (_closed) throw const StoreSignedOut();
+    if (_token case final cached?) return cached;
+    final issued = await (_tokenRequest ??= _authorizer
+        .authorize(email: _email, isInteractive: false)
+        .whenComplete(() => _tokenRequest = null));
+    if (_closed) throw const StoreSignedOut();
+    return _token = issued;
+  }
 
   Future<void> _dropToken() async {
     final token = _token;
@@ -568,8 +574,17 @@ class DriveStore implements RemoteStore {
 
   /// Access is not revoked, because Google may then hide the backup from the app for good.
   @override
-  Future<void> signOut() => _dropToken();
+  Future<void> signOut() async {
+    _closed = true;
+    final pending = _tokenRequest;
+    await _dropToken();
+    if (pending != null) await _authorizer.forget(await pending);
+  }
 
   @override
-  void dispose() => _dio.close(force: true);
+  void dispose() {
+    _closed = true;
+    _token = null;
+    _dio.close(force: true);
+  }
 }

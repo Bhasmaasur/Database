@@ -3,16 +3,17 @@ import 'dart:io' as io;
 
 import 'package:dbui_components/dbui_components.dart';
 import 'package:dbui_components/hugeicons.dart';
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
+import 'package:file_saver/file_saver.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:vault_configuration/base_configuration.dart';
 import 'package:vault_pure_utils/vault_pure_utils.dart';
 import 'package:vault_strings/vault_strings.dart';
 import 'package:vault_ui/theme/vault_theme.dart';
 import 'package:vault_ui/utils/toast_util.dart';
 import 'package:vault_utils/vault_utils.dart';
-import 'package:file_saver/file_saver.dart';
-import 'package:flutter/services.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:share_plus/share_plus.dart';
 
 class RecoveryKeyPage extends StatefulWidget {
   final BaseConfiguration config;
@@ -42,7 +43,7 @@ class RecoveryKeyPage extends StatefulWidget {
   State<RecoveryKeyPage> createState() => _RecoveryKeyPageState();
 }
 
-class _RecoveryKeyPageState extends State<RecoveryKeyPage> {
+class _RecoveryKeyPageState extends State<RecoveryKeyPage> with PrivateScreen {
   bool _hasTriedToSave = false;
   late final io.File _recoveryKeyFile;
 

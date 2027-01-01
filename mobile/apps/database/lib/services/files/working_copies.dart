@@ -19,6 +19,7 @@ const _decryptedCacheSuffix = '.decrypted';
 const handedOverTime = Duration(minutes: 15);
 
 Timer? _handedOverTimer;
+bool _pendingHandoff = false;
 
 String _safeExtension(String fileName) {
   final ext = p.extension(p.basename(fileName));
@@ -127,11 +128,45 @@ Future<void> deleteHandedOverCopies({
 
 /// Deletes copies that were just given to another app, once it had time to read them.
 void deleteHandedOverCopiesLater() {
-  _handedOverTimer?.cancel();
-  _handedOverTimer = Timer(
-    handedOverTime + const Duration(seconds: 5),
-    () => unawaited(deleteHandedOverCopies()),
-  );
+  if (_handedOverTimer != null) {
+    _pendingHandoff = true;
+    return;
+  }
+  _handedOverTimer = Timer(handedOverTime + const Duration(seconds: 5), () {
+    _handedOverTimer = null;
+    unawaited(deleteHandedOverCopies());
+    if (_pendingHandoff) {
+      _pendingHandoff = false;
+      deleteHandedOverCopiesLater();
+    }
+  });
+}
+
+/// Only regenerated viewer copies. Do not touch ongoing imports, exports or edits.
+Future<void> clearViewerCopies({bool afterRestart = false}) async {
+  final config = Configuration.instance;
+  final folders = [
+    config.getCacheDirectory(),
+    if (afterRestart) config.getTempDirectory(),
+  ];
+  final copy = RegExp(r'^-?[0-9]+[.]decrypted(?:[.].*)?$');
+  for (final path in folders) {
+    try {
+      await for (final file in Directory(path).list(followLinks: false)) {
+        if (file is! File) continue;
+        final name = p.basename(file.path);
+        if (afterRestart && name == 'database-recovery-key.txt') {
+          await _delete(file);
+          continue;
+        }
+        if (!copy.hasMatch(name)) continue;
+        if (!afterRestart && file.path.endsWith('.part')) continue;
+        await _delete(file);
+      }
+    } on FileSystemException {
+      _logger.warning('Could not clean viewer cache');
+    }
+  }
 }
 
 /// Deletes whatever is left from earlier. Only for when nothing is being uploaded or shown.
@@ -144,7 +179,9 @@ Future<void> deleteLeftoverCopies({Duration olderThan = handedOverTime}) async {
   }
   final support = await getApplicationSupportDirectory();
   final offline = Directory(p.join(support.path, 'offline_documents'));
-  if (await offline.exists()) await _delete(offline);
+  if (await offline.exists() && await _deleteFilesIn(offline, Duration.zero)) {
+    await _delete(offline);
+  }
 }
 
 /// Deletes the files in [directory], and the folders in it that are empty then. The first [keep]
@@ -180,7 +217,7 @@ Future<bool> _deleteFilesIn(
 Future<bool> _delete(FileSystemEntity entity) async {
   try {
     if (await entity.exists()) {
-      await entity.delete(recursive: entity is Directory);
+      await entity.delete();
     }
     return true;
   } catch (e, s) {

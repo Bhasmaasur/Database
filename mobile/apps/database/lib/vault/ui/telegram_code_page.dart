@@ -1,14 +1,15 @@
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
-import 'package:vault_strings/vault_strings.dart';
 import 'package:database/src/rust/api/telegram_api.dart';
 import 'package:database/ui/components/database_progress_dialog.dart';
 import 'package:database/vault/ui/connect_flow.dart';
 import 'package:database/vault/ui/connect_scaffold.dart';
 import 'package:database/vault/ui/telegram_connect_page.dart';
 import 'package:database/vault/ui/telegram_password_page.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vault_strings/vault_strings.dart';
 
 /// Asks for the login code that Telegram just sent.
 class TelegramCodePage extends StatefulWidget {
@@ -25,7 +26,8 @@ class TelegramCodePage extends StatefulWidget {
   State<TelegramCodePage> createState() => _TelegramCodePageState();
 }
 
-class _TelegramCodePageState extends State<TelegramCodePage> {
+class _TelegramCodePageState extends State<TelegramCodePage>
+    with PrivateScreen {
   final _logger = Logger('TelegramCodePage');
   final _code = TextEditingController();
   late TelegramSentCode _sent = widget.sent;

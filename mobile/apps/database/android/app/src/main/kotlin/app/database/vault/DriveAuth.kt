@@ -66,7 +66,10 @@ class DriveAuth(private val activity: ComponentActivity) : MethodChannel.MethodC
                 .clearToken(
                     ClearTokenRequest.builder().setToken(call.argument<String>("token")!!).build()
                 )
-                .addOnCompleteListener { result.success(null) }
+                .addOnCompleteListener { task ->
+                    if (task.isSuccessful) result.success(null)
+                    else result.error("CLEAR_FAILED", "Could not clear Google access", null)
+                }
             "identity" -> result.success(
                 mapOf("package" to activity.packageName, "sha1" to certificateFingerprint())
             )
@@ -142,7 +145,7 @@ class DriveAuth(private val activity: ComponentActivity) : MethodChannel.MethodC
         } else {
             DriveRefusal.FAILED
         }
-        Log.w("DriveAuth", "Google sign-in: $code", e)
+        Log.w("DriveAuth", "Google sign-in: $code")
         result.error(code, e.message, null)
     }
 }

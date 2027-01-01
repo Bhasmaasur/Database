@@ -27,6 +27,11 @@ flutter test -j 1 \
   test/ui/components/database_progress_dialog_test.dart \
   test/ui/erase_selection_test.dart \
   test/utils/folder_tree_test.dart \
+  test/services/private_records_test.dart \
+  test/services/profile_storage_test.dart \
+  test/services/safe_logs_test.dart \
+  test/services/web_policy_test.dart \
+  test/ui/private_screen_test.dart \
   test/services/app_updates_test.dart \
   test/services/documents/document_memory_test.dart \
   test/services/documents/text_window_test.dart \

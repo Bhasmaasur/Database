@@ -1,9 +1,3 @@
-import 'package:vault_accounts/services/user_service.dart';
-import 'package:vault_configuration/base_configuration.dart';
-import 'package:vault_lock_screen/lock_screen_host.dart';
-import 'package:vault_lock_screen/lock_screen_settings.dart';
-import 'package:vault_strings/vault_strings.dart';
-import 'package:flutter/widgets.dart';
 import 'package:database/pages/page_store.dart';
 import 'package:database/pages/ui/media_blocks.dart';
 import 'package:database/services/authenticated_session.dart';
@@ -16,7 +10,15 @@ import 'package:database/src/rust/third_party/vault_frb_lib/lock.dart' as lock;
 import 'package:database/src/rust/third_party/vault_frb_lib/recovery.dart'
     as recovery;
 import 'package:database/vault/vault.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:logging/logging.dart';
+import 'package:vault_accounts/services/user_service.dart';
+import 'package:vault_configuration/base_configuration.dart';
+import 'package:vault_lock_screen/lock_screen_host.dart';
+import 'package:vault_lock_screen/lock_screen_settings.dart';
+import 'package:vault_strings/vault_strings.dart';
 
 class Configuration extends BaseConfiguration implements LockScreenHost {
   Configuration._privateConstructor();
@@ -79,12 +81,30 @@ class Configuration extends BaseConfiguration implements LockScreenHost {
       recovery.ownVerificationId(session: authenticatedSession());
 
   @override
+  String? takeLogoutNotice() =>
+      (Vault.instance.takeLogoutWarning() || _browserCleanupFailed)
+      ? 'Signed out locally. Session cleanup could not be confirmed. Check your active cloud and website sessions.'
+      : null;
+
+  bool _browserCleanupFailed = false;
+
+  @override
   Future<void> logout({bool autoLogout = false}) async {
     CollectionService.instance.clearCache();
     FavoritesService.instance.clearCache();
     await Vault.instance.disconnect();
     await super.logout(autoLogout: autoLogout);
     clearAuthenticatedSession();
+    _browserCleanupFailed = false;
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      try {
+        await const MethodChannel(
+          'app.database.vault/browser_privacy',
+        ).invokeMethod<void>('clear').timeout(const Duration(seconds: 4));
+      } catch (_) {
+        _browserCleanupFailed = true;
+      }
+    }
     try {
       DocumentMemory.instance.clear();
       PreviewService.instance.clear();

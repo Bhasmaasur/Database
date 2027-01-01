@@ -17,6 +17,7 @@ class MainActivity: FlutterFragmentActivity() {
     private var pdfChannel: PdfChannel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
         driveAuth = DriveAuth(this)
         driveFolder = DriveFolder(this)
         phoneFiles = PhoneFiles(this)
@@ -57,6 +58,19 @@ class MainActivity: FlutterFragmentActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val messenger = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(messenger, "app.database.vault/browser_privacy")
+            .setMethodCallHandler { call, result ->
+                if (call.method != "clear") result.notImplemented()
+                else try {
+                    WebPageView.clearSession { result.success(null) }
+                } catch (_: Exception) {
+                    result.error("BROWSER", "Could not clear browser data", null)
+                }
+            }
+        MethodChannel(messenger, "app.database.vault/private_records",
+            io.flutter.plugin.common.StandardMethodCodec.INSTANCE, messenger.makeBackgroundTaskQueue())
+            .setMethodCallHandler(PrivateRecords(applicationContext))
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.database.vault/updates")
             .setMethodCallHandler(UpdateInstaller(this))
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, DriveAuth.CHANNEL)

@@ -1,15 +1,16 @@
 import 'dart:io' as io;
 
+import 'package:database/pages/ui/page_style.dart';
+import 'package:database/services/configuration.dart';
 import 'package:dbui_components/dbui_components.dart';
 import 'package:dbui_components/hugeicons.dart';
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import "package:share_plus/share_plus.dart";
 import 'package:vault_configuration/base_configuration.dart';
 import 'package:vault_strings/vault_strings.dart';
 import 'package:vault_ui/utils/toast_util.dart';
-import 'package:flutter/services.dart';
-import 'package:database/pages/ui/page_style.dart';
-import 'package:database/services/configuration.dart';
-import 'package:material_ui/material_ui.dart';
-import "package:share_plus/share_plus.dart";
 
 class RecoveryKeySheet extends StatefulWidget {
   final String recoveryKey;
@@ -20,7 +21,8 @@ class RecoveryKeySheet extends StatefulWidget {
   State<RecoveryKeySheet> createState() => _RecoveryKeySheetState();
 }
 
-class _RecoveryKeySheetState extends State<RecoveryKeySheet> {
+class _RecoveryKeySheetState extends State<RecoveryKeySheet>
+    with PrivateScreen {
   late final io.File _recoveryKeyFile;
   late final BaseConfiguration _config;
 

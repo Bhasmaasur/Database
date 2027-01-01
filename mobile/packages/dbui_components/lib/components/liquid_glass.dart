@@ -306,15 +306,7 @@ class RawGlass extends StatelessWidget {
       borderRadius: shape,
       child: animation == null
           ? BackdropFilter(filter: filter, child: content)
-          : AnimatedBuilder(
-              animation: animation,
-              child: content,
-              builder: (_, child) => BackdropFilter(
-                enabled: animation.isCompleted,
-                filter: filter,
-                child: child,
-              ),
-            ),
+          : _SettledGlass(animation: animation, filter: filter, child: content),
     );
   }
 
@@ -588,4 +580,22 @@ class _GlassLayer extends ContainerLayer {
     _shader.dispose();
     super.dispose();
   }
+}
+
+/// Blur changes only at transition boundaries, never on each animation tick.
+class _SettledGlass extends StatusTransitionWidget {
+  const _SettledGlass({
+    required super.animation,
+    required this.filter,
+    required this.child,
+  });
+  final ui.ImageFilter filter;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => BackdropFilter(
+    enabled: animation.isCompleted,
+    filter: filter,
+    child: child,
+  );
 }

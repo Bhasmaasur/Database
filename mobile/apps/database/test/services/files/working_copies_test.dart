@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:flutter_test/flutter_test.dart';
 import 'package:database/services/configuration.dart';
 import 'package:database/services/files/sync/models/file.dart';
 import 'package:database/services/files/working_copies.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
 import '../../test_utils/configuration_test_util.dart';
@@ -30,6 +30,31 @@ void main() {
     await file.setLastModified(DateTime.now().subtract(age));
     return file;
   }
+
+  test(
+    'viewer cleanup preserves live handoffs, inputs and partial writes',
+    () async {
+      final file = DatabaseFile()
+        ..uploadedFileID = 42
+        ..title = 'a.pdf';
+      final shown = await write(getCachedDecryptedFilePath(file));
+      final part = await write('${shown.path}.uuid.part');
+      final handoff = await write(
+        p.join(getOpenHandoffDirectoryPath(), 'a.pdf'),
+      );
+      final pending = await write(newUploadPath('42.decrypted.pdf'));
+      final download = await write(temp('42.decrypted'));
+      await clearViewerCopies();
+      expect(await shown.exists(), isFalse);
+      expect(await part.exists(), isTrue);
+      expect(await download.exists(), isTrue);
+      await clearViewerCopies(afterRestart: true);
+      expect(await part.exists(), isFalse);
+      expect(await download.exists(), isFalse);
+      expect(await handoff.exists(), isTrue);
+      expect(await pending.exists(), isTrue);
+    },
+  );
 
   const old = Duration(hours: 1);
 

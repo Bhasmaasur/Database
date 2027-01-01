@@ -116,7 +116,7 @@ class PdfChannel(activity: Activity, private val channel: MethodChannel) :
         } catch (e: OutOfMemoryError) {
             { result.error("MEMORY", null, null) }
         } catch (e: Exception) {
-            Log.w("PdfTools", "A tool failed", e);
+            Log.w("PdfTools", "A tool failed");
             { result.error("BROKEN", e.toString(), null) }
         }
         main.post(answer)

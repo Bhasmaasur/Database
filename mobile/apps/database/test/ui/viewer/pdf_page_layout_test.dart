@@ -14,6 +14,23 @@ void main() {
     );
   }
 
+  test('mixed sizes and late measurements match sequential placement', () {
+    final sizes = List.filled(10007, const Size(1, 1));
+    final pages = layout(sizes);
+    for (var i = 0; i < 3000; i++) {
+      final j = (i * 31) % sizes.length;
+      sizes[j] = Size(1, (i % 4 + 1).toDouble());
+      pages.measured(j, 0);
+    }
+    var y = 100.0;
+    for (var i = 0; i < sizes.length; i++) {
+      expect(pages.pageTop(i), y);
+      expect(pages.pageAt(y), i);
+      y += 368 * sizes[i].height + PdfPageLayout.gap;
+    }
+    expect(pages.pageAt(y), sizes.length - 1);
+  });
+
   test("stacks pages at content width with gaps and insets", () {
     final pages = layout(const [Size(100, 200), Size(200, 100)]);
     expect(pages.contentWidth, 368);

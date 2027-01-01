@@ -89,7 +89,7 @@ class HtmlToPdf(private val activity: Activity) {
             WebView(activity)
         } catch (e: Exception) {
             // While it is being updated, or if it was turned off
-            Log.w("HtmlToPdf", "No browser", e)
+            Log.w("HtmlToPdf", "No browser")
             return onDone(0, SILENT)
         }
         current = view
@@ -134,7 +134,6 @@ class HtmlToPdf(private val activity: Activity) {
         }, "Phone")
         view.webChromeClient = object : WebChromeClient() {
             override fun onConsoleMessage(message: ConsoleMessage): Boolean {
-                Log.d("HtmlToPdf", "${message.message()} (${message.lineNumber()})")
                 return true
             }
         }

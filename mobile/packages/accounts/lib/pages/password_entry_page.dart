@@ -1,5 +1,11 @@
-import 'package:vault_accounts/vault_accounts.dart';
 import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
+import 'package:flutter/services.dart';
+import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:password_strength/password_strength.dart';
+import 'package:styled_text/styled_text.dart';
+import 'package:vault_accounts/vault_accounts.dart';
 import 'package:vault_configuration/base_configuration.dart';
 import 'package:vault_pure_utils/vault_pure_utils.dart';
 import 'package:vault_strings/vault_strings.dart';
@@ -9,11 +15,6 @@ import 'package:vault_ui/pages/base_home_page.dart';
 import 'package:vault_ui/theme/vault_theme.dart';
 import 'package:vault_ui/utils/dialog_util.dart';
 import 'package:vault_ui/utils/toast_util.dart';
-import 'package:flutter/services.dart';
-import 'package:logging/logging.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:password_strength/password_strength.dart';
-import 'package:styled_text/styled_text.dart';
 
 enum PasswordEntryMode { set, update, reset }
 
@@ -37,7 +38,8 @@ class PasswordEntryPage extends StatefulWidget {
   State<PasswordEntryPage> createState() => _PasswordEntryPageState();
 }
 
-class _PasswordEntryPageState extends State<PasswordEntryPage> {
+class _PasswordEntryPageState extends State<PasswordEntryPage>
+    with PrivateScreen {
   static const kMildPasswordStrengthThreshold = 0.4;
   static const kStrongPasswordStrengthThreshold = 0.7;
 

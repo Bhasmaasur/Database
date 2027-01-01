@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:uuid/uuid.dart';
 import 'package:vault_accounts/models/errors.dart';
 import 'package:vault_accounts/models/user_details.dart';
 import 'package:vault_base/models/accounts.dart';
@@ -9,18 +12,12 @@ import 'package:vault_events/event_bus.dart';
 import 'package:vault_events/models/signed_in_event.dart';
 import 'package:vault_ui/pages/base_home_page.dart';
 import 'package:vault_ui/utils/dialog_util.dart';
-import 'package:logging/logging.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:uuid/uuid.dart';
+import 'package:vault_ui/utils/toast_util.dart';
 
 /// Sets up, unlocks and leaves the account. The keys never leave the phone
 /// unencrypted; [AccountsClient] decides where the encrypted ones are kept.
 class UserService {
-  static const keyUserDetails = 'user_details';
-
   final _logger = Logger((UserService).toString());
-  late SharedPreferences _preferences;
   late ValueNotifier<String?> emailValueNotifier;
   late BaseConfiguration _config;
   late CreateAccountsClient _createAccountsClient;
@@ -39,7 +36,6 @@ class UserService {
     _createAccountsClient = createAccountsClient;
     _accountsClient = null;
     emailValueNotifier = ValueNotifier<String?>(config.getEmail());
-    _preferences = await SharedPreferences.getInstance();
   }
 
   AccountsClient get _client => _accountsClient ??= _createAccountsClient(
@@ -57,7 +53,7 @@ class UserService {
       throw UnauthorizedError();
     }
     final userDetails = UserDetails.fromJson(json);
-    await _preferences.setString(keyUserDetails, userDetails.toJson());
+    await _config.cacheDetails(userDetails.toJson());
     if (userDetails.email != _config.getEmail()) {
       await setEmail(userDetails.email);
     }
@@ -65,7 +61,7 @@ class UserService {
   }
 
   UserDetails? getCachedUserDetails() {
-    final json = _preferences.getString(keyUserDetails);
+    final json = _config.cachedDetails;
     return json == null ? null : UserDetails.fromJson(json);
   }
 
@@ -78,7 +74,12 @@ class UserService {
       }
       _accountsClient = null;
       await _config.logout();
+      emailValueNotifier.value = null;
       if (!context.mounted) return;
+      final notice = _config.takeLogoutNotice();
+      if (notice != null) {
+        showToast(context, notice, duration: const Duration(seconds: 9));
+      }
       unawaited(
         Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false),
       );

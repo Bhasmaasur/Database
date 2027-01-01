@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:database/src/rust/api/telegram_api.dart';
 import 'package:database/vault/remote_store.dart';
 import 'package:database/vault/vault.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 
 /// Keeps objects as documents in the user's Telegram Saved Messages.
 class TelegramStore implements RemoteStore {
@@ -16,7 +16,7 @@ class TelegramStore implements RemoteStore {
 
   /// Lets tests sign in to a server of their own. Empty in normal builds.
   @visibleForTesting
-  static String newSession = const String.fromEnvironment('telegramSession');
+  static String newSession = '';
 
   final TelegramClient _client;
 
@@ -242,6 +242,7 @@ class TelegramStore implements RemoteStore {
   void dispose() {
     if (_isDisposed) return;
     _isDisposed = true;
+    _savedSession = '';
     _client.dispose();
   }
 }

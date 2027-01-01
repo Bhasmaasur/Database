@@ -1,6 +1,7 @@
 import "dart:io";
 
 import "package:dbui_components/dbui_components.dart";
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
 import "package:flutter/services.dart";
 import "package:logging/logging.dart";
 import "package:material_ui/material_ui.dart";
@@ -19,7 +20,7 @@ class LockScreenPin extends StatefulWidget {
   State<LockScreenPin> createState() => _LockScreenPinState();
 }
 
-class _LockScreenPinState extends State<LockScreenPin> {
+class _LockScreenPinState extends State<LockScreenPin> with PrivateScreen {
   final _pinController = TextEditingController(text: null);
 
   final LockScreenSettings _lockscreenSetting = LockScreenSettings.instance;
