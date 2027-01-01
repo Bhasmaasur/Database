@@ -4,15 +4,15 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:vault_crypto_api/vault_crypto_api.dart';
-import 'package:flutter/foundation.dart';
 import 'package:database/vault/remote_store.dart';
 import 'package:database/vault/stores/local_store.dart';
 import 'package:database/vault/vault_database.dart';
 import 'package:database/vault/vault_server.dart';
+import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 import 'package:path/path.dart' as p;
 import 'package:uuid/uuid.dart';
+import 'package:vault_crypto_api/vault_crypto_api.dart';
 
 /// The account's public record in the cloud. It holds the password-protected keys, so that a new
 /// phone can unlock the vault with the password alone.
@@ -24,6 +24,8 @@ class VaultKeyRecord {
   /// The key that encrypts the index, itself encrypted with the account's master key.
   final String indexKey;
   final String indexKeyNonce;
+  final String? proof;
+  final String? proofNonce;
 
   const VaultKeyRecord({
     required this.revision,
@@ -31,6 +33,8 @@ class VaultKeyRecord {
     required this.keyAttributes,
     required this.indexKey,
     required this.indexKeyNonce,
+    this.proof,
+    this.proofNonce,
   });
 
   VaultKeyRecord withKeyAttributes(Map<String, dynamic> attributes) =>
@@ -42,9 +46,91 @@ class VaultKeyRecord {
         indexKeyNonce: indexKeyNonce,
       );
 
+  // Bind the public password/recovery envelope to this vault using the
+  // existing authenticated secret box. No password or raw key goes on wire.
+  Uint8List get _payload => utf8.encode(
+    jsonEncode([
+      'Database/key-record/v2',
+      revision,
+      userID,
+      keyAttributes,
+      indexKey,
+      indexKeyNonce,
+    ]),
+  );
+
+  // Only fields emitted by AccountsKeyAttributesMap may be public.
+  static const _fields = {
+    'kekSalt',
+    'encryptedKey',
+    'keyDecryptionNonce',
+    'publicKey',
+    'encryptedSecretKey',
+    'secretKeyDecryptionNonce',
+    'memLimit',
+    'opsLimit',
+    'masterKeyEncryptedWithRecoveryKey',
+    'masterKeyDecryptionNonce',
+    'recoveryKeyEncryptedWithMasterKey',
+    'recoveryKeyDecryptionNonce',
+    'pqKeyAttributes',
+  };
+
+  void checkPublicFields() {
+    const pq = {'publicKey', 'encryptedSecretKey', 'secretKeyDecryptionNonce'};
+    for (final entry in keyAttributes.entries) {
+      final value = entry.value;
+      if (entry.key == 'pqKeyAttributes' &&
+          value is Map &&
+          value.entries.every((e) => pq.contains(e.key) && e.value is String)) {
+        continue;
+      }
+      if (!_fields.contains(entry.key) ||
+          (value != null && value is! String && value is! int)) {
+        throw const FormatException('Unexpected public key attribute');
+      }
+    }
+  }
+
+  VaultKeyRecord authenticated(Uint8List key) {
+    checkPublicFields();
+    final box = CryptoUtil.encryptSync(_payload, key);
+    return VaultKeyRecord(
+      revision: revision,
+      userID: userID,
+      keyAttributes: keyAttributes,
+      indexKey: indexKey,
+      indexKeyNonce: indexKeyNonce,
+      proof: CryptoUtil.bin2base64(box.encryptedData!),
+      proofNonce: CryptoUtil.bin2base64(box.nonce!),
+    );
+  }
+
+  void verify(Uint8List key, {bool allowLegacy = false}) {
+    if (allowLegacy && proof == null && proofNonce == null) return;
+    try {
+      final opened = CryptoUtil.decryptSync(
+        CryptoUtil.base642bin(proof!),
+        key,
+        CryptoUtil.base642bin(proofNonce!),
+      );
+      if (listEquals(opened, _payload)) return;
+    } catch (_) {
+      // Do not include the envelope or the key in diagnostics.
+    }
+    throw const StoreFailure('Could not verify the backup keys.');
+  }
+
+  bool sameVault(VaultKeyRecord other) =>
+      other.userID == userID &&
+      other.indexKey == indexKey &&
+      other.indexKeyNonce == indexKeyNonce;
+
   Map<String, dynamic> toMap() => {
     'app': 'Database',
-    'version': 1,
+    'version': proof == null ? 1 : 2,
+    if (proof != null) 'proof': proof,
+    if (proofNonce != null) 'proofNonce': proofNonce,
     'note':
         'This file unlocks your Database vault together with your password. '
         'Do not delete it.',
@@ -55,13 +141,24 @@ class VaultKeyRecord {
     'indexKeyNonce': indexKeyNonce,
   };
 
-  factory VaultKeyRecord.fromMap(Map<String, dynamic> map) => VaultKeyRecord(
-    revision: map['revision'] as int,
-    userID: map['userID'] as int,
-    keyAttributes: map['keyAttributes'] as Map<String, dynamic>,
-    indexKey: map['indexKey'] as String,
-    indexKeyNonce: map['indexKeyNonce'] as String,
-  );
+  factory VaultKeyRecord.fromMap(Map<String, dynamic> map) {
+    final version = map['version'];
+    if (map['app'] != 'Database' ||
+        (version != 1 && version != 2) ||
+        (version == 1 &&
+            (map.containsKey('proof') || map.containsKey('proofNonce')))) {
+      throw const FormatException('Invalid key record');
+    }
+    return VaultKeyRecord(
+      proof: version == 2 ? map['proof'] as String : null,
+      proofNonce: version == 2 ? map['proofNonce'] as String : null,
+      revision: map['revision'] as int,
+      userID: map['userID'] as int,
+      keyAttributes: map['keyAttributes'] as Map<String, dynamic>,
+      indexKey: map['indexKey'] as String,
+      indexKeyNonce: map['indexKeyNonce'] as String,
+    );
+  }
 }
 
 /// Encrypts index entries into small files, and back.
@@ -108,6 +205,7 @@ abstract final class IndexCodec {
   static List<Map<String, dynamic>> _unpack(Uint8List plain) {
     final map =
         jsonDecode(utf8.decode(gzip.decode(plain))) as Map<String, dynamic>;
+    if (map['v'] != 1) throw const FormatException('Unknown index format');
     return (map['records'] as List).cast<Map<String, dynamic>>();
   }
 }
@@ -153,10 +251,32 @@ class VaultSync {
 
   /// Fetches changes that other phones made. Returns whether there were any, and the newest key
   /// record when one was seen.
-  Future<({bool changed, VaultKeyRecord? keys})> pull() => _exclusive(() async {
+  Future<({bool changed, VaultKeyRecord? keys})> pull({
+    VaultKeyRecord? current,
+  }) => _exclusive(() async {
     final store = _store();
-    final listing = await store.listIndex(await _db.getMeta(_cursorKey));
-    final known = await _db.segmentRefs();
+    // Revisit segments that earlier versions silently marked unreadable.
+    final known = await _db.segmentRefs(readableOnly: true);
+    final all = await _db.segmentRefs();
+    final listing = await store.listIndex(
+      known.length == all.length ? await _db.getMeta(_cursorKey) : null,
+    );
+    // A full listing often contains the same key file on every sync.
+    final keys = await newestKeys(
+      listing.objects
+          .where(
+            (object) =>
+                current == null ||
+                (ObjectNames.keyRevision(object.name) ?? 0) > current.revision,
+          )
+          .toList(),
+    );
+    if (keys != null && current != null) {
+      if (!current.sameVault(keys)) {
+        throw const StoreFailure('Backup account mismatch.');
+      }
+      keys.verify(_indexKey());
+    }
     // Already merged into another file, and waiting to be deleted.
     final replaced = {...await _db.garbage()};
     final fresh = listing.objects
@@ -173,23 +293,24 @@ class VaultSync {
       final bytes = await _download(store, object.ref);
       // Another phone just merged it into a newer file, which the next pull finds.
       if (bytes == null) continue;
-      List<VaultRecord>? records;
+      final List<VaultRecord> records;
       try {
         records = await IndexCodec.decode(bytes, _indexKey());
-      } catch (e, s) {
-        // Kept in the cloud and never merged away, as a newer app may be able to read it.
-        _logger.severe('Skipping unreadable index file ${object.name}', e, s);
+      } catch (_) {
+        // Leave the cursor unchanged so a retry can recover this exact segment.
+        throw const StoreFailure(
+          'Unable to verify the encrypted backup index.',
+        );
       }
       changed |= await _db.write((writer) async {
-        await writer.addSegment(object.ref, isReadable: records != null);
-        return records != null && await writer.merge(records);
+        await writer.addSegment(object.ref);
+        return writer.merge(records);
       });
     }
 
-    final keys = await newestKeys(listing.objects);
     if (listing.isComplete) {
       final present = {for (final object in listing.objects) object.ref};
-      await _db.forgetSegments(known.difference(present));
+      await _db.forgetSegments(all.difference(present));
     }
     await _db.setMeta(_cursorKey, listing.cursor);
     if (changed) _logger.info('Merged ${fresh.length} index files');
@@ -212,11 +333,16 @@ class VaultSync {
       final bytes = await _download(from ?? _store(), object.ref);
       if (bytes == null) continue;
       try {
-        return VaultKeyRecord.fromMap(
+        final keys = VaultKeyRecord.fromMap(
           jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>,
         );
-      } catch (e, s) {
-        _logger.severe('Skipping unreadable key file ${object.name}', e, s);
+        if (keys.revision < 1 ||
+            keys.revision != ObjectNames.keyRevision(object.name)) {
+          throw const FormatException();
+        }
+        return keys;
+      } catch (_) {
+        throw const StoreFailure('Unable to read the latest backup keys.');
       }
     }
     return null;
@@ -257,6 +383,7 @@ class VaultSync {
   /// Stores [keys] and removes the older ones.
   Future<void> uploadKeys(VaultKeyRecord keys, {RemoteStore? to}) =>
       _exclusive(() async {
+        keys.checkPublicFields();
         final store = to ?? _store();
         final existing = (await store.listIndex(
           null,

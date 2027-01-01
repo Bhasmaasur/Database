@@ -3,15 +3,16 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' show PointerDeviceKind;
 
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
 import 'package:database/services/documents/document.dart';
-import 'package:database/services/pdf/pdf_engine.dart' show PdfEngine, newPdfPath;
+import 'package:database/services/pdf/pdf_engine.dart'
+    show PdfEngine, newPdfPath;
 import 'package:database/ui/tools/annotate_page.dart' show InkMark;
 import 'package:database/ui/tools/result_page.dart';
 import 'package:database/ui/tools/tool_file.dart';
 import 'package:database/ui/tools/tool_page.dart' show runJob, showToolMessage;
 import 'package:database/ui/viewer/pdf_page_layout.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
@@ -122,7 +123,8 @@ class ReadingInk extends ChangeNotifier {
 }
 
 class InkLayer extends CustomPainter {
-  InkLayer(this.ink, this.index) : super(repaint: ink);
+  InkLayer(this.ink, this.index, {this.dark = false}) : super(repaint: ink);
+  final bool dark;
   final ReadingInk ink;
   final int index;
   @override
@@ -130,12 +132,13 @@ class InkLayer extends CustomPainter {
     final page = Offset.zero & size;
     canvas.clipRect(page);
     for (final m in ink.pages[index] ?? const <InkMark>[]) {
-      m.paint(canvas, page);
+      m.paint(canvas, page, dark: dark);
     }
   }
 
   @override
-  bool shouldRepaint(InkLayer old) => old.index != index || old.ink != ink;
+  bool shouldRepaint(InkLayer old) =>
+      old.index != index || old.ink != ink || old.dark != dark;
 }
 
 class ReadingPen extends StatefulWidget {

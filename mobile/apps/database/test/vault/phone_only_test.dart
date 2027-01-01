@@ -1,12 +1,12 @@
 import 'dart:io';
 import 'dart:math';
 
-import 'package:vault_crypto_api/vault_crypto_api.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:database/vault/remote_store.dart';
 import 'package:database/vault/stores/local_store.dart';
 import 'package:database/vault/vault.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:vault_crypto_api/vault_crypto_api.dart';
 
 import 'vault_test_util.dart';
 
@@ -52,7 +52,7 @@ void main() {
         );
     await open();
     await vault.connect(_local, LocalStore());
-    await vault.create({'password': 'made up'}, CryptoUtil.generateKey());
+    await vault.create({'encryptedKey': 'made up'}, CryptoUtil.generateKey());
   });
 
   tearDown(vault.close);
@@ -156,7 +156,7 @@ void main() {
 
     // The keys and one file get through.
     cloud.uploadsUntilOffline = 2;
-    await vault.changeKeys({'password': 'real'});
+    await vault.changeKeys({'encryptedKey': 'real'});
     expect(vault.isPhoneOnly, isFalse);
     await vault.syncNow();
     expect(vault.status.value.state, BackupState.offline);
@@ -185,19 +185,19 @@ void main() {
       hasLength(4),
       reason: 'each file once',
     );
-    expect(vault.keyAttributes, {'password': 'real'});
+    expect(vault.keyAttributes, {'encryptedKey': 'real'});
   });
 
   test('never mixes with another backup', () async {
     await vault.prepareBackup(_cloud, FakeStore(cloud));
     // An attempt that broke off after the keys were saved can be repeated.
     cloud.uploadsUntilOffline = 1;
-    await vault.changeKeys({'password': 'real'});
+    await vault.changeKeys({'encryptedKey': 'real'});
     cloud.isOffline = false;
     await vault.disconnect();
 
     await vault.connect(_local, LocalStore());
-    await vault.create({'password': 'x'}, CryptoUtil.generateKey());
+    await vault.create({'encryptedKey': 'x'}, CryptoUtil.generateKey());
     await expectLater(
       vault.prepareBackup(_cloud, FakeStore(cloud)),
       throwsA(isA<AccountInUseException>()),

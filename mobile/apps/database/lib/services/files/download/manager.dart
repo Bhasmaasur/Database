@@ -1,11 +1,11 @@
 import "dart:async";
 import "dart:io";
 
-import "package:dio/dio.dart";
 import "package:database/services/configuration.dart";
 import "package:database/services/files/download/models/task.dart";
 import "package:database/vault/remote_store.dart";
 import "package:database/vault/vault.dart";
+import "package:dio/dio.dart";
 import "package:logging/logging.dart";
 
 class DownloadManager {
@@ -67,6 +67,7 @@ class DownloadManager {
         );
         final result = DownloadResult(task, true);
         completer.complete(result);
+        _cleanup(fileId);
         return result;
       }
     }
@@ -151,8 +152,14 @@ class DownloadManager {
         existingChunks[i] = true;
       }
 
-      if (!cancelToken.isCancelled) {
-        final finalPath = await _combineChunks(basePath, totalChunks);
+      if (cancelToken.isCancelled) {
+        if (!completer.isCompleted) {
+          completer.complete(DownloadResult(_tasks[task.id] ?? task, false));
+        }
+        return;
+      }
+      final finalPath = await _combineChunks(basePath, totalChunks);
+      if (!cancelToken.isCancelled && !completer.isCompleted) {
         task = task.copyWith(
           status: DownloadStatus.completed,
           filePath: finalPath,
@@ -160,12 +167,14 @@ class DownloadManager {
         );
         _updateTask(task);
         completer.complete(DownloadResult(task, true));
+      } else if (!completer.isCompleted) {
+        completer.complete(DownloadResult(_tasks[task.id] ?? task, false));
       }
     } catch (e) {
       if (e is DioException && e.type == DioExceptionType.cancel) {
         final currentTask = _tasks[task.id];
-        if (currentTask != null && !completer.isCompleted) {
-          completer.complete(DownloadResult(currentTask, false));
+        if (!completer.isCompleted) {
+          completer.complete(DownloadResult(currentTask ?? task, false));
         }
         return;
       }
@@ -279,8 +288,7 @@ class DownloadManager {
     try {
       for (int i = 1; i <= totalChunks; i++) {
         final chunkFile = File(_getChunkPath(basePath, i));
-        final bytes = await chunkFile.readAsBytes();
-        sink.add(bytes);
+        await sink.addStream(chunkFile.openRead());
         await chunkFile.delete();
       }
     } finally {

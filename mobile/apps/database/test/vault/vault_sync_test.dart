@@ -2,13 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:vault_crypto_api/vault_crypto_api.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:database/vault/remote_store.dart';
 import 'package:database/vault/vault_database.dart';
 import 'package:database/vault/vault_server.dart';
 import 'package:database/vault/vault_sync.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart' show openDatabase;
+import 'package:vault_crypto_api/vault_crypto_api.dart';
 
 import 'vault_test_util.dart';
 
@@ -666,10 +666,64 @@ void main() {
       expect(object.name, isNot(contains('SECRET')));
     }
     final stranger = await Phone.create(cloud, CryptoUtil.generateKey());
-    final result = await stranger.sync.pull();
-    expect(result.changed, isFalse);
+    await expectLater(stranger.sync.pull(), throwsA(isA<StoreFailure>()));
     expect(await stranger.collections(), isEmpty);
   });
+
+  test('an unreadable index is retried without advancing the cursor', () async {
+    final a = await Phone.create(cloud, key);
+    await a.addCollection('Recovered');
+    await a.exchange();
+    final b = await Phone.create(cloud, key);
+    final bytes = cloud.objects.values.single.bytes;
+    bytes.last ^= 1;
+    await expectLater(b.sync.pull(), throwsA(isA<StoreFailure>()));
+    expect(await b.db.getMeta('cursor'), isNull);
+    expect(await b.db.segmentRefs(), isEmpty);
+    bytes.last ^= 1;
+    expect((await b.sync.pull()).changed, isTrue);
+    expect((await b.collections()).single['encryptedName'], 'Recovered');
+  });
+
+  test(
+    'key rotation is bound to the unlocked vault and its revision',
+    () async {
+      final a = await Phone.create(cloud, key);
+      const legacy = VaultKeyRecord(
+        revision: 1,
+        userID: 7,
+        keyAttributes: {'encryptedKey': 'old'},
+        indexKey: 'wrapped',
+        indexKeyNonce: 'nonce',
+      );
+      expect(
+        () =>
+            legacy.withKeyAttributes({'password': 'secret'}).authenticated(key),
+        throwsFormatException,
+      );
+      legacy.verify(key, allowLegacy: true);
+      expect(() => legacy.verify(key), throwsA(isA<StoreFailure>()));
+      final next = legacy
+          .withKeyAttributes({'encryptedKey': 'new'})
+          .authenticated(key);
+      final decoded = VaultKeyRecord.fromMap(next.toMap());
+      decoded.verify(key);
+      expect(
+        () => decoded.verify(CryptoUtil.generateKey()),
+        throwsA(isA<StoreFailure>()),
+      );
+      final tampered = VaultKeyRecord.fromMap({...next.toMap(), 'revision': 3});
+      await a.sync.uploadKeys(tampered);
+      await expectLater(
+        a.sync.pull(current: legacy),
+        throwsA(isA<StoreFailure>()),
+      );
+      expect(await a.db.getMeta('cursor'), isNull);
+      cloud.objects.clear();
+      await a.sync.uploadKeys(next);
+      expect((await a.sync.pull(current: legacy)).keys?.revision, 2);
+    },
+  );
 
   test('large vaults stay quick', () async {
     final a = await Phone.create(cloud, key);

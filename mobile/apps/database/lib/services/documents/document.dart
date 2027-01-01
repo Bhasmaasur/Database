@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter/widgets.dart';
 import 'package:database/services/collections/collections_service.dart';
 import 'package:database/services/documents/document_kind.dart';
 import 'package:database/services/documents/document_stream.dart';
@@ -14,6 +13,7 @@ import 'package:database/services/trash/models/trash_file.dart';
 import 'package:database/vault/remote_store.dart';
 import 'package:database/vault/vault.dart';
 import 'package:database/vault/vault_server.dart';
+import 'package:flutter/widgets.dart';
 import 'package:path/path.dart' as p;
 
 /// A document that is being looked at. Its content comes straight from the backup into memory.
@@ -195,13 +195,20 @@ class DocumentMemory with WidgetsBindingObserver {
   static const _most = 64 * 1024 * 1024;
 
   final Map<String, Uint8List> _documents = {};
+  int _generation = 0;
 
   Uint8List? operator [](int fileID) => _documents['$fileID'];
 
+  /// A thumbnail can use the smaller photo already seen in the viewer.
+  /// Exports must continue to use the full original through operator [].
+  Uint8List? forPreview(int fileID) =>
+      _documents['$fileID/view'] ?? this[fileID];
+
   Future<Uint8List> use(String key, Future<Uint8List> Function() load) async {
+    final generation = _generation;
     final known = _documents.remove(key);
     final bytes = known ?? await load();
-    if (bytes.length > _largest) return bytes;
+    if (_generation != generation || bytes.length > _largest) return bytes;
     // The most recently used come last.
     _documents[key] = bytes;
     var total = _documents.values.fold(0, (sum, bytes) => sum + bytes.length);
@@ -212,11 +219,16 @@ class DocumentMemory with WidgetsBindingObserver {
   }
 
   /// What was in a file before it changed.
-  void forget(int fileID) => _documents
-    ..remove('$fileID')
-    ..remove('$fileID/view');
+  void forget(int fileID) {
+    _generation++;
+    _documents.remove('$fileID');
+    _documents.remove('$fileID/view');
+  }
 
-  void clear() => _documents.clear();
+  void clear() {
+    _generation++;
+    _documents.clear();
+  }
 
   @override
   void didHaveMemoryPressure() => clear();

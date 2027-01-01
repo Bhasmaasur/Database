@@ -6,12 +6,14 @@ Database can be used locally. Files, previews, preferences and edits use app sto
 
 - Scanning, bundled OCR and the AI eraser run locally. The eraser uses models installed with the app. Opening a web address or converting a web page requires network access. The website receives a request.
 - With Google Drive backup enabled, Database uses the folder or Google account you authorize. Telegram backup uses your account and Saved Messages. Backup contents are encrypted by the app. A service can still observe account activity, transfer times and file sizes.
+- Automatic update checks send an HTTPS request to GitHub for public release metadata. GitHub can see your IP address and request time. The updater sends no vault credentials or documents. You can turn off automatic checks under Settings → General. APK downloads start only on request.
+- The vault encrypts content, previews and index entries on the device. The backup also carries a public unlock record with password-protected keys and key derivation settings. New records include an authentication proof checked after unlock. Older records remain readable for recovery. This protection does not cover exported copies, the unlocked screen or every local setting.
 - Sharing or exporting sends a copy to the selected destination. Its own storage and retention rules apply.
 - Diagnostic logs can contain filenames, paths or errors. Review and redact them before sharing. Never post an unedited log or a private document in a public issue.
 
 ## Android access
 
-The camera is used for scanning. File pickers provide access to selected files or folders. The app also declares storage permissions for older Android versions. Network access supports backups and web content. App lock and device authentication depend on the device configuration.
+The camera is used for scanning. File pickers provide access to selected files or folders. The app also declares storage permissions for older Android versions. Network access supports backups, web content and update checks. Android requires permission to request installation of a downloaded update and asks you to confirm installation. App lock and device authentication depend on the device configuration.
 
 ## Retention
 

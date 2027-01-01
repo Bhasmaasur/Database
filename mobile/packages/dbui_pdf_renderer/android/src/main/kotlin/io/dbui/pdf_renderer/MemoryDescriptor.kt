@@ -10,7 +10,7 @@ import kotlin.math.min
 
 /** Lets Android read bytes as if they were a file, so that a document never has to be saved. */
 object MemoryDescriptor {
-  private val handler by lazy {
+  internal val handler by lazy {
     Handler(HandlerThread("memory-descriptor").apply { start() }.looper)
   }
 

@@ -1,10 +1,13 @@
-import "package:dbui_components/dbui_components.dart";
-import "package:dbui_components/hugeicons.dart";
-import "package:vault_strings/vault_strings.dart";
-import "package:vault_ui/pages/language_selector_page.dart";
+import 'dart:io';
+
 import "package:database/app.dart";
 import "package:database/core/locale.dart";
+import 'package:database/ui/components/app_update_dialog.dart';
+import "package:dbui_components/dbui_components.dart";
+import "package:dbui_components/hugeicons.dart";
 import "package:material_ui/material_ui.dart";
+import "package:vault_strings/vault_strings.dart";
+import "package:vault_ui/pages/language_selector_page.dart";
 
 class GeneralSettingsPage extends StatelessWidget {
   const GeneralSettingsPage({super.key});
@@ -18,6 +21,25 @@ class GeneralSettingsPage extends StatelessWidget {
       children: [
         MenuGroupComponent(
           items: [
+            if (Platform.isAndroid) ...[
+              SettingsItem(
+                title: 'Check for updates',
+                icon: HugeIcons.strokeRoundedRefresh,
+                tint: context.componentColors.primary,
+                showOnlyLoadingState: true,
+                onTap: () => checkForUpdates(context, manual: true),
+              ),
+              SettingsItem(
+                title: 'Automatic update checks',
+                subtitle:
+                    'Check GitHub daily while using Database. Downloads need your approval.',
+                wrapText: true,
+                trailing: ToggleSwitchComponent.async(
+                  value: () => appUpdates.automatic,
+                  onChanged: appUpdates.toggle,
+                ),
+              ),
+            ],
             SettingsItem(
               title: l10n.selectLanguage,
               icon: HugeIcons.strokeRoundedLanguageSkill,

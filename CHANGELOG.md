@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.11.0
+
+Android build 48 · [Stable release and verification notes](docs/RELEASE.md)
+
+- PDF pages, thumbnails and document previews follow the app theme. Flicks travel farther, and the reader prioritizes pages in the direction of travel.
+- Read encrypted vault PDFs and text on demand from Telegram and Google Drive. The Android PDF reader measures pages as they come into view.
+- New backup key records are authenticated. An unreadable index stops sync before the cursor moves, so it can be retried. Interrupted downloads no longer leave partial files in the completed cache.
+- Database checks GitHub for stable updates. Download the APK from the glass dialog and confirm installation in Android.
+
 ## 1.10.3 beta 1
 
 Android build 47 · [Release and verification notes](docs/RELEASE.md)

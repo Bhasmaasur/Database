@@ -2,6 +2,12 @@
 
 The app targets Android API 36, with API 26 as the minimum. The packaged native dependencies support ARM64 and ARMv7. The eraser runs in the Android host. Rebuild the host together with the Flutter app.
 
+## Stable Android updates
+
+For 1.11.0 use build 48, tag `v1.11.0` and asset `Database-1.11.0.apk`. Future releases must increase both the three-part version and the Android version code. Use the original signing key and application ID. Stage the signed APK in a draft, verify the GitHub asset size and SHA-256 digest against the local APK, then publish the full release as latest with prerelease disabled. The updater reads GitHub's latest release endpoint and checks the APK, version and installed signer before asking Android to install it.
+
+Before publishing, test an in-place upgrade from build 47 on an ARM device with a disposable vault. Verify Drive and Telegram random access on mixed-size PDFs, network loss and retry, legacy restore, password changes across updated devices, and light and dark previews. Exercise update cancellation, declined installer permission, re-entry and a mismatched signer on a test device. Keep signing material outside the repository.
+
 ## Tools
 
 Use Linux, Git, Python 3.11 or newer, Flutter 3.50.3 with its bundled Dart SDK, a JDK (the workflow selects 21), Android SDK platform 36, Build Tools 36.0.0, NDK 28.2.13676358, and stable Rust with rustup. Set the Android SDK path and accept SDK licences locally. Start in the repository root.

@@ -5,13 +5,13 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter_test/flutter_test.dart';
 import 'package:database/main.dart' as app;
 import 'package:database/services/collections/collections_service.dart';
 import 'package:database/services/files/download/file_downloader.dart';
 import 'package:database/services/files/working_copies.dart';
 import 'package:database/vault/stores/telegram_store.dart';
 import 'package:database/vault/vault.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_driver.dart';
@@ -78,7 +78,7 @@ void main() {
     pickNext([file]);
     await phone.tap(find.byTooltip('Add item'));
     await phone.shot('add_sheet');
-    await phone.tap('Upload important files');
+    await phone.tap('Import file');
     await phone.shot('upload');
     await phone.tap('Save', last: true);
     await phone.see('Passport scan');

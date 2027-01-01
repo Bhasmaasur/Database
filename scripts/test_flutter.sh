@@ -5,6 +5,7 @@ cd "$(dirname "$0")/../mobile"
 flutter pub get
 (cd packages/strings && flutter gen-l10n)
 (cd packages/logging && flutter test -j 1 test/names_test.dart)
+(cd packages/dbui_pdf_renderer && flutter test -j 1 test/dbui_pdf_renderer_test.dart)
 cd apps/database
 flutter test -j 1 \
   test/startup_registration_test.dart \
@@ -21,6 +22,9 @@ flutter test -j 1 \
   test/ui/components/database_progress_dialog_test.dart \
   test/ui/erase_selection_test.dart \
   test/utils/folder_tree_test.dart \
+  test/services/app_updates_test.dart \
+  test/services/documents/document_memory_test.dart \
+  test/services/documents/text_window_test.dart \
   test/services/app_colors_test.dart \
   test/services/tool_output_test.dart \
   test/services/metadata_cache_test.dart \

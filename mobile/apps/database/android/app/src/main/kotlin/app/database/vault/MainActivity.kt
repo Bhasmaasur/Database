@@ -57,6 +57,8 @@ class MainActivity: FlutterFragmentActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.database.vault/updates")
+            .setMethodCallHandler(UpdateInstaller(this))
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, DriveAuth.CHANNEL)
             .setMethodCallHandler(driveAuth)
         driveFolder.channel =

@@ -1,14 +1,13 @@
 import "dart:async";
-import "dart:convert";
-import "dart:typed_data";
 
-import "package:dbui_components/dbui_components.dart";
-import "package:vault_strings/vault_strings.dart";
 import "package:database/services/documents/document.dart";
+import "package:database/services/documents/text_window.dart";
 import "package:database/ui/viewer/viewer_states.dart";
 import "package:database/ui/viewer/viewer_toolbar.dart";
+import "package:dbui_components/dbui_components.dart";
 import "package:logging/logging.dart";
 import "package:material_ui/material_ui.dart";
+import "package:vault_strings/vault_strings.dart";
 
 /// Shows a text file.
 class TextViewerPage extends StatefulWidget {
@@ -27,11 +26,11 @@ class TextViewerPage extends StatefulWidget {
 
 class _TextViewerPageState extends State<TextViewerPage> {
   static final _logger = Logger("TextViewerPage");
-  static const _longest = 2 * 1024 * 1024;
+  final _window = TextWindow();
+  int _page = 0;
 
   List<String>? _lines;
-  bool _isShortened = false;
-  double _progress = 0;
+
   Object? _error;
 
   @override
@@ -40,55 +39,20 @@ class _TextViewerPageState extends State<TextViewerPage> {
     unawaited(_load());
   }
 
-  Future<void> _load() async {
+  Future<void> _load([int? page]) async {
     setState(() {
       _error = null;
-      _progress = 0;
+      _lines = null;
+      _page = page ?? _page;
     });
     try {
       final stream = await widget.document.stream();
-      final bytes = await stream.chunk(
-        0,
-        onProgress: (received, total) {
-          if (mounted && total > 0) {
-            setState(() => _progress = received / total);
-          }
-        },
-      );
-      if (!mounted) return;
-      setState(() {
-        _isShortened = stream.size > _longest;
-        _lines = const LineSplitter().convert(
-          _decode(
-            Uint8List.sublistView(
-              bytes,
-              0,
-              _isShortened ? _longest : bytes.length,
-            ),
-          ),
-        );
-      });
+      final lines = await _window.read(stream, _page);
+      if (mounted) setState(() => _lines = lines);
     } catch (e, s) {
       _logger.warning("Could not show a text", e, s);
       if (mounted) setState(() => _error = e);
     }
-  }
-
-  /// Windows still writes some files with two bytes for every letter.
-  static String _decode(Uint8List bytes) {
-    if (bytes.length >= 2) {
-      final isLittle = bytes[0] == 0xff && bytes[1] == 0xfe;
-      final isBig = bytes[0] == 0xfe && bytes[1] == 0xff;
-      if (isLittle || isBig) {
-        final data = ByteData.sublistView(bytes);
-        return String.fromCharCodes([
-          for (var i = 2; i + 1 < bytes.length; i += 2)
-            data.getUint16(i, isLittle ? Endian.little : Endian.big),
-        ]);
-      }
-    }
-    final text = utf8.decode(bytes, allowMalformed: true);
-    return text.startsWith('\ufeff') ? text.substring(1) : text;
   }
 
   @override
@@ -113,30 +77,41 @@ class _TextViewerPageState extends State<TextViewerPage> {
         onOpenExternally: widget.actions.openExternally,
       );
     }
-    if (lines == null) return ViewerLoading(preview: null, progress: _progress);
+    if (lines == null) return const ViewerLoading(preview: null, progress: 0);
     final colors = context.componentColors;
     return SelectionArea(
       child: Scrollbar(
         child: ListView.builder(
+          key: ValueKey(_page),
           padding: EdgeInsets.fromLTRB(
             Spacing.lg,
             Spacing.sm,
             Spacing.lg,
             Spacing.xxl + MediaQuery.paddingOf(context).bottom,
           ),
-          itemCount: lines.length + (_isShortened ? 1 : 0),
-          itemBuilder: (context, index) => index == lines.length
-              ? Padding(
-                  padding: const EdgeInsets.only(top: Spacing.xl),
-                  child: Text(
-                    context.strings.onlyBeginningShown,
-                    style: TextStyles.mini.copyWith(color: colors.textLight),
-                  ),
-                )
-              : Text(
-                  lines[index],
-                  style: TextStyles.body.copyWith(color: colors.textBase),
-                ),
+          itemCount:
+              lines.length +
+              (_window.hasNext(_page) ? 1 : 0) +
+              (_page > 0 ? 1 : 0),
+          itemBuilder: (context, index) {
+            if (_page > 0 && index == 0) {
+              return TextButton(
+                onPressed: () => _load(_page - 1),
+                child: Text(context.strings.previous),
+              );
+            }
+            final line = _page == 0 ? index : index - 1;
+            if (line == lines.length) {
+              return TextButton(
+                onPressed: () => _load(_page + 1),
+                child: Text(context.strings.next),
+              );
+            }
+            return Text(
+              lines[line],
+              style: TextStyles.body.copyWith(color: colors.textBase),
+            );
+          },
         ),
       ),
     );

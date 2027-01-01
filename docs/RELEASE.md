@@ -1,27 +1,33 @@
-# Database 1.10.3 Beta 1 for Android
+# Database 1.11.0 for Android
 
-**Android 8.0 or newer · ARM64 and ARMv7 · Build 47 · 273 MB**
+**Stable · Android 8.0 or newer · ARM64 and ARMv7 · Build 48**
 
-[Download Database 1.10.3 APK](https://github.com/Bhasmaasur/Database/releases/download/v1.10.3-beta.1/Database-1.10.3.apk)
+[Download Database 1.11.0 APK](https://github.com/Bhasmaasur/Database/releases/download/v1.11.0/Database-1.11.0.apk)
 
-### A new opening animation
+### Reading and scrolling
 
-The sheets in the Database logo fan out while the app loads. The lock opens and the front sheet expands to reveal the app. Tap to skip the animation. If you’ve turned off animations in Android, the logo stays still until the app is ready.
+PDF pages and previews follow your theme. Dark mode changes only the display. Flick through pages faster, with pages ahead loaded first.
 
-[Watch the opening animation](https://github.com/Bhasmaasur/Database/releases/download/v1.10.3-beta.1/Database-Opening-1.10.3.mp4)
+Open encrypted PDFs and text from Telegram or Google Drive without saving a separate copy. Database fetches sections as needed. Reading still uses data. Small files, some PDF layouts, images and Office archives can require the entire file. Editing, sharing and opening in another app may create a working copy.
+
+### Backup protection
+
+New backup key records are authenticated. Database retries damaged index reads without skipping changes. Update all linked phones before changing your vault password. Keep recovery information outside the app.
 
 ### Install or update
 
-Back up your documents, open **Database-1.10.3.apk** and choose **Update**. If Android rejects the update, keep your current installation and data.
+Back up your files, open **Database-1.11.0.apk** and choose **Update**. If Android rejects the update, keep your current installation and data.
+
+Starting with this version, Database checks GitHub for stable updates daily while in use. Tap **Download update** in the glass dialog, then **Install**. Android asks for permission and confirmation. You can also check manually or turn off automatic checks in **Settings → General**.
 
 ### Verification
 
-The APK uses the same signing certificate and native Android runtime as 1.10.2. The 90 app tests and a separate first-launch rendering check passed. These checks covered slow startup, skipping the animation and reduced motion. Physical Android testing is still pending.
+The APK uses the same signing certificate as 1.10.3. Automated tests included encrypted reads, interrupted transfers, password recovery and simulated Drive and Telegram restores. A physical Android upgrade has not been tested.
 
 APK SHA-256
 
 ```text
-6b11ae3c0d0cf5dab367537d5be0f7819766c8dbef9a528ef639dc3d20cc7b75
+733e052a0bbf55c06e53edb26b120faf9fa7255ff4f41617369a82e2c5337a36
 ```
 
-[Full source with offline models](https://github.com/Bhasmaasur/Database/releases/download/v1.10.3-beta.1/Database-1.10.3-beta.1-source.zip) · [Checksums](https://github.com/Bhasmaasur/Database/releases/download/v1.10.3-beta.1/SHA256SUMS.txt)
+[Complete source with offline models](https://github.com/Bhasmaasur/Database/releases/download/v1.11.0/Database-1.11.0-source.zip) · [Checksums](https://github.com/Bhasmaasur/Database/releases/download/v1.11.0/SHA256SUMS.txt)

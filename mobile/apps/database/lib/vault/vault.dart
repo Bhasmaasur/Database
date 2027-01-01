@@ -3,17 +3,17 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:vault_crypto_api/vault_crypto_api.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:database/vault/remote_store.dart';
 import 'package:database/vault/stores/local_store.dart';
 import 'package:database/vault/vault_database.dart';
 import 'package:database/vault/vault_server.dart';
 import 'package:database/vault/vault_sync.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:logging/logging.dart';
 import 'package:synchronized/synchronized.dart';
 import 'package:uuid/uuid.dart';
+import 'package:vault_crypto_api/vault_crypto_api.dart';
 
 /// What is needed to use the cloud account again after a restart. Kept in the phone's secure
 /// storage, because it gives access to the account.
@@ -125,6 +125,7 @@ class Vault {
   Timer? _pushTimer;
   DateTime? _lastPull;
   int _failures = 0;
+  bool _pendingPull = false;
   bool _isRestoring = false;
 
   final status = ValueNotifier(const BackupStatus(BackupState.idle));
@@ -227,7 +228,10 @@ class Vault {
       // A folder has no lasting ID, but its keys tell whose vault it holds.
       final listing = await store.listIndex(null);
       final keys = await _sync.newestKeys(listing.objects, from: store);
-      if (keys?.userID != userID) throw const WrongAccountException();
+      if (keys == null || !_keys!.sameVault(keys)) {
+        throw const WrongAccountException();
+      }
+      keys.verify(_indexKey!, allowLegacy: _keys!.proof == null);
     }
     if (!identical(_store, store)) _store?.dispose();
     _store = store;
@@ -272,7 +276,7 @@ class Vault {
       keyAttributes: keyAttributes,
       indexKey: CryptoUtil.bin2base64(encrypted.encryptedData!),
       indexKeyNonce: CryptoUtil.bin2base64(encrypted.nonce!),
-    );
+    ).authenticated(indexKey);
     await _db.clear();
     if (!isPhoneOnly) await _sync.uploadKeys(keys);
     await _keep(keys, indexKey);
@@ -289,9 +293,10 @@ class Vault {
     final listing = await store.listIndex(null);
     final keys = await _sync.newestKeys(listing.objects, from: store);
     // Its own keys are there if an earlier attempt was interrupted.
-    if (keys == null ? listing.objects.isNotEmpty : keys.userID != userID) {
+    if (keys == null ? listing.objects.isNotEmpty : !_keys!.sameVault(keys)) {
       throw const AccountInUseException();
     }
+    keys?.verify(_indexKey!, allowLegacy: _keys!.proof == null);
     _target = (connection: connection, store: store);
   }
 
@@ -353,12 +358,18 @@ class Vault {
       masterKey,
       CryptoUtil.base642bin(keys.indexKeyNonce),
     );
+    // Legacy accounts may bootstrap with the password-wrapped key. Remote
+    // changes on an already unlocked phone always require authentication.
+    keys.verify(indexKey, allowLegacy: !isUnlocked || _keys!.proof == null);
     final wasHere = isUnlocked;
     _isRestoring = true;
     try {
       if (!wasHere) await _db.clear();
       _indexKey = indexKey;
-      await _sync.pull();
+      final pulled = await _sync.pull(current: keys);
+      if (pulled.keys != null) {
+        throw const StoreFailure('Backup keys changed. Please retry.');
+      }
       await _keep(keys, indexKey);
       _lastPull = DateTime.now();
       await _onSynced();
@@ -381,7 +392,9 @@ class Vault {
   }
 
   Future<void> changeKeys(Map<String, dynamic> keyAttributes) async {
-    final keys = _keys!.withKeyAttributes(keyAttributes);
+    final keys = _keys!
+        .withKeyAttributes(keyAttributes)
+        .authenticated(_indexKey!);
     if (_target != null) return _startBackup(keys);
     if (!isPhoneOnly) await _sync.uploadKeys(keys);
     await _keep(keys, _indexKey!);
@@ -420,7 +433,10 @@ class Vault {
         return true;
       }
       await _refreshStatus(BackupState.syncing);
-      await _exchange(pull: pull);
+      // A local edit can replace the retry timer. Keep the failed pull
+      // pending until it succeeds, even if the next sync was a push.
+      _pendingPull |= pull;
+      await _exchange(pull: _pendingPull);
       return true;
     } on StoreException catch (e, s) {
       _logger.warning('Sync failed', e, s);
@@ -430,23 +446,24 @@ class Vault {
         StoreFull() => BackupState.storageFull,
         _ => BackupState.failed,
       });
-      if (e is! StoreSignedOut) _retryLater();
+      if (e is! StoreSignedOut) _retryLater(pull: pull);
     } catch (e, s) {
       _logger.severe('Sync failed', e, s);
       await _refreshStatus(BackupState.failed);
-      _retryLater();
+      _retryLater(pull: pull);
     }
     return false;
   });
 
   Future<void> _exchange({required bool pull}) async {
     if (pull) {
-      final (:changed, :keys) = await _sync.pull();
+      final (:changed, :keys) = await _sync.pull(current: _keys);
       _lastPull = DateTime.now();
       if (keys != null && keys.revision > _keys!.revision) {
         await _keep(keys, _indexKey!);
         await onKeysChanged?.call(keys.keyAttributes);
       }
+      _pendingPull = false;
       if (changed) onRemoteChange?.call();
       await server.deleteExpiredTrash();
     }
@@ -461,10 +478,14 @@ class Vault {
     await _refreshStatus(BackupState.idle);
   }
 
-  void _retryLater() {
+  void _retryLater({required bool pull}) {
     _failures++;
-    final seconds = min(15 * pow(2, _failures - 1).toInt(), 15 * 60);
-    _schedulePush(Duration(seconds: seconds));
+    final seconds = min(15 << min(_failures - 1, 6), 15 * 60);
+    _pushTimer?.cancel();
+    _pushTimer = Timer(
+      Duration(seconds: seconds),
+      () => unawaited(syncNow(pull: pull)),
+    );
   }
 
   Future<void> _refreshStatus(BackupState state) async {
@@ -610,6 +631,7 @@ class Vault {
     _indexKey = null;
     _keys = null;
     _lastPull = null;
+    _pendingPull = false;
     _failures = 0;
     for (final key in secureStorageKeys) {
       await _secureStorage.delete(key: key);
@@ -636,6 +658,7 @@ class Vault {
     _indexKey = null;
     _keys = null;
     _lastPull = null;
+    _pendingPull = false;
     _failures = 0;
     await _db.close();
   }

@@ -226,10 +226,14 @@ class RawGlass extends StatelessWidget {
     super.key,
     required this.look,
     required this.radius,
+    this.stationary = false,
     this.child,
   });
 
   final GlassLook look;
+
+  /// A fixed dialog can sample the backdrop once it settles on Android.
+  final bool stationary;
 
   /// Of the corners. More than half of the height makes a capsule.
   final double radius;
@@ -255,7 +259,7 @@ class RawGlass extends StatelessWidget {
     // Moving a backdrop filter requires sampling the page behind it on
     // each frame. Android uses a tinted surface with the same rim instead.
     // Keep the selector lens transparent so its label stays visible.
-    if (Theme.of(context).platform == TargetPlatform.android) {
+    if (!stationary && Theme.of(context).platform == TargetPlatform.android) {
       final tint = look.blur == 0
           ? look.tint
           : look.tint.withValues(alpha: .86 + .14 * look.tint.a);

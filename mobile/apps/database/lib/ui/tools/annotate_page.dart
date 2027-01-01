@@ -3,12 +3,12 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
 import 'package:database/services/pdf/pdf_engine.dart';
 import 'package:database/ui/tools/organise_page.dart';
 import 'package:database/ui/tools/pdf_tool.dart';
 import 'package:database/ui/tools/tool_page.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Something that was drawn on a page. Places are fractions of the page, and sizes of its width.
@@ -57,7 +57,7 @@ class InkMark extends Mark {
   });
 
   @override
-  void paint(Canvas canvas, Rect page) {
+  void paint(Canvas canvas, Rect page, {bool dark = false}) {
     final path = Path();
     final first = _at(points.first, page);
     path.moveTo(first.dx, first.dy);
@@ -79,8 +79,13 @@ class InkMark extends Mark {
     canvas.drawPath(
       path,
       Paint()
-        ..color = color.withValues(alpha: opacity)
-        ..blendMode = opacity < 1 ? BlendMode.multiply : BlendMode.srcOver
+        ..color = (dark ? Color.lerp(color, Colors.white, .40)! : color)
+            .withValues(alpha: opacity)
+        ..blendMode = opacity == 1
+            ? BlendMode.srcOver
+            : dark
+            ? BlendMode.screen
+            : BlendMode.multiply
         ..style = PaintingStyle.stroke
         ..strokeWidth = width * page.width
         ..strokeCap = StrokeCap.round

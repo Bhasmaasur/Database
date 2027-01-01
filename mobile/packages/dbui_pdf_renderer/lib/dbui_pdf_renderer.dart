@@ -1,5 +1,7 @@
 import "package:flutter/services.dart";
 
+typedef PdfRead = Future<Uint8List> Function(int offset, int count);
+
 class PdfPasswordRequiredException implements Exception {
   const PdfPasswordRequiredException();
 }
@@ -22,7 +24,23 @@ class PdfException implements Exception {
 }
 
 class VaultPdfDocument {
-  VaultPdfDocument._(this._id, this.pageSizes);
+  VaultPdfDocument._(this._id, this.pageSizes, this._source);
+  final int? _source;
+  final _measured = <int>{0};
+
+  /// Measure only pages entering the viewport. The others use page one's size.
+  Future<bool> measure(int index) async {
+    if (_source == null || _measured.contains(index)) return false;
+    final result = await VaultPdfRenderer._invoke<List<Object?>>('pageSize', {
+      'id': _id,
+      'page': index + 1,
+    });
+    final size = Size(result![0]! as double, result[1]! as double);
+    _measured.add(index);
+    if (pageSizes[index] == size) return false;
+    pageSizes[index] = size;
+    return true;
+  }
 
   final int _id;
   final List<Size> pageSizes;
@@ -46,11 +64,53 @@ class VaultPdfDocument {
     return bytes;
   }
 
-  Future<void> close() => VaultPdfRenderer._invoke<void>("close", {"id": _id});
+  Future<void> close() {
+    VaultPdfRenderer._sources.remove(_source);
+    return VaultPdfRenderer._invoke<void>("close", {"id": _id});
+  }
 }
 
 class VaultPdfRenderer {
   static const _channel = MethodChannel("io.dbui/pdf_renderer");
+
+  static int _nextSource = 0;
+  static final _sources = <int, PdfRead>{};
+
+  static Future<Uint8List> _read(MethodCall call) async {
+    final args = call.arguments as Map;
+    final read = _sources[args['source']];
+    if (call.method != 'read' || read == null) {
+      throw PlatformException(code: 'closed');
+    }
+    try {
+      return await read(args['offset'] as int, args['count'] as int);
+    } catch (_) {
+      throw PlatformException(code: 'read_failed');
+    }
+  }
+
+  /// Android 8+ seekable, read-only source. No plaintext file is created.
+  static Future<VaultPdfDocument> openRange({
+    required int length,
+    required PdfRead read,
+    required int maxPages,
+    String? password,
+  }) async {
+    if (length <= 0) throw const PdfException('Empty PDF');
+    _channel.setMethodCallHandler(_read);
+    final source = ++_nextSource;
+    _sources[source] = read;
+    try {
+      return await _open(
+        {'source': source, 'length': length},
+        password,
+        maxPages,
+      );
+    } catch (_) {
+      _sources.remove(source);
+      rethrow;
+    }
+  }
 
   static Future<VaultPdfDocument> open(
     String path, {
@@ -77,9 +137,18 @@ class VaultPdfRenderer {
     });
     final widths = (reply!["widths"]! as List).cast<double>();
     final heights = (reply["heights"]! as List).cast<double>();
-    return VaultPdfDocument._(reply["id"]! as int, [
-      for (var i = 0; i < widths.length; i++) Size(widths[i], heights[i]),
-    ]);
+    final count = reply['count'] as int? ?? widths.length;
+    final sizes = count == 0
+        ? <Size>[]
+        : List<Size>.filled(count, Size(widths.first, heights.first));
+    for (var i = 1; i < widths.length; ++i) {
+      sizes[i] = Size(widths[i], heights[i]);
+    }
+    return VaultPdfDocument._(
+      reply["id"]! as int,
+      sizes,
+      source['source'] as int?,
+    );
   }
 
   static Future<T?> _invoke<T>(String method, Map<String, Object?> args) async {

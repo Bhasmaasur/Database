@@ -3,11 +3,11 @@ library;
 
 import 'dart:io';
 
-import 'package:flutter/services.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:database/main.dart' as app;
 import 'package:database/vault/stores/drive_store.dart';
 import 'package:database/vault/vault.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../vault/fake_drive.dart';
@@ -85,7 +85,7 @@ void main() {
       List.filled(500, (status: 503, reason: 'backendError')),
     );
     await phone.tap(find.byTooltip('Add item'));
-    await phone.tap('Save locations of real-world items');
+    await phone.tap('Physical record');
     await phone.type(0, 'Spare key');
     await phone.type(1, 'Under the pot');
     await phone.tap('Save', last: true);

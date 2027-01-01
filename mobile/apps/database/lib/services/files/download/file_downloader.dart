@@ -1,10 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:dio/dio.dart' show ProgressCallback;
-import 'package:vault_crypto_api/vault_crypto_api.dart';
-import 'package:vault_pure_utils/vault_pure_utils.dart';
-import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:database/service_locator.dart';
 import 'package:database/services/configuration.dart';
 import 'package:database/services/documents/document.dart';
@@ -14,7 +10,12 @@ import 'package:database/services/files/working_copies.dart';
 import 'package:database/src/rust/api/stream_api.dart';
 import 'package:database/vault/remote_store.dart';
 import 'package:database/vault/vault.dart';
+import 'package:dio/dio.dart' show ProgressCallback;
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:logging/logging.dart';
+import 'package:uuid/uuid.dart';
+import 'package:vault_crypto_api/vault_crypto_api.dart';
+import 'package:vault_pure_utils/vault_pure_utils.dart';
 
 final _logger = Logger("FileDownloader");
 
@@ -77,6 +78,8 @@ Future<File?> downloadAndDecrypt(
       ? cachedDecryptedFilePath
       : getTemporaryDecryptedFilePath(file);
   final File decryptedFile = File(decryptedFilePath);
+  // Never expose a partial plaintext cache entry, even on process death.
+  final partial = File('$decryptedFilePath.${const Uuid().v4()}.part');
 
   final startTime = DateTime.now().millisecondsSinceEpoch;
 
@@ -93,7 +96,8 @@ Future<File?> downloadAndDecrypt(
 
     final inMemory = DocumentMemory.instance[file.uploadedFileID!];
     if (inMemory != null) {
-      return await decryptedFile.writeAsBytes(inMemory, flush: true);
+      await partial.writeAsBytes(inMemory, flush: true);
+      return await partial.rename(decryptedFilePath);
     }
 
     if (downloadManager.enableResumableDownload(file.fileSize)) {
@@ -140,28 +144,16 @@ Future<File?> downloadAndDecrypt(
         : null;
     try {
       fakeProgress?.start();
-      if (await decryptedFile.exists()) {
-        await decryptedFile.delete();
-      }
       await decryptFile(
         source: encryptedFilePath,
-        target: decryptedFilePath,
+        target: partial.path,
         key: fileKey,
         header: CryptoUtil.base642bin(file.fileDecryptionHeader!),
       );
+      return await partial.rename(decryptedFilePath);
+    } finally {
       fakeProgress?.stop();
-    } catch (e, s) {
-      fakeProgress?.stop();
-      _logger.severe("Critical: $logPrefix failed to decrypt", e, s);
-      try {
-        if (await decryptedFile.exists()) {
-          await decryptedFile.delete();
-        }
-      } catch (_) {}
-      return null;
     }
-
-    return decryptedFile;
   } on StoreException {
     // The caller tells the user why.
     rethrow;
@@ -169,6 +161,7 @@ Future<File?> downloadAndDecrypt(
     _logger.severe("$logPrefix failed to download or decrypt", e, s);
     return null;
   } finally {
+    if (await partial.exists()) await deleteWorkingCopy(partial);
     await deleteWorkingCopy(encryptedFile);
   }
 }
