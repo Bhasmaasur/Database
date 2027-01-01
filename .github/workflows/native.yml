@@ -1,0 +1,42 @@
+name: Document streaming and storage
+on:
+  workflow_dispatch:
+  push:
+    branches: ['verify/**']
+    paths: ['.github/workflows/native.yml', 'rust/**', 'mobile/apps/database/lib/services/documents/**']
+permissions:
+  contents: read
+jobs:
+  streaming:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_source.py
+      - name: Compile the native document reader with locked dependencies
+        working-directory: rust
+        env:
+          CARGO_PROFILE_RELEASE_OPT_LEVEL: '1'
+          CARGO_PROFILE_RELEASE_DEBUG: '0'
+          CARGO_BUILD_JOBS: '3'
+        run: |
+          rustup default stable
+          cargo build --locked --release -p database-frb --features flutter
+      - name: Prepare host tests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libsodium-dev libsqlite3-dev
+          git clone --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          bash scripts/prepare_model.sh
+      - name: Exercise document streaming, restoration and login storage with synthetic data
+        working-directory: mobile
+        run: |
+          flutter pub get
+          (cd packages/strings && flutter gen-l10n)
+          cd apps/database
+          flutter test -j 1 test/services/documents/document_stream_test.dart \
+            test/services/profile_storage_test.dart test/services/private_records_test.dart \
+            test/vault/phone_only_test.dart test/vault/vault_sync_test.dart test/vault/drive_store_test.dart

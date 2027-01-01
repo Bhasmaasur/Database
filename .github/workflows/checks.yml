@@ -3,6 +3,7 @@ name: Database checks
 on:
   push:
     branches: [main, 'verify/**']
+    paths-ignore: ['.github/workflows/checks.yml', '.github/workflows/native.yml']
   pull_request:
   workflow_dispatch:
 
