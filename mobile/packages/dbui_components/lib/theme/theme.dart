@@ -83,6 +83,12 @@ class ComponentTheme {
   }
 
   static ThemeData _theme(ColorTokens colors, Brightness brightness) {
+    final scrim = colors.specialScrim.withValues(
+      alpha: brightness == Brightness.dark ? .46 : .25,
+    );
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(24),
+    );
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
@@ -118,6 +124,17 @@ class ComponentTheme {
         seedColor: colors.primary,
         brightness: brightness,
         primary: colors.primary,
+        onPrimary: colors.onPrimary,
+        onSurface: colors.textBase,
+        onSurfaceVariant: colors.textLight,
+        surfaceContainer: colors.fillLight,
+        surfaceContainerHigh: colors.fillLight,
+        surfaceContainerHighest: colors.fillDark,
+        secondaryContainer: Color.alphaBlend(
+          colors.primary.withValues(alpha: .16),
+          colors.fillLight,
+        ),
+        onSecondaryContainer: colors.textBase,
         error: colors.warning,
         surface: colors.backgroundBase,
       ),
@@ -131,13 +148,20 @@ class ComponentTheme {
         labelMedium: TextStyles.mini,
         labelSmall: TextStyles.tiny,
       ),
-      popupMenuTheme: PopupMenuThemeData(color: colors.fillLight),
-      drawerTheme: const DrawerThemeData(scrimColor: Colors.black54),
-      bottomSheetTheme: const BottomSheetThemeData(
-        modalBarrierColor: Colors.black54,
+      popupMenuTheme: PopupMenuThemeData(
+        color: colors.fillLight,
+        shape: shape,
+        surfaceTintColor: Colors.transparent,
+      ),
+      drawerTheme: DrawerThemeData(scrimColor: scrim),
+      bottomSheetTheme: BottomSheetThemeData(
+        modalBarrierColor: scrim,
+        backgroundColor: colors.fillLight,
+        surfaceTintColor: Colors.transparent,
       ),
       dialogTheme: DialogThemeData(
-        barrierColor: Colors.black54,
+        shape: shape,
+        barrierColor: scrim,
         backgroundColor: colors.fillLight,
         surfaceTintColor: Colors.transparent,
       ),

@@ -2,21 +2,22 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
-import 'package:vault_strings/vault_strings.dart';
-import 'package:vault_ui/utils/toast_util.dart';
-import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
 import 'package:database/services/scanner/scan_session_controller.dart';
 import 'package:database/services/scanner/scanner_models.dart';
+import 'package:database/ui/components/glass_windows.dart';
 import 'package:database/ui/components/selection_bar.dart';
 import 'package:database/ui/components/text_input_sheet.dart';
 import 'package:database/ui/pages/scanner/delayed_reveal.dart';
 import 'package:database/ui/pages/scanner/scan_projection.dart';
 import 'package:database/ui/pages/scanner/scanner_crop_page.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
+import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:vault_strings/vault_strings.dart';
+import 'package:vault_ui/utils/toast_util.dart';
 
 class ScannerPageHero extends StatelessWidget {
   const ScannerPageHero({
@@ -239,7 +240,7 @@ class _ScannerReviewPageState extends State<ScannerReviewPage>
     final split = await showDialog<double>(
       context: context,
       builder: (ctx) => StatefulBuilder(
-        builder: (ctx, update) => Dialog(
+        builder: (ctx, update) => GlassDialog(
           child: SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(16),

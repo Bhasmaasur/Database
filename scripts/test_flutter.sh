@@ -6,6 +6,7 @@ flutter pub get
 (cd packages/strings && flutter gen-l10n)
 (cd packages/logging && flutter test -j 1 test/names_test.dart)
 (cd packages/dbui_pdf_renderer && flutter test -j 1 test/dbui_pdf_renderer_test.dart)
+(cd packages/ui && flutter test -j 1 test/components)
 cd apps/database
 flutter test -j 1 \
   test/startup_registration_test.dart \
@@ -13,6 +14,10 @@ flutter test -j 1 \
   test/ui/reader_tools_test.dart \
   test/ui/split_plan_test.dart \
   test/ui/signature_gallery_test.dart \
+  test/services/studio_formats_test.dart \
+  test/ui/glass_windows_test.dart \
+  test/ui/vector_preview_test.dart \
+  test/ui/pages/file_upload_screen_test.dart \
   test/ui/navigation_performance_test.dart \
   test/ui/compare_pages_test.dart \
   test/ui/pages/pdf_viewer_page_test.dart \

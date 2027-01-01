@@ -13,6 +13,7 @@ class GlassSurface extends StatelessWidget {
     required this.child,
     this.borderRadius = const BorderRadius.all(Radius.circular(100)),
     this.hasShadow = true,
+    this.stationary,
     this.kind = GlassKind.control,
     this.tint,
     this.look,
@@ -23,6 +24,10 @@ class GlassSurface extends StatelessWidget {
   /// The same at all corners.
   final BorderRadius borderRadius;
   final bool hasShadow;
+
+  /// Floating windows can sample the backdrop. Repeated scrolling controls
+  /// keep the lighter treatment to avoid a separate blur for every row.
+  final bool? stationary;
   final GlassKind kind;
 
   /// For glass in a colour, like the one button that a page is about.
@@ -40,6 +45,8 @@ class GlassSurface extends StatelessWidget {
       final glass = RawGlass(
         look: look ?? GlassLook.of(context, kind, tint: tint),
         radius: radius,
+        stationary:
+            stationary ?? (kind == GlassKind.sheet || kind == GlassKind.panel),
         child: child,
       );
       if (!hasShadow) return glass;

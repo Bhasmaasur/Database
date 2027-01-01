@@ -2,10 +2,6 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
-import 'package:flutter/services.dart';
-import 'package:image/image.dart' as img;
 import 'package:database/pages/model/markdown.dart';
 import 'package:database/pages/model/page_content.dart';
 import 'package:database/pages/page_export.dart';
@@ -16,6 +12,7 @@ import 'package:database/services/workbench/paper.dart';
 import 'package:database/services/workbench/passage_index.dart';
 import 'package:database/services/workbench/review.dart';
 import 'package:database/services/workbench/speech.dart';
+import 'package:database/ui/components/glass_windows.dart';
 import 'package:database/ui/components/text_input_sheet.dart';
 import 'package:database/ui/tools/clip_page.dart';
 import 'package:database/ui/tools/file_picker_page.dart';
@@ -26,6 +23,10 @@ import 'package:database/ui/tools/read_pdf.dart';
 import 'package:database/ui/tools/result_page.dart';
 import 'package:database/ui/tools/tool_file.dart';
 import 'package:database/ui/tools/tool_page.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
+import 'package:flutter/services.dart';
+import 'package:image/image.dart' as img;
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -185,7 +186,7 @@ Future<void> processLocal(
       'Check redactions',
       'Text that should have been removed',
     ),
-    PdfTool.resize => showModalBottomSheet<String>(
+    PdfTool.resize => showGlassOptions<String>(
       context: context,
       builder: (ctx) => SafeArea(
         child: Column(
@@ -393,7 +394,7 @@ Future<void> _replace(
     return all;
   });
   if (hits == null || !context.mounted) return;
-  final which = await showModalBottomSheet<int>(
+  final which = await showGlassOptions<int>(
     context: context,
     builder: (ctx) => SafeArea(
       child: ListView.builder(

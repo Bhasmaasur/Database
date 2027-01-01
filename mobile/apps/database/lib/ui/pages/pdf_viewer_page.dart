@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import "package:database/services/documents/document.dart";
 import "package:database/services/ocr/document_ocr.dart";
+import 'package:database/ui/components/glass_windows.dart';
 import 'package:database/ui/components/text_input_sheet.dart';
 import "package:database/ui/viewer/copy_recognized_text.dart";
 import 'package:database/ui/viewer/document_paper.dart';
@@ -477,25 +478,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
             return;
           }
           if (!_ink.dirty) return;
-          final discard = await showDialog<bool>(
-            context: context,
-            builder: (ctx) => AlertDialog(
-              title: const Text('Leave without saving?'),
-              content: const Text(
-                'Your latest handwriting will be lost. Choose Keep editing to save a marked copy.',
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(ctx, true),
-                  child: const Text('Discard'),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.pop(ctx, false),
-                  child: const Text('Keep editing'),
-                ),
-              ],
-            ),
-          );
+          final discard = await confirmDiscardInk(context);
           if (!context.mounted || !mounted) return;
           if (discard == true) {
             Navigator.of(context).pop();

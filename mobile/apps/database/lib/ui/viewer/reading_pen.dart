@@ -6,6 +6,7 @@ import 'dart:ui' show PointerDeviceKind;
 import 'package:database/services/documents/document.dart';
 import 'package:database/services/pdf/pdf_engine.dart'
     show PdfEngine, newPdfPath;
+import 'package:database/ui/components/glass_windows.dart';
 import 'package:database/ui/tools/annotate_page.dart' show InkMark;
 import 'package:database/ui/tools/result_page.dart';
 import 'package:database/ui/tools/tool_file.dart';
@@ -328,7 +329,7 @@ class _ReadingPenState extends State<ReadingPen> {
   }
 
   Future<void> options() async {
-    await showModalBottomSheet<void>(
+    await showGlassOptions<void>(
       context: context,
       builder: (ctx) => SafeArea(
         child: StatefulBuilder(

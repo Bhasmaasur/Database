@@ -1,11 +1,11 @@
-import "package:dbui_components/dbui_components.dart";
-import "package:dbui_components/hugeicons.dart";
-import "package:vault_strings/vault_strings.dart";
 import "package:database/models/selected_collections.dart";
 import "package:database/models/selected_files.dart";
 import "package:database/services/collections/models/collection.dart";
 import "package:database/services/files/sync/models/file.dart";
+import "package:dbui_components/dbui_components.dart";
+import "package:dbui_components/hugeicons.dart";
 import "package:material_ui/material_ui.dart";
+import "package:vault_strings/vault_strings.dart";
 
 class SelectionAction {
   const SelectionAction({
@@ -113,6 +113,7 @@ class SelectionBar extends StatelessWidget {
                 Expanded(
                   child: LiquidTouch(
                     child: GlassSurface(
+                      stationary: true,
                       child: SizedBox(
                         height: FloatingBarComponent.height,
                         child: Padding(

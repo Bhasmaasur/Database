@@ -5,6 +5,7 @@ import 'package:dbui_components/dbui_components.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vault_strings/vault_strings.dart';
+import 'package:vault_ui/utils/toast_util.dart' show showToast;
 
 final appUpdates = AppUpdates(
   ServiceLocator.instance.prefs,
@@ -27,11 +28,7 @@ Future<void> checkForUpdates(
     release = await appUpdates.check(manual: manual);
   } catch (_) {
     if (context.mounted && manual && visible()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not check for updates. Try again later.'),
-        ),
-      );
+      showToast(context, 'Could not check for updates. Try again later.');
     }
     return;
   }
@@ -43,9 +40,7 @@ Future<void> checkForUpdates(
   }
   if (release == null) {
     if (manual) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No newer stable release found.')),
-      );
+      showToast(context, 'No newer stable release found.');
     }
     return;
   }

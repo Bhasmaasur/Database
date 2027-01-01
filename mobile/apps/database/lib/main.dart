@@ -2,19 +2,6 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:adaptive_theme/adaptive_theme.dart';
-import 'package:vault_accounts/services/user_service.dart';
-import 'package:vault_base/models/key_attributes.dart';
-import 'package:dbui_components/dbui_components.dart' as components;
-import 'package:vault_crypto_api/vault_crypto_api.dart';
-import 'package:vault_crypto_dart_adapter/vault_crypto_dart_adapter.dart';
-import 'package:vault_lock_screen/lock_screen_settings.dart';
-import 'package:vault_lock_screen/ui/app_lock.dart';
-import 'package:vault_lock_screen/ui/lock_screen.dart';
-import 'package:vault_logging/logging.dart';
-import 'package:vault_network/network.dart';
-import "package:vault_strings/vault_strings.dart";
-import "package:vault_ui/theme/theme_config.dart";
-import 'package:flutter/services.dart';
 import 'package:database/app.dart';
 import 'package:database/core/locale.dart';
 import 'package:database/pages/page_store.dart';
@@ -40,6 +27,8 @@ import 'package:database/vault/stores/telegram_store.dart';
 import 'package:database/vault/vault.dart';
 import 'package:database/vault/vault_accounts_client.dart';
 import 'package:database/vault/vault_http_adapter.dart';
+import 'package:dbui_components/dbui_components.dart' as components;
+import 'package:flutter/services.dart';
 import "package:material_ui/material_ui.dart";
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
@@ -47,8 +36,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 // The pinned plugin's public export is conditional on dart.library.ffi.
 // Resolve the Android entry point explicitly for this native application.
 // Recheck this path when upgrading sodium_libs.
+// ignore: implementation_imports
 import 'package:sodium_libs/src/platforms/sodium_android.dart'
     show SodiumAndroid;
+import 'package:vault_accounts/services/user_service.dart';
+import 'package:vault_base/models/key_attributes.dart';
+import 'package:vault_crypto_api/vault_crypto_api.dart';
+import 'package:vault_crypto_dart_adapter/vault_crypto_dart_adapter.dart';
+import 'package:vault_lock_screen/lock_screen_settings.dart';
+import 'package:vault_lock_screen/ui/app_lock.dart';
+import 'package:vault_lock_screen/ui/lock_screen.dart';
+import 'package:vault_logging/logging.dart';
+import 'package:vault_network/network.dart';
+import "package:vault_strings/vault_strings.dart";
+import "package:vault_ui/theme/theme_config.dart";
 
 final _logger = Logger("main");
 @visibleForTesting
@@ -203,8 +204,8 @@ class _StartupFailure extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
-    theme: ThemeData.light(),
-    darkTheme: ThemeData.dark(),
+    theme: AppColors.instance.themeFor(Brightness.light),
+    darkTheme: AppColors.instance.themeFor(Brightness.dark),
     home: Scaffold(
       body: SafeArea(
         child: Center(
@@ -243,7 +244,7 @@ Future<void> _init(void Function(String) stage) async {
   stage('settings');
   final SharedPreferences preferences = await SharedPreferences.getInstance();
   AppColors.instance.init(preferences);
-  if (!Platform.isAndroid) await components.LiquidGlass.load();
+  await components.LiquidGlass.load();
   final PackageInfo packageInfo = await PackageInfo.fromPlatform();
 
   stage('crypto');

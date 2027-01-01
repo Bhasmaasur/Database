@@ -1,15 +1,14 @@
-import 'dart:ui';
-
+import 'package:dbui_components/dbui_components.dart'
+    show GlassKind, GlassSurface;
+import 'package:material_ui/material_ui.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:vault_ui/components/buttons/button_widget.dart';
 import 'package:vault_ui/components/buttons/models/button_result.dart';
 import 'package:vault_ui/components/components_constants.dart';
 import 'package:vault_ui/components/separators.dart';
 import 'package:vault_ui/theme/colors.dart';
-import 'package:vault_ui/theme/effects.dart';
-import 'package:vault_ui/theme/vault_theme.dart';
 import 'package:vault_ui/theme/material_compatibility.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:vault_ui/theme/vault_theme.dart';
 
 enum ActionSheetType { defaultActionSheet, iconOnly }
 
@@ -71,9 +70,6 @@ class ActionSheetWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final isTitleAndBodyNull =
         title == null && bodyWidget == null && body == null;
-    final blur = MediaQuery.of(context).platformBrightness == Brightness.light
-        ? blurMuted
-        : blurBase;
     final extraWidth = MediaQuery.of(context).size.width - restrictedMaxWidth;
     final double? horizontalPadding = extraWidth > 0 ? extraWidth / 2 : null;
     return Padding(
@@ -83,42 +79,34 @@ class ActionSheetWidget extends StatelessWidget {
         horizontalPadding ?? 12,
         32,
       ),
-      child: Container(
-        decoration: BoxDecoration(boxShadow: shadowMenuLight),
-        child: ClipRRect(
-          borderRadius: const BorderRadius.all(Radius.circular(8)),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-            child: Container(
-              color: backdropMutedDark,
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(
-                  24,
-                  24,
-                  24,
-                  isTitleAndBodyNull ? 24 : 28,
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    isTitleAndBodyNull
-                        ? const SizedBox.shrink()
-                        : Padding(
-                            padding: const EdgeInsets.only(bottom: 36),
-                            child: ContentContainerWidget(
-                              title: title,
-                              bodyWidget: bodyWidget,
-                              body: body,
-                              bodyHighlight: bodyHighlight,
-                              actionSheetType: actionSheetType,
-                              isCheckIconGreen: isCheckIconGreen,
-                            ),
-                          ),
-                    ActionButtons(actionButtons),
-                  ],
-                ),
-              ),
-            ),
+      child: GlassSurface(
+        kind: GlassKind.sheet,
+        borderRadius: BorderRadius.circular(30),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(
+            24,
+            24,
+            24,
+            isTitleAndBodyNull ? 24 : 28,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              isTitleAndBodyNull
+                  ? const SizedBox.shrink()
+                  : Padding(
+                      padding: const EdgeInsets.only(bottom: 36),
+                      child: ContentContainerWidget(
+                        title: title,
+                        bodyWidget: bodyWidget,
+                        body: body,
+                        bodyHighlight: bodyHighlight,
+                        actionSheetType: actionSheetType,
+                        isCheckIconGreen: isCheckIconGreen,
+                      ),
+                    ),
+              ActionButtons(actionButtons),
+            ],
           ),
         ),
       ),
@@ -148,7 +136,7 @@ class ContentContainerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = getVaultTextTheme(context);
     final bool bodyMissing = body == null && bodyWidget == null;
-    debugPrint("body missing $bodyMissing");
+    final colors = getVaultColorScheme(context);
     return Column(
       mainAxisSize: MainAxisSize.min,
       //todo: set cross axis to center when icon should be shown in place of body
@@ -160,7 +148,7 @@ class ContentContainerWidget extends StatelessWidget {
             ? const SizedBox.shrink()
             : Text(
                 title!,
-                style: textTheme.largeBold.copyWith(color: textBaseDark),
+                style: textTheme.largeBold.copyWith(color: colors.textBase),
               ),
         title == null || bodyMissing
             ? const SizedBox.shrink()
@@ -173,7 +161,7 @@ class ContentContainerWidget extends StatelessWidget {
                         : Text(
                             body!,
                             style: textTheme.body.copyWith(
-                              color: textMutedDark,
+                              color: colors.textMuted,
                             ),
                           ))
             : Icon(
@@ -181,7 +169,7 @@ class ContentContainerWidget extends StatelessWidget {
                 size: 48,
                 color: isCheckIconGreen
                     ? getVaultColorScheme(context).primary700
-                    : strokeBaseDark,
+                    : colors.textBase,
               ),
         actionSheetType == ActionSheetType.defaultActionSheet &&
                 bodyHighlight != null
@@ -189,7 +177,7 @@ class ContentContainerWidget extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 19.0),
                 child: Text(
                   bodyHighlight!,
-                  style: textTheme.body.copyWith(color: textBaseDark),
+                  style: textTheme.body.copyWith(color: colors.textBase),
                 ),
               )
             : const SizedBox.shrink(),

@@ -1,12 +1,13 @@
 import "package:dbui_components/dbui_components.dart";
 import 'package:dbui_components/hugeicons.dart';
+import "package:flutter/services.dart";
+import "package:logging/logging.dart";
+import "package:material_ui/material_ui.dart";
 import "package:vault_lock_screen/lock_screen_settings.dart";
 import "package:vault_lock_screen/ui/lock_screen_confirm_password.dart";
 import "package:vault_lock_screen/ui/lock_screen_submit_fab.dart";
 import "package:vault_strings/vault_strings.dart";
-import "package:flutter/services.dart";
-import "package:logging/logging.dart";
-import "package:material_ui/material_ui.dart";
+import 'package:vault_ui/utils/toast_util.dart' show showToast;
 
 class LockScreenPassword extends StatefulWidget {
   const LockScreenPassword({super.key, this.verify = false});
@@ -121,9 +122,7 @@ class _LockScreenPasswordState extends State<LockScreenPassword> {
       Logger("AppLock").warning("Could not verify the password", error, stack);
       if (mounted) {
         _passwordController.clear();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.strings.somethingWentWrong)),
-        );
+        showToast(context, context.strings.somethingWentWrong);
       }
       return;
     }
@@ -137,9 +136,7 @@ class _LockScreenPasswordState extends State<LockScreenPassword> {
       return;
     }
     _passwordController.clear();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(context.strings.incorrectPasswordTitle)),
-    );
+    showToast(context, context.strings.incorrectPasswordTitle);
     await HapticFeedback.vibrate();
   }
 

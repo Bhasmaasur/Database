@@ -1,16 +1,16 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
-import 'package:dbui_components/dbui_components.dart';
-import 'package:vault_ui/utils/toast_util.dart';
 import 'package:database/services/collections/collections_service.dart';
+import 'package:database/services/documents/document.dart';
 import 'package:database/services/files/sync/models/file.dart';
 import 'package:database/services/files/upload/file_upload_service.dart';
 import 'package:database/services/files/working_copies.dart';
-import 'package:database/ui/tools/tool_file.dart';
+import 'package:database/services/workbench/studio_formats.dart';
 import 'package:database/ui/tools/tool_page.dart';
+import 'package:dbui_components/dbui_components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vault_ui/utils/toast_util.dart';
 
 /// Changes a text file.
 class TextEditorPage extends StatefulWidget {
@@ -23,7 +23,7 @@ class TextEditorPage extends StatefulWidget {
 }
 
 class _TextEditorPageState extends State<TextEditorPage> {
-  static const _longest = 400 * 1024;
+  StudioText? _original;
 
   final _text = TextEditingController();
   String? _before;
@@ -41,15 +41,22 @@ class _TextEditorPageState extends State<TextEditorPage> {
   }
 
   Future<void> _load() async {
-    final file = ToolFile.stored(widget.file);
+    final file = StoredDocument(widget.file);
     final text = await runJob(context, 'Opening…', (progress) async {
-      final bytes = await (await file.content(
-        onProgress: progress,
-      )).readAsBytes();
-      if (bytes.length > _longest) return null;
-      return utf8.decode(bytes);
+      try {
+        final stream = await file.stream();
+        if (stream.size > studioLimit('.txt')) return null;
+        final data = await studioData(
+          await stream.bytes(onProgress: progress),
+          '.txt',
+        );
+        if (data is! StudioText) return null;
+        _original = data;
+        return data.text;
+      } finally {
+        file.close();
+      }
     });
-    file.close();
     if (!mounted) return;
     if (text == null) {
       showToast(
@@ -67,8 +74,8 @@ class _TextEditorPageState extends State<TextEditorPage> {
     final done = await runJob(context, 'Saving…', (_) async {
       final copy = File(newUploadPath('text.txt'));
       await copy.parent.create(recursive: true);
-      await copy.writeAsString(_text.text);
       try {
+        await copy.writeAsBytes(await _original!.encodeAsync(_text.text));
         await FileUploader.instance.replace(widget.file, copy);
         await CollectionService.instance.sync();
       } finally {
@@ -98,6 +105,10 @@ class _TextEditorPageState extends State<TextEditorPage> {
               builder: (context) => TextField(
                 contextMenuBuilder: (_, state) => GlassTextMenu(state: state),
                 controller: _text,
+                autocorrect: false,
+                enableSuggestions: false,
+                smartQuotesType: SmartQuotesType.disabled,
+                smartDashesType: SmartDashesType.disabled,
                 expands: true,
                 maxLines: null,
                 textAlignVertical: TextAlignVertical.top,

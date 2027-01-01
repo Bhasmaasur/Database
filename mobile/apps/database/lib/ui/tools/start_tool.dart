@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:vault_ui/utils/toast_util.dart';
-import 'package:flutter/services.dart';
+
+import 'package:database/services/documents/document_kind.dart';
 import 'package:database/services/files/sync/models/file.dart';
 import 'package:database/services/pdf/pdf_engine.dart';
+import 'package:database/services/workbench/studio_formats.dart';
 import 'package:database/ui/pages/pdf_viewer_page.dart';
 import 'package:database/ui/pages/scanner/scanner_capture_page.dart';
 import 'package:database/ui/tools/annotate_page.dart';
@@ -31,7 +32,9 @@ import 'package:database/ui/tools/web_to_pdf_page.dart';
 import 'package:database/ui/tools/workshop.dart';
 import 'package:database/ui/viewer/viewer_toolbar.dart';
 import 'package:database/utils/file_util.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vault_ui/utils/toast_util.dart';
 
 /// Starts a tool, with [file] if the user is looking at one already.
 Future<void> startTool(
@@ -73,33 +76,11 @@ Future<void> startTool(
         kinds: tool == PdfTool.media
             ? mediaKinds
             : tool == PdfTool.textFile
-            ? const {
-                '.txt',
-                '.md',
-                '.csv',
-                '.tsv',
-                '.html',
-                '.xml',
-                '.json',
-                '.log',
-                '.yaml',
-                '.yml',
-                '.py',
-                '.dart',
-                '.js',
-                '.kt',
-                '.java',
-                '.sql',
-                '.srt',
-                '.css',
-                '.sh',
-                '.ini',
-                '.toml',
-              }
+            ? {...DocumentKind.text.suffixes, '.svg', '.svgz'}
             : office
             ? officeKinds
             : tool == PdfTool.photo
-            ? imageKinds
+            ? {...imageKinds, ...studioPictures, '.svg', '.svgz'}
             : tool == PdfTool.textFilePdf
             ? const {'.txt', '.tsv', '.log'}
             : const <String>{},

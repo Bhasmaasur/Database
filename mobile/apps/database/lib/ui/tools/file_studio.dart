@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:math' as math;
@@ -10,25 +9,21 @@ import 'package:database/services/documents/document_kind.dart';
 import 'package:database/services/documents/document_stream.dart';
 import 'package:database/services/pdf/pdf_engine.dart';
 import 'package:database/services/workbench/office.dart';
+import 'package:database/services/workbench/studio_formats.dart';
+import 'package:database/ui/components/glass_windows.dart';
 import 'package:database/ui/tools/clip_page.dart';
 import 'package:database/ui/tools/result_page.dart';
 import 'package:database/ui/tools/tool_file.dart';
 import 'package:database/ui/tools/tool_page.dart';
+import 'package:database/ui/viewer/vector_preview.dart';
 import 'package:dbui_components/dbui_components.dart';
 import 'package:dbui_components/hugeicons.dart';
 import 'package:image/image.dart' as img;
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 
-const officeKinds = {
-  '.docx',
-  '.xlsx',
-  '.pptx',
-  '.odt',
-  '.ods',
-  '.odp',
-  '.epub',
-};
+export 'package:database/services/workbench/studio_formats.dart'
+    show officeKinds;
 
 Future<File> writtenCopy(List<int> bytes, String extension) async {
   final target = File(
@@ -66,29 +61,11 @@ Future<void> fileStudio(
       final result = await runJob(context, 'Opening…', (progress) async {
         final stream = await document.stream();
         Object data = 'bytes';
-        // The ZIP reader needs a complete archive. Keep the existing size
-        // limit, but parse it from authenticated memory instead of a temp file.
-        if (!raw &&
-            officeKinds.contains(ext) &&
-            stream.size <= 16 * 1024 * 1024) {
-          final bytes = await stream.bytes(onProgress: progress);
-          data = await _officeFromBytes(bytes, ext);
-        } else if (!raw && stream.size <= 2 * 1024 * 1024) {
-          final bytes = await stream.bytes(onProgress: progress);
-          try {
-            final text = utf8.decode(bytes);
-            if (!text.contains('\x00')) {
-              data = (
-                text,
-                bytes.length >= 3 &&
-                    bytes[0] == 239 &&
-                    bytes[1] == 187 &&
-                    bytes[2] == 191,
-              );
-            }
-          } on FormatException {
-            // Use the byte viewer.
-          }
+        if (!raw && stream.size <= studioLimit(ext)) {
+          data = await studioData(
+            await stream.bytes(onProgress: progress),
+            ext,
+          );
         }
         final first = data == 'bytes'
             ? await stream.readAt(0, math.min(256, stream.size))
@@ -136,33 +113,11 @@ Future<void> fileStudio(
     }
     final data = await runJob(context, 'Reading…', (_) async {
       if (!raw && kind == DocumentKind.image) return 'image';
-      if (!raw && await file.length() <= 16 * 1024 * 1024) {
-        if (officeKinds.contains(ext)) {
-          return await Isolate.run(() {
-            try {
-              return OfficeFile(file.readAsBytesSync(), ext.substring(1));
-            } catch (_) {
-              return 'bytes';
-            }
-          });
-        }
-        if (await file.length() <= 2 * 1024 * 1024 &&
-            kind != DocumentKind.video &&
-            kind != DocumentKind.audio) {
-          try {
-            final bytes = await file.readAsBytes();
-            final text = utf8.decode(bytes);
-            if (!text.contains('\x00')) {
-              return (
-                text,
-                bytes.length >= 3 &&
-                    bytes[0] == 239 &&
-                    bytes[1] == 187 &&
-                    bytes[2] == 191,
-              );
-            }
-          } on FormatException catch (_) {}
-        }
+      if (!raw &&
+          kind != DocumentKind.video &&
+          kind != DocumentKind.audio &&
+          await file.length() <= studioLimit(ext)) {
+        return studioData(await file.readAsBytes(), ext);
       }
       return 'bytes';
     });
@@ -177,14 +132,6 @@ Future<void> fileStudio(
     source.close();
   }
 }
-
-Future<Object> _officeFromBytes(Uint8List bytes, String ext) => Isolate.run(() {
-  try {
-    return OfficeFile(bytes, ext.substring(1));
-  } catch (_) {
-    return 'bytes';
-  }
-});
 
 class _Studio extends StatefulWidget {
   const _Studio(
@@ -207,9 +154,7 @@ class _Studio extends StatefulWidget {
 
 class _StudioState extends State<_Studio> {
   late final _input = TextEditingController(
-    text: widget.data is (String, bool)
-        ? (widget.data as (String, bool)).$1
-        : '',
+    text: widget.data is StudioText ? (widget.data as StudioText).text : '',
   );
   final _edits = <int, String>{};
   final _patch = <int, int>{};
@@ -243,7 +188,7 @@ class _StudioState extends State<_Studio> {
     final data = widget.data;
     final ext = pdf
         ? '.pdf'
-        : data == 'image'
+        : data == 'image' || data is StudioPicture
         ? '.png'
         : _ext;
     final target = await runJob(context, 'Preparing copy…', (_) async {
@@ -260,11 +205,14 @@ class _StudioState extends State<_Studio> {
         final changes = Map.of(_edits);
         return writtenCopy(await _writeOffice(data, changes), ext);
       }
-      if (data is (String, bool)) {
-        return writtenCopy([
-          if (data.$2) ...[239, 187, 191],
-          ...utf8.encode(_input.text),
-        ], ext);
+      if (data is StudioText) {
+        return writtenCopy(await data.encodeAsync(_input.text), ext);
+      }
+      if (data is StudioPicture) {
+        return writtenCopy(
+          await _transform(data.png, _turn, _mirror, _gray, _square),
+          ext,
+        );
       }
       if (data == 'image') {
         final file = await PdfEngine.instance.prepareImage(widget.file!);
@@ -319,7 +267,7 @@ class _StudioState extends State<_Studio> {
       ..selection = TextSelection(baseOffset: 0, extentOffset: text.length);
     final value = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => GlassAlert(
         title: Text(label),
         content: TextField(
           controller: field,
@@ -516,9 +464,13 @@ class _StudioState extends State<_Studio> {
   }
 
   Widget _image(double inset) {
-    Widget photo = Image.file(
-      widget.file!,
-      cacheWidth: 1200,
+    final data = widget.data;
+    Widget photo = Image(
+      image: ResizeImage.resizeIfNeeded(
+        1600,
+        null,
+        data is StudioPicture ? MemoryImage(data.png) : FileImage(widget.file!),
+      ),
       fit: BoxFit.contain,
       errorBuilder: (_, e, s) => const Text('Preview unavailable'),
     );
@@ -607,7 +559,11 @@ class _StudioState extends State<_Studio> {
             ),
           ],
         ),
-        _hint('Exports a still PNG. Large pictures may be resized.'),
+        _hint(
+          data is StudioPicture
+              ? 'Exports the first image as a flat PNG. The original stays intact.'
+              : 'Exports a still PNG. Large pictures may be resized.',
+        ),
       ],
     );
   }
@@ -619,7 +575,7 @@ class _StudioState extends State<_Studio> {
       title: widget.source.name,
       canPop: !_changed,
       actions: [
-        if (data is OfficeFile || data is (String, bool))
+        if (data is OfficeFile || data is StudioText && !data.drawing)
           RoundButtonComponent(
             icon: const HugeIcon(icon: HugeIcons.strokeRoundedDoc01),
             tooltip: 'Export text to PDF',
@@ -638,19 +594,25 @@ class _StudioState extends State<_Studio> {
         builder: (ctx) {
           final inset = ToolInset.of(ctx);
           if (data is OfficeFile) return _office(data, inset);
-          if (data == 'image') return _image(inset);
+          if (data == 'image' || data is StudioPicture) return _image(inset);
           if (data == 'bytes') return _bytes(inset);
+          final editor = TextField(
+            controller: _input,
+            expands: true,
+            maxLines: null,
+            textAlignVertical: TextAlignVertical.top,
+            autocorrect: false,
+            enableSuggestions: false,
+            smartQuotesType: SmartQuotesType.disabled,
+            smartDashesType: SmartDashesType.disabled,
+            onChanged: (_) => _changed ? null : setState(() => _changed = true),
+            decoration: const InputDecoration(border: InputBorder.none),
+          );
           return Padding(
             padding: EdgeInsets.fromLTRB(18, 8, 18, inset + 14),
-            child: TextField(
-              controller: _input,
-              expands: true,
-              maxLines: null,
-              textAlignVertical: TextAlignVertical.top,
-              onChanged: (_) =>
-                  _changed ? null : setState(() => _changed = true),
-              decoration: const InputDecoration(border: InputBorder.none),
-            ),
+            child: data is StudioText && data.drawing
+                ? VectorPreview(source: () => _input.text, editor: editor)
+                : editor,
           );
         },
       ),
@@ -661,13 +623,15 @@ class _StudioState extends State<_Studio> {
 Future<Uint8List> _writeOffice(OfficeFile doc, Map<int, String> changes) =>
     Isolate.run(() => doc.save(changes));
 Future<Uint8List> _transform(
-  String path,
+  Object source,
   int turns,
   bool mirror,
   bool gray,
   bool square,
 ) => Isolate.run(() {
-  final bytes = File(path).readAsBytesSync();
+  final bytes = source is Uint8List
+      ? source
+      : File(source as String).readAsBytesSync();
   final info = img.findDecoderForData(bytes)?.startDecode(bytes);
   if (info == null || info.width * info.height > 24000000) {
     throw const PdfProblem('Try a smaller picture.');

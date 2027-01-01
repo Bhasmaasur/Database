@@ -1,8 +1,8 @@
 import 'dart:io';
 
+import 'package:database/services/files/phone_files.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:database/services/files/phone_files.dart';
 import 'package:path/path.dart' as p;
 
 import '../../test_utils/configuration_test_util.dart';
@@ -57,6 +57,51 @@ void main() {
 
     await PhoneFiles.instance.discard(files[7]);
     expect(files.any((file) => file.existsSync()), isFalse);
+  });
+
+  test('mixed shares preserve text and links and defer file reads', () async {
+    const link = 'https://example.org/path?a=1&b=%20#frag';
+    const note = '  नमस्ते 👋\nnext line  ';
+    answer = (call) => call.method == 'takeShared'
+        ? [
+            {'uri': 'content://files/1', 'name': 'image.svg'},
+            {'text': note, 'extension': 'txt'},
+            {'text': link, 'extension': 'txt'},
+            {'text': '<p>Hello</p>', 'extension': 'html'},
+          ]
+        : null;
+    final phone = PhoneFiles.instance;
+    final batch = await phone.takeShared();
+    expect(batch, hasLength(4));
+    expect(batch.any((file) => file.existsSync()), isFalse);
+    expect(phone.sourceOf(batch.first), 'content://files/1');
+    expect(p.basename(batch[2].path), startsWith('Link '));
+    for (final file in batch.skip(1)) {
+      expect(phone.sourceOf(file), isNull);
+      await phone.prepare(file);
+      await phone.prepare(file);
+    }
+    expect(batch[1].readAsStringSync(), note);
+    expect(batch[2].readAsStringSync(), link);
+    expect(batch[3].readAsStringSync(), '<p>Hello</p>');
+    expect(p.extension(batch[2].path), '.txt');
+    expect(p.extension(batch[3].path), '.html');
+    expect(calls.single.method, 'takeShared');
+    for (final file in batch) {
+      await phone.discard(file);
+      expect(file.existsSync(), isFalse);
+    }
+  });
+
+  test('cancelled shared text is discarded before any write', () async {
+    answer = (_) => [
+      {'text': 'Private note'},
+    ];
+    final phone = PhoneFiles.instance;
+    final file = (await phone.takeShared()).single;
+    await phone.discard(file);
+    await phone.prepare(file);
+    expect(file.existsSync(), isFalse);
   });
 
   test('says why a file cannot be uploaded', () async {

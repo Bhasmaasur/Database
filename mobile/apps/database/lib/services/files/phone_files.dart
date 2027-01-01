@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:vault_base/models/user_facing_error.dart';
-import 'package:flutter/services.dart';
 import 'package:database/services/files/working_copies.dart';
+import 'package:flutter/services.dart';
 import 'package:logging/logging.dart';
+import 'package:vault_base/models/user_facing_error.dart';
 
 /// The user's files elsewhere on the phone: those picked or shared to be saved in this app, and
 /// those downloaded from it.
@@ -22,6 +22,7 @@ class PhoneFiles {
 
   /// Where the content is, by the path that it gets when it is needed.
   final Map<String, String> _sources = {};
+  final Map<String, String> _sharedText = {};
   int _awake = 0;
 
   /// Lets the user pick any number of files. They do not exist before [prepare].
@@ -44,8 +45,29 @@ class PhoneFiles {
     );
     return [
       for (final file in found ?? const <Map<Object?, Object?>>[])
-        _register(file['uri']! as String, file['name']! as String),
+        if (file['text'] case final String text)
+          _registerText(text, html: file['extension'] == 'html')
+        else
+          _register(file['uri']! as String, file['name']! as String),
     ];
+  }
+
+  File _registerText(String text, {required bool html}) {
+    final url = Uri.tryParse(text.trim());
+    final link =
+        url != null &&
+        (url.isScheme('https') || url.isScheme('http')) &&
+        url.host.isNotEmpty &&
+        !text.trim().contains(RegExp(r'\s'));
+    final label = html
+        ? 'Shared HTML'
+        : link
+        ? 'Link'
+        : 'Shared text';
+    final stamp = DateTime.now().toIso8601String().replaceAll(':', '-');
+    final path = newUploadPath("$label $stamp.${html ? 'html' : 'txt'}");
+    _sharedText[path] = text;
+    return File(path);
   }
 
   File _register(String uri, String name) {
@@ -59,6 +81,21 @@ class PhoneFiles {
 
   /// Makes sure that a picked file can be read.
   Future<void> prepare(File file) async {
+    final text = _sharedText[file.path];
+    if (text != null) {
+      try {
+        await file.parent.create(recursive: true);
+        await file.writeAsString(text);
+        _sharedText.remove(file.path);
+      } on FileSystemException catch (e) {
+        await deleteWorkingCopy(file);
+        if (e.osError?.errorCode == 28) {
+          throw const PhoneFilesException.noSpace();
+        }
+        rethrow;
+      }
+      return;
+    }
     final source = _sources[file.path];
     if (source == null || await file.exists()) return;
     try {
@@ -80,6 +117,7 @@ class PhoneFiles {
   /// Frees the space of a file that is no longer needed. The user's own file stays where it is.
   Future<void> discard(File file) async {
     _sources.remove(file.path);
+    _sharedText.remove(file.path);
     await deleteWorkingCopy(file);
   }
 

@@ -282,7 +282,13 @@ class _HomePageState extends UploaderPageState<HomePage>
   Future<void> _uploadSharedFiles() async {
     try {
       final files = await PhoneFiles.instance.takeShared();
-      if (files.isNotEmpty && mounted) await uploadFiles(files);
+      if (!mounted) {
+        for (final file in files) {
+          await PhoneFiles.instance.discard(file);
+        }
+        return;
+      }
+      if (files.isNotEmpty) await uploadFiles(files);
     } catch (e, s) {
       _logger.severe('Could not take shared files', e, s);
       if (mounted) await showDatabaseErrorSheet(context, e);
@@ -712,6 +718,7 @@ class _HomePageState extends UploaderPageState<HomePage>
         if (!isSearchActive) activateSearchWithQuery('');
       },
       child: GlassSurface(
+        stationary: true,
         hasShadow: false,
         child: TextInputComponent(
           controller: searchController,
