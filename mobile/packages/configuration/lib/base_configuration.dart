@@ -1,6 +1,11 @@
 import 'dart:async';
 import 'dart:io' as io;
+import 'dart:typed_data';
 
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vault_base/models/database.dart';
 import 'package:vault_base/models/key_attributes.dart';
 import 'package:vault_configuration/app_identity.dart';
@@ -10,11 +15,7 @@ import 'package:vault_events/event_bus.dart';
 import 'package:vault_events/models/endpoint_updated_event.dart';
 import 'package:vault_events/models/signed_out_event.dart';
 import 'package:vault_logging/logging.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vault_secure_storage/secure_storage.dart';
 
 export 'package:vault_configuration/app_identity.dart';
 
@@ -45,7 +46,7 @@ abstract class BaseConfiguration {
   late SharedPreferences _preferences;
   String? _key;
   String? _secretKey;
-  late FlutterSecureStorage _secureStorage;
+  late DeviceStorage _secureStorage;
   late String _cacheDirectory;
   late String _tempDocumentsDirPath;
   late List<VaultBaseDatabase> _databases;
@@ -67,19 +68,19 @@ abstract class BaseConfiguration {
     _tempDocumentsDirPath =
         "${p.join((await getApplicationCacheDirectory()).path, "temp")}${p.separator}";
     _preferences = await SharedPreferences.getInstance();
-    _secureStorage = const FlutterSecureStorage(
-      iOptions: IOSOptions(
-        accessibility: KeychainAccessibility.first_unlock_this_device,
+    _secureStorage = DeviceStorage(
+      const FlutterSecureStorage(
+        iOptions: IOSOptions(
+          accessibility: KeychainAccessibility.first_unlock_this_device,
+        ),
       ),
     );
-    // Set up folders before keys so the cache directory is initialized before
-    // _setupKeys() can trigger an auto-logout whose cleanup needs it.
     await _setupFolders();
     await _setupKeys();
-    _logger.info("User ID: ${getUserID()}");
   }
 
   Future<void> logout({bool autoLogout = false}) async {
+    resetVolatilePassword();
     await _clearTempFolderOnLogout();
     _cachedToken = null;
     _isTokenUnavailable = false;
@@ -146,7 +147,9 @@ abstract class BaseConfiguration {
 
   Future<void> setToken(String token) async {
     await _storeTokenSecurely(token);
-    await _preferences.remove(tokenKey);
+    if (!await _preferences.remove(tokenKey)) {
+      throw StateError("Legacy token cleanup failed");
+    }
     _cachedToken = token;
     _isTokenUnavailable = false;
   }
@@ -156,7 +159,9 @@ abstract class BaseConfiguration {
     if (await _secureStorage.read(key: tokenKey) != token) {
       throw StateError("Token was not saved to secure storage");
     }
-    await _preferences.setBool(hasSecureTokenKey, true);
+    if (!await _preferences.setBool(hasSecureTokenKey, true)) {
+      throw StateError("Token marker write failed");
+    }
   }
 
   Future<void> setEncryptedToken(
@@ -269,60 +274,27 @@ abstract class BaseConfiguration {
   }
 
   Future<void> _setupKeys() async {
+    _cachedToken = _key = _secretKey = null;
     _isTokenUnavailable = false;
+    final old = _preferences.getString(tokenKey);
+    final marked = _preferences.getBool(hasSecureTokenKey) == true;
+    if (!marked && old == null) return;
     try {
-      _cachedToken = _preferences.getString(tokenKey);
-      if (_cachedToken != null) {
-        try {
-          final storedToken = _preferences.containsKey(hasSecureTokenKey)
-              ? await _secureStorage.read(key: tokenKey)
-              : null;
-          if (storedToken == _cachedToken) {
-            await _preferences.remove(tokenKey);
-          } else {
-            await _storeTokenSecurely(_cachedToken!);
-          }
-        } catch (e, s) {
-          _logger.warning("Failed to move token to secure storage", e, s);
-        }
-      } else if (_preferences.containsKey(hasSecureTokenKey)) {
-        try {
-          _cachedToken = await _secureStorage.read(key: tokenKey);
-        } on PlatformException {
-          _isTokenUnavailable = true;
-          rethrow;
-        }
-        if (_cachedToken == null) {
-          _logger.warning("No token found in secure storage");
-          await logout(autoLogout: true);
-          return;
-        }
-      } else {
-        await resetSecureStorage();
-        return;
+      final token = marked ? await _secureStorage.read(key: tokenKey) : old;
+      if (token == null || token.isEmpty) {
+        throw StateError('Session unavailable');
       }
-      _key = await _secureStorage.read(key: keyKey);
-      if (_key == null) {
-        _logger.warning("No key found in secure storage");
-        await logout(autoLogout: true);
-      }
-      _secretKey = await _secureStorage.read(key: secretKeyKey);
-    } catch (e, s) {
-      _logger.severe("Configuration init failed", e, s);
-      // BadPaddingException can mean Android secure storage is inaccessible.
-      // https://github.com/mogol/flutter_secure_storage/issues/541
-      if (e is PlatformException) {
-        final PlatformException error = e;
-        final bool isBadPaddingError =
-            error.toString().contains('BadPaddingException') ||
-            (error.message ?? '').contains('BadPaddingException');
-        if (isBadPaddingError) {
-          await logout(autoLogout: true);
-          return;
-        }
-      } else {
-        rethrow;
-      }
+      final key = await _secureStorage.read(key: keyKey);
+      if (key == null) throw StateError('Device key unavailable');
+      final secret = await _secureStorage.read(key: secretKeyKey);
+      if (old != null) await setToken(token);
+      _cachedToken = token;
+      _key = key;
+      _secretKey = secret;
+    } catch (_) {
+      // A temporarily unavailable device key must never trigger logout.
+      _isTokenUnavailable = true;
+      rethrow;
     }
   }
 

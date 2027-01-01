@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:vault_crypto_api/vault_crypto_api.dart';
 import 'package:database/services/documents/document.dart';
 import 'package:logging/logging.dart';
 import 'package:path/path.dart' as p;
+import 'package:vault_crypto_api/vault_crypto_api.dart';
 
 /// Lets the phone's player read films and music as if they were on a website. They are fetched and
 /// decrypted on the way, from wherever the player wants to start.
@@ -70,7 +70,17 @@ class DocumentServer {
   Future<void> _answer(HttpRequest request) async {
     final response = request.response;
     try {
-      final document = _documents[request.uri.pathSegments.firstOrNull];
+      response.headers.set(HttpHeaders.cacheControlHeader, 'no-store');
+      response.headers.set('X-Content-Type-Options', 'nosniff');
+      final allowed =
+          (request.method == 'GET' || request.method == 'HEAD') &&
+          request.headers['origin'] == null &&
+          request.headers['referer'] == null &&
+          request.uri.pathSegments.length == 1 &&
+          !request.uri.hasQuery;
+      final document = allowed
+          ? _documents[request.uri.pathSegments.single]
+          : null;
       if (document == null) {
         response.statusCode = HttpStatus.notFound;
         return await response.close();

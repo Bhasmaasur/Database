@@ -75,9 +75,11 @@ internal class UpdateInstaller(private val activity: Activity) : MethodChannel.M
         fun signers(info: PackageInfo) =
             if (Build.VERSION.SDK_INT >= 28) info.signingInfo?.apkContentsSigners?.toSet()
             else info.signatures?.toSet()
-        val trusted = signers(current)
+        val trusted = signers(current) ?: return false
+        val certificate = trusted.singleOrNull() ?: return false
+        if (!ReleaseIdentity.matches(certificate.toByteArray())) return false
         return update.packageName == activity.packageName && update.versionName == version &&
-            code(update) > code(current) && !trusted.isNullOrEmpty() && signers(update) == trusted
+            code(update) > code(current) && signers(update) == trusted
     }
 
     @Suppress("DEPRECATION")

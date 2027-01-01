@@ -12,6 +12,14 @@ From 1.11.0, Database checks GitHub for stable releases once a day when you use 
 
 Older builds need one manual update. Back up your files first. Open the new APK and choose **Update**. If Android rejects it, leave your current installation and its storage intact. Check the version, package name and signing certificate. Clearing app data can erase a local vault.
 
+## Archive
+
+Available in the 1.12.2 source. Touch and hold an uploaded file or a folder, select more files or folders of the same kind if needed, and choose **Archive**. Open the box icon beside the backup button on **Home**. Tap a folder to browse it. Tap a document, photo, audio file or video to open it directly. Search works in the current view.
+
+To put an item back, touch and hold it in the main **Archive** list and choose **Unarchive**. A folder keeps its contents together. Items you archived separately stay in Archive when you restore their parent folder. Standalone pages written in Database cannot be archived individually.
+
+Archive keeps the original data in the vault and syncs the archive status with your configured backup. It does not free up storage or add a separate lock. Older versions may still show these files in Home.
+
 ## Share to Database
 
 In another Android app, select text, a link or one or more files. Tap **Share → Database**, review the items, choose a destination and tap **Save**. You can rename or remove an item before saving.

@@ -71,7 +71,7 @@ class Previews(private val context: Context) : MethodChannel.MethodCallHandler {
                 make(source, kind, small, large)
             } catch (e: Throwable) {
                 // A strange file is no reason not to save it. That includes running out of memory.
-                Log.w(TAG, "No preview", e)
+                Log.w(TAG, "No preview")
                 null
             }
             main.post { result.success(made) }
@@ -99,7 +99,7 @@ class Previews(private val context: Context) : MethodChannel.MethodCallHandler {
         return try {
             decode(source, longest)
         } catch (e: IOException) {
-            Log.i(TAG, "Trying another way", e)
+            Log.i(TAG, "Trying another way")
             decodeOld(source, longest)
         }
     }

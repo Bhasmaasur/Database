@@ -47,6 +47,30 @@ class FolderTree {
     }
   }
 
+  /// Derive inherited archive status from the cycle-safe tree. Descendants
+  /// retain their own flags so restoring a parent respects earlier choices.
+  late final Set<int> archivedIDs = _archivedIDs();
+
+  Set<int> _archivedIDs() {
+    final ids = <int>{};
+    for (final (folder, _) in list()) {
+      if (folder.type.canNest &&
+          (folder.isArchived() || ids.contains(_parents[folder.id]))) {
+        ids.add(folder.id);
+      }
+    }
+    return ids;
+  }
+
+  FolderTree get active => archivedIDs.isEmpty
+      ? this
+      : FolderTree(_folders.values.where((f) => !archivedIDs.contains(f.id)));
+
+  List<Collection> get archivedRoots => [
+    for (final folder in _folders.values)
+      if (folder.type.canNest && folder.isArchived()) folder,
+  ];
+
   /// The current state of a folder, or null if it is gone.
   Collection? operator [](int id) => _folders[id];
 

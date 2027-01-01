@@ -4,7 +4,7 @@ Please keep sensitive reports private. Use the repository's **Security** tab to 
 
 Include the app build, Android version, affected feature and a minimal example using made-up data. Exclude documents, login codes, passwords, API credentials, signing keys, recovery keys and account identifiers.
 
-The current test target is Database 1.12.0 for Android. Device testing and an independent security review are still pending.
+The current test target is Database 1.12.2 for Android. Device testing and an independent security review are still pending.
 
 ## Checking a build
 
@@ -24,3 +24,28 @@ sha256sum Database-1.12.0.apk
 ```
 
 For phone troubleshooting, include build number 49 and the Android version. Keep your current installation intact if the signature differs.
+
+## Android security checks for 1.12.2, build 51
+
+This source needs a full native build and device testing. Never replace only the Flutter bundle. The Android host must provide the protected-storage channel. Do not test the first migration on a phone holding the only copy of a vault.
+
+The updater checks the downloaded bytes, package, version and signing certificate. It also checks the public fingerprint above. A future release certificate change requires a planned migration. Development copies signed with a different key cannot install updates through this flow.
+
+Run the build guide tests and the following checks in Bash with a known-good release APK. The signing key stays offline. Only the public certificate is needed.
+
+```bash
+set -euo pipefail
+python3 scripts/test_security.py
+cd mobile/apps/database
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+sdk="$ANDROID_HOME/platforms/android-36/android.jar"
+src=android/app/src/main/java/app/database/vault
+apksigner verify --print-certs-pem "$KNOWN_RELEASE_APK" | openssl x509 -outform der > "$work/release.der"
+javac -cp "$sdk" -d "$work" "$src"/{DeviceSecrets,WebOrigin,ReleaseIdentity}.java tool/Test{DeviceSecrets,WebOrigin,ReleaseIdentity}.java
+for test in DeviceSecrets WebOrigin ReleaseIdentity; do
+  java -ea -cp "$sdk:$work" "app.database.vault.Test$test" "$work/release.der"
+done
+```
+
+On Android 8 and a recent Android phone, upgrade a test vault with a device lock set. Compare document contents before and after migration. Test sign-out with a disposable synced account. Verify removal of login records after a restart. Exercise screenshots, Recents, browser cleanup after interruptions, invalid certificates, the system file chooser, Word conversion and a signed update. Confirm files, annotations and searches still work with the updated PDF library.

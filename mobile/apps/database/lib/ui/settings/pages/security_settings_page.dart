@@ -1,11 +1,13 @@
+import "dart:io" show Platform;
+
+import "package:database/utils/bottom_sheet_illustration.dart";
 import "package:dbui_components/dbui_components.dart";
 import "package:dbui_components/hugeicons.dart";
+import "package:material_ui/material_ui.dart";
 import "package:vault_lock_screen/local_authentication_service.dart";
 import "package:vault_lock_screen/lock_screen_settings.dart";
 import "package:vault_lock_screen/ui/lock_screen_options.dart";
 import "package:vault_strings/vault_strings.dart";
-import "package:database/utils/bottom_sheet_illustration.dart";
-import "package:material_ui/material_ui.dart";
 
 class SecuritySettingsPage extends StatefulWidget {
   const SecuritySettingsPage({super.key});
@@ -35,7 +37,9 @@ class _SecuritySettingsPageState extends State<SecuritySettingsPage> {
             _buildAppLockItem(context),
             SettingsItem(
               title: l10n.allowScreenshots,
-              subtitle: l10n.allowScreenshotsDetails,
+              subtitle: Platform.isAndroid
+                  ? "Only on the signed-out welcome screen. Private screens always stay protected."
+                  : l10n.allowScreenshotsDetails,
               wrapText: true,
               icon: HugeIcons.strokeRoundedSmartPhone01,
               tint: context.componentColors.primary,

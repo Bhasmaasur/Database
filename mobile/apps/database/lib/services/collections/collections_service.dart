@@ -2,12 +2,6 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:vault_events/event_bus.dart';
-import 'package:vault_events/models/signed_in_event.dart';
-import "package:vault_events/models/trigger_logout_event.dart";
-import 'package:vault_strings/vault_strings.dart';
-import "package:vault_ui/utils/toast_util.dart";
-import "package:flutter/foundation.dart";
 import 'package:database/core/errors.dart';
 import 'package:database/events/collections_updated_event.dart';
 import 'package:database/events/user_details_refresh_event.dart';
@@ -24,9 +18,15 @@ import "package:database/services/trash/trash_service.dart";
 import "package:database/utils/collection_list_util.dart";
 import "package:database/utils/crypto_helper.dart";
 import "package:database/utils/folder_tree.dart";
+import "package:flutter/foundation.dart";
 import 'package:logging/logging.dart';
 import "package:material_ui/material_ui.dart";
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vault_events/event_bus.dart';
+import 'package:vault_events/models/signed_in_event.dart';
+import "package:vault_events/models/trigger_logout_event.dart";
+import 'package:vault_strings/vault_strings.dart';
+import "package:vault_ui/utils/toast_util.dart";
 
 /// Takes back what was just done.
 typedef Undo = Future<void> Function();
@@ -52,6 +52,7 @@ class CollectionService {
     _db = VaultDB.instance;
     _apiClient = CollectionApiClient.instance;
     _prefs = preferences;
+    _archivedCounts.clear();
 
     Bus.instance.on<SignedInEvent>().listen((event) async {
       _logger.info("User signed in, starting initial sync.");
@@ -101,6 +102,7 @@ class CollectionService {
     }
     await _db.updateCollections(collections);
     for (final collection in collections) {
+      _archivedCounts.remove(collection.id);
       _collectionIDToCollections[collection.id] = collection;
     }
     final List<Future<bool>> fileFutures = [];
@@ -204,7 +206,19 @@ class CollectionService {
 
   /// Which folder is in which.
   Future<FolderTree> getFolderTree() async =>
-      FolderTree(await getCollections());
+      FolderTree(await getCollections()).active;
+
+  Future<Set<int>> filesInArchivedFolders(FolderTree tree) =>
+      _db.fileIDsIn(tree.archivedIDs);
+
+  Future<List<DatabaseFile>> pickerFiles() async {
+    final ids = await filesInArchivedFolders(
+      FolderTree(await getCollections()),
+    );
+    return (await getAllFiles())
+        .where((file) => !file.isArchived && !ids.contains(file.uploadedFileID))
+        .toList();
+  }
 
   /// Moves folders, with all that is in them, into another one. Without [into] they go to the top.
   /// What it returns moves them back.
@@ -239,20 +253,28 @@ class CollectionService {
   /// The files right in [folder], or those on the home screen, which are in none.
   Future<List<DatabaseFile>> getFilesRightIn(Collection? folder) async {
     if (folder != null) {
+      final files = await getFilesInCollection(folder);
+      final hidden = folder.type.canNest
+          ? const <int>{}
+          : await filesInArchivedFolders(FolderTree(await getCollections()));
       return PageStore.instance.withoutInner(
-        await getFilesInCollection(folder),
+        files.where(
+          (file) => !file.isArchived && !hidden.contains(file.uploadedFileID),
+        ),
       );
     }
     final files = <int?, DatabaseFile>{};
     final inFolders = <int?>{};
     for (final collection in await getCollections()) {
       for (final file in await getFilesInCollection(collection)) {
+        if (file.isArchived) continue;
         files[file.uploadedFileID] = file;
         if (collection.type.canNest) inFolders.add(file.uploadedFileID);
       }
     }
     inFolders.forEach(files.remove);
-    int timeOf(DatabaseFile file) => file.changedTime ?? file.modificationTime ?? 0;
+    int timeOf(DatabaseFile file) =>
+        file.changedTime ?? file.modificationTime ?? 0;
     // The newest first, as on the home screen.
     return PageStore.instance.withoutInner(files.values.toList())
       ..sort((a, b) => timeOf(b).compareTo(timeOf(a)));
@@ -370,8 +392,10 @@ class CollectionService {
   }) async {
     final collections = await getCollections();
     final int userID = Configuration.instance.getUserID()!;
+    final hidden = FolderTree(collections).archivedIDs;
 
     return collections.where((c) {
+      if (hidden.contains(c.id)) return false;
       if (c.type == CollectionType.uncategorized && c.isOwner(userID)) {
         return false;
       }
@@ -403,9 +427,14 @@ class CollectionService {
     return _db.getCollectionsForFile(file);
   }
 
+  // Home reads every folder on refresh. Reuse that work for tile counts
+  // without storing the archive status outside the encrypted payload.
+  final _archivedCounts = <int, int>{};
+
   Future<List<DatabaseFile>> getFilesInCollection(Collection collection) async {
     try {
       final files = await _db.getFilesInCollection(collection);
+      _archivedCounts[collection.id] = files.where((f) => f.isArchived).length;
       return files;
     } catch (e) {
       _logger.severe(
@@ -416,9 +445,18 @@ class CollectionService {
   }
 
   /// Without what is only shown in another page.
-  Future<int> getFileCount(Collection collection) async =>
-      await _db.getFileCount(collection) -
-      await PageStore.instance.countInside(collection);
+  Future<int> getFileCount(Collection collection) async {
+    if (!_archivedCounts.containsKey(collection.id)) {
+      await getFilesInCollection(collection);
+    }
+    final count = await _db.getFileCount(collection);
+    return max(
+      0,
+      count -
+          await PageStore.instance.countInside(collection) -
+          (_archivedCounts[collection.id] ?? 0),
+    );
+  }
 
   Future<int> getFileSize(DatabaseFile file) async {
     int fileSize;
@@ -666,8 +704,15 @@ class CollectionService {
     try {
       final files = await _db.getFilesInCollection(collection);
 
+      // A folder's delete confirmation only lists active items. Rescue
+      // archived files first, just as when deleting a folder but keeping files.
+      final archived = files.where((file) => file.isArchived).toList();
+      if (archived.isNotEmpty) {
+        await moveFilesFromCurrentCollection(null, collection, archived);
+      }
       if (files.isNotEmpty) {
         for (final file in files) {
+          if (file.isArchived) continue;
           final fileCollections = await getCollectionsForFile(file);
           for (final fileCollection in fileCollections) {
             await trashFile(file, fileCollection, runSync: false);
@@ -732,7 +777,8 @@ class CollectionService {
         .getAllFilesGroupByCollectionID(uploadedIDs);
 
     // Preserve another album membership instead of moving to Uncategorized.
-    for (MapEntry<int, List<DatabaseFile>> entry in collectionToFilesMap.entries) {
+    for (MapEntry<int, List<DatabaseFile>> entry
+        in collectionToFilesMap.entries) {
       if (!await _isAutoMoveCandidate(
         collection.id,
         entry.key,

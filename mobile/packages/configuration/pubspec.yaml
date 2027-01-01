@@ -21,6 +21,8 @@ dependencies:
   # Upgrade only after this is fixed or with a migration.
   # https://github.com/juliansteenbakker/flutter_secure_storage/issues/870#issuecomment-2777447937
   flutter_secure_storage: 9.0.0
+  vault_secure_storage:
+    path: ../secure_storage
   path: 1.9.1
   path_provider: 2.1.5
   shared_preferences: 2.5.4

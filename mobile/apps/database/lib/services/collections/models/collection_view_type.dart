@@ -49,8 +49,6 @@ CollectionViewType getCollectionViewType(Collection c, int userID) {
   } else if (c.isHidden()) {
     return CollectionViewType.hiddenOwnedCollection;
   }
-  debugPrint(
-    "Unknown collection type for collection ${c.id}, falling back to default",
-  );
+  debugPrint('Local operation reported a diagnostic');
   return CollectionViewType.ownedCollection;
 }

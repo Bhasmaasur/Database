@@ -33,13 +33,16 @@ def toml(file):
 private = re.compile(
     rb'-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----|'
     rb'gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{22,}|'
+    rb'xox[baprs]-[a-zA-Z0-9-]{12,}|sk-(?:proj-)?[A-Za-z0-9_-]{30,}|'
+    rb'(?i:(?:storePassword|keyPassword|client_secret|api[_-]?key|apiHash|access_token)'
+    rb'''\s*[:=]\s*["'][a-zA-Z0-9_./+-]{16,}["'])|'''
     rb'AIza[\w-]{35}|AKIA[A-Z0-9]{16}|GOCSPX-[\w-]{28}|'
     rb'\b\d{8,12}:[\w-]{35}\b'
 )
 excluded = {'.jks', '.pfx', '.pem', '.p12', '.key', '.ks', '.keystore',
             '.db', '.sqlite', '.sqlite3', '.session', '.apk', '.aab', '.idsig'}
 blocked = {'local.properties', 'key.properties', 'keystore.properties',
-           'google-services.json', 'googleservice-info.plist', 'credentials.json'}
+           'id_rsa', 'id_ed25519', 'service-account.json', 'google-services.json', 'googleservice-info.plist', 'credentials.json'}
 paths = files()
 for p in paths:
     rel = p.relative_to(ROOT)

@@ -1,6 +1,6 @@
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
-import 'package:vault_strings/vault_strings.dart';
+import 'dart:async';
+
+import 'package:database/services/configuration.dart';
 import 'package:database/ui/components/app_logo.dart';
 import 'package:database/ui/components/system_bars.dart';
 import 'package:database/vault/remote_store.dart';
@@ -8,11 +8,59 @@ import 'package:database/vault/ui/connect_flow.dart';
 import 'package:database/vault/ui/drive_folder_page.dart';
 import 'package:database/vault/ui/telegram_connect_page.dart';
 import 'package:database/vault/vault.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vault_lock_screen/lock_screen_settings.dart';
+import 'package:vault_strings/vault_strings.dart';
 
 /// What the app is for, and how to begin.
-class OnboardingPage extends StatelessWidget {
+class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
+
+  @override
+  State<OnboardingPage> createState() => _OnboardingPageState();
+}
+
+class _OnboardingPageState extends State<OnboardingPage> {
+  final _privacy = LockScreenSettings.instance;
+  bool _entering = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final current = ModalRoute.isCurrentOf(context) == true;
+    if (!current) {
+      unawaited(_privacy.showWelcomeScreen(publicWelcome: false));
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _entering || ModalRoute.of(context)?.isCurrent != true) {
+        return;
+      }
+      if (Vault.instance.connection == null &&
+          !Configuration.instance.hasAccountOnDevice) {
+        unawaited(_privacy.showWelcomeScreen(publicWelcome: true));
+      }
+    });
+  }
+
+  Future<void> _start(Future<void> Function(BuildContext) open) async {
+    if (_entering) return;
+    _entering = true;
+    try {
+      await _privacy.showWelcomeScreen(publicWelcome: false);
+      if (mounted) await open(context);
+    } finally {
+      _entering = false;
+    }
+  }
+
+  @override
+  void dispose() {
+    unawaited(_privacy.showWelcomeScreen(publicWelcome: false));
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,21 +121,21 @@ class OnboardingPage extends StatelessWidget {
                             ButtonComponent(
                               variant: ButtonComponentVariant.neutral,
                               label: l10n.connectTelegram,
-                              onTap: () => _connectTelegram(context),
+                              onTap: () => _start(_connectTelegram),
                               shouldSurfaceExecutionStates: false,
                             ),
                             const SizedBox(height: 12),
                             ButtonComponent(
                               variant: ButtonComponentVariant.neutral,
                               label: l10n.useGoogleDriveInstead,
-                              onTap: () => _connectDrive(context),
+                              onTap: () => _start(_connectDrive),
                               shouldSurfaceExecutionStates: false,
                             ),
                             const SizedBox(height: 4),
                             ButtonComponent(
                               variant: ButtonComponentVariant.link,
                               label: l10n.useWithoutAccount,
-                              onTap: () => ConnectFlow.usePhoneOnly(context),
+                              onTap: () => _start(ConnectFlow.usePhoneOnly),
                               shouldSurfaceExecutionStates: false,
                             ),
                           ],

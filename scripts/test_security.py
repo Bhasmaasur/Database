@@ -1,0 +1,40 @@
+"""Static Android configuration checks. Also test the merged APK on a device."""
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+root = Path(__file__).resolve().parents[1]
+main = root / 'mobile/apps/database/android/app/src/main'
+xml = main / 'res/xml'
+attr = '{http://schemas.android.com/apk/res/android}'
+app = ET.parse(main / 'AndroidManifest.xml').find('application')
+assert app.get(attr+'allowBackup') == app.get(attr+'fullBackupContent') == 'false'
+assert app.get(attr+'dataExtractionRules') == '@xml/data_extraction_rules'
+rules = ET.parse(xml / 'data_extraction_rules.xml')
+for method in ('cloud-backup', 'device-transfer'):
+    entries = rules.find(method)
+    assert {x.get('domain') for x in entries if x.tag == 'exclude' and x.get('path') == '.'} == {
+        'root', 'file', 'database', 'sharedpref', 'external',
+        'device_root', 'device_file', 'device_database', 'device_sharedpref'}
+assert app.get(attr+'usesCleartextTraffic') == 'false'
+network = ET.parse(xml / 'network_security_config.xml')
+assert network.find('base-config').get('cleartextTrafficPermitted') == 'false'
+assert [el.text for el in network.findall('.//domain')] == ['127.0.0.1']
+assert [el.get('src') for el in network.findall('.//certificates')] == ['system']
+assert [a.get(attr+'name') for a in app if a.get(attr+'exported') == 'true'] == ['.MainActivity']
+assert app.find('provider').get(attr+'exported') == 'false'
+assert [(el.tag, el.get('path')) for el in ET.parse(xml / 'file_paths.xml').getroot()] == [
+    ('cache-path', 'cache/open_handoff/'), ('cache-path', 'updates/')]
+native = main / 'kotlin/app/database/vault'
+installer = (native / 'UpdateInstaller.kt').read_text()
+for required in ('ReleaseIdentity.matches(certificate.toByteArray())', 'sha256(apk) == digest',
+                 'code(update) > code(current)', 'signers(update) == trusted',
+                 'update.packageName == activity.packageName',
+                 'update.versionName == version', 'FLAG_GRANT_READ_URI_PERMISSION'):
+    assert required in installer
+web = (native / 'pdf/WebPageView.kt').read_text()
+assert 'handler.cancel()' in web and 'handler.proceed()' not in web
+assert 'addJavascriptInterface' not in web and 'allowContentAccess = false' in web
+assert 'MIXED_CONTENT_NEVER_ALLOW' in web and 'allowFileAccess = false' in web
+assert 'FLAG_SECURE' in (native / 'MainActivity.kt').read_text()
+assert 'FLAG_GRANT_WRITE_URI_PERMISSION' not in (native / 'FileOpener.kt').read_text()
+print('Android source configuration checks passed')

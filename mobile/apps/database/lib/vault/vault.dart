@@ -14,6 +14,7 @@ import 'package:logging/logging.dart';
 import 'package:synchronized/synchronized.dart';
 import 'package:uuid/uuid.dart';
 import 'package:vault_crypto_api/vault_crypto_api.dart';
+import 'package:vault_secure_storage/secure_storage.dart';
 
 /// What is needed to use the cloud account again after a restart. Kept in the phone's secure
 /// storage, because it gives access to the account.
@@ -107,7 +108,7 @@ class Vault {
   final _logger = Logger('Vault');
   final _db = VaultDatabase();
   final _lock = Lock();
-  final _secureStorage = const FlutterSecureStorage();
+  final _secureStorage = DeviceStorage(const FlutterSecureStorage());
 
   late VaultServer server;
   late VaultSync _sync;

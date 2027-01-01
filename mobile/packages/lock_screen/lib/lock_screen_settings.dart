@@ -1,18 +1,18 @@
 import "dart:async";
 import "dart:convert";
 
-import "package:vault_frb/lock.dart" as policy;
-import "package:vault_lock_screen/boot_clock.dart";
-import "package:vault_lock_screen/lock_screen_host.dart";
-import "package:vault_pure_utils/vault_pure_utils.dart";
 import "package:dbui_screen_cover/dbui_screen_cover.dart";
-import "package:vault_secure_storage/secure_storage.dart";
 import "package:flutter/foundation.dart";
 import "package:flutter/widgets.dart";
 import "package:flutter_secure_storage/flutter_secure_storage.dart";
 import "package:local_auth/local_auth.dart";
 import "package:logging/logging.dart";
 import "package:shared_preferences/shared_preferences.dart";
+import "package:vault_frb/lock.dart" as policy;
+import "package:vault_lock_screen/boot_clock.dart";
+import "package:vault_lock_screen/lock_screen_host.dart";
+import "package:vault_pure_utils/vault_pure_utils.dart";
+import "package:vault_secure_storage/secure_storage.dart";
 
 export "package:vault_frb/lock.dart" show LockMethod;
 
@@ -56,7 +56,7 @@ class LockScreenSettings extends ChangeNotifier {
 
   static final _defaultStorage = lockStorage();
   static const _legacyStorage = FlutterSecureStorage();
-  FlutterSecureStorage _storage = _defaultStorage;
+  DeviceStorage _storage = DeviceStorage(_defaultStorage);
   FlutterSecureStorage? _unsharedLockStorage;
 
   final List<Duration> autoLockDurations = const [
@@ -93,10 +93,10 @@ class LockScreenSettings extends ChangeNotifier {
     _host = config;
     _hideAppContentDefault = hideAppContentDefault;
     if (iosKeychainStorage != null) {
-      _storage = iosKeychainStorage.shared;
+      _storage = DeviceStorage(iosKeychainStorage.shared);
       _unsharedLockStorage = iosKeychainStorage.unshared;
     } else {
-      _storage = _defaultStorage;
+      _storage = DeviceStorage(_defaultStorage);
       _unsharedLockStorage = null;
     }
     _preferences = await SharedPreferences.getInstance();
@@ -117,7 +117,7 @@ class LockScreenSettings extends ChangeNotifier {
       if (pendingCleanup) await _preferences.remove(_pendingLogoutCleanup);
       return;
     }
-    String? config = await _storage.readChecked(key: configKey);
+    String? config = await _storage.read(key: configKey);
     if (config == null && _unsharedLockStorage != null) {
       config = await _migrateFromUnsharedGroup();
     }
@@ -175,7 +175,7 @@ class LockScreenSettings extends ChangeNotifier {
   }
 
   Future<void> _readAttemptsState() async {
-    final state = await _storage.readChecked(key: stateKey);
+    final state = await _storage.read(key: stateKey);
     _state = state == null ? _noAttempts : _decodeAttempts(state);
     final until = _state.cooldownUntil;
     if (until != null) {
@@ -246,7 +246,7 @@ class LockScreenSettings extends ChangeNotifier {
 
   Future<void> _setState(policy.Attempt state) async {
     if (state == _noAttempts) {
-      await _storage.deleteChecked(key: stateKey);
+      await _storage.delete(key: stateKey);
     } else {
       await _write(
         stateKey,
@@ -262,7 +262,7 @@ class LockScreenSettings extends ChangeNotifier {
 
   Future<void> _write(String key, String value) async {
     await _storage.write(key: key, value: value);
-    if (await _storage.readChecked(key: key) != value) {
+    if (await _storage.read(key: key) != value) {
       throw StateError("App lock write failed: $key");
     }
   }
@@ -302,8 +302,8 @@ class LockScreenSettings extends ChangeNotifier {
       await unshared.deleteChecked(key: stateKey);
       await unshared.deleteChecked(key: configKey);
     }
-    await _storage.deleteChecked(key: stateKey);
-    await _storage.deleteChecked(key: configKey);
+    await _storage.delete(key: stateKey);
+    await _storage.delete(key: configKey);
     _resetLock();
   }
 
@@ -331,9 +331,22 @@ class LockScreenSettings extends ChangeNotifier {
     bool persist = true,
   }) async {
     if (PlatformDetector.isDesktop()) return;
-    !hideContent ? VaultScreenCover.disable() : await VaultScreenCover.enable();
+    if (defaultTargetPlatform == TargetPlatform.android || hideContent) {
+      await VaultScreenCover.enable();
+    } else {
+      await VaultScreenCover.disable();
+    }
     if (persist) {
       await _preferences.setBool(keyHideAppContent, hideContent);
+    }
+  }
+
+  Future<void> showWelcomeScreen({required bool publicWelcome}) async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    if (publicWelcome && !getShouldHideAppContent()) {
+      await VaultScreenCover.disable();
+    } else {
+      await VaultScreenCover.enable();
     }
   }
 

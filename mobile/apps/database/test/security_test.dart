@@ -1,0 +1,240 @@
+import 'dart:async';
+
+import 'package:database/services/configuration.dart';
+import 'package:database/services/files/working_copies.dart';
+import 'package:database/utils/safe_links.dart';
+import 'package:database/vault/remote_store.dart';
+import 'package:database/vault/stores/drive_store.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vault_lock_screen/lock_screen_settings.dart';
+import 'package:vault_secure_storage/secure_storage.dart';
+
+import 'test_utils/configuration_test_util.dart';
+
+class _DelayedSignIn extends DriveAuthorizer {
+  final started = Completer<void>();
+  final response = Completer<String>();
+  final forgotten = <String>[];
+
+  @override
+  Future<String> authorize({String? email, required bool isInteractive}) {
+    started.complete();
+    return response.future;
+  }
+
+  @override
+  Future<void> forget(String token) async => forgotten.add(token);
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  const channel = MethodChannel('app.database.vault/device_secrets');
+  const legacy = FlutterSecureStorage();
+  final storage = DeviceStorage(legacy, android: true);
+  const key = 'token';
+  final records = <String, String>{};
+  var loseWrite = false;
+  var failRead = false;
+
+  group('device records', () {
+    setUp(() {
+      records.clear();
+      failRead = loseWrite = false;
+      FlutterSecureStorage.setMockInitialValues({key: 'sample'});
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        final id = call.arguments['key'] as String;
+        switch (call.method) {
+          case 'read':
+            if (failRead) throw PlatformException(code: 'unavailable');
+            return records[id];
+          case 'write':
+            if (!loseWrite) records[id] = call.arguments['value'] as String;
+            return null;
+          case 'delete':
+            records.remove(id);
+            return null;
+          default:
+            throw UnsupportedError(call.method);
+        }
+      });
+    });
+    tearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    test('verify before removing the original', () async {
+      loseWrite = true;
+      await expectLater(storage.read(key: key), throwsStateError);
+      expect(await legacy.read(key: key), 'sample');
+      loseWrite = false;
+      expect(await storage.read(key: key), 'sample');
+      expect(records[key], 'sample');
+      expect(await legacy.read(key: key), isNull);
+    });
+    test('a failed device read cannot revive old credentials', () async {
+      records[key] = 'latest';
+      failRead = true;
+      await expectLater(
+        storage.read(key: key),
+        throwsA(isA<PlatformException>()),
+      );
+      expect(records[key], 'latest');
+      expect(await legacy.read(key: key), 'sample');
+      failRead = false;
+      expect(await storage.read(key: key), 'latest');
+      expect(await legacy.read(key: key), isNull);
+    });
+    test('sign out waits for migration and removes both copies', () async {
+      final migrating = storage.read(key: key);
+      final logout = storage.delete(key: key);
+      await migrating;
+      await logout;
+      expect(await storage.read(key: key), isNull);
+      expect(await legacy.read(key: key), isNull);
+      expect(records, isEmpty);
+    });
+  });
+  group('account', () {
+    final config = Configuration.instance;
+    setUp(() async {
+      final root = await setupDatabaseConfigurationForTest('account_privacy');
+      addTearDown(() async {
+        clearDatabaseConfigurationTestHandlers();
+        await root.delete(recursive: true);
+      });
+      expect(
+        getOpenHandoffDirectoryPath(),
+        '${root.path}/temp_root/cache/open_handoff',
+      );
+    });
+    test(
+      'a stale plain preference cannot overwrite a protected session',
+      () async {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('token', 'old');
+        await prefs.setBool('has_secure_token', true);
+        FlutterSecureStorage.setMockInitialValues({
+          'token': 'latest',
+          'key': 'device',
+        });
+        await config.init([]);
+        expect(config.getToken(), 'latest');
+        expect(prefs.containsKey('token'), isFalse);
+      },
+    );
+    test(
+      'legacy session moves only after its device key is available',
+      () async {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('token', 'old');
+        FlutterSecureStorage.setMockInitialValues({});
+        await expectLater(config.init([]), throwsStateError);
+        expect(prefs.getString('token'), 'old');
+        FlutterSecureStorage.setMockInitialValues({'key': 'device'});
+        await config.init([]);
+        expect(await legacy.read(key: 'token'), 'old');
+        expect(prefs.containsKey('token'), isFalse);
+      },
+    );
+    testWidgets('screenshot opt-in applies only to public welcome', (
+      tester,
+    ) async {
+      const cover = MethodChannel('dbui_screen_cover');
+      final calls = <String>[];
+      messenger.setMockMethodCallHandler(cover, (call) async {
+        calls.add(call.method);
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(cover, null));
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(LockScreenSettings.keyHideAppContent, false);
+      final privacy = LockScreenSettings.instance;
+      await privacy.init(config, hideAppContentDefault: true);
+      calls.clear();
+      await privacy.showWelcomeScreen(publicWelcome: true);
+      await privacy.showWelcomeScreen(publicWelcome: false);
+      await prefs.setBool(LockScreenSettings.keyHideAppContent, true);
+      await privacy.showWelcomeScreen(publicWelcome: true);
+      expect(calls, ['disable', 'enable', 'enable']);
+    });
+  });
+  test('late Google authorization is discarded after logout', () async {
+    final auth = _DelayedSignIn();
+    final store = DriveStore(authorizer: auth);
+    addTearDown(store.dispose);
+    final reading = expectLater(
+      store.account(),
+      throwsA(isA<StoreSignedOut>()),
+    );
+    await auth.started.future;
+    await store.signOut();
+    auth.response.complete('late');
+    await reading;
+    expect(auth.forgotten, ['late']);
+    await expectLater(store.account(), throwsA(isA<StoreSignedOut>()));
+  });
+  test('logout forgets the existing Google token once', () async {
+    final auth = _DelayedSignIn();
+    final store = DriveStore(authorizer: auth, token: 'current');
+    addTearDown(store.dispose);
+    await store.signOut();
+    await store.signOut();
+    expect(auth.forgotten, ['current']);
+    expect(auth.started.isCompleted, isFalse);
+  });
+  test('reject unsupported input without sending a search', () {
+    for (final value in [
+      'file:///local',
+      'content://app/doc',
+      'javascript:void(0)',
+      'https://name:password@example.com',
+      'https://127.0.0.1',
+      'http://localhost',
+      'https://',
+      'https://bad host',
+      'name@host',
+      'data:text/plain,hello',
+    ]) {
+      expect(webAddress(value), isNull, reason: value);
+    }
+    expect(
+      webAddress('example.org/path').toString(),
+      'https://example.org/path',
+    );
+    expect(webAddress('find my book')!.host, 'duckduckgo.com');
+  });
+  testWidgets('HTTP requires a choice and can only upgrade to HTTPS', (
+    tester,
+  ) async {
+    Uri? opened;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () async {
+              opened = await confirmSecureLink(
+                context,
+                Uri.parse('http://example.org/page'),
+              );
+            },
+            child: const Text('Open'),
+          ),
+        ),
+      ),
+    );
+    for (final choice in ['Cancel', 'Use HTTPS']) {
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      expect(opened, isNull);
+      await tester.tap(find.text(choice));
+      await tester.pumpAndSettle();
+      expect(
+        opened?.toString(),
+        choice == 'Cancel' ? null : 'https://example.org/page',
+      );
+    }
+  });
+}

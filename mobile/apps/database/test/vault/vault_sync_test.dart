@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:database/services/files/sync/metadata_updater_service.dart';
+import 'package:database/services/files/sync/models/file.dart';
 import 'package:database/vault/remote_store.dart';
 import 'package:database/vault/vault_database.dart';
 import 'package:database/vault/vault_server.dart';
@@ -524,6 +526,186 @@ void main() {
     expect(states, {kept: false, gone: true});
     expect(await a.files(other), {kept});
   });
+
+  test(
+    'archive and restore keep the content, memberships and private fields across devices',
+    () async {
+      final a = await Phone.create(cloud, key);
+      final box = await a.addCollection('Box');
+      final other = await a.addCollection('Important');
+      final id = await a.addFile(box, 'original', ref: 'original');
+      await a.call(
+        'POST',
+        '/collections/add-files',
+        body: {
+          'collectionID': other,
+          'files': [
+            {'id': id, 'encryptedKey': 'ek', 'keyDecryptionNonce': 'n'},
+          ],
+        },
+      );
+      final original = (await a.diff(box)).single;
+      final fileKey = CryptoUtil.generateKey();
+      final file = DatabaseFile()
+        ..uploadedFileID = id
+        ..mMdEncodedJson = '{"extra":"preserve"}';
+      Future<void> update(Phone phone, bool archived) async {
+        final request = await MetadataUpdaterService.archiveUpdate(
+          file,
+          fileKey,
+          archived: archived,
+        );
+        expect(jsonEncode(request), isNot(contains('preserve')));
+        expect(file.isArchived, isNot(archived));
+        await phone.call(
+          'PUT',
+          '/files/magic-metadata',
+          body: {
+            'metadataList': [request],
+          },
+        );
+        await phone.exchange();
+      }
+
+      Future<void> check(Phone phone, bool archived, int version) async {
+        await phone.sync.pull();
+        final entry = (await phone.diff(box)).single;
+        final md = entry['magicMetadata'] as Map;
+        expect(md['version'], version);
+        expect((await phone.diff(other)).single['magicMetadata'], md);
+        for (final field in [
+          'id',
+          'file',
+          'metadata',
+          'pubMagicMetadata',
+          'encryptedKey',
+        ]) {
+          expect(entry[field], original[field]);
+        }
+        expect(await phone.trash(), isEmpty);
+        final plain = await CryptoUtil.decryptData(
+          CryptoUtil.base642bin(md['data'] as String),
+          fileKey,
+          CryptoUtil.base642bin(md['header'] as String),
+        );
+        file
+          ..mMdEncodedJson = utf8.decode(plain)
+          ..mMdVersion = version;
+        expect(
+          jsonDecode(file.mMdEncodedJson!),
+          containsPair('extra', 'preserve'),
+        );
+        expect(file.isArchived, archived);
+      }
+
+      await update(a, true);
+      final b = await Phone.create(cloud, key);
+      await check(b, true, 1);
+      await update(b, false);
+      await check(a, false, 2);
+    },
+  );
+
+  test(
+    'a missing or stale archive target leaves the entire batch untouched',
+    () async {
+      final a = await Phone.create(cloud, key);
+      final box = await a.addCollection('Box');
+      final first = await a.addFile(box, 'first');
+      final second = await a.addFile(box, 'second');
+      Map<String, dynamic> change(int id, int version) => {
+        'id': id,
+        'magicMetadata': {
+          'version': version,
+          'count': 1,
+          'data': 'sealed',
+          'header': 'h',
+        },
+      };
+      for (final (id, version, status) in [
+        (-1, 0, 404),
+        (second, 1, 409),
+        (first, 0, 409),
+        (second, 0, 200),
+      ]) {
+        await a.call(
+          'PUT',
+          '/files/magic-metadata',
+          body: {
+            'metadataList': [change(first, 0), change(id, version)],
+          },
+          status: status,
+        );
+        final changed = (await a.diff(
+          box,
+        )).where((entry) => entry.containsKey('magicMetadata'));
+        expect(changed, hasLength(status == 200 ? 2 : 0));
+      }
+    },
+  );
+
+  test(
+    'folder archive survives sync without changing its files or parent',
+    () async {
+      final a = await Phone.create(cloud, key);
+      final box = await a.addCollection('Documents');
+      final file = await a.addFile(box, 'photo');
+      await a.call(
+        'PUT',
+        '/collections/public-magic-metadata',
+        body: {
+          'id': box,
+          'magicMetadata': {
+            'version': 0,
+            'count': 1,
+            'data': 'parent',
+            'header': 'h',
+          },
+        },
+      );
+      Future<void> write(
+        Phone phone,
+        int version,
+        String data, {
+        int status = 200,
+      }) => phone.call(
+        'PUT',
+        '/collections/magic-metadata',
+        status: status,
+        body: {
+          'metadataList': [
+            {
+              'id': box,
+              'magicMetadata': {
+                'version': version,
+                'count': 1,
+                'data': data,
+                'header': 'h',
+              },
+            },
+          ],
+        },
+      );
+      await write(a, 0, 'archived');
+      await write(a, 0, 'stale', status: 409);
+      await a.exchange();
+      final b = await Phone.create(cloud, key);
+      await b.sync.pull();
+      expect(
+        (await b.collections()).single['magicMetadata'],
+        containsPair('data', 'archived'),
+      );
+      expect(await b.files(box), {file});
+      await write(b, 1, 'restored');
+      await b.exchange();
+      await a.sync.pull();
+      final restored = (await a.collections()).single;
+      expect(restored['magicMetadata'], containsPair('data', 'restored'));
+      expect(restored['pubMagicMetadata'], containsPair('data', 'parent'));
+      expect(await a.files(box), {file});
+      expect(await a.trash(), isEmpty);
+    },
+  );
 
   test('a changed file shows up in the next partial sync', () async {
     final a = await Phone.create(cloud, key);

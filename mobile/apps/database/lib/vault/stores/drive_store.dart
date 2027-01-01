@@ -3,11 +3,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:database/vault/remote_store.dart';
+import 'package:database/vault/vault.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/services.dart';
-import 'package:database/vault/remote_store.dart';
-import 'package:database/vault/vault.dart';
 import 'package:logging/logging.dart';
 
 /// Google refused because this build of the app is not registered in a Google Cloud project.
@@ -84,6 +84,7 @@ class DriveStore implements RemoteStore {
   final Duration _retryDelay;
   String? _email;
   String? _token;
+  bool _signedOut = false;
   Future<String>? _tokenRequest;
   Future<String>? _folder;
 
@@ -128,10 +129,26 @@ class DriveStore implements RemoteStore {
   @override
   int get maxObjectSize => 1900 * 1024 * 1024;
 
-  Future<String> _accessToken() async =>
-      _token ??= await (_tokenRequest ??= _authorizer
-          .authorize(email: _email, isInteractive: false)
-          .whenComplete(() => _tokenRequest = null));
+  Future<String> _accessToken() async {
+    if (_signedOut) throw const StoreSignedOut();
+    final cached = _token;
+    if (cached != null) return cached;
+    return _tokenRequest ??= _authorize().whenComplete(
+      () => _tokenRequest = null,
+    );
+  }
+
+  Future<String> _authorize() async {
+    final token = await _authorizer.authorize(
+      email: _email,
+      isInteractive: false,
+    );
+    if (_signedOut) {
+      await _authorizer.forget(token);
+      throw const StoreSignedOut();
+    }
+    return _token = token;
+  }
 
   Future<void> _dropToken() async {
     final token = _token;
@@ -155,6 +172,7 @@ class DriveStore implements RemoteStore {
     for (var attempt = 1; ; attempt++) {
       try {
         final token = await _accessToken();
+        if (_signedOut) throw const StoreSignedOut();
         final response = await _dio.request<T>(
           url,
           queryParameters: query,
@@ -568,8 +586,15 @@ class DriveStore implements RemoteStore {
 
   /// Access is not revoked, because Google may then hide the backup from the app for good.
   @override
-  Future<void> signOut() => _dropToken();
+  Future<void> signOut() async {
+    _signedOut = true;
+    await _dropToken();
+  }
 
   @override
-  void dispose() => _dio.close(force: true);
+  void dispose() {
+    _signedOut = true;
+    _token = null;
+    _dio.close(force: true);
+  }
 }

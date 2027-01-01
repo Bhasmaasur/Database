@@ -7,6 +7,7 @@ import app.database.vault.pdf.WebPageView
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugin.common.StandardMethodCodec
 
 class MainActivity: FlutterFragmentActivity() {
     private lateinit var driveAuth: DriveAuth
@@ -17,6 +18,7 @@ class MainActivity: FlutterFragmentActivity() {
     private var pdfChannel: PdfChannel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
         driveAuth = DriveAuth(this)
         driveFolder = DriveFolder(this)
         phoneFiles = PhoneFiles(this)
@@ -57,6 +59,30 @@ class MainActivity: FlutterFragmentActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val messenger = flutterEngine.dartExecutor.binaryMessenger
+        val secrets = DeviceSecrets(applicationContext)
+        MethodChannel(
+            messenger, "app.database.vault/device_secrets",
+            StandardMethodCodec.INSTANCE, messenger.makeBackgroundTaskQueue(),
+        ).setMethodCallHandler { call, result ->
+            try {
+                val name = requireNotNull(call.argument<String>("key"))
+                when (call.method) {
+                    "read" -> result.success(secrets.read(name))
+                    "write" -> {
+                        secrets.write(name, requireNotNull(call.argument<String>("value")))
+                        result.success(null)
+                    }
+                    "delete" -> {
+                        secrets.delete(name)
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            } catch (_: Exception) {
+                result.error("DEVICE_STORAGE", "Protected storage is unavailable.", null)
+            }
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.database.vault/updates")
             .setMethodCallHandler(UpdateInstaller(this))
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, DriveAuth.CHANNEL)
@@ -78,7 +104,13 @@ class MainActivity: FlutterFragmentActivity() {
         )
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, fileOpenerChannel)
             .setMethodCallHandler { call, result ->
-                if (call.method == "openFile") {
+                if (call.method == "clearWebSession") {
+                    try {
+                        WebPageView.clearSession { result.success(null) }
+                    } catch (_: Exception) {
+                        result.error("WEB_UNAVAILABLE", "Browser unavailable", null)
+                    }
+                } else if (call.method == "openFile") {
                     val filePath = call.argument<String>("filePath")
                     if (filePath == null) {
                         result.error("INVALID_ARGUMENT", "filePath is required", null)

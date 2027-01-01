@@ -1,7 +1,7 @@
 name: database
 description: "Database – a safe space for your important documents, backed up to your own cloud"
 publish_to: "none"
-version: 1.12.0+49
+version: 1.12.2+51
 
 resolution: workspace
 environment:
@@ -58,6 +58,8 @@ dependencies:
     sdk: flutter
   flutter_rust_bridge: 2.13.0
   flutter_secure_storage: 9.0.0
+  vault_secure_storage:
+    path: ../../packages/secure_storage
   flutter_svg: 2.3.0
   freezed_annotation: 3.1.0
   intl: 0.20.3

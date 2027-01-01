@@ -1,9 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import "package:vault_base/models/database.dart";
-import 'package:vault_crypto_api/vault_crypto_api.dart';
-import 'package:flutter/foundation.dart';
 import 'package:database/models/file_type.dart';
 import 'package:database/services/collections/models/collection.dart';
 import 'package:database/services/collections/models/public_url.dart';
@@ -11,9 +8,12 @@ import "package:database/services/collections/models/user.dart";
 import 'package:database/services/configuration.dart';
 import 'package:database/services/files/sync/models/file.dart';
 import 'package:database/utils/crypto_helper.dart';
+import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
+import "package:vault_base/models/database.dart";
+import 'package:vault_crypto_api/vault_crypto_api.dart';
 
 class VaultDB extends VaultBaseDatabase {
   VaultDB._privateConstructor();
@@ -87,7 +87,7 @@ class VaultDB extends VaultBaseDatabase {
     await _deleteObsoleteDatabases(documentsDirectory.path);
     final path = join(documentsDirectory.path, databaseName);
     if (kDebugMode) {
-      debugPrint('VaultDB path: $path');
+      debugPrint('Local operation reported a diagnostic');
     }
 
     return await openDatabase(
@@ -573,6 +573,20 @@ class VaultDB extends VaultBaseDatabase {
       limit: 1,
     );
     return rows.isEmpty ? null : _mapFromRow(rows.single);
+  }
+
+  /// Memberships only, without loading or decrypting any document bodies.
+  Future<Set<int>> fileIDsIn(Set<int> folders) async {
+    if (folders.isEmpty) return {};
+    final rows = await _db.query(
+      _collectionFilesTable,
+      columns: ['collection_id', 'uploaded_file_id'],
+    );
+    return {
+      for (final row in rows)
+        if (folders.contains(row['collection_id']))
+          row['uploaded_file_id'] as int,
+    };
   }
 
   Future<List<DatabaseFile>> getAllFiles() async {

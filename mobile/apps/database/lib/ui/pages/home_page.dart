@@ -22,6 +22,7 @@ import "package:database/ui/components/save_to_database_empty_state_widget.dart"
 import 'package:database/ui/components/search_result_view.dart';
 import 'package:database/ui/components/selection_bar.dart';
 import 'package:database/ui/mixins/search_mixin.dart';
+import 'package:database/ui/pages/archive_page.dart';
 import 'package:database/ui/pages/save_page.dart';
 import 'package:database/ui/pages/uploader_page.dart';
 import 'package:database/ui/settings/settings_tab.dart';
@@ -327,12 +328,17 @@ class _HomePageState extends UploaderPageState<HomePage>
       }
 
       if (!mounted) return;
-      final (recent, loose) = await _loadRecentFiles(collections);
+      final fullTree = FolderTree(collections);
+      final tree = fullTree.active;
+      collections = collections.where((f) => tree[f.id] != null).toList();
+      final hidden = await CollectionService.instance.filesInArchivedFolders(
+        fullTree,
+      );
+      final (recent, loose) = await _loadRecentFiles(collections, hidden);
       if (!mounted) return;
       final sortedCollections = CollectionSortUtil.getSortedCollections(
         collections,
       );
-      final tree = FolderTree(collections);
       final folders = [
         for (final folder in tree.childrenOf(null))
           if (folder.type.canNest) folder,
@@ -356,6 +362,7 @@ class _HomePageState extends UploaderPageState<HomePage>
         if (isSearchActive) {
           refreshSearch();
         } else {
+          _selectedFiles.retainSelection(loose);
           _selectedCollections.retainSelection(folders);
         }
       }
@@ -373,6 +380,7 @@ class _HomePageState extends UploaderPageState<HomePage>
 
   Future<(List<DatabaseFile>, List<DatabaseFile>)> _loadRecentFiles(
     List<Collection> collections,
+    Set<int> hidden,
   ) async {
     final allFiles = <DatabaseFile>[];
     final inFolders = <int?>{};
@@ -382,7 +390,14 @@ class _HomePageState extends UploaderPageState<HomePage>
       final files = await CollectionService.instance.getFilesInCollection(
         collection,
       );
-      allFiles.addAll(files);
+      allFiles.addAll(
+        files.where(
+          (file) =>
+              !file.isArchived &&
+              (collection.type.canNest ||
+                  !hidden.contains(file.uploadedFileID)),
+        ),
+      );
       if (collection.type.canNest) {
         inFolders.addAll(files.map((file) => file.uploadedFileID));
       }
@@ -557,7 +572,16 @@ class _HomePageState extends UploaderPageState<HomePage>
     isMainPage: true,
     controller: _scrollController,
     selection: _selectionTitle(),
-    actions: [_backupButton()],
+    actions: [
+      RoundButtonComponent(
+        tooltip: 'Archive',
+        icon: const HugeIcon(icon: HugeIcons.strokeRoundedArchive01),
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => const ArchivePage())),
+      ),
+      _backupButton(),
+    ],
     slivers: [
       SliverToBoxAdapter(
         child: Padding(

@@ -1,9 +1,5 @@
-import 'package:vault_accounts/services/user_service.dart';
-import 'package:vault_configuration/base_configuration.dart';
-import 'package:vault_lock_screen/lock_screen_host.dart';
-import 'package:vault_lock_screen/lock_screen_settings.dart';
-import 'package:vault_strings/vault_strings.dart';
-import 'package:flutter/widgets.dart';
+import 'dart:io' show Platform;
+
 import 'package:database/pages/page_store.dart';
 import 'package:database/pages/ui/media_blocks.dart';
 import 'package:database/services/authenticated_session.dart';
@@ -16,7 +12,14 @@ import 'package:database/src/rust/third_party/vault_frb_lib/lock.dart' as lock;
 import 'package:database/src/rust/third_party/vault_frb_lib/recovery.dart'
     as recovery;
 import 'package:database/vault/vault.dart';
+import 'package:flutter/services.dart' show MethodChannel;
+import 'package:flutter/widgets.dart';
 import 'package:logging/logging.dart';
+import 'package:vault_accounts/services/user_service.dart';
+import 'package:vault_configuration/base_configuration.dart';
+import 'package:vault_lock_screen/lock_screen_host.dart';
+import 'package:vault_lock_screen/lock_screen_settings.dart';
+import 'package:vault_strings/vault_strings.dart';
 
 class Configuration extends BaseConfiguration implements LockScreenHost {
   Configuration._privateConstructor();
@@ -80,10 +83,25 @@ class Configuration extends BaseConfiguration implements LockScreenHost {
 
   @override
   Future<void> logout({bool autoLogout = false}) async {
+    if (Platform.isAndroid) {
+      try {
+        await const MethodChannel('app.database.vault/file_opener')
+            .invokeMethod<void>('clearWebSession')
+            .timeout(const Duration(seconds: 4));
+      } catch (_) {
+        // Clear again before the next navigation if the WebView was unavailable.
+        _logger.warning('Browser cleanup deferred');
+      }
+    }
     CollectionService.instance.clearCache();
     FavoritesService.instance.clearCache();
     await Vault.instance.disconnect();
+    final cover = LockScreenSettings.instance;
+    final hideWelcome = cover.getShouldHideAppContent();
     await super.logout(autoLogout: autoLogout);
+    if (Platform.isAndroid && !hideWelcome) {
+      await cover.setHideAppContent(false);
+    }
     clearAuthenticatedSession();
     try {
       DocumentMemory.instance.clear();

@@ -1,10 +1,10 @@
 import 'dart:core';
 
-import 'package:flutter/foundation.dart';
 import 'package:database/services/collections/models/collection_magic.dart';
 import 'package:database/services/collections/models/public_url.dart';
 import "package:database/services/collections/models/user.dart";
 import 'package:database/services/files/sync/models/common_keys.dart';
+import 'package:flutter/foundation.dart';
 
 class Collection {
   final int id;
@@ -304,7 +304,7 @@ CollectionType typeFromString(String type) {
     case "unknown":
       return CollectionType.unknown;
   }
-  debugPrint("unexpected collection type $type");
+  debugPrint('Local operation reported a diagnostic');
   return CollectionType.unknown;
 }
 

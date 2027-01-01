@@ -1,13 +1,18 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
-import 'package:vault_crypto_api/vault_crypto_api.dart';
-import 'package:vault_network/network.dart';
 import 'package:database/services/collections/collections_service.dart';
+import 'package:database/services/collections/models/collection.dart';
 import 'package:database/services/configuration.dart';
 import 'package:database/services/db/vault_db.dart';
+import 'package:database/services/files/sync/models/common_keys.dart';
 import 'package:database/services/files/sync/models/file.dart';
 import 'package:database/services/files/sync/models/file_magic.dart';
+import 'package:database/utils/crypto_helper.dart';
+import 'package:database/utils/folder_tree.dart';
 import 'package:logging/logging.dart';
+import 'package:vault_crypto_api/vault_crypto_api.dart';
+import 'package:vault_network/network.dart';
 
 class MetadataUpdaterService {
   MetadataUpdaterService._privateConstructor();
@@ -19,6 +24,125 @@ class MetadataUpdaterService {
 
   final _logger = Logger("MetadataUpdaterService");
   final _vaultDio = Network.instance.vaultDio;
+
+  /// Change only the encrypted private metadata. Never move, copy or trash
+  /// the document, even when it belongs to several collections.
+  Future<void> setArchived(
+    List<DatabaseFile> files, {
+    required bool archived,
+  }) async {
+    final owner = Configuration.instance.getUserID();
+    if (owner == null ||
+        files.any((f) => f.ownerID != owner || !f.canArchive)) {
+      throw StateError('Only your uploaded files can be archived.');
+    }
+    final ids = files.map((f) => f.uploadedFileID!).toSet();
+    final updates = <Map<String, dynamic>>[];
+    for (final id in ids) {
+      final current = await VaultDB.instance.getFile(id);
+      if (current == null || current.ownerID != owner || !current.canArchive) {
+        throw StateError(
+          'The selection changed. Please select the files again.',
+        );
+      }
+      if (current.isArchived == archived) continue;
+      final key = await CollectionService.instance.getFileKey(current);
+      updates.add(await archiveUpdate(current, key, archived: archived));
+    }
+    if (updates.isNotEmpty) {
+      await _vaultDio.put(
+        '/files/magic-metadata',
+        data: {'metadataList': updates},
+      );
+    }
+    await CollectionService.instance.sync();
+    // Collection sync can defer individual failures. Confirm the local view
+    // before dismissing the selection as successful.
+    for (final id in ids) {
+      if ((await VaultDB.instance.getFile(id))?.isArchived != archived) {
+        throw StateError('Archive could not be refreshed. Please try again.');
+      }
+    }
+  }
+
+  static Future<Map<String, dynamic>> archiveUpdate(
+    DatabaseFile file,
+    Uint8List key, {
+    required bool archived,
+  }) async {
+    if (!file.canArchive) throw StateError('This file cannot be archived.');
+    return _sealVisibility(
+      file.uploadedFileID!,
+      file.mMdEncodedJson,
+      file.mMdVersion,
+      key,
+      archived,
+    );
+  }
+
+  Future<void> setFoldersArchived(
+    List<Collection> folders, {
+    required bool archived,
+  }) async {
+    final owner = Configuration.instance.getUserID();
+    final tree = FolderTree(await CollectionService.instance.getCollections());
+    final updates = <Map<String, dynamic>>[];
+    for (final id in folders.map((f) => f.id).toSet()) {
+      final folder = tree[id];
+      if (folder == null ||
+          owner == null ||
+          !folder.isOwner(owner) ||
+          !folder.type.canNest ||
+          folder.magicMetadata.visibility == hiddenVisibility) {
+        throw StateError('Only your own folders can be archived.');
+      }
+      if (folder.isArchived() == archived) continue;
+      updates.add(
+        await _sealVisibility(
+          id,
+          folder.mMdEncodedJson,
+          folder.mMdVersion,
+          CryptoHelper.instance.getCollectionKey(folder),
+          archived,
+        ),
+      );
+    }
+    if (updates.isNotEmpty) {
+      await _vaultDio.put(
+        '/collections/magic-metadata',
+        data: {'metadataList': updates},
+      );
+    }
+    await CollectionService.instance.sync();
+    final saved = FolderTree(await CollectionService.instance.getCollections());
+    if (folders.any((folder) => saved[folder.id]?.isArchived() != archived)) {
+      throw StateError('Archive could not be refreshed. Please try again.');
+    }
+  }
+
+  static Future<Map<String, dynamic>> _sealVisibility(
+    int id,
+    String? encoded,
+    int version,
+    Uint8List key,
+    bool archived,
+  ) async {
+    final data = jsonDecode(encoded ?? '{}') as Map<String, dynamic>;
+    data[magicKeyVisibility] = archived ? archiveVisibility : visibleVisibility;
+    final sealed = await CryptoUtil.encryptData(
+      utf8.encode(jsonEncode(data)),
+      key,
+    );
+    return UpdateMagicMetadataRequest(
+      id: id,
+      magicMetadata: MetadataRequest(
+        version: version,
+        count: data.length,
+        data: CryptoUtil.bin2base64(sealed.encryptedData!),
+        header: CryptoUtil.bin2base64(sealed.header!),
+      ),
+    ).toJson();
+  }
 
   Future<bool> editFileCaption(DatabaseFile file, String caption) async {
     try {

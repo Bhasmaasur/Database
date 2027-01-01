@@ -35,3 +35,6 @@ if python3 -c 'import numpy, scipy, onnx, onnxruntime' 2>/dev/null; then
   java -ea -cp "$work:$work/cpu.jar:$cp" app.database.vault.TestCandidateGuards \
     assets/models/cleanup-20m-v2.onnx < "$work/candidates.tsv"
 fi
+javac -proc:none -cp "$work:$cp" -d "$work" tool/TestDeviceSecrets.java tool/TestWebOrigin.java
+java -ea -cp "$work:$cp" app.database.vault.TestDeviceSecrets
+java -ea -cp "$work:$cp" app.database.vault.TestWebOrigin

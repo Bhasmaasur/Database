@@ -1,13 +1,14 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
-import 'package:flutter/services.dart';
 import 'package:database/services/pdf/pdf_engine.dart';
 import 'package:database/ui/tools/result_page.dart';
 import 'package:database/ui/tools/tool_file.dart';
 import 'package:database/ui/tools/tool_page.dart';
+import 'package:database/utils/safe_links.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Shows a page of the internet, and saves it as a PDF.
@@ -16,19 +17,6 @@ class WebToPdfPage extends StatefulWidget {
 
   @override
   State<WebToPdfPage> createState() => _WebToPdfPageState();
-}
-
-/// What was typed as an address, or a search if it cannot be one.
-Uri webAddress(String text) {
-  final words = text.trim();
-  final uri = Uri.tryParse(words.contains('://') ? words : 'https://$words');
-  final isAddress =
-      uri != null &&
-      const {'http', 'https'}.contains(uri.scheme) &&
-      uri.host.contains('.') &&
-      !uri.host.endsWith('.') &&
-      !words.contains(' ');
-  return isAddress ? uri : Uri.https('duckduckgo.com', '/', {'q': words});
 }
 
 class _WebToPdfPageState extends State<WebToPdfPage> {
@@ -41,15 +29,27 @@ class _WebToPdfPageState extends State<WebToPdfPage> {
 
   @override
   void dispose() {
+    _page?.setMethodCallHandler(null);
     _address.dispose();
     super.dispose();
   }
 
-  void _open(String text) {
+  Future<void> _open(String text) async {
     if (text.trim().isEmpty) return;
     FocusScope.of(context).unfocus();
+    final input = webAddress(text);
+    if (input == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Enter a valid website without login details.'),
+        ),
+      );
+      return;
+    }
+    final safe = await confirmSecureLink(context, input);
+    if (!mounted || safe == null) return;
     setState(() {
-      _opened = webAddress(text);
+      _opened = safe;
       _error = null;
       _progress = 0;
     });
@@ -87,7 +87,11 @@ class _WebToPdfPageState extends State<WebToPdfPage> {
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
         final wentBack = await _page?.invokeMethod<bool>('back') ?? false;
-        if (!wentBack && context.mounted) setState(() => _opened = null);
+        if (!wentBack && context.mounted) {
+          _page?.setMethodCallHandler(null);
+          _page = null;
+          setState(() => _opened = null);
+        }
       },
       child: Scaffold(
         backgroundColor: colors.backgroundBase,
@@ -134,7 +138,7 @@ class _WebToPdfPageState extends State<WebToPdfPage> {
                             const SizedBox(height: 16),
                             Text(
                               'Open a page and save it as a PDF, just as it looks. The page stays '
-                              'between you and its website.',
+                              'in this app. Searches go to DuckDuckGo.',
                               textAlign: TextAlign.center,
                               style: TextStyles.body.copyWith(
                                 color: colors.textLight,

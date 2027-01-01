@@ -182,9 +182,9 @@ ThemeMode _themeMode(AdaptiveThemeMode? savedThemeMode) {
 }
 
 Future _runWithLogs(Function() function, {String prefix = ""}) async {
-  String dir = "";
+  String? dir;
   try {
-    dir = "${(await getApplicationSupportDirectory()).path}/logs";
+    dir = "${(await getApplicationSupportDirectory()).path}/safe-diagnostics";
   } catch (_) {}
   await SuperLogging.main(
     LogConfig(

@@ -1,14 +1,9 @@
 import "dart:async";
 
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
-import 'package:vault_events/event_bus.dart';
-import 'package:vault_strings/vault_strings.dart';
 import 'package:database/events/collections_updated_event.dart';
 import "package:database/extensions/collection_extension.dart";
 import 'package:database/models/selected_collections.dart';
 import 'package:database/models/selected_files.dart';
-import 'package:database/pages/page_store.dart';
 import 'package:database/services/collections/collections_service.dart';
 import 'package:database/services/collections/models/collection.dart';
 import "package:database/services/collections/models/collection_view_type.dart";
@@ -28,8 +23,12 @@ import "package:database/ui/viewer/actions/file_selection_overlay_bar.dart";
 import "package:database/utils/collection_actions.dart";
 import "package:database/utils/folder_tree.dart";
 import 'package:database/utils/refresh_queue.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
 import "package:logging/logging.dart";
 import 'package:material_ui/material_ui.dart';
+import 'package:vault_events/event_bus.dart';
+import 'package:vault_strings/vault_strings.dart';
 
 /// What is in a folder: other folders, and files.
 class FolderPage extends UploaderPage {
@@ -175,9 +174,7 @@ class _FolderPageState extends UploaderPageState<FolderPage> with SearchMixin {
   }
 
   Future<void> _initializeData(Collection collection, FolderTree tree) async {
-    final files = PageStore.instance.withoutInner(
-      await CollectionService.instance.getFilesInCollection(collection),
-    );
+    final files = await CollectionService.instance.getFilesRightIn(collection);
     if (!mounted) return;
     _files = files;
     _collection = collection;

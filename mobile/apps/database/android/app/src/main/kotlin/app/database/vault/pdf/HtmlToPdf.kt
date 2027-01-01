@@ -89,7 +89,7 @@ class HtmlToPdf(private val activity: Activity) {
             WebView(activity)
         } catch (e: Exception) {
             // While it is being updated, or if it was turned off
-            Log.w("HtmlToPdf", "No browser", e)
+            Log.w("HtmlToPdf", "No browser")
             return onDone(0, SILENT)
         }
         current = view
@@ -116,12 +116,16 @@ class HtmlToPdf(private val activity: Activity) {
         view.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false)
         view.resumeTimers()
         view.settings.apply {
-            javaScriptEnabled = true
+            // Only the bundled Word template requires scripts and the print bridge.
+            javaScriptEnabled = waits
+            mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            allowFileAccessFromFileURLs = false
+            allowUniversalAccessFromFileURLs = false
             allowFileAccess = false
             allowContentAccess = false
             cacheMode = WebSettings.LOAD_NO_CACHE
         }
-        view.addJavascriptInterface(object {
+        if (waits) view.addJavascriptInterface(object {
             @JavascriptInterface
             fun ready(width: Double, height: Double, top: Double, right: Double, bottom: Double, left: Double) {
                 main.post { print(width, height, listOf(left, top, right, bottom)) }
@@ -134,20 +138,17 @@ class HtmlToPdf(private val activity: Activity) {
         }, "Phone")
         view.webChromeClient = object : WebChromeClient() {
             override fun onConsoleMessage(message: ConsoleMessage): Boolean {
-                Log.d("HtmlToPdf", "${message.message()} (${message.lineNumber()})")
                 return true
             }
         }
         view.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
-                // The page itself, which was given above
-                if (request.isForMainFrame) return null
                 val path = request.url.path.orEmpty().removePrefix("/")
                 val stream = try {
                     when {
-                        !request.url.toString().startsWith(HOME) -> null
-                        path.startsWith("file/") -> FileInputStream(files[path.removePrefix("file/")] as String)
-                        path.startsWith("asset/") ->
+                        !waits || request.isForMainFrame || !request.url.toString().startsWith(HOME) -> null
+                        path == "file/document" -> FileInputStream(files[path.removePrefix("file/")] as String)
+                        path == "asset/jszip.min.js" || path == "asset/docx-preview.min.js" ->
                             activity.assets.open("flutter_assets/assets/web/${path.removePrefix("asset/")}")
                         else -> null
                     }

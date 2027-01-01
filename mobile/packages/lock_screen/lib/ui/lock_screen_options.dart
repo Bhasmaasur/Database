@@ -3,6 +3,7 @@ import "dart:io";
 
 import "package:dbui_components/dbui_components.dart";
 import 'package:dbui_components/hugeicons.dart';
+import "package:material_ui/material_ui.dart";
 import "package:vault_lock_screen/local_authentication_service.dart";
 import "package:vault_lock_screen/lock_screen_settings.dart";
 import "package:vault_lock_screen/ui/lock_screen_auto_lock.dart";
@@ -10,7 +11,6 @@ import "package:vault_lock_screen/ui/lock_screen_password.dart";
 import "package:vault_lock_screen/ui/lock_screen_pin.dart";
 import "package:vault_pure_utils/vault_pure_utils.dart";
 import "package:vault_strings/vault_strings.dart";
-import "package:material_ui/material_ui.dart";
 
 class LockScreenOptions extends StatefulWidget {
   const LockScreenOptions({super.key});
@@ -275,9 +275,7 @@ class _LockScreenOptionsState extends State<LockScreenOptions> {
                                       ),
                                       child: Text(
                                         Platform.isAndroid
-                                            ? context
-                                                  .strings
-                                                  .hideContentDescriptionAndroid
+                                            ? "Also protect the signed-out welcome screen. Private screens always stay protected."
                                             : context
                                                   .strings
                                                   .hideContentDescriptioniOS,

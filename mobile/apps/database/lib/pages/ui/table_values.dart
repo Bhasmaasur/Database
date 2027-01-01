@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:cupertino_ui/cupertino_ui.dart'
     show
         CupertinoDatePicker,
@@ -7,12 +5,13 @@ import 'package:cupertino_ui/cupertino_ui.dart'
         CupertinoTextThemeData,
         CupertinoTheme,
         CupertinoThemeData;
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
 import 'package:database/pages/model/smart_table.dart';
 import 'package:database/pages/model/styled_text.dart';
 import 'package:database/pages/ui/page_style.dart';
 import 'package:database/ui/components/text_input_sheet.dart';
+import 'package:database/utils/safe_links.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -392,7 +391,8 @@ class _WordsSheetState extends State<_WordsSheet> {
           shouldSurfaceExecutionStates: false,
           onTap: _done,
         ),
-        if (address != null)
+        if (address != null &&
+            (type != FieldType.url || isWebDestination(address)))
           ButtonComponent(
             label: switch (type) {
               FieldType.email => 'Write an e-mail',
@@ -401,12 +401,16 @@ class _WordsSheetState extends State<_WordsSheet> {
             },
             variant: ButtonComponentVariant.secondary,
             shouldSurfaceExecutionStates: false,
-            onTap: () => unawaited(
-              launchUrl(
-                address,
+            onTap: () async {
+              final target = type == FieldType.url
+                  ? await confirmSecureLink(context, address)
+                  : address;
+              if (target == null || !context.mounted) return;
+              await launchUrl(
+                target,
                 mode: LaunchMode.externalApplication,
-              ).catchError((_) => false),
-            ),
+              ).catchError((_) => false);
+            },
           ),
       ],
     );

@@ -1,7 +1,7 @@
-import 'package:flutter/services.dart';
 import 'package:database/extensions/collection_extension.dart';
 import 'package:database/services/collections/models/collection.dart';
 import 'package:database/services/files/sync/models/file.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum SearchScope { all, items, collections }
@@ -94,7 +94,7 @@ mixin SearchMixin<T extends StatefulWidget> on State<T> {
                 .toList();
       onSearchResultsChanged(collections, files);
     } catch (e) {
-      debugPrint('Search error: $e');
+      debugPrint('Local operation reported a diagnostic');
       if (mounted) {
         onSearchResultsChanged(const [], const []);
       }

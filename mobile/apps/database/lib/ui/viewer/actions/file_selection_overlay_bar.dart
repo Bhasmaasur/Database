@@ -1,7 +1,3 @@
-import "package:dbui_components/hugeicons.dart";
-import "package:vault_events/event_bus.dart";
-import "package:vault_strings/vault_strings.dart";
-import "package:vault_ui/utils/toast_util.dart";
 import "package:database/events/collections_updated_event.dart";
 import "package:database/models/selected_files.dart";
 import "package:database/pages/page_store.dart";
@@ -9,10 +5,11 @@ import "package:database/services/collections/collections_service.dart";
 import "package:database/services/collections/models/collection_view_type.dart";
 import "package:database/services/configuration.dart";
 import "package:database/services/favorites_service.dart";
+import "package:database/services/files/sync/metadata_updater_service.dart";
 import "package:database/services/files/sync/models/file.dart";
 import "package:database/services/trash/trash_service.dart";
-import "package:database/ui/components/delete_confirmation_sheet.dart";
 import "package:database/ui/components/database_progress_dialog.dart";
+import "package:database/ui/components/delete_confirmation_sheet.dart";
 import "package:database/ui/components/selection_bar.dart";
 import "package:database/ui/pages/folder_browser_page.dart";
 import "package:database/utils/bottom_sheet_illustration.dart";
@@ -20,18 +17,24 @@ import "package:database/utils/error_sheet.dart";
 import "package:database/utils/file_actions.dart";
 import "package:database/utils/file_util.dart";
 import "package:database/utils/move_actions.dart";
+import "package:dbui_components/hugeicons.dart";
 import "package:logging/logging.dart";
 import "package:material_ui/material_ui.dart";
+import "package:vault_events/event_bus.dart";
+import "package:vault_strings/vault_strings.dart";
+import "package:vault_ui/utils/toast_util.dart";
 
 class FileSelectionOverlayBar extends StatefulWidget {
   final SelectedFiles selectedFiles;
   final CollectionViewType? collectionViewType;
   final bool isTrashMode;
+  final bool isArchiveMode;
 
   const FileSelectionOverlayBar({
     required this.selectedFiles,
     this.collectionViewType,
     this.isTrashMode = false,
+    this.isArchiveMode = false,
     super.key,
   });
 
@@ -92,6 +95,22 @@ class _FileSelectionOverlayBarState extends State<FileSelectionOverlayBar> {
   List<SelectionAction> _actions(List<DatabaseFile> files) {
     final l10n = context.strings;
     final only = files.length == 1 ? files.first : null;
+    if (widget.isArchiveMode) {
+      return [
+        SelectionAction(
+          icon: HugeIcons.strokeRoundedArchiveArrowUp,
+          label: 'Unarchive',
+          onTap: () => _changeArchive(files, archived: false),
+        ),
+        SelectionAction(
+          icon: HugeIcons.strokeRoundedDownload01,
+          label: l10n.download,
+          onTap: () => only != null
+              ? _downloadFile(context, only)
+              : _downloadMultipleFiles(context, files),
+        ),
+      ];
+    }
     final viewType = widget.collectionViewType;
     final isImportant =
         only != null && FavoritesService.instance.isFavoriteCache(only);
@@ -101,6 +120,12 @@ class _FileSelectionOverlayBarState extends State<FileSelectionOverlayBar> {
           icon: HugeIcons.strokeRoundedShare03,
           label: l10n.share,
           onTap: () => _shareFile(context, only),
+        ),
+      if (files.every((file) => file.canArchive && !file.isArchived))
+        SelectionAction(
+          icon: HugeIcons.strokeRoundedArchiveArrowDown,
+          label: 'Archive',
+          onTap: () => _changeArchive(files, archived: true),
         ),
       if (viewType?.showAddToCollectionOption ?? true)
         SelectionAction(
@@ -141,6 +166,40 @@ class _FileSelectionOverlayBarState extends State<FileSelectionOverlayBar> {
           isDestructive: true,
         ),
     ];
+  }
+
+  bool _archiving = false;
+
+  Future<void> _changeArchive(
+    List<DatabaseFile> files, {
+    required bool archived,
+  }) async {
+    if (_archiving || _getOwnedFiles(files).length != files.length) return;
+    _archiving = true;
+    try {
+      final dialog = await showDatabaseProgressDialog(
+        context,
+        archived ? 'Archiving…' : 'Restoring…',
+      );
+      try {
+        await MetadataUpdaterService.instance.setArchived(
+          files,
+          archived: archived,
+        );
+      } finally {
+        await dialog.hide();
+      }
+      if (!mounted) return;
+      widget.selectedFiles.clearAll();
+      showToast(
+        context,
+        archived ? 'Moved to Archive' : 'Removed from Archive',
+      );
+    } catch (error) {
+      if (mounted) await showDatabaseErrorSheet(context, error);
+    } finally {
+      _archiving = false;
+    }
   }
 
   Future<void> _downloadFile(BuildContext context, DatabaseFile file) async {
@@ -202,7 +261,10 @@ class _FileSelectionOverlayBarState extends State<FileSelectionOverlayBar> {
     }
   }
 
-  Future<void> _moveToFolder(BuildContext context, List<DatabaseFile> files) async {
+  Future<void> _moveToFolder(
+    BuildContext context,
+    List<DatabaseFile> files,
+  ) async {
     final ownedFiles = _getOwnedFiles(files);
     if (ownedFiles.isEmpty) return;
     final isMoved = await MoveActions.moveFiles(context, ownedFiles);
@@ -252,7 +314,10 @@ class _FileSelectionOverlayBarState extends State<FileSelectionOverlayBar> {
     }
 
     final dialog = context.mounted
-        ? await showDatabaseProgressDialog(context, context.strings.deletingFile)
+        ? await showDatabaseProgressDialog(
+            context,
+            context.strings.deletingFile,
+          )
         : null;
 
     try {
@@ -339,7 +404,10 @@ class _FileSelectionOverlayBarState extends State<FileSelectionOverlayBar> {
     );
   }
 
-  Future<void> _restoreFiles(BuildContext context, List<DatabaseFile> files) async {
+  Future<void> _restoreFiles(
+    BuildContext context,
+    List<DatabaseFile> files,
+  ) async {
     _logger.info('Opening restore dialog for ${files.length} file(s)');
 
     final targetCollection = await browseFoldersForFiles(
@@ -400,7 +468,10 @@ class _FileSelectionOverlayBarState extends State<FileSelectionOverlayBar> {
     }
 
     final dialog = context.mounted
-        ? await showDatabaseProgressDialog(context, context.strings.deletingFiles)
+        ? await showDatabaseProgressDialog(
+            context,
+            context.strings.deletingFiles,
+          )
         : null;
 
     try {

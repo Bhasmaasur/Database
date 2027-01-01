@@ -1,8 +1,9 @@
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:database/models/file_type.dart';
+import 'package:database/services/files/sync/models/common_keys.dart';
 import 'package:database/services/files/sync/models/file_magic.dart';
+import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 
 class DatabaseFile {
@@ -68,7 +69,10 @@ class DatabaseFile {
     databaseFile.localPath = file.path;
     databaseFile.title = fileName ?? file.path.split('/').last;
     databaseFile.creationTime = file.statSync().changed.millisecondsSinceEpoch;
-    databaseFile.modificationTime = file.statSync().modified.millisecondsSinceEpoch;
+    databaseFile.modificationTime = file
+        .statSync()
+        .modified
+        .millisecondsSinceEpoch;
     databaseFile.fileType = FileType.other;
     return databaseFile;
   }
@@ -103,6 +107,14 @@ class DatabaseFile {
     if (title == null && kDebugMode) _logger.severe('File title is null');
     return title ?? '';
   }
+
+  bool get isArchived => magicMetadata.visibility == archiveVisibility;
+
+  // Pages and their embedded images are managed together by PageStore.
+  bool get canArchive =>
+      isUploaded &&
+      pubMagicMetadata.page == null &&
+      (magicMetadata.visibility == visibleVisibility || isArchived);
 
   bool get isUploaded {
     return uploadedFileID != null;

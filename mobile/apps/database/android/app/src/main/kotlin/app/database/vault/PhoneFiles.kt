@@ -209,7 +209,7 @@ class PhoneFiles(private val activity: ComponentActivity) : MethodChannel.Method
                     (e.cause as? ErrnoException)?.errno == OsConstants.ENOSPC -> "NO_SPACE"
                     else -> "FAILED"
                 }
-                Log.w(TAG, code, e)
+                Log.w(TAG, code)
                 ({ result.error(code, e.message ?: e.javaClass.simpleName, null) })
             }
             main.post(answer)
@@ -225,7 +225,7 @@ class PhoneFiles(private val activity: ComponentActivity) : MethodChannel.Method
                 if (it.moveToFirst()) name = it.getString(0)
             }
         } catch (e: Exception) {
-            Log.w(TAG, "No name", e)
+            Log.w(TAG, "No name")
         }
         var shown = (name ?: uri.lastPathSegment.orEmpty()).substringAfterLast('/').trim()
         if (shown.isEmpty() || shown == "." || shown == "..") shown = "file"

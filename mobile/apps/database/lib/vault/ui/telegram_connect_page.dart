@@ -1,6 +1,3 @@
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
-import 'package:vault_strings/vault_strings.dart';
 import 'package:database/src/rust/api/telegram_api.dart';
 import 'package:database/ui/components/database_progress_dialog.dart';
 import 'package:database/vault/stores/telegram_store.dart';
@@ -8,10 +5,13 @@ import 'package:database/vault/ui/connect_flow.dart';
 import 'package:database/vault/ui/connect_scaffold.dart';
 import 'package:database/vault/ui/telegram_code_page.dart';
 import 'package:database/vault/vault.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:styled_text/styled_text.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:vault_strings/vault_strings.dart';
 
 /// A Telegram sign-in that is under way.
 class TelegramSignInSession {
@@ -170,6 +170,8 @@ class _TelegramConnectPageState extends State<TelegramConnectPage> {
             label: l10n.telegramApiHash,
             hint: l10n.telegramApiHashHint,
             controller: _apiHash,
+            isPassword: true,
+            autofillHints: const [],
             isValid: _isHashValid,
             keyboardType: TextInputType.visiblePassword,
           ),

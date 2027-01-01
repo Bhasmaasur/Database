@@ -1,9 +1,3 @@
-import "package:dbui_components/dbui_components.dart";
-import "package:dbui_components/hugeicons.dart";
-import 'package:vault_pure_utils/vault_pure_utils.dart';
-import "package:vault_strings/vault_strings.dart";
-import "package:vault_ui/utils/toast_util.dart";
-import "package:flutter/services.dart";
 import 'package:database/models/selected_collections.dart';
 import 'package:database/models/selected_files.dart';
 import 'package:database/services/collections/models/collection.dart';
@@ -15,10 +9,17 @@ import "package:database/ui/components/list_row.dart";
 import 'package:database/ui/pages/folder_page.dart';
 import 'package:database/utils/collection_sort_util.dart';
 import 'package:database/utils/folder_tree.dart';
+import "package:dbui_components/dbui_components.dart";
+import "package:dbui_components/hugeicons.dart";
+import "package:flutter/services.dart";
 import "package:material_ui/material_ui.dart";
+import 'package:vault_pure_utils/vault_pure_utils.dart';
+import "package:vault_strings/vault_strings.dart";
+import "package:vault_ui/utils/toast_util.dart";
 
 /// Folders and files. It is a sliver, so that only what is on the screen has to be drawn.
 class ItemListView extends StatefulWidget {
+  final void Function(Collection)? onOpenFolder;
   final List<DatabaseFile> files;
   final List<Collection> collections;
 
@@ -43,6 +44,7 @@ class ItemListView extends StatefulWidget {
 
   const ItemListView({
     super.key,
+    this.onOpenFolder,
     this.files = const [],
     this.collections = const [],
     this.emptyStateWidget,
@@ -83,6 +85,10 @@ class _ItemListViewState extends State<ItemListView> {
   Future<void> _navigateToCollectionPage(Collection collection) async {
     if (widget.selectedFiles?.hasSelections ?? false) {
       widget.selectedFiles!.clearAll();
+    }
+    if (widget.onOpenFolder case final open?) {
+      open(collection);
+      return;
     }
     await routeToPage(context, FolderPage(collection: collection));
   }

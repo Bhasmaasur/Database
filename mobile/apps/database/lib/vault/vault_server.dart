@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:flutter/foundation.dart' show listEquals;
 import 'package:database/vault/vault_database.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 
 /// The answer to a request, in the shape that the original server would give it.
 class VaultResponse {
@@ -72,6 +72,10 @@ class VaultServer {
         return _changed(_createCollection(body));
       case ('POST', ['collections', 'rename']):
         return _changed(_renameCollection(body));
+      case ('PUT', ['collections', 'magic-metadata']):
+        return _changed(
+          _updateMetadata(body, 'magicMetadata', kind: RecordKind.collection),
+        );
       case ('PUT', ['collections', 'public-magic-metadata']):
         return _changed(_updateCollectionMetadata(body));
       case ('POST', ['collections', 'add-files']):
@@ -373,21 +377,37 @@ class VaultServer {
 
   Future<VaultResponse> _updateMetadata(
     Map<String, dynamic> body,
-    String field,
-  ) => _db.write((writer) async {
+    String field, {
+    String kind = RecordKind.file,
+  }) => _db.write((writer) async {
     final updates = (body['metadataList'] as List).cast<Map<String, dynamic>>();
+    // Validate a selection in full before writing. Returning an error from a
+    // database transaction would otherwise commit the first part of the batch.
+    final pending = <int, Map<String, dynamic>>{};
     for (final update in updates) {
       final id = update['id'] as int;
-      final file = await writer.get(RecordKind.file, id);
-      if (file == null || file.isDeleted) {
+      final record = await writer.get(kind, id);
+      if (record == null || record.isDeleted) {
         return VaultResponse.error(404, 'NOT_FOUND');
       }
       final metadata = update['magicMetadata'] as Map<String, dynamic>;
-      final current = (file.data[field] as Map?)?['version'] as int? ?? 0;
-      await writer.put(RecordKind.file, id, {
-        ...file.data,
+      final current = (record.data[field] as Map?)?['version'] as int? ?? 0;
+      if (field == 'magicMetadata' &&
+          (metadata['version'] != current || pending.containsKey(id))) {
+        return VaultResponse.error(409, 'STALE_METADATA');
+      }
+      pending[id] = {
+        ...record.data,
         field: {...metadata, 'version': current + 1},
-      }, fileID: id);
+      };
+    }
+    for (final MapEntry(key: id, value: data) in pending.entries) {
+      await writer.put(
+        kind,
+        id,
+        data,
+        fileID: kind == RecordKind.file ? id : null,
+      );
     }
     return const VaultResponse.ok();
   });

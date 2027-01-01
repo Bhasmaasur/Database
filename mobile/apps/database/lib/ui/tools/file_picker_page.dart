@@ -1,9 +1,5 @@
 import 'dart:async';
 
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
-import 'package:vault_pure_utils/vault_pure_utils.dart';
-import 'package:vault_ui/utils/toast_util.dart';
 import 'package:database/services/collections/collections_service.dart';
 import 'package:database/services/files/phone_files.dart';
 import 'package:database/services/files/sync/models/file.dart';
@@ -12,8 +8,12 @@ import 'package:database/ui/components/file_preview_icon.dart';
 import 'package:database/ui/components/list_row.dart';
 import 'package:database/ui/tools/tool_file.dart';
 import 'package:database/utils/error_sheet.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
+import 'package:vault_pure_utils/vault_pure_utils.dart';
+import 'package:vault_ui/utils/toast_util.dart';
 
 /// Asks which files a tool should work on: from the app, or from elsewhere on the phone.
 Future<List<ToolFile>> pickToolFiles(
@@ -108,7 +108,7 @@ class _FilePickerPageState extends State<FilePickerPage> {
     if (_failed) setState(() => _failed = false);
     List<DatabaseFile> files;
     try {
-      files = await CollectionService.instance.getAllFiles();
+      files = await CollectionService.instance.pickerFiles();
     } on Object {
       // The phone picker is independent of vault availability.
       if (mounted) setState(() => _failed = true);
