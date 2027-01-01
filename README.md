@@ -15,6 +15,16 @@
 </p>
 
 <p align="center">
+  <a href="docs/GUIDE.md#backup"><img src="docs/images/telegram-backup.webp" width="100%" alt="Connect your Telegram account to back up unlimited PDFs and documents. Database encrypts your backups end to end."></a>
+</p>
+
+<p align="center">
+  Database encrypts your files on your device before sending them to Telegram Saved Messages.<br>
+  <a href="docs/GUIDE.md#backup">Set up Telegram backup</a> · <a href="PRIVACY.md#when-data-leaves-the-device">What stays private</a><br>
+  <sub>Database sets no limit on the number of documents. Telegram’s upload and rate limits apply.</sub>
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/database-preview-dark.webp">
     <img src="docs/images/database-preview.webp" width="100%" alt="Database on Android. Tools, the Add menu and Split PDF with a sample travel guide.">
