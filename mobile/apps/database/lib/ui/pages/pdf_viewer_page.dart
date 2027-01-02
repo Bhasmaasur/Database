@@ -183,6 +183,7 @@ class _PdfViewerPageState extends State<PdfViewerPage> {
     if (!mounted) throw StateError('Viewer closed');
     return VaultPdfRenderer.open(
       file.path,
+      deferSizes: true,
       password: password,
       maxPages: _rendererPageRange,
     );

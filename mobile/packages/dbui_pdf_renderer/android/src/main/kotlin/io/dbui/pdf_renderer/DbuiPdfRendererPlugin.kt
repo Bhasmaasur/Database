@@ -54,6 +54,7 @@ class DbuiPdfRendererPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
             call.argument<ByteArray>("bytes"),
             call.argument<String>("password"),
             call.argument<Int>("maxPages")!!,
+            call.argument<Boolean>("deferSizes") == true,
           )
           "pageSize" -> {
             val renderer = documents.getValue(call.argument<Int>("id")!!)
@@ -92,6 +93,7 @@ class DbuiPdfRendererPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     bytes: ByteArray?,
     password: String?,
     maxPages: Int,
+    deferSizes: Boolean,
   ): Map<String, Any> {
     val descriptor = if (source != null) {
       RangeDescriptor(channel, source, requireNotNull(length)).open(context)
@@ -122,7 +124,13 @@ class DbuiPdfRendererPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
         throw PdfError("too_many_pages", "PDF has ${renderer.pageCount} pages")
       }
       // Walking every page here would force a full cloud transfer before first paint.
-      val measure = if (source == null) renderer.pageCount else minOf(1, renderer.pageCount)
+      // Only the interactive reader can correct estimated geometry on demand.
+      // Editing, conversion and export callers still get exact dimensions.
+      val measure = when {
+        source != null -> minOf(1, renderer.pageCount)
+        deferSizes && renderer.pageCount > 32 -> 4
+        else -> renderer.pageCount
+      }
       for (index in 0 until measure) {
         renderer.openPage(index).use {
           widths.add(it.width.toDouble())

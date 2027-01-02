@@ -24,13 +24,19 @@ class PdfException implements Exception {
 }
 
 class VaultPdfDocument {
-  VaultPdfDocument._(this._id, this.pageSizes, this._source);
+  VaultPdfDocument._(
+    this._id,
+    this.pageSizes,
+    this._source,
+    this._initiallyMeasured,
+  );
+  final int _initiallyMeasured;
   final int? _source;
-  final _measured = <int>{0};
+  final _measured = <int>{};
 
   /// Measure only pages entering the viewport. The others use page one's size.
   Future<bool> measure(int index) async {
-    if (_source == null || _measured.contains(index)) return false;
+    if (index < _initiallyMeasured || _measured.contains(index)) return false;
     final result = await VaultPdfRenderer._invoke<List<Object?>>('pageSize', {
       'id': _id,
       'page': index + 1,
@@ -116,7 +122,12 @@ class VaultPdfRenderer {
     String path, {
     String? password,
     required int maxPages,
-  }) => _open({"path": path}, password, maxPages);
+    bool deferSizes = false,
+  }) => _open(
+    {"path": path, if (deferSizes) "deferSizes": true},
+    password,
+    maxPages,
+  );
 
   /// Opens a document that is only in memory.
   static Future<VaultPdfDocument> openBytes(
@@ -148,6 +159,7 @@ class VaultPdfRenderer {
       reply["id"]! as int,
       sizes,
       source['source'] as int?,
+      widths.length,
     );
   }
 

@@ -114,6 +114,33 @@ void main() {
     expect(calls.map((c) => c.method), ['open', 'pageSize', 'close']);
   });
 
+  test("long local reads measure only unseen pages and cache sizes", () async {
+    respond((call) async {
+      if (call.method == 'open') {
+        return {
+          'id': 5,
+          'count': 10000,
+          'widths': List.filled(4, 595.0),
+          'heights': List.filled(4, 842.0),
+        };
+      }
+      if (call.method == 'pageSize') return [842.0, 595.0];
+      return null;
+    });
+    final doc = await VaultPdfRenderer.open(
+      '/tmp/long.pdf',
+      maxPages: 10000,
+      deferSizes: true,
+    );
+    expect(calls.single.arguments['deferSizes'], isTrue);
+    expect(await doc.measure(3), isFalse);
+    expect(await doc.measure(9999), isTrue);
+    expect(await doc.measure(9999), isFalse);
+    expect(doc.pageSizes.last, const Size(842, 595));
+    await doc.close();
+    expect(calls.map((c) => c.method), ['open', 'pageSize', 'close']);
+  });
+
   test("open maps page sizes and renders through the document id", () async {
     respond((call) async {
       switch (call.method) {

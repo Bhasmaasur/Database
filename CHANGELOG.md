@@ -6,6 +6,7 @@ Android build 54
 
 - Check for updates on opening or resuming unlocked Home. Keep unseen results and show a liquid glass dialog for newer stable releases.
 - Read folders in groups and reuse decoded metadata within each group.
+- Open long local PDFs after measuring the first four pages. Measure remaining pages as you read.
 - Recalculate fewer positions when pages change size in long streamed PDFs.
 
 ## 1.12.4
