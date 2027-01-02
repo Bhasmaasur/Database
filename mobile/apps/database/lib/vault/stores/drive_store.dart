@@ -400,6 +400,14 @@ class DriveStore implements RemoteStore {
         started.headers.value('location') ??
         (throw const StoreFailure('Google Drive refused the upload'));
 
+    final destination = Uri.tryParse(session);
+    if (destination == null || destination.scheme != 'https' ||
+        destination.host != 'www.googleapis.com' || destination.port != 443 ||
+        destination.userInfo.isNotEmpty || destination.hasFragment ||
+        !destination.path.startsWith('/upload/drive/')) {
+      throw const StoreFailure('Unexpected Google Drive upload destination');
+    }
+
     var sent = 0;
     var failures = 0;
     while (true) {
@@ -523,8 +531,23 @@ class DriveStore implements RemoteStore {
           accept: const {416},
         );
         final body = response.data!;
-        if (response.statusCode == 416) return;
-        if (response.statusCode == 200 && offset > 0) {
+        if (response.statusCode == 416) {
+          throw const StoreFailure('Requested part is missing from Google Drive');
+        }
+        int? rangeTotal;
+        if (response.statusCode == 206) {
+          final range = RegExp(r'^bytes (\d+)-(\d+)/(\d+)$').firstMatch(
+              response.headers.value('content-range') ?? '');
+          if (range == null || int.parse(range[1]!) != from ||
+              int.parse(range[2]!) != (length == null
+                  ? int.parse(range[3]!) - 1 : offset + length - 1) ||
+              int.parse(range[2]!) >= int.parse(range[3]!) ||
+              (body.contentLength > 0 &&
+               body.contentLength != int.parse(range[2]!) - from + 1)) {
+            throw const StoreFailure('Google Drive sent the wrong part');
+          }
+          rangeTotal = int.parse(range[2]!) + 1 - offset;
+        } else if (response.statusCode != 200 || isRange) {
           throw const StoreFailure('Google Drive sent the wrong part');
         }
         if (response.statusCode == 200 && done > 0) {
@@ -533,15 +556,20 @@ class DriveStore implements RemoteStore {
           await output.truncate(0);
         }
         final total =
-            length ??
+            length ?? rangeTotal ??
             (body.contentLength > 0 ? done + body.contentLength : null);
         try {
           await for (final chunk in body.stream) {
+            if (total != null && done + chunk.length > total) {
+              throw const StoreFailure('Google Drive exceeded the requested length');
+            }
             await output.writeFrom(chunk);
             done += chunk.length;
             onProgress?.call(done, total ?? done);
           }
-          if (total == null || done >= total) return;
+          if (total == null || done == total) return;
+        } on StoreFailure {
+          rethrow;
         } catch (e) {
           if (cancelToken?.isCancelled ?? false) {
             throw const TransferCancelled();

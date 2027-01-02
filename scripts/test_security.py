@@ -80,3 +80,7 @@ assert '_unsaved.add(id)' in pages and '_unsaved.remove(id)' in pages
 sync = (lib / 'vault/vault_sync.dart').read_text()
 assert sync.count('verify: true') >= 2
 assert 'listEquals(await _download(store, ref), bytes)' in sync
+
+drive = (lib / 'vault/stores/drive_store.dart').read_text()
+assert "destination.host != 'www.googleapis.com'" in drive
+assert "response.headers.value('content-range')" in drive

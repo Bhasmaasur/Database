@@ -18,6 +18,8 @@ class FakeDrive {
 
   Set<String> validTokens = {'token-1'};
   int pageSize = 1000;
+  bool wrongRange = false;
+  String uploadHost = 'www.googleapis.com';
   bool isFull = false;
 
   /// Each of the next requests is answered with one of these, if not null.
@@ -82,7 +84,7 @@ class FakeDrive {
       },
     });
 
-    if (uri.path.startsWith('/session/')) return _upload(request, answer);
+    if (uri.path.startsWith('/upload/drive/v3/session/')) return _upload(request, answer);
     if (failures.isNotEmpty) {
       final failure = failures.removeAt(0);
       if (failure != null) {
@@ -131,7 +133,7 @@ class FakeDrive {
           length: int.parse(request.headers.value('x-upload-content-length')!),
           bytes: [],
         );
-        response.headers.set('location', '$_origin/session/$session');
+        response.headers.set('location', 'https://$uploadHost/upload/drive/v3/session/$session');
         return answer(200);
       case ('GET', _) when files.containsKey(id):
         return _download(request, contents[id]!);
@@ -203,6 +205,8 @@ class FakeDrive {
         end.isEmpty ? null : min(int.parse(end) + 1, bytes.length),
       );
       response.statusCode = 206;
+      response.headers.set('content-range',
+          'bytes ${wrongRange ? from + 1 : from}-${from + part.length - 1}/${bytes.length}');
     }
     response.contentLength = part.length;
     final cut = cutDownloadAfter;

@@ -110,6 +110,21 @@ void main() {
     expect(progress, orderedEquals([...progress]..sort()));
   });
 
+  test('rejects a different upload host', () async {
+    drive.uploadHost = 'unexpected.invalid';
+    await expectLater(store.put(file('src', 50), blob, offset: 0, length: 50),
+        throwsA(isA<StoreFailure>()));
+  });
+
+  test('refuses shifted and unavailable ranges', () async {
+    final ref = await store.put(file('src', 50), blob, offset: 0, length: 50);
+    drive.wrongRange = true;
+    for (final offset in [2, 100]) {
+      await expectLater(store.get(ref, file('dst', 0), offset: offset, length: 4),
+          throwsA(isA<StoreFailure>()));
+    }
+  });
+
   test('goes on after the connection broke', () async {
     const size = 10 * 1024 * 1024;
     final source = file('source', size);
