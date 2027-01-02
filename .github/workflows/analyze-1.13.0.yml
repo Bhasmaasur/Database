@@ -1,0 +1,30 @@
+name: Database 1.13.0 analysis
+on:
+  push:
+    branches: ['verify/database-1.13.0']
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 8ce5182dbd3c1662216e5ccab8c01fe62fc76617
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          git clone --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          export PATH="$RUNNER_TEMP/flutter/bin:$PATH"
+          cd mobile
+          flutter pub get
+          (cd packages/strings && flutter gen-l10n)
+          dart analyze --no-fatal-warnings \
+            apps/database/lib/ui/components/{app_update_dialog,recovery_key_sheet}.dart \
+            apps/database/lib/services/app_updates.dart \
+            apps/database/lib/ui/pages/{home_page,onboarding_page}.dart \
+            apps/database/lib/ui/settings/{pages/security_settings_page,search/settings_search_registry}.dart \
+            packages/screen_cover/lib packages/lock_screen/lib/{auth_util,lock_screen_settings,local_authentication_service}.dart \
+            packages/accounts/lib/pages/{recovery_key_page,recovery_page}.dart \
+            apps/database/test/{security_test,services/app_updates_test}.dart
