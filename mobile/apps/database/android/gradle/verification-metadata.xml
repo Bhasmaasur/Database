@@ -12,7 +12,7 @@
       <verify-metadata>false</verify-metadata>
       <verify-signatures>false</verify-signatures>
       <trusted-artifacts>
-         <trust group="^(?!io\.ente\.onnxruntime$).*$" file="^(?!(play-services-auth-[0-9].*\.aar|error_prone_annotations-(2\.24\.0|2\.27\.0)\.jar|gradle-[0-9].*\.jar)$).*$" regex="true"/>
+         <trust group="^(?!io\.ente\.onnxruntime$).*$" file="^(?!(play-services-auth-22\.0\.0\.aar|error_prone_annotations-(2\.24\.0|2\.27\.0)\.jar|gradle-(9\.1\.1|9\.3\.3)\.jar)$).*$" regex="true"/>
       </trusted-artifacts>
    </configuration>
    <components>
@@ -34,6 +34,11 @@
       <component group="com.google.errorprone" name="error_prone_annotations" version="2.27.0">
          <artifact name="error_prone_annotations-2.27.0.jar">
             <sha256 value="24c923372c58e35d0b9f16a028929bb9aedc77521867c274f2bd0735df5ba1f5"/>
+         </artifact>
+      </component>
+      <component group="com.android.tools.build" name="gradle" version="9.1.1">
+         <artifact name="gradle-9.1.1.jar">
+            <sha256 value="15faaba5c8ddf63e8d5972c98d9de691678d542fa5eca40e9b7e87e5e8e83e64"/>
          </artifact>
       </component>
       <component group="com.android.tools.build" name="gradle" version="9.3.3">

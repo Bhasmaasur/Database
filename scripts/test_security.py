@@ -130,3 +130,11 @@ assert 'await entity.rename(destination)' in pages
 
 assert pages.index('await copy.create(exclusive: true)') < pages.index('await copy.writeAsBytes(bytes')
 assert 'if (await copy.length() < bytes.length) await copy.delete()' in pages
+
+settings = (android / 'settings.gradle').read_text()
+app_build = (android / 'app/build.gradle').read_text()
+assert 'id "com.android.application" version "9.3.3"' in settings
+assert 'play-services-auth:22.0.0' in app_build
+assert 'error_prone_annotations:2.24.0' in app_build
+names = {a.get('name') for a in artifacts}
+assert {'gradle-9.1.1.jar', 'gradle-9.3.3.jar', 'play-services-auth-22.0.0.aar'} <= names
