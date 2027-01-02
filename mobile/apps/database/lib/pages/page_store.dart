@@ -88,7 +88,7 @@ class PageInfo {
       file != null && FavoritesService.instance.isFavoriteCache(file!);
 }
 
-enum PageState { saved, saving, waiting }
+enum PageState { saved, saving, waiting, unsaved }
 
 /// A page with changes that are not in the backup yet. It is on the phone, encrypted.
 class _Draft {
@@ -148,6 +148,7 @@ class PageStore extends ChangeNotifier {
   // As long as the app
   // ignore: cancel_subscriptions
   StreamSubscription<CollectionsUpdatedEvent>? _updates;
+  final _unsaved = <String>{};
   Timer? _retry;
   bool _isLoaded = false;
 
@@ -263,6 +264,7 @@ class PageStore extends ChangeNotifier {
     _uploadTimers.clear();
     _draftTimers.clear();
     _drafts.clear();
+    _unsaved.clear();
     _pages = {};
     _parts = const {};
     _isLoaded = false;
@@ -357,7 +359,8 @@ class PageStore extends ChangeNotifier {
     }
   }
 
-  PageState stateOf(String id) => _uploads.containsKey(id)
+  PageState stateOf(String id) => _unsaved.contains(id) ? PageState.unsaved
+      : _uploads.containsKey(id) || _draftTimers.containsKey(id)
       ? PageState.saving
       : _drafts.containsKey(id)
       ? PageState.waiting
@@ -533,8 +536,18 @@ class PageStore extends ChangeNotifier {
       final folder = await _draftFolder();
       await folder.create(recursive: true);
       await _seal(draft, File(p.join(folder.path, id)));
+      _unsaved.remove(id);
+      notifyListeners();
     });
     return _writes[id] = next.catchError((Object e, StackTrace s) {
+      if (_drafts.containsKey(id)) {
+        _unsaved.add(id);
+        _draftTimers[id] ??= Timer(const Duration(seconds: 30), () {
+          _draftTimers.remove(id);
+          unawaited(_writeDraft(id));
+        });
+        notifyListeners();
+      }
       _logger.severe('Could not keep a page on this phone', e, s);
     });
   }
@@ -542,6 +555,8 @@ class PageStore extends ChangeNotifier {
   /// What was uploaded stays as a copy, see [_copyFolder].
   Future<void> _deleteDraft(String id, {bool isUploaded = false}) async {
     await _writes[id];
+    _unsaved.remove(id);
+    _draftTimers.remove(id)?.cancel();
     unawaited(_writes.remove(id));
     final file = File(p.join((await _draftFolder()).path, id));
     final copies = await _copyFolder();
@@ -599,7 +614,7 @@ class PageStore extends ChangeNotifier {
 
   static Future<void> _seal(_Draft draft, File target) async {
     final key = Configuration.instance.getKey();
-    if (key == null) return;
+    if (key == null) throw StateError('Draft key unavailable');
     final sealed = CryptoUtil.encryptSync(
       utf8.encode(jsonEncode(draft.toJson())),
       key,

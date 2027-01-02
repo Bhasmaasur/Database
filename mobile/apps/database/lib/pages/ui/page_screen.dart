@@ -659,6 +659,7 @@ class PageHeader extends StatelessWidget {
       if (path.isNotEmpty) path.map((page) => page.name).join(' / '),
       if (isLocked && state != null) 'Locked',
       ?switch (state) {
+        PageState.unsaved => 'Save failed. Keep this page open. Retrying…',
         PageState.saving => 'Saving…',
         PageState.waiting => 'Saved on this phone',
         PageState.saved => 'Saved',
