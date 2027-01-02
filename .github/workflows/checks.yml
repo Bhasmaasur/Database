@@ -88,3 +88,40 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 1
+
+  recovery:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release/'))
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_BUILD_JOBS: '3'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Test encrypted streams and local account controls
+        working-directory: rust
+        run: |
+          set -euo pipefail
+          cargo test --locked -p vault-core -p vault-lock -p telegram-store --lib
+          cargo test --locked -p database-frb --lib stream_api
+      - name: Prepare host library for simulated document reads
+        working-directory: rust
+        run: |
+          set -euo pipefail
+          cargo build --locked -p database-frb --features flutter
+      - name: Check streaming, truncation and interruption recovery
+        run: |
+          set -euo pipefail
+          if ! ldconfig -p | grep libsodium.so.23; then sudo apt-get update && sudo apt-get install -y libsodium23; fi
+          git clone --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          export PATH="$RUNNER_TEMP/flutter/bin:$PATH"
+          bash scripts/prepare_model.sh
+          cd mobile
+          flutter pub get
+          (cd packages/strings && flutter gen-l10n)
+          cd apps/database
+          flutter test -j 1 --dart-define=HOST_RUST_PROFILE=debug test/services/documents/document_stream_test.dart

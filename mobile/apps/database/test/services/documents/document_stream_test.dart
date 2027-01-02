@@ -100,9 +100,11 @@ void main() {
 
   setUpAll(() async {
     await useHostLibraries();
+    const profile = String.fromEnvironment('HOST_RUST_PROFILE', defaultValue: 'release');
+    if (profile != 'release' && profile != 'debug') throw ArgumentError('Invalid test profile');
     await DatabaseRust.init(
       externalLibrary: ExternalLibrary.open(
-        '../../../rust/target/release/libdatabase_frb.so',
+        '../../../rust/target/$profile/libdatabase_frb.so',
       ),
     );
   });
