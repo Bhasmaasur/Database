@@ -11,9 +11,11 @@ class PdfPageLayout {
     required this.topInset,
     required this.bottomPadding,
   }) : contentWidth = viewportWidth - horizontalPadding * 2,
-       offsets = List.filled(pageSizes.length + 1, topInset) {
+       _offsets = List.filled(pageSizes.length + 1, topInset),
+       _shifts = List.filled(pageSizes.length ~/ _block + 1, 0.0) {
     for (var i = 0; i < pageSizes.length; i++) {
-      offsets[i + 1] = offsets[i] + contentWidth / _aspect(pageSizes[i]) + gap;
+      _offsets[i + 1] =
+          _offsets[i] + contentWidth / _aspect(pageSizes[i]) + gap;
     }
   }
 
@@ -27,21 +29,27 @@ class PdfPageLayout {
   final double topInset;
   final double bottomPadding;
   final double contentWidth;
-  final List<double> offsets;
+  // A late page measurement changes only the remainder of its block
+  // and one shift per following block, even in very long scanned books.
+  static const _block = 128;
+  final List<double> _offsets;
+  final List<double> _shifts;
+
+  List<double> get offsets => List.generate(pageCount + 1, pageTop);
 
   int get pageCount => pageSizes.length;
 
   double get contentHeight =>
-      math.max(viewportHeight, offsets.last - gap + bottomPadding);
+      math.max(viewportHeight, pageTop(pageCount) - gap + bottomPadding);
 
   static double _aspect(Size size) {
     final aspect = size.width / size.height;
     return aspect.isFinite && aspect > 0 ? aspect : _fallbackAspect;
   }
 
-  double pageTop(int index) => offsets[index];
+  double pageTop(int index) => _offsets[index] + _shifts[index ~/ _block];
 
-  double pageHeight(int index) => offsets[index + 1] - offsets[index] - gap;
+  double pageHeight(int index) => pageTop(index + 1) - pageTop(index) - gap;
 
   /// Apply the actual page size, keeping the same point at the viewport top.
   double measured(int index, double top) {
@@ -50,8 +58,13 @@ class PdfPageLayout {
     final delta = after - before;
     if (delta.abs() < .001) return 0;
     final fraction = ((top - pageTop(index)) / before).clamp(0.0, 1.0);
-    for (var i = index + 1; i < offsets.length; i++) {
-      offsets[i] += delta;
+    final nextBlock = index ~/ _block + 1;
+    final stop = math.min(nextBlock * _block, _offsets.length);
+    for (var i = index + 1; i < stop; i++) {
+      _offsets[i] += delta;
+    }
+    for (var i = nextBlock; i < _shifts.length; i++) {
+      _shifts[i] += delta;
     }
     return fraction * delta;
   }
@@ -60,7 +73,7 @@ class PdfPageLayout {
     var low = 0, high = pageCount;
     while (low + 1 < high) {
       final middle = low + ((high - low) >> 1);
-      if (offsets[middle] <= y) {
+      if (pageTop(middle) <= y) {
         low = middle;
       } else {
         high = middle;

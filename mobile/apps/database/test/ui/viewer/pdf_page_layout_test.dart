@@ -33,6 +33,23 @@ void main() {
     expect(pages.measured(1, top), 0);
   });
 
+  test("late measurements across blocks preserve page jumps and anchors", () {
+    final sizes = List.filled(10000, const Size(1, 1));
+    final pages = layout(sizes);
+    for (final i in [127, 0, 128, 9999, 255, 5000, 1]) {
+      final anchor = pages.pageTop(8000);
+      sizes[i] = const Size(1, 2);
+      final shift = pages.measured(i, anchor);
+      expect(pages.pageTop(8000), anchor + shift);
+      expect(pages.measured(i, anchor), 0);
+    }
+    final rebuilt = layout(sizes);
+    expect(pages.offsets, rebuilt.offsets);
+    for (final i in [127, 128, 129, 255, 256, 9999]) {
+      expect(pages.pageAt(rebuilt.pageTop(i)), i);
+    }
+  });
+
   test("content height never drops below the viewport", () {
     final single = layout(const [Size(200, 100)], viewportHeight: 900);
     expect(single.contentHeight, 900);
