@@ -125,6 +125,8 @@ void main() {
     expect(vault.status.value.state, BackupState.phoneOnly);
     expect(vault.status.value.pending, 0);
     expect(onPhone(), hasLength(4));
+    await expectLater(vault.disconnect(), throwsStateError);
+    await expectReadable(files);
     await vault.close();
     await open();
     expect(vault.isUnlocked, isTrue);
@@ -167,6 +169,8 @@ void main() {
       reason: 'logging out must be refused',
     );
 
+    await expectLater(vault.disconnect(), throwsStateError);
+    expect(vault.isUnlocked, isTrue);
     // Closed and opened again in the middle of it
     await vault.close();
     cloud

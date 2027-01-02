@@ -99,10 +99,10 @@ class Configuration extends BaseConfiguration implements LockScreenHost {
   /// Only called from the separately confirmed Delete Everything action.
   Future<void> deleteAccountAndLogout() async {
     await Vault.instance.deleteEverything();
-    await _finishLogout();
+    await _finishLogout(afterDeletion: true);
   }
 
-  Future<void> _finishLogout() async {
+  Future<void> _finishLogout({bool afterDeletion = false}) async {
     if (Platform.isAndroid) {
       try {
         await const MethodChannel('app.database.vault/file_opener')
@@ -113,9 +113,12 @@ class Configuration extends BaseConfiguration implements LockScreenHost {
         _logger.warning('Browser cleanup deferred');
       }
     }
+    await Vault.instance.disconnect(
+      afterDeletion: afterDeletion,
+      hasDrafts: () => PageStore.instance.pendingDraftCount > 0,
+    );
     CollectionService.instance.clearCache();
     FavoritesService.instance.clearCache();
-    await Vault.instance.disconnect();
     final cover = LockScreenSettings.instance;
     final hideWelcome = cover.getShouldHideAppContent();
     await super.logout(autoLogout: autoLogout);

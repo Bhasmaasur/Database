@@ -10,6 +10,7 @@ flutter pub get
 cd apps/database
 flutter test -j 1 \
   test/startup_registration_test.dart \
+  test/vault/phone_only_test.dart \
   test/security_test.dart \
   test/ui/archive_test.dart \
   test/ui/opening_animation_test.dart \

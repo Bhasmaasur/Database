@@ -49,6 +49,6 @@ assert 'primaryClipDescription?.label?.toString() == label' in host
 assert 'clipboard.clearPrimaryClip()' in host
 lib = main.parents[3] / 'lib'
 account = (lib / 'services/configuration.dart').read_text()
-assert account.index('vault.flush()') < account.index('Vault.instance.disconnect()')
+assert account.index('vault.flush()') < account.index('Vault.instance.disconnect(')
 assert 'if (pending > 0) throw PendingChangesException' in account
 assert 'await _vault.disconnect()' not in (lib / 'vault/vault_accounts_client.dart').read_text()
