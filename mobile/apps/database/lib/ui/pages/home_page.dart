@@ -415,11 +415,9 @@ class _HomePageState extends UploaderPageState<HomePage>
     final allFiles = <DatabaseFile>[];
     final inFolders = <int?>{};
 
-    for (final collection in collections) {
+    final groups = CollectionService.instance.homeGroups(collections);
+    await for (final (collection, files) in groups) {
       if (!mounted) return (<DatabaseFile>[], <DatabaseFile>[]);
-      final files = await CollectionService.instance.getFilesInCollection(
-        collection,
-      );
       allFiles.addAll(
         files.where(
           (file) =>

@@ -495,6 +495,34 @@ class VaultDB extends VaultBaseDatabase {
     return Sqflite.firstIntValue(result) ?? 0;
   }
 
+  // Keep the membership ID separate from the collection used to unwrap
+  // the file key. Favorites can point at files encrypted in another folder.
+  static Future<List<Map<String, Object?>>> homeRows(
+    DatabaseExecutor db,
+    List<int> ids,
+  ) {
+    if (ids.isEmpty) return Future.value(const []);
+    final placeholders = List.filled(ids.length, '?').join(',');
+    return db.rawQuery('''
+      SELECT cf.collection_id AS membership_id, f.*
+      FROM $_collectionFilesTable cf
+      INNER JOIN $_filesTable f ON f.uploaded_file_id = cf.uploaded_file_id
+      WHERE cf.collection_id IN ($placeholders)
+      ORDER BY cf.collection_id, cf.uploaded_file_id
+    ''', ids);
+  }
+
+  Future<Map<int, List<DatabaseFile>>> homeFiles(List<int> ids) async {
+    final groups = {for (final id in ids) id: <DatabaseFile>[]};
+    final decoded = <int, DatabaseFile>{};
+    for (final row in await homeRows(_db, ids)) {
+      final id = row['uploaded_file_id'] as int;
+      final file = decoded[id] ??= await _mapFromRow(row);
+      groups[row['membership_id']]!.add(file);
+    }
+    return groups;
+  }
+
   Future<List<DatabaseFile>> getFilesInCollection(Collection collection) async {
     final result = await _db.rawQuery(
       '''

@@ -431,6 +431,21 @@ class CollectionService {
   // without storing the archive status outside the encrypted payload.
   final _archivedCounts = <int, int>{};
 
+  Stream<(Collection, List<DatabaseFile>)> homeGroups(
+    List<Collection> collections,
+  ) async* {
+    const batchSize = 24;
+    for (var i = 0; i < collections.length; i += batchSize) {
+      final batch = collections.sublist(i, min(i + batchSize, collections.length));
+      final groups = await _db.homeFiles([for (final c in batch) c.id]);
+      for (final collection in batch) {
+        final files = groups[collection.id]!;
+        _archivedCounts[collection.id] = files.where((f) => f.isArchived).length;
+        yield (collection, files);
+      }
+    }
+  }
+
   Future<List<DatabaseFile>> getFilesInCollection(Collection collection) async {
     try {
       final files = await _db.getFilesInCollection(collection);

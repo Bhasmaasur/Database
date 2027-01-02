@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:database/services/db/vault_db.dart';
 import 'package:database/services/files/sync/metadata_updater_service.dart';
 import 'package:database/services/files/sync/models/file.dart';
 import 'package:database/vault/remote_store.dart';
@@ -200,6 +201,20 @@ void main() {
   late Uint8List key;
 
   setUpAll(useHostLibraries);
+
+  test('Home batches preserve key ownership and requested memberships', () async {
+    final db = await openDatabase(':memory:');
+    addTearDown(db.close);
+    await db.execute('CREATE TABLE files (uploaded_file_id INTEGER PRIMARY KEY, collection_id INTEGER)');
+    await db.execute('CREATE TABLE collection_files (collection_id INTEGER, uploaded_file_id INTEGER, PRIMARY KEY(collection_id, uploaded_file_id))');
+    await db.execute('INSERT INTO files VALUES (10, 1), (11, 2), (12, 3)');
+    await db.execute('INSERT INTO collection_files VALUES (1, 10), (2, 10), (2, 11), (3, 12)');
+    final rows = await VaultDB.homeRows(db, [1, 2, 4]);
+    expect(rows.map((r) => r['membership_id']), [1, 2, 2]);
+    expect(rows.map((r) => r['collection_id']), [1, 1, 2]);
+    expect(rows.map((r) => r['uploaded_file_id']), [10, 10, 11]);
+    expect(await VaultDB.homeRows(db, []), isEmpty);
+  });
 
   setUp(() {
     cloud = FakeCloud();
