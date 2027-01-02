@@ -624,6 +624,8 @@ class PageStore extends ChangeNotifier {
       key,
     );
     final copy = File('${target.path}.new');
+    // Never truncate a pre-existing incomplete save after a crash.
+    await copy.create(exclusive: true);
     await copy.writeAsBytes([
       ...sealed.nonce!,
       ...sealed.encryptedData!,
@@ -648,10 +650,24 @@ class PageStore extends ChangeNotifier {
     final folder = await _draftFolder();
     final key = Configuration.instance.getKey();
     if (key == null || !await folder.exists()) return;
-    await for (final entity in folder.list()) {
-      if (entity is! File || entity.path.endsWith('.new')) continue;
+    await for (final entity in folder.list(followLinks: false)) {
+      if (entity is! File) continue;
       try {
         final draft = _unseal(await entity.readAsBytes());
+        final name = p.basename(entity.path);
+        if (name == '${draft.content.id}.new') {
+          // Power loss between flush and rename. Only promote a complete
+          // authenticated first save, never overwrite a competing version.
+          final destination = p.join(folder.path, draft.content.id);
+          if (p.basename(destination) != draft.content.id ||
+              await FileSystemEntity.type(destination, followLinks: false) !=
+                  FileSystemEntityType.notFound) {
+            continue;
+          }
+          await entity.rename(destination);
+        } else if (name != draft.content.id) {
+          continue;
+        }
         _drafts[draft.content.id] = draft;
       } catch (e, s) {
         _logger.warning('Could not read a page on this phone', e, s);

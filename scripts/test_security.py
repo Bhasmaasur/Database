@@ -115,3 +115,6 @@ assert "details.toMap(), 'email': ''" in details and 'userDetails.toJson()' not 
 
 assert 'remoteLogoutUnconfirmed = true' in vault
 assert 'if (_config.remoteLogoutUnconfirmed)' in details
+
+assert 'await copy.create(exclusive: true)' in pages
+assert 'await entity.rename(destination)' in pages
