@@ -11,6 +11,10 @@ Database can be used locally. Files, previews, preferences and edits use app sto
 - Sharing or exporting sends a copy to the selected destination. Its own storage and retention rules apply.
 - New diagnostic records are limited to basic event and network information. Older logs and exported copies may contain sensitive details. Review them before sharing. Never post an unedited log or a private document in a public issue.
 
+## Copied passwords
+
+Copying a password places it on the Android clipboard. Database marks it sensitive and tries to remove that copy after 30 seconds. Android may prevent cleanup while Database is in the background. A different app or keyboard could retain a copy.
+
 ## Android access
 
 The camera is used for scanning. File pickers provide access to selected files or folders. The app also declares storage permissions for older Android versions. Network access supports backups, web content and update checks. Android requires permission to request installation of a downloaded update and asks you to confirm installation. App lock and device authentication depend on the device configuration.

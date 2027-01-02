@@ -1,35 +1,29 @@
-# Database 1.12.0 for Android
+# Database 1.12.3 for Android
 
-**Stable · Android 8.0 or newer · ARM64 and ARMv7 · Build 49**
+**Stable · Android 8.0 or newer · ARM64 and ARMv7 · Build 52**
 
-[Download Database 1.12.0 APK](https://github.com/Bhasmaasur/Database/releases/download/v1.12.0/Database-1.12.0.apk) · [Complete source with offline models](https://github.com/Bhasmaasur/Database/releases/download/v1.12.0/Database-1.12.0-source.zip) · [Checksums](https://github.com/Bhasmaasur/Database/releases/download/v1.12.0/SHA256SUMS.txt)
+[Download Database 1.12.3 APK](https://github.com/Bhasmaasur/Database/releases/download/v1.12.3/Database-1.12.3.apk) · [Source with offline models](https://github.com/Bhasmaasur/Database/releases/download/v1.12.3/Database-1.12.3-source.zip) · [Checksums](https://github.com/Bhasmaasur/Database/releases/download/v1.12.3/SHA256SUMS.txt)
 
-### Save text and links from other apps
+### Protect your documents
 
-Select a passage, URL or group of files and choose **Share → Database**. Review the items and tap **Save**. The text now reaches the save screen even when there is no attachment. Database keeps the complete address without opening the link.
+- If Android cannot read a device key, Database stops opening the vault and preserves the local files. Sign-out now checks for unsynced changes before removing account data.
+- Android Keystore protects local account keys and sessions with AES-256-GCM. Existing encrypted backups remain compatible.
+- Private screens block screenshots. Copied passwords are marked sensitive and Database tries to clear its own copy after 30 seconds when Android allows clipboard access.
+- Web-to-PDF clears browsing data before starting a new session. HTTP links prompt you to use HTTPS. File sharing is restricted to dedicated folders.
+- The updater checks the official signing certificate in addition to the file digest, app identity and version.
 
-### Preview and edit more files
+### Archive and PDF tools
 
-- Zoom and pan through SVG and SVGZ drawings. Switch to **Source**, edit the markup and return to **Preview** before saving a copy.
-- Preview simple Android vector XML. View TIFF, TGA, PSD and portable bitmap images and export edits as a flat PNG.
-- Read 60 more text and code extensions and preserve UTF-16 byte order when editing.
+Archive files and folders without duplicating them. Open Archive to search or restore items. The PDF engine has been updated to MuPDF 1.28.7.
 
-See the [format guide](https://github.com/Bhasmaasur/Database/blob/v1.12.0/docs/GUIDE.md#file-formats) for preview and size limits.
+### Install over your existing app
 
-### Liquid Glass
+Back up your important documents first. Use **Settings → General → Check for updates** or download the APK above and choose **Update**. Keep your existing installation and data if Android refuses the update or the vault cannot open. Avoid clearing app storage.
 
-Discard confirmations, including the PDF handwriting prompt, now follow your light or dark theme. Menus, progress dialogs, tool panels and navigation use the same glass treatment. Scrolling controls use lighter effects. High contrast reduces transparency for readability.
-
-### Install or update
-
-Back up important files first. In Database 1.11.0, open **Settings → General → Check for updates**, then tap **Download update** and **Install**. You can also open the APK above and choose **Update**. If Android rejects the update, keep your existing installation and data.
-
-### Verification
-
-The APK uses the same signing certificate as 1.11.0. Automated checks covered sharing, file decoding, vector edits, dialog actions and PDF navigation. A physical Android upgrade and device-specific glass effects have not been tested.
+Automated checks cover selected account, backup, document and update flows. A physical phone upgrade, biometric prompts and live provider sign-out still need device testing.
 
 APK SHA-256
 
 ```text
-6bc9820740a85dd3c4c35a80299859c3ec21caf854efbba7d4ed6b8f5669e847
+e57f2cf0293b76122695ad059428525a69fefe3841bf42fc6fe84c4d3bcda3c9
 ```

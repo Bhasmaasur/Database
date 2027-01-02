@@ -1,8 +1,11 @@
 # Changelog
 
-## 1.12.2
+## 1.12.3
 
-Android build 51 · Release candidate
+Android build 52 · [Stable release and verification notes](docs/RELEASE.md)
+
+- Preserve vault files if Android cannot read an account key. Check for pending edits, local files and unfinished backups before signing out.
+- Mark copied passwords sensitive and request clipboard cleanup after 30 seconds.
 
 - Archive uploaded documents, media and folders from Home or a folder. Browse, open and search inside [Archive](docs/GUIDE.md#archive). Restore items without copying their contents.
 - Protect account records with Android Keystore, reduce sensitive details in new logs and prevent screenshots on private Android screens.
@@ -11,7 +14,7 @@ Android build 51 · Release candidate
 
 ## 1.12.0
 
-Android build 49 · [Stable release and verification notes](docs/RELEASE.md)
+Android build 49 · [Stable release and verification notes](https://github.com/Bhasmaasur/Database/releases/tag/v1.12.0)
 
 - Share text, links and attachments together from Android. Database now keeps the text and offers it on the save screen.
 - Zoom into SVG and SVGZ drawings, edit their source and save a copy. Preview standalone Android vector paths and groups.

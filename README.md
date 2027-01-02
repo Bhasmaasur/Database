@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.12.0/Database-1.12.0.apk"><img src="docs/images/releases.svg" width="352" alt="Download Database v1.12.0 Stable APK for Android"></a>
+  <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.12.3/Database-1.12.3.apk"><img src="docs/images/releases.svg" width="352" alt="Download Database v1.12.3 Stable APK for Android"></a>
   <br>
   Android 8.0+ · ARM 32/64-bit · 273 MB
 </p>
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <strong>New in 1.12</strong> · <a href="docs/GUIDE.md#share-to-database">Save text and links</a> · <a href="docs/GUIDE.md#file-formats">Preview and edit SVGs</a> · <a href="docs/RELEASE.md">Liquid Glass updates</a>
+  <strong>New in 1.12.3</strong> · <a href="docs/RELEASE.md">Account and document protection</a> · <a href="docs/GUIDE.md#archive">Archive files and folders</a> · <a href="SECURITY.md">Verify updates</a>
 </p>
 
 <p align="center">

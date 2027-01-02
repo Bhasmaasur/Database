@@ -14,7 +14,7 @@ Older builds need one manual update. Back up your files first. Open the new APK 
 
 ## Archive
 
-Available in the 1.12.2 source. Touch and hold an uploaded file or a folder, select more files or folders of the same kind if needed, and choose **Archive**. Open the box icon beside the backup button on **Home**. Tap a folder to browse it. Tap a document, photo, audio file or video to open it directly. Search works in the current view.
+Available in 1.12.3. Touch and hold an uploaded file or a folder, select more files or folders of the same kind if needed, and choose **Archive**. Open the box icon beside the backup button on **Home**. Tap a folder to browse it. Tap a document, photo, audio file or video to open it directly. Search works in the current view.
 
 To put an item back, touch and hold it in the main **Archive** list and choose **Unarchive**. A folder keeps its contents together. Items you archived separately stay in Archive when you restore their parent folder. Standalone pages written in Database cannot be archived individually.
 
