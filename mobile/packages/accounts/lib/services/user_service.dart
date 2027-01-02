@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:vault_accounts/models/errors.dart';
 import 'package:vault_accounts/models/user_details.dart';
@@ -40,6 +41,23 @@ class UserService {
     _accountsClient = null;
     emailValueNotifier = ValueNotifier<String?>(config.getEmail());
     _preferences = await SharedPreferences.getInstance();
+    final cached = _preferences.getString(keyUserDetails);
+    if (cached != null) {
+      try {
+        final details = UserDetails.fromJson(cached);
+        if (details.email.isNotEmpty) {
+          if (config.getEmail() == null && config.isLoggedIn()) {
+            await setEmail(details.email);
+          }
+          await _cacheDetails(details);
+        }
+      } on FormatException {
+        // A malformed usage cache must not prevent vault access.
+        await _preferences.remove(keyUserDetails);
+      } on TypeError {
+        await _preferences.remove(keyUserDetails);
+      }
+    }
   }
 
   AccountsClient get _client => _accountsClient ??= _createAccountsClient(
@@ -57,16 +75,25 @@ class UserService {
       throw UnauthorizedError();
     }
     final userDetails = UserDetails.fromJson(json);
-    await _preferences.setString(keyUserDetails, userDetails.toJson());
+    await _cacheDetails(userDetails);
     if (userDetails.email != _config.getEmail()) {
       await setEmail(userDetails.email);
     }
     return userDetails;
   }
 
+  Future<void> _cacheDetails(UserDetails details) async {
+    await _preferences.setString(
+      keyUserDetails,
+      jsonEncode({...details.toMap(), 'email': ''}),
+    );
+  }
+
   UserDetails? getCachedUserDetails() {
     final json = _preferences.getString(keyUserDetails);
-    return json == null ? null : UserDetails.fromJson(json);
+    if (json == null) return null;
+    final map = jsonDecode(json) as Map<String, dynamic>;
+    return UserDetails.fromMap({...map, 'email': _config.getEmail() ?? ''});
   }
 
   Future<void> logout(BuildContext context) async {
@@ -78,6 +105,7 @@ class UserService {
       }
       _accountsClient = null;
       await _config.logout();
+      emailValueNotifier.value = null;
       if (!context.mounted) return;
       unawaited(
         Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false),
