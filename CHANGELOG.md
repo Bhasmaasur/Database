@@ -1,8 +1,16 @@
 # Changelog
 
+## 1.12.5
+
+Android build 54
+
+- Check for updates on opening or resuming unlocked Home. Keep unseen results and show a liquid glass dialog for newer stable releases.
+- Read folders in groups and reuse decoded metadata within each group.
+- Recalculate fewer positions when pages change size in long streamed PDFs.
+
 ## 1.12.4
 
-Android build 53 · [Unreleased security and recovery candidate](docs/CANDIDATE.md)
+Android build 53 · [Security and recovery](https://github.com/Bhasmaasur/Database/releases/tag/v1.12.4)
 
 ## 1.12.3
 
