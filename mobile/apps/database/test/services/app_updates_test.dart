@@ -130,15 +130,24 @@ void main() {
       localizationsDelegates: StringsLocalizations.localizationsDelegates,
       home: const Scaffold(),
     ));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
     final context = tester.element(find.byType(Scaffold));
+    expect(ModalRoute.of(context)?.isCurrent, isTrue);
+    expect(tester.binding.lifecycleState, AppLifecycleState.resumed);
     final first = checkForUpdates(context, updates: updates);
+    expect(calls, 1);
     updateScreenLocked.value = true;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     response.complete(next);
     await first;
     await tester.pumpAndSettle();
     expect(find.byType(AppUpdateDialog), findsNothing);
+    expect(updates.hasPending, isTrue);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     updateScreenLocked.value = false;
     final shown = checkForUpdates(context, updates: updates);
+    await tester.pump();
     await tester.pumpAndSettle();
     expect(find.byType(AppUpdateDialog), findsOneWidget);
     await tester.tap(find.text('Later'));
