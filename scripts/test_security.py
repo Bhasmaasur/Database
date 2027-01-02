@@ -92,3 +92,7 @@ assert '_sessionWrites.synchronized' in telegram
 base = (root / 'mobile/packages/configuration/lib/base_configuration.dart').read_text()
 assert base.index('read(key: emailKey) != email') < base.index('_preferences.remove(emailKey)')
 assert '_preferences.setString(emailKey,' not in base
+
+import tomllib
+packages = tomllib.loads((root / 'rust/Cargo.lock').read_text())['package']
+assert all(p['version'] != '5.4.1' for p in packages if p['name'] == 'event-listener')
