@@ -1,4 +1,3 @@
-import 'package:dbui_screen_cover/dbui_screen_cover.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -8,6 +7,7 @@ import 'package:database/services/files/working_copies.dart';
 import 'package:database/utils/safe_links.dart';
 import 'package:database/vault/remote_store.dart';
 import 'package:database/vault/stores/drive_store.dart';
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
