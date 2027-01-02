@@ -28,3 +28,13 @@ Local-only content may be lost when app data is cleared. Trash, synced files, ex
 Database uses an Android Keystore key for login records, vault keys and app-lock records. It keeps the existing vault format for compatibility with encrypted backups. Android system backups and phone-to-phone transfer are excluded. Keep an independent recovery method for your documents. Removing the app or clearing its storage can permanently remove access to local-only files.
 
 Private Android screens block normal screen capture. The screenshot preference applies only to the public welcome page. To protect access while the phone is unlocked, enable App lock under Security.
+
+## Changes in the 1.12.4 candidate
+
+Account labels move to protected storage. The app keeps basic usage and subscription details in its preferences. Pending edits that conflict with newer records may remain in the local index until you review them in Backup. These local alternatives do not automatically follow you to another phone.
+
+Recovery words are as sensitive as your password. Choosing Share sends a readable copy to the destination you choose. That destination or Android may keep a copy. The app removes its own staging file after handoff and checks for abandoned recovery and OCR sources at startup. Clipboard cleanup has the same Android limitations as copied passwords.
+
+Nearby sharing and shared boards connect directly over the local network. Invitations contain the network address, port and a session key. Treat them as private, send them only to the intended person and close sharing when done. Your peer can save transferred content.
+
+Signing out locally does not guarantee a remote session was revoked. If disconnected or uncertain, review active devices in Telegram and connected applications in Google. Keep a verified independent backup before changing cloud permissions.

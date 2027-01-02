@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.4
+
+Android build 53 · [Unreleased security and recovery candidate](docs/CANDIDATE.md)
+
 ## 1.12.3
 
 Android build 52 · [Stable release and verification notes](docs/RELEASE.md)
