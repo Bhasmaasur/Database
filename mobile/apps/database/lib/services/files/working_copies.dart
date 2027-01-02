@@ -139,6 +139,20 @@ void deleteHandedOverCopiesLater() {
 /// This also frees the space that versions before 1.0.3 used: they kept a copy of every uploaded
 /// file, and of files marked to be available offline.
 Future<void> deleteLeftoverCopies({Duration olderThan = handedOverTime}) async {
+  // Run only at cold start or logout. These sources are disposable.
+  // The system handoff cache retains its separate read grace period.
+  final temp = Directory(Configuration.instance.getTempDirectory());
+  if (await temp.exists()) {
+    await for (final item in temp.list(followLinks: false)) {
+      final name = p.basename(item.path);
+      if (item is Directory &&
+          (name.startsWith('database_ocr_') || name.startsWith('recovery_'))) {
+        await _delete(item);
+      } else if (item is File && name == 'database-recovery-key.txt') {
+        await _delete(item);
+      }
+    }
+  }
   for (final folder in await _ownFolders()) {
     await _deleteFilesIn(Directory(folder), olderThan, keep: 1);
   }

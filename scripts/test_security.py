@@ -96,3 +96,6 @@ assert '_preferences.setString(emailKey,' not in base
 import tomllib
 packages = tomllib.loads((root / 'rust/Cargo.lock').read_text())['package']
 assert all(p['version'] != '5.4.1' for p in packages if p['name'] == 'event-listener')
+
+cleanup = (lib / 'services/files/working_copies.dart').read_text()
+assert "name.startsWith('database_ocr_')" in cleanup and "name.startsWith('recovery_')" in cleanup

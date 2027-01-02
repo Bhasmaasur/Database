@@ -76,6 +76,16 @@ void main() {
     expect(await shown.exists(), isTrue);
   });
 
+  test('cold start purges interrupted OCR and recovery sources immediately', () async {
+    final ocr = await write(temp('database_ocr_test/page.png'));
+    final words = await write(temp('recovery_test/database-recovery-key.txt'));
+    final shared = await write(p.join(getShareDirectoryPath(), 'a.pdf'));
+    await deleteLeftoverCopies();
+    expect(await ocr.exists(), isFalse);
+    expect(await words.exists(), isFalse);
+    expect(await shared.exists(), isTrue);
+  });
+
   test('frees the space that earlier versions used', () async {
     final cache = p.dirname(p.dirname(temp('x')));
     final leftovers = [
