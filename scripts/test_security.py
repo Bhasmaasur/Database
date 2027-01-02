@@ -105,7 +105,16 @@ android = main.parents[2]
 assert hashlib.sha256((android / 'gradle/wrapper/gradle-wrapper.jar').read_bytes()).hexdigest() == '621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8'
 assert hashlib.sha256((android / 'app/libs/tesseract4android-4.8.jar').read_bytes()).hexdigest() == 'b0c04b87a5b760fe449ba686071a859d275a4d806cbe6268700c5a117ff6106a'
 verification = ET.parse(android / 'gradle/verification-metadata.xml')
-assert len(verification.findall('.//{*}sha256')) >= 4
+import re
+trust, = verification.findall('.//{*}trust')
+artifacts = verification.findall('.//{*}artifact')
+assert len(artifacts) >= 5
+for artifact in artifacts:
+    group = next(c.get('group') for c in verification.findall('.//{*}component') if artifact in c)
+    assert not (re.fullmatch(trust.get('group'), group) and re.fullmatch(trust.get('file'), artifact.get('name')))
+    assert re.fullmatch('[0-9a-f]{64}', artifact.find('{*}sha256').get('value'))
+for version in ['2.24.0', '2.27.0']:
+    assert any(a.get('name') == f'error_prone_annotations-{version}.jar' for a in artifacts)
 
 assert 'maxBytes: maxEnvelope' in sync and 'gzip.decode(plain)' not in sync
 assert 'scratch.usableSpace' in (native / 'PhoneFiles.kt').read_text()
