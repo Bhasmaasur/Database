@@ -52,3 +52,8 @@ account = (lib / 'services/configuration.dart').read_text()
 assert account.index('vault.flush()') < account.index('Vault.instance.disconnect(')
 assert 'if (pending > 0) throw PendingChangesException' in account
 assert 'await _vault.disconnect()' not in (lib / 'vault/vault_accounts_client.dart').read_text()
+
+pages = (lib / 'pages/page_store.dart').read_text()
+assert 'if (afterDeletion) await _draftFolder()' in pages
+assert 'folder.list(followLinks: false).isEmpty' in pages
+assert 'hasDrafts: PageStore.instance.hasLocalDrafts' in account

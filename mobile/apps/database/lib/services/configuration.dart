@@ -115,7 +115,7 @@ class Configuration extends BaseConfiguration implements LockScreenHost {
     }
     await Vault.instance.disconnect(
       afterDeletion: afterDeletion,
-      hasDrafts: () => PageStore.instance.pendingDraftCount > 0,
+      hasDrafts: PageStore.instance.hasLocalDrafts,
     );
     CollectionService.instance.clearCache();
     FavoritesService.instance.clearCache();
@@ -130,7 +130,7 @@ class Configuration extends BaseConfiguration implements LockScreenHost {
       DocumentMemory.instance.clear();
       PreviewService.instance.clear();
       PagePictures.clear();
-      await PageStore.instance.clear();
+      await PageStore.instance.clear(afterDeletion: afterDeletion);
       await deleteLeftoverCopies(olderThan: Duration.zero);
     } catch (e, s) {
       _logger.warning('Failed to clear copies of files on logout', e, s);

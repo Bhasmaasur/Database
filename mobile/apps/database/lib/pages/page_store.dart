@@ -255,7 +255,7 @@ class PageStore extends ChangeNotifier {
   }
 
   /// Forgets everything, for when the user logs out.
-  Future<void> clear() async {
+  Future<void> clear({bool afterDeletion = false}) async {
     for (final timer in [..._uploadTimers.values, ..._draftTimers.values]) {
       timer.cancel();
     }
@@ -266,7 +266,7 @@ class PageStore extends ChangeNotifier {
     _pages = {};
     _parts = const {};
     _isLoaded = false;
-    for (final folder in [await _draftFolder(), await _copyFolder()]) {
+    for (final folder in [if (afterDeletion) await _draftFolder(), await _copyFolder()]) {
       if (await folder.exists()) await folder.delete(recursive: true);
     }
     notifyListeners();
@@ -413,6 +413,17 @@ class PageStore extends ChangeNotifier {
       unawaited(_uploads.remove(id));
       notifyListeners();
     }
+  }
+
+  // The in-memory list omits unreadable records and interrupted .new files.
+  // Only a verified upload moves a draft out of this directory.
+  Future<bool> hasLocalDrafts() async {
+    if (_drafts.isNotEmpty || _uploads.isNotEmpty) return true;
+    await Future.wait(_writes.values.toList());
+    final folder = await _draftFolder();
+    await folder.create(recursive: true);
+    final empty = await folder.list(followLinks: false).isEmpty;
+    return !empty || _drafts.isNotEmpty || _uploads.isNotEmpty;
   }
 
   int get pendingDraftCount => _drafts.length;

@@ -198,6 +198,11 @@ void main() {
     cloud.uploadsUntilOffline = 1;
     await vault.changeKeys({'encryptedKey': 'real'});
     cloud.isOffline = false;
+    await expectLater(
+      vault.disconnect(hasDrafts: () async => true),
+      throwsStateError,
+    );
+    expect(vault.isUnlocked, isTrue);
     await vault.disconnect();
 
     await vault.connect(_local, LocalStore());

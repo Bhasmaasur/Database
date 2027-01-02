@@ -626,7 +626,7 @@ class Vault {
   /// Forgets the vault on this phone. It stays in the cloud, if there is one.
   Future<void> disconnect({
     bool afterDeletion = false,
-    bool Function()? hasDrafts,
+    Future<bool> Function()? hasDrafts,
   }) => _lock.synchronized(() async {
     // A sync or edit can finish while the browser is clearing its cookies.
     // Recheck before removing any key, account record or local file.
@@ -636,7 +636,7 @@ class Vault {
           (_connection != null && !isUnlocked) ||
           await _db.dirtyCount() > 0 ||
           (await _db.localFiles()).isNotEmpty ||
-          (hasDrafts?.call() ?? false)) {
+          (hasDrafts != null && await hasDrafts())) {
         throw StateError('Backup required before sign-out');
       }
     }
