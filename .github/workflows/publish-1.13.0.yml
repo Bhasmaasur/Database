@@ -1,0 +1,38 @@
+name: Publish verified Database 1.13.0
+on:
+  push:
+    branches: ['publish/database-1.13.0']
+    paths: ['release/SHA256SUMS.txt']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.repository == 'Bhasmaasur/Database'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Reassemble the locally signed release and verify its identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: '53316136456'
+          COMMIT: '8ce5182dbd3c1662216e5ccab8c01fe62fc76617'
+        run: |
+          set -euo pipefail
+          test "$(gh run view "$RUN" --json conclusion,headSha --jq '.conclusion + ":" + .headSha')" = "success:$COMMIT"
+          gh run download "$RUN" -n database-test-signed -D candidate
+          gh run download "$RUN" -n database-source -D source
+          (cd source && sha256sum -c SOURCE-SHA256SUMS.txt)
+          mv "source/Database-$COMMIT-source.zip" Database-1.13.0-source.zip
+          python3 release/reassemble.py
+          apk=Database-1.13.0.apk
+          sha256sum -c release/SHA256SUMS.txt
+          sdk="$ANDROID_HOME/build-tools/36.0.0"
+          "$sdk/apksigner" verify --verbose --print-certs "$apk" | tee verified.txt
+          grep -Fx 'Signer #1 certificate SHA-256 digest: 8e713e839f600eb6dfdc4b693283375c50a22be669491cb7ca8a859ed43cb5f9' verified.txt
+          "$sdk/aapt" dump badging "$apk" > badging.txt
+          grep -F "package: name='app.database.vault' versionCode='55' versionName='1.13.0'" badging.txt
+          gh release create v1.13.0 "$apk" Database-1.13.0-source.zip release/SHA256SUMS.txt --target "$COMMIT" --title 'Database 1.13.0 · Android' --notes-file release/notes.md --latest
