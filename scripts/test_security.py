@@ -99,3 +99,10 @@ assert all(p['version'] != '5.4.1' for p in packages if p['name'] == 'event-list
 
 cleanup = (lib / 'services/files/working_copies.dart').read_text()
 assert "name.startsWith('database_ocr_')" in cleanup and "name.startsWith('recovery_')" in cleanup
+
+import hashlib
+android = main.parents[2]
+assert hashlib.sha256((android / 'gradle/wrapper/gradle-wrapper.jar').read_bytes()).hexdigest() == '621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8'
+assert hashlib.sha256((android / 'app/libs/tesseract4android-4.8.jar').read_bytes()).hexdigest() == 'b0c04b87a5b760fe449ba686071a859d275a4d806cbe6268700c5a117ff6106a'
+verification = ET.parse(android / 'gradle/verification-metadata.xml')
+assert len(verification.findall('.//{*}sha256')) >= 4

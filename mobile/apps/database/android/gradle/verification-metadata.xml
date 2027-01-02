@@ -2,10 +2,8 @@
 <!--
   Gradle dependency verification.
 
-  Every artifact is deliberately trusted except the custom ONNX Runtime
-  binaries: those are fetched from a plain GitHub release (no repository
-  metadata), so their SHA-256 digests are pinned here. The digests come from
-  the SHA256SUMS asset published with the ort-packaging release.
+  Verify specific release inputs independently. Remaining transitive
+  artifacts still require a reviewed checksum baseline.
 -->
 <verification-metadata xmlns="https://schema.gradle.org/dependency-verification"
                        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -14,13 +12,28 @@
       <verify-metadata>false</verify-metadata>
       <verify-signatures>false</verify-signatures>
       <trusted-artifacts>
-         <trust group="^(?!io\.ente\.onnxruntime$).*$" regex="true"/>
+         <trust group="^(?!io\.ente\.onnxruntime$).*$" file="^(?!(play-services-auth-[0-9].*\.aar|error_prone_annotations-[0-9].*\.jar|gradle-[0-9].*\.jar)$).*$" regex="true"/>
       </trusted-artifacts>
    </configuration>
    <components>
       <component group="io.ente.onnxruntime" name="onnxruntime-webgpu-android" version="1.31.0-r1">
          <artifact name="onnxruntime-webgpu-android-1.31.0-r1.aar">
             <sha256 value="e1a55bd0fe8f03c7c0a2ee4e1f9e90fd0630302bed79cba5cb78418450749f48"/>
+         </artifact>
+      </component>
+      <component group="com.google.android.gms" name="play-services-auth" version="22.0.0">
+         <artifact name="play-services-auth-22.0.0.aar">
+            <sha256 value="0897c1ad398cae3f7a743a24d66373cc7440e63d11e7429ed9a17a77a61c96dc"/>
+         </artifact>
+      </component>
+      <component group="com.google.errorprone" name="error_prone_annotations" version="2.24.0">
+         <artifact name="error_prone_annotations-2.24.0.jar">
+            <sha256 value="a88bd88124c8d4c9851ab823adc3a8f04b0a13af15c9d80b5ecf49f5a7a321d2"/>
+         </artifact>
+      </component>
+      <component group="com.android.tools.build" name="gradle" version="9.3.3">
+         <artifact name="gradle-9.3.3.jar">
+            <sha256 value="5b30e0ba8f3304f95529f1326668ef16497a736838c90a68815a4211ee65b02d"/>
          </artifact>
       </component>
    </components>
