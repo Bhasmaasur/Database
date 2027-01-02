@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="392" height="70" viewBox="0 0 392 70" font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif" fill="#fff">
-  <title>Download APK for Android — Database v1.12.3 Stable</title>
+  <title>Download APK for Android — Database v1.12.5 Stable</title>
   <defs>
     <linearGradient id="blue" x2="0" y2="1">
       <stop stop-color="#169dff"/>
@@ -12,5 +12,5 @@
   <path fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M39 22v18m-8-8 8 8 8-8M26 40v5q0 3 3 3h20q3 0 3-3v-5"/>
   <text x="147" y="43" text-anchor="middle" font-size="22" font-weight="bold" letter-spacing="-.5">Download APK</text>
   <rect x="241" y="17" width="134" height="36" rx="18" fill-opacity=".21" stroke="#fff" stroke-opacity=".28"/>
-  <text x="308" y="41" text-anchor="middle" font-size="16" font-weight="bold">v1.12.3 Stable</text>
+  <text x="308" y="41" text-anchor="middle" font-size="16" font-weight="bold">v1.12.5 Stable</text>
 </svg>

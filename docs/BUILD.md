@@ -1,12 +1,14 @@
 # Building Database for Android
 
+For the published build, use the [v1.12.5 source with offline models](https://github.com/Bhasmaasur/Database/releases/download/v1.12.5/Database-1.12.5-source.zip) or check out [the exact release tag](https://github.com/Bhasmaasur/Database/tree/v1.12.5). The default branch may differ from the published app.
+
 The app targets Android API 36, with API 26 as the minimum. The packaged native dependencies support ARM64 and ARMv7. The eraser runs in the Android host. Rebuild the host together with the Flutter app.
 
 ## Stable Android updates
 
-For 1.12.3 use build 52, tag `v1.12.3` and asset `Database-1.12.3.apk`. Future releases must increase both the three-part version and the Android version code. Use the original signing key and application ID. Stage the signed APK in a draft, verify the GitHub asset size and SHA-256 digest against the local APK, then publish the full release as latest with prerelease disabled. The updater reads GitHub's latest release endpoint and checks the APK, version and installed signer before asking Android to install it.
+For 1.12.5 use build 54, tag `v1.12.5` and asset `Database-1.12.5.apk`. Future releases must increase both the three-part version and the Android version code. Use the original signing key and application ID. Stage the signed APK in a draft, verify the GitHub asset size and SHA-256 digest against the local APK, then publish the full release as latest with prerelease disabled. The updater reads GitHub's latest release endpoint and checks the APK, version and installed signer before asking Android to install it.
 
-Before publishing, test an in-place upgrade from build 48 on an ARM device with a disposable vault. Test Android text, URL and attachment shares from cold and warm starts. Check light and dark discard dialogs, SVG editing and compressed SVG round trips. Verify Drive and Telegram random access on mixed-size PDFs, network loss and retry, legacy restore, password changes across updated devices, and light and dark previews. Exercise update cancellation, declined installer permission, re-entry and a mismatched signer on a test device. Keep signing material outside the repository.
+Before publishing, test an in-place upgrade from the previous stable build on an ARM device with a disposable vault. Test Android text, URL and attachment shares from cold and warm starts. Check light and dark discard dialogs, SVG editing and compressed SVG round trips. Verify Drive and Telegram random access on mixed-size PDFs, network loss and retry, legacy restore, password changes across updated devices, and light and dark previews. Exercise update cancellation, declined installer permission, re-entry and a mismatched signer on a test device. Keep signing material outside the repository.
 
 ## Tools
 

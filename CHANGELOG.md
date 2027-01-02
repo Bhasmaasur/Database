@@ -1,8 +1,21 @@
 # Changelog
 
+## 1.12.5
+
+Android build 54 · [Release and verification notes](docs/RELEASE.md)
+
+- Check for updates on opening or resuming unlocked Home. Keep unseen results and show a liquid glass dialog for newer stable releases.
+- Read folders in groups and reuse decoded metadata within each group.
+- Open long local PDFs after measuring the first four pages. Measure remaining pages as you read.
+- Recalculate fewer positions when pages change size in long streamed PDFs.
+
+## 1.12.4
+
+Android build 53 · [Security and recovery](https://github.com/Bhasmaasur/Database/releases/tag/v1.12.4)
+
 ## 1.12.3
 
-Android build 52 · [Stable release and verification notes](docs/RELEASE.md)
+Android build 52 · [Account and document protection](https://github.com/Bhasmaasur/Database/releases/tag/v1.12.3)
 
 - Preserve vault files if Android cannot read an account key. Check for pending edits, local files and unfinished backups before signing out.
 - Mark copied passwords sensitive and request clipboard cleanup after 30 seconds.
