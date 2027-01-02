@@ -121,7 +121,7 @@ class Configuration extends BaseConfiguration implements LockScreenHost {
     FavoritesService.instance.clearCache();
     final cover = LockScreenSettings.instance;
     final hideWelcome = cover.getShouldHideAppContent();
-    await super.logout(autoLogout: autoLogout);
+    await super.logout();
     if (Platform.isAndroid && !hideWelcome) {
       await cover.setHideAppContent(false);
     }
