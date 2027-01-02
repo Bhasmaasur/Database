@@ -1,11 +1,10 @@
-import 'dart:io' as io;
+import 'package:vault_configuration/private_transfer.dart';
 
 import 'package:dbui_components/dbui_components.dart';
 import 'package:dbui_components/hugeicons.dart';
 import 'package:vault_configuration/base_configuration.dart';
 import 'package:vault_strings/vault_strings.dart';
 import 'package:vault_ui/utils/toast_util.dart';
-import 'package:flutter/services.dart';
 import 'package:database/pages/ui/page_style.dart';
 import 'package:database/services/configuration.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,24 +20,12 @@ class RecoveryKeySheet extends StatefulWidget {
 }
 
 class _RecoveryKeySheetState extends State<RecoveryKeySheet> {
-  late final io.File _recoveryKeyFile;
   late final BaseConfiguration _config;
 
   @override
   void initState() {
     super.initState();
     _config = Configuration.instance;
-    _recoveryKeyFile = io.File(
-      "${_config.getTempDirectory()}database-recovery-key.txt",
-    );
-  }
-
-  @override
-  void dispose() {
-    if (_recoveryKeyFile.existsSync()) {
-      _recoveryKeyFile.deleteSync();
-    }
-    super.dispose();
   }
 
   @override
@@ -114,7 +101,10 @@ class _RecoveryKeySheetState extends State<RecoveryKeySheet> {
   }
 
   Future<void> _copyToClipboard(String recoveryKey) async {
-    await Clipboard.setData(ClipboardData(text: recoveryKey));
+    if (!await copyPrivateText(recoveryKey)) {
+        if (mounted) showShortToast(context, 'Clipboard unavailable');
+        return;
+      }
     if (mounted) {
       showShortToast(context, context.strings.recoveryKeyCopiedToClipboard);
     }
@@ -122,19 +112,14 @@ class _RecoveryKeySheetState extends State<RecoveryKeySheet> {
 
   Future<void> _shareRecoveryKey(String recoveryKey) async {
     try {
-      if (_recoveryKeyFile.existsSync()) {
-        await _recoveryKeyFile.delete();
-      }
-      _recoveryKeyFile.writeAsStringSync(recoveryKey);
-
-      await SharePlus.instance.share(
-        ShareParams(files: [XFile(_recoveryKeyFile.path)]),
-      );
+      await withRecoveryExport(_config.getTempDirectory(), recoveryKey, (path) async {
+        await SharePlus.instance.share(ShareParams(files: [XFile(path)]));
+      });
     } catch (e) {
       if (mounted) {
         await showErrorBottomSheetComponent<void>(
           context: context,
-          message: e.toString(),
+          message: 'Could not share the recovery key.',
           title: context.strings.somethingWentWrong,
         );
       }

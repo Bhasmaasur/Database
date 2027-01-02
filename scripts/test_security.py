@@ -68,3 +68,8 @@ assert 'await _db.conflictCount() > 0' in vault
 auth = (root / 'mobile/packages/lock_screen/lib/local_authentication_service.dart').read_text()
 assert auth.split('Future<bool> requestVaultAuthForLockScreen')[0].rstrip().endswith('return false;\n  }')
 assert (lib / 'ui/settings/pages/account_settings_page.dart').read_text().count('useDebugAuthCache: false') == 3
+
+for file in [lib / 'ui/components/recovery_key_sheet.dart', root / 'mobile/packages/accounts/lib/pages/recovery_key_page.dart']:
+    assert 'copyPrivateText(recoveryKey)' in file.read_text()
+    assert 'withRecoveryExport(' in file.read_text()
+    assert 'Clipboard.setData' not in file.read_text()

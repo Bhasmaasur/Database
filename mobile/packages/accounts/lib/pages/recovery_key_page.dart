@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:io' as io;
+import 'package:vault_configuration/private_transfer.dart';
 
 import 'package:dbui_components/dbui_components.dart';
 import 'package:dbui_components/hugeicons.dart';
@@ -10,7 +10,6 @@ import 'package:vault_ui/theme/vault_theme.dart';
 import 'package:vault_ui/utils/toast_util.dart';
 import 'package:vault_utils/vault_utils.dart';
 import 'package:file_saver/file_saver.dart';
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -44,15 +43,6 @@ class RecoveryKeyPage extends StatefulWidget {
 
 class _RecoveryKeyPageState extends State<RecoveryKeyPage> {
   bool _hasTriedToSave = false;
-  late final io.File _recoveryKeyFile;
-
-  @override
-  void initState() {
-    super.initState();
-    _recoveryKeyFile = io.File(
-      "${widget.config.getTempDirectory()}database-recovery-key.txt",
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +53,10 @@ class _RecoveryKeyPageState extends State<RecoveryKeyPage> {
     final textTheme = getVaultTextTheme(context);
 
     Future<void> copy() async {
-      await Clipboard.setData(ClipboardData(text: recoveryKey));
+      if (!await copyPrivateText(recoveryKey)) {
+        if (mounted) showShortToast(context, 'Clipboard unavailable');
+        return;
+      }
       if (context.mounted) {
         showShortToast(context, context.strings.recoveryKeyCopiedToClipboard);
         setState(() {
@@ -253,13 +246,9 @@ class _RecoveryKeyPageState extends State<RecoveryKeyPage> {
   }
 
   Future _shareRecoveryKey(String recoveryKey) async {
-    if (_recoveryKeyFile.existsSync()) {
-      await _recoveryKeyFile.delete();
-    }
-    _recoveryKeyFile.writeAsStringSync(recoveryKey);
-    await shareFiles([
-      XFile(_recoveryKeyFile.path, mimeType: 'text/plain'),
-    ], context: mounted ? context : null);
+    await withRecoveryExport(widget.config.getTempDirectory(), recoveryKey, (path) async {
+      await shareFiles([XFile(path, mimeType: 'text/plain')], context: mounted ? context : null);
+    });
     Future.delayed(const Duration(milliseconds: 500), () {
       if (mounted) {
         setState(() {
@@ -271,9 +260,6 @@ class _RecoveryKeyPageState extends State<RecoveryKeyPage> {
 
   Future<void> _saveKeys() async {
     Navigator.of(context).pop();
-    if (_recoveryKeyFile.existsSync()) {
-      await _recoveryKeyFile.delete();
-    }
     widget.onDone!();
   }
 }

@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:vault_crypto_api/vault_crypto_api.dart';
-import 'package:flutter/services.dart';
+import 'package:vault_configuration/private_transfer.dart';
 import 'package:database/services/pdf/pdf_engine.dart';
 import 'package:database/ui/tools/file_picker_page.dart';
 import 'package:database/ui/tools/file_studio.dart';
@@ -416,7 +416,7 @@ class _NearState extends State<NearbyPage> {
           if (invite != null) ...[
             SelectableText(invite!),
             TextButton(
-              onPressed: () => Clipboard.setData(ClipboardData(text: invite!)),
+              onPressed: () async { await copyPrivateText(invite!); },
               child: const Text('Copy invitation'),
             ),
           ],
