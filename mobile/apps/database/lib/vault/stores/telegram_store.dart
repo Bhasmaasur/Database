@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:synchronized/synchronized.dart';
 
 import 'package:database/src/rust/api/telegram_api.dart';
 import 'package:database/vault/remote_store.dart';
@@ -118,13 +119,15 @@ class TelegramStore implements RemoteStore {
     }
   }
 
-  Future<void> _rememberSession() async {
+  final _sessionWrites = Lock();
+
+  Future<void> _rememberSession() => _sessionWrites.synchronized(() async {
     if (_isDisposed || onSessionChanged == null) return;
     final session = _client.exportSession();
     if (session == _savedSession) return;
-    _savedSession = session;
     await onSessionChanged!(session);
-  }
+    _savedSession = session;
+  });
 
   /// Reports progress while [request] moves bytes.
   Future<T> _transfer<T>(

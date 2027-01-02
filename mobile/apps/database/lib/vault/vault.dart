@@ -205,11 +205,9 @@ class Vault {
     }
     final connection = _connection;
     if (connection == null || isPhoneOnly) return;
-    _connection = connection.withCredentials(credentials);
-    await _secureStorage.write(
-      key: connectionKey,
-      value: _connection!.toJson(),
-    );
+    final updated = connection.withCredentials(credentials);
+    await _secureStorage.write(key: connectionKey, value: updated.toJson());
+    if (identical(connection, _connection)) _connection = updated;
   }
 
   bool get isUnlocked =>
