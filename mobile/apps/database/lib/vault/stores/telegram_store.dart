@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:synchronized/synchronized.dart';
 
 import 'package:database/src/rust/api/telegram_api.dart';
 import 'package:database/vault/remote_store.dart';
 import 'package:database/vault/vault.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:synchronized/synchronized.dart';
 
 /// Keeps objects as documents in the user's Telegram Saved Messages.
 class TelegramStore implements RemoteStore {

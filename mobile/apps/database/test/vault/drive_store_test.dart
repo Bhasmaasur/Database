@@ -1,9 +1,9 @@
 import 'dart:io';
 import 'dart:math';
 
-import 'package:flutter_test/flutter_test.dart';
 import 'package:database/vault/remote_store.dart';
 import 'package:database/vault/stores/drive_store.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 import 'fake_drive.dart';
 import 'vault_test_util.dart';
@@ -112,16 +112,20 @@ void main() {
 
   test('rejects a different upload host', () async {
     drive.uploadHost = 'unexpected.invalid';
-    await expectLater(store.put(file('src', 50), blob, offset: 0, length: 50),
-        throwsA(isA<StoreFailure>()));
+    await expectLater(
+      store.put(file('src', 50), blob, offset: 0, length: 50),
+      throwsA(isA<StoreFailure>()),
+    );
   });
 
   test('refuses shifted and unavailable ranges', () async {
     final ref = await store.put(file('src', 50), blob, offset: 0, length: 50);
     drive.wrongRange = true;
     for (final offset in [2, 100]) {
-      await expectLater(store.get(ref, file('dst', 0), offset: offset, length: 4),
-          throwsA(isA<StoreFailure>()));
+      await expectLater(
+        store.get(ref, file('dst', 0), offset: offset, length: 4),
+        throwsA(isA<StoreFailure>()),
+      );
     }
   });
 

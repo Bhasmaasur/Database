@@ -2,9 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:vault_crypto_api/vault_crypto_api.dart';
-import 'package:vault_events/event_bus.dart';
-import 'package:flutter/foundation.dart';
 import 'package:database/events/collections_updated_event.dart';
 import 'package:database/pages/model/page_content.dart';
 import 'package:database/pages/model/smart_table.dart';
@@ -21,9 +18,12 @@ import 'package:database/services/files/sync/models/file_magic.dart';
 import 'package:database/services/files/upload/file_upload_service.dart';
 import 'package:database/services/files/working_copies.dart';
 import 'package:database/services/trash/trash_service.dart';
+import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:vault_crypto_api/vault_crypto_api.dart';
+import 'package:vault_events/event_bus.dart';
 
 extension PageFile on DatabaseFile {
   /// Whether it is a page that was written in the app.
@@ -268,7 +268,10 @@ class PageStore extends ChangeNotifier {
     _pages = {};
     _parts = const {};
     _isLoaded = false;
-    for (final folder in [if (afterDeletion) await _draftFolder(), await _copyFolder()]) {
+    for (final folder in [
+      if (afterDeletion) await _draftFolder(),
+      await _copyFolder(),
+    ]) {
       if (await folder.exists()) await folder.delete(recursive: true);
     }
     notifyListeners();
@@ -359,7 +362,8 @@ class PageStore extends ChangeNotifier {
     }
   }
 
-  PageState stateOf(String id) => _unsaved.contains(id) ? PageState.unsaved
+  PageState stateOf(String id) => _unsaved.contains(id)
+      ? PageState.unsaved
       : _uploads.containsKey(id) || _draftTimers.containsKey(id)
       ? PageState.saving
       : _drafts.containsKey(id)
@@ -769,7 +773,11 @@ class PageStore extends ChangeNotifier {
   }
 
   /// Uploads a picture for a page, and returns its ID.
-  Future<DatabaseFile> addPicture(File picture, String page, {String? name}) async {
+  Future<DatabaseFile> addPicture(
+    File picture,
+    String page, {
+    String? name,
+  }) async {
     final file = _pages[page]?.file;
     final folder =
         (file == null ? null : await _folderOf(file)) ??

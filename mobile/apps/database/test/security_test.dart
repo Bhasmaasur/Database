@@ -2,8 +2,6 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:database/pages/page_store.dart';
-import 'package:vault_configuration/private_transfer.dart';
-
 import 'package:database/services/configuration.dart';
 import 'package:database/services/files/working_copies.dart';
 import 'package:database/utils/safe_links.dart';
@@ -14,6 +12,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vault_configuration/private_transfer.dart';
 import 'package:vault_lock_screen/lock_screen_settings.dart';
 import 'package:vault_secure_storage/secure_storage.dart';
 
@@ -114,27 +113,34 @@ void main() {
         '${root.path}/temp_root/cache/open_handoff',
       );
     });
-    test('unreadable and interrupted drafts survive ordinary cleanup', () async {
-      final support = await const MethodChannel('plugins.flutter.io/path_provider')
-          .invokeMethod<String>('getApplicationSupportDirectory');
-      final folder = Directory('$support/page_drafts');
-      await folder.create(recursive: true);
-      for (final name in ['unfinished.new', 'unreadable']) {
-        final file = await File('${folder.path}/$name').writeAsBytes([1, 2]);
-        expect(await PageStore.instance.hasLocalDrafts(), isTrue);
-        await PageStore.instance.clear();
-        expect(await file.readAsBytes(), [1, 2]);
-        await file.delete();
-      }
-      expect(await PageStore.instance.hasLocalDrafts(), isFalse);
-    });
+    test(
+      'unreadable and interrupted drafts survive ordinary cleanup',
+      () async {
+        final support = await const MethodChannel(
+          'plugins.flutter.io/path_provider',
+        ).invokeMethod<String>('getApplicationSupportDirectory');
+        final folder = Directory('$support/page_drafts');
+        await folder.create(recursive: true);
+        for (final name in ['unfinished.new', 'unreadable']) {
+          final file = await File('${folder.path}/$name').writeAsBytes([1, 2]);
+          expect(await PageStore.instance.hasLocalDrafts(), isTrue);
+          await PageStore.instance.clear();
+          expect(await file.readAsBytes(), [1, 2]);
+          await file.delete();
+        }
+        expect(await PageStore.instance.hasLocalDrafts(), isFalse);
+      },
+    );
     test('temporary recovery source is removed when sharing fails', () async {
       late File source;
-      await expectLater(withRecoveryExport(config.getTempDirectory(), 'sample', (path) async {
-        source = File(path);
-        expect(await source.readAsString(), 'sample');
-        throw StateError('cancelled');
-      }), throwsStateError);
+      await expectLater(
+        withRecoveryExport(config.getTempDirectory(), 'sample', (path) async {
+          source = File(path);
+          expect(await source.readAsString(), 'sample');
+          throw StateError('cancelled');
+        }),
+        throwsStateError,
+      );
       expect(await source.exists(), isFalse);
     });
     test('account label migrates and survives a restart', () async {

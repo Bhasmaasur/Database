@@ -1,6 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:local_auth/local_auth.dart';
+import 'package:local_auth_linux/local_auth_linux.dart';
+import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vault_lock_screen/auth_util.dart';
 import 'package:vault_lock_screen/lock_screen_settings.dart';
 import 'package:vault_lock_screen/ui/app_lock.dart';
@@ -10,12 +16,6 @@ import 'package:vault_lock_screen/ui/lock_screen_pin.dart';
 import 'package:vault_strings/vault_strings.dart';
 import 'package:vault_ui/utils/toast_util.dart';
 import 'package:vault_utils/platform_util.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
-import 'package:local_auth/local_auth.dart';
-import 'package:local_auth_linux/local_auth_linux.dart';
-import 'package:logging/logging.dart';
-import 'package:material_ui/material_ui.dart';
 
 class LocalAuthenticationService {
   LocalAuthenticationService._privateConstructor();
@@ -103,7 +103,10 @@ class LocalAuthenticationService {
       }
     }
     if (context.mounted) {
-      showToast(context, context.strings.toEnableAppLockPleaseSetupDevicePasscodeOrScreen);
+      showToast(
+        context,
+        context.strings.toEnableAppLockPleaseSetupDevicePasscodeOrScreen,
+      );
     }
     return false;
   }

@@ -1,17 +1,17 @@
 import 'dart:convert';
-import 'package:vault_configuration/private_transfer.dart';
 
 import 'package:dbui_components/dbui_components.dart';
 import 'package:dbui_components/hugeicons.dart';
+import 'package:file_saver/file_saver.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:vault_configuration/base_configuration.dart';
+import 'package:vault_configuration/private_transfer.dart';
 import 'package:vault_pure_utils/vault_pure_utils.dart';
 import 'package:vault_strings/vault_strings.dart';
 import 'package:vault_ui/theme/vault_theme.dart';
 import 'package:vault_ui/utils/toast_util.dart';
 import 'package:vault_utils/vault_utils.dart';
-import 'package:file_saver/file_saver.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:share_plus/share_plus.dart';
 
 class RecoveryKeyPage extends StatefulWidget {
   final BaseConfiguration config;
@@ -54,7 +54,7 @@ class _RecoveryKeyPageState extends State<RecoveryKeyPage> {
 
     Future<void> copy() async {
       if (!await copyPrivateText(recoveryKey)) {
-        if (mounted) showShortToast(context, 'Clipboard unavailable');
+        if (context.mounted) showShortToast(context, 'Clipboard unavailable');
         return;
       }
       if (context.mounted) {
@@ -250,16 +250,28 @@ class _RecoveryKeyPageState extends State<RecoveryKeyPage> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(context.strings.recoveryKey),
-        content: const Text('Anyone with these words may recover your vault. Only share with a destination you control.'),
+        content: const Text(
+          'Anyone with these words may recover your vault. Only share with a destination you control.',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-          TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Continue')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Continue'),
+          ),
         ],
       ),
     );
     if (!mounted || confirmed != true) return;
-    await withRecoveryExport(widget.config.getTempDirectory(), recoveryKey, (path) async {
-      await shareFiles([XFile(path, mimeType: 'text/plain')], context: mounted ? context : null);
+    await withRecoveryExport(widget.config.getTempDirectory(), recoveryKey, (
+      path,
+    ) async {
+      await shareFiles([
+        XFile(path, mimeType: 'text/plain'),
+      ], context: mounted ? context : null);
     });
     Future.delayed(const Duration(milliseconds: 500), () {
       if (mounted) {

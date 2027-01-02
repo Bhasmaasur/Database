@@ -1,14 +1,13 @@
-import 'package:vault_configuration/private_transfer.dart';
-
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
-import 'package:vault_configuration/base_configuration.dart';
-import 'package:vault_strings/vault_strings.dart';
-import 'package:vault_ui/utils/toast_util.dart';
 import 'package:database/pages/ui/page_style.dart';
 import 'package:database/services/configuration.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
 import "package:share_plus/share_plus.dart";
+import 'package:vault_configuration/base_configuration.dart';
+import 'package:vault_configuration/private_transfer.dart';
+import 'package:vault_strings/vault_strings.dart';
+import 'package:vault_ui/utils/toast_util.dart';
 
 class RecoveryKeySheet extends StatefulWidget {
   final String recoveryKey;
@@ -103,9 +102,9 @@ class _RecoveryKeySheetState extends State<RecoveryKeySheet> {
 
   Future<void> _copyToClipboard(String recoveryKey) async {
     if (!await copyPrivateText(recoveryKey)) {
-        if (mounted) showShortToast(context, 'Clipboard unavailable');
-        return;
-      }
+      if (mounted) showShortToast(context, 'Clipboard unavailable');
+      return;
+    }
     if (mounted) {
       showShortToast(context, context.strings.recoveryKeyCopiedToClipboard);
     }
@@ -113,7 +112,9 @@ class _RecoveryKeySheetState extends State<RecoveryKeySheet> {
 
   Future<void> _shareRecoveryKey(String recoveryKey) async {
     try {
-      await withRecoveryExport(_config.getTempDirectory(), recoveryKey, (path) async {
+      await withRecoveryExport(_config.getTempDirectory(), recoveryKey, (
+        path,
+      ) async {
         await SharePlus.instance.share(ShareParams(files: [XFile(path)]));
       });
     } catch (e) {

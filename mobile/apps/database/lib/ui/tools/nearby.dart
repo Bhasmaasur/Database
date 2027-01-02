@@ -2,8 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:vault_crypto_api/vault_crypto_api.dart';
-import 'package:vault_configuration/private_transfer.dart';
+
 import 'package:database/services/pdf/pdf_engine.dart';
 import 'package:database/ui/tools/file_picker_page.dart';
 import 'package:database/ui/tools/file_studio.dart';
@@ -14,6 +13,8 @@ import 'package:database/ui/tools/tool_page.dart';
 import 'package:database/ui/tools/workshop.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
+import 'package:vault_configuration/private_transfer.dart';
+import 'package:vault_crypto_api/vault_crypto_api.dart';
 
 typedef _Stroke = (int, List<Offset>);
 
@@ -416,7 +417,9 @@ class _NearState extends State<NearbyPage> {
           if (invite != null) ...[
             SelectableText(invite!),
             TextButton(
-              onPressed: () async { await copyPrivateText(invite!); },
+              onPressed: () async {
+                await copyPrivateText(invite!);
+              },
               child: const Text('Copy invitation'),
             ),
           ],

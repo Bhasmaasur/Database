@@ -1,24 +1,24 @@
 import "dart:async";
 
-import "package:vault_accounts/pages/password_entry_page.dart";
-import "package:dbui_components/dbui_components.dart";
-import "package:dbui_components/hugeicons.dart";
-import "package:vault_crypto_api/vault_crypto_api.dart";
-import "package:vault_lock_screen/local_authentication_service.dart";
-import "package:vault_strings/vault_strings.dart";
-import "package:vault_strings/extensions.dart";
-import "package:vault_ui/utils/dialog_util.dart";
-import "package:vault_utils/email_util.dart";
 import "package:database/services/configuration.dart";
-import "package:database/ui/components/delayed_button.dart";
 import "package:database/ui/components/database_progress_dialog.dart";
+import "package:database/ui/components/delayed_button.dart";
 import "package:database/ui/components/recovery_key_sheet.dart";
 import "package:database/ui/pages/home_page.dart";
 import "package:database/utils/bottom_sheet_illustration.dart";
 import "package:database/vault/ui/backup_page.dart";
 import "package:database/vault/ui/connect_flow.dart";
 import "package:database/vault/vault.dart";
+import "package:dbui_components/dbui_components.dart";
+import "package:dbui_components/hugeicons.dart";
 import "package:material_ui/material_ui.dart";
+import "package:vault_accounts/pages/password_entry_page.dart";
+import "package:vault_crypto_api/vault_crypto_api.dart";
+import "package:vault_lock_screen/local_authentication_service.dart";
+import "package:vault_strings/extensions.dart";
+import "package:vault_strings/vault_strings.dart";
+import "package:vault_ui/utils/dialog_util.dart";
+import "package:vault_utils/email_util.dart";
 
 class AccountSettingsPage extends StatelessWidget {
   const AccountSettingsPage({super.key});
@@ -81,7 +81,11 @@ class AccountSettingsPage extends StatelessWidget {
   Future<void> _onRecoveryKeyTapped(BuildContext context) async {
     final l10n = context.strings;
     final hasAuthenticated = await LocalAuthenticationService.instance
-        .requestLocalAuthentication(context, l10n.authToViewYourRecoveryKey, useDebugAuthCache: false);
+        .requestLocalAuthentication(
+          context,
+          l10n.authToViewYourRecoveryKey,
+          useDebugAuthCache: false,
+        );
     if (!context.mounted || !hasAuthenticated) {
       return;
     }
@@ -114,7 +118,11 @@ class AccountSettingsPage extends StatelessWidget {
   Future<void> _onChangePasswordTapped(BuildContext context) async {
     final l10n = context.strings;
     final hasAuthenticated = await LocalAuthenticationService.instance
-        .requestLocalAuthentication(context, l10n.authToChangeYourPassword, useDebugAuthCache: false);
+        .requestLocalAuthentication(
+          context,
+          l10n.authToChangeYourPassword,
+          useDebugAuthCache: false,
+        );
     if (!context.mounted || !hasAuthenticated) {
       return;
     }

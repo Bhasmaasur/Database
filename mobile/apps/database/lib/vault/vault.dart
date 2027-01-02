@@ -81,7 +81,12 @@ class BackupStatus {
   final int conflicts;
   final DateTime? lastSynced;
 
-  const BackupStatus(this.state, {this.pending = 0, this.conflicts = 0, this.lastSynced});
+  const BackupStatus(
+    this.state, {
+    this.pending = 0,
+    this.conflicts = 0,
+    this.lastSynced,
+  });
 }
 
 typedef StoreFactory =
@@ -517,15 +522,21 @@ class Vault {
   Future<(VaultRecord, VaultRecord)?> nextConflict() async {
     final local = (await _db.conflicts()).firstOrNull;
     if (local == null) return null;
-    final current = await _db.read((reader) => reader.get(local.kind, local.key));
+    final current = await _db.read(
+      (reader) => reader.get(local.kind, local.key),
+    );
     return current == null ? null : (local, current);
   }
 
-  Future<void> resolveConflict(VaultRecord local, VaultRecord current,
-      {required bool useLocal}) => _lock.synchronized(() async {
+  Future<void> resolveConflict(
+    VaultRecord local,
+    VaultRecord current, {
+    required bool useLocal,
+  }) => _lock.synchronized(() async {
     if (!isUnlocked) throw StateError('Vault locked');
-    await _db.write((writer) =>
-        writer.resolveConflict(local, current, useLocal: useLocal));
+    await _db.write(
+      (writer) => writer.resolveConflict(local, current, useLocal: useLocal),
+    );
     await _refreshStatus(status.value.state);
     if (useLocal) {
       onRemoteChange?.call();
@@ -667,7 +678,8 @@ class Vault {
     // Recheck before removing any key, account record or local file.
     if (!afterDeletion) {
       await _sync.settle();
-      if (isPhoneOnly || _target != null ||
+      if (isPhoneOnly ||
+          _target != null ||
           (_connection != null && !isUnlocked) ||
           await _db.conflictCount() > 0 ||
           await _db.dirtyCount() > 0 ||

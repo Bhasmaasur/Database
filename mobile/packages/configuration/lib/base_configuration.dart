@@ -35,7 +35,12 @@ abstract class BaseConfiguration {
   static const userIDKey = "user_id";
   static const endPointKey = "endpoint";
   static const lastTempFolderClearTimeKey = "last_temp_folder_clear_time";
-  static const accountSecureStorageKeys = [keyKey, secretKeyKey, tokenKey, emailKey];
+  static const accountSecureStorageKeys = [
+    keyKey,
+    secretKeyKey,
+    tokenKey,
+    emailKey,
+  ];
 
   final kTempFolderDeletionTimeBuffer = const Duration(days: 1).inMicroseconds;
 
@@ -207,7 +212,8 @@ abstract class BaseConfiguration {
       throw StateError('Could not save account label');
     }
     _accountLabel = email;
-    if (_preferences.containsKey(emailKey) && !await _preferences.remove(emailKey)) {
+    if (_preferences.containsKey(emailKey) &&
+        !await _preferences.remove(emailKey)) {
       throw StateError('Could not clear old account label');
     }
   }

@@ -1,9 +1,5 @@
 import 'dart:async';
 
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
-import 'package:vault_ui/utils/toast_util.dart';
-import 'package:flutter/services.dart';
 import 'package:database/pages/model/block.dart';
 import 'package:database/pages/model/page_content.dart';
 import 'package:database/pages/page_editor.dart';
@@ -22,7 +18,11 @@ import 'package:database/services/files/sync/models/file.dart';
 import 'package:database/ui/tools/file_picker_page.dart';
 import 'package:database/ui/tools/tool_page.dart';
 import 'package:database/utils/error_sheet.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vault_ui/utils/toast_util.dart';
 
 /// Opens a page to read and write in it.
 Future<void> openPageScreen(BuildContext context, String id) => Navigator.of(

@@ -154,13 +154,20 @@ class VaultDatabase {
 
   // Keep the original encrypted payload, without changing the cloud format.
   Future<List<VaultRecord>> conflicts() async => [
-    for (final row in await _db.query('meta',
-        where: "name GLOB 'conflict/*'", orderBy: 'name'))
-      VaultRecord.fromWire(jsonDecode(row['value'] as String) as Map<String, dynamic>),
+    for (final row in await _db.query(
+      'meta',
+      where: "name GLOB 'conflict/*'",
+      orderBy: 'name',
+    ))
+      VaultRecord.fromWire(
+        jsonDecode(row['value'] as String) as Map<String, dynamic>,
+      ),
   ];
 
   Future<int> conflictCount() async => Sqflite.firstIntValue(
-    await _db.rawQuery("SELECT COUNT(*) FROM meta WHERE name GLOB 'conflict/*'"),
+    await _db.rawQuery(
+      "SELECT COUNT(*) FROM meta WHERE name GLOB 'conflict/*'",
+    ),
   )!;
 
   Future<bool> hasIndex() async => (await _db.rawQuery(
@@ -391,7 +398,11 @@ class VaultWriter extends VaultReader {
         }
       }
       changed = true;
-      known[key] = (version: record.version, device: record.device, dirty: false);
+      known[key] = (
+        version: record.version,
+        device: record.device,
+        dirty: false,
+      );
       _vault._lastVersion = max(_vault._lastVersion, record.version);
       final stored = VaultRecord(
         kind: record.kind,
@@ -411,14 +422,14 @@ class VaultWriter extends VaultReader {
     return changed;
   }
 
-  Future<Map<(String, String), ({int version, String device, bool dirty})>> _versionsOf(
-    List<VaultRecord> records,
-  ) async {
+  Future<Map<(String, String), ({int version, String device, bool dirty})>>
+  _versionsOf(List<VaultRecord> records) async {
     final keys = <String, List<String>>{};
     for (final record in records) {
       (keys[record.kind] ??= []).add(record.key);
     }
-    final versions = <(String, String), ({int version, String device, bool dirty})>{};
+    final versions =
+        <(String, String), ({int version, String device, bool dirty})>{};
     for (final MapEntry(key: kind, value: ids) in keys.entries) {
       // SQLite allows 999 values in one query on older phones.
       for (var i = 0; i < ids.length; i += 500) {
@@ -445,23 +456,34 @@ class VaultWriter extends VaultReader {
   static String _conflictName(VaultRecord r) =>
       'conflict/${r.version}/${r.kind}/${r.key}';
 
-  Future<void> resolveConflict(VaultRecord pending, VaultRecord expected,
-      {required bool useLocal}) async {
+  Future<void> resolveConflict(
+    VaultRecord pending,
+    VaultRecord expected, {
+    required bool useLocal,
+  }) async {
     final current = await get(pending.kind, pending.key);
-    if (current == null || current.version != expected.version ||
+    if (current == null ||
+        current.version != expected.version ||
         current.device != expected.device) {
       throw StateError('The record changed. Review it again.');
     }
-    final removed = await _db.delete('meta',
-        where: 'name = ? AND value = ?',
-        whereArgs: [_conflictName(pending), jsonEncode(pending.toWire())]);
+    final removed = await _db.delete(
+      'meta',
+      where: 'name = ? AND value = ?',
+      whereArgs: [_conflictName(pending), jsonEncode(pending.toWire())],
+    );
     if (removed != 1) throw StateError('Conflict no longer available');
     if (useLocal) {
       if (pending.isDeleted || current.isDeleted) {
         throw StateError('Restore deleted items from Trash first');
       }
-      await put(pending.kind, pending.key, pending.data,
-          collectionID: pending.collectionID, fileID: pending.fileID);
+      await put(
+        pending.kind,
+        pending.key,
+        pending.data,
+        collectionID: pending.collectionID,
+        fileID: pending.fileID,
+      );
     }
   }
 

@@ -1,14 +1,14 @@
-import 'package:dbui_components/dbui_components.dart';
-import 'package:dbui_components/hugeicons.dart';
-import 'package:vault_strings/vault_strings.dart';
-import 'package:intl/intl.dart';
 import 'package:database/vault/remote_store.dart';
 import 'package:database/vault/ui/connect_flow.dart';
 import 'package:database/vault/ui/drive_folder_page.dart';
 import 'package:database/vault/ui/drive_setup_page.dart';
 import 'package:database/vault/ui/telegram_connect_page.dart';
 import 'package:database/vault/vault.dart';
+import 'package:dbui_components/dbui_components.dart';
+import 'package:dbui_components/hugeicons.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vault_strings/vault_strings.dart';
 
 String storeName(BuildContext context) =>
     switch (Vault.instance.connection?.kind) {
@@ -181,24 +181,38 @@ class BackupPage extends StatelessWidget {
     if (pair == null || !context.mounted) return;
     final (local, current) = pair;
     final kind = switch (local.kind) {
-      'f' => 'Document', 'c' => 'Folder', 'm' => 'Folder membership',
+      'f' => 'Document',
+      'c' => 'Folder',
+      'm' => 'Folder membership',
       _ => 'Trash record',
     };
     String time(int v) => DateFormat.yMd().add_jms().format(
-        DateTime.fromMicrosecondsSinceEpoch(v));
+      DateTime.fromMicrosecondsSinceEpoch(v),
+    );
     final choice = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Conflicting edits'),
-        content: Text('$kind ${local.key}\nThis phone: ${time(local.version)}'
-            '\nCurrent: ${time(current.version)}\n\n'
-            'Choosing a version replaces the other edit. If unsure, keep both '
-            'on this phone and review later. Resolve before signing out.'),
+        content: Text(
+          '$kind ${local.key}\nThis phone: ${time(local.version)}'
+          '\nCurrent: ${time(current.version)}\n\n'
+          'Choosing a version replaces the other edit. If unsure, keep both '
+          'on this phone and review later. Resolve before signing out.',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Later')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Later'),
+          ),
           if (!local.isDeleted && !current.isDeleted)
-            TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Use phone edit')),
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Keep current')),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Use phone edit'),
+            ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Keep current'),
+          ),
         ],
       ),
     );

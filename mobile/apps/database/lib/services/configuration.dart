@@ -85,7 +85,8 @@ class Configuration extends BaseConfiguration implements LockScreenHost {
   @override
   Future<void> logout({bool autoLogout = false}) async {
     final vault = Vault.instance;
-    if (autoLogout || vault.isPhoneOnly ||
+    if (autoLogout ||
+        vault.isPhoneOnly ||
         (vault.connection != null && !vault.isUnlocked)) {
       throw StateError('Back up and unlock this vault before signing out.');
     }
