@@ -88,7 +88,8 @@ class _RecoveryKeySheetState extends State<RecoveryKeySheet> {
         ),
         const SizedBox(height: 16),
         Text(
-          context.strings.recoveryKeySaveDescription,
+          '${context.strings.recoveryKeySaveDescription}\n\n'
+          'Anyone with these words may recover your vault. Only share with a destination you control.',
           style: TextStyles.body.copyWith(color: colors.textLight),
         ),
         const SizedBox(height: 24),
