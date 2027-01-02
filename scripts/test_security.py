@@ -64,3 +64,7 @@ assert '_db.clear(' not in restore and 'prior.sameVault(keys)' in restore
 assert '_db.clear(' not in vault[vault.index('Future<int> create('):vault.index('Future<void> prepareBackup(')]
 
 assert 'await _db.conflictCount() > 0' in vault
+
+auth = (root / 'mobile/packages/lock_screen/lib/local_authentication_service.dart').read_text()
+assert auth.split('Future<bool> requestVaultAuthForLockScreen')[0].rstrip().endswith('return false;\n  }')
+assert (lib / 'ui/settings/pages/account_settings_page.dart').read_text().count('useDebugAuthCache: false') == 3

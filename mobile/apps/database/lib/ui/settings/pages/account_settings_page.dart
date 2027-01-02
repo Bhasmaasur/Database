@@ -81,7 +81,7 @@ class AccountSettingsPage extends StatelessWidget {
   Future<void> _onRecoveryKeyTapped(BuildContext context) async {
     final l10n = context.strings;
     final hasAuthenticated = await LocalAuthenticationService.instance
-        .requestLocalAuthentication(context, l10n.authToViewYourRecoveryKey);
+        .requestLocalAuthentication(context, l10n.authToViewYourRecoveryKey, useDebugAuthCache: false);
     if (!context.mounted || !hasAuthenticated) {
       return;
     }
@@ -114,7 +114,7 @@ class AccountSettingsPage extends StatelessWidget {
   Future<void> _onChangePasswordTapped(BuildContext context) async {
     final l10n = context.strings;
     final hasAuthenticated = await LocalAuthenticationService.instance
-        .requestLocalAuthentication(context, l10n.authToChangeYourPassword);
+        .requestLocalAuthentication(context, l10n.authToChangeYourPassword, useDebugAuthCache: false);
     if (!context.mounted || !hasAuthenticated) {
       return;
     }
@@ -138,6 +138,7 @@ class AccountSettingsPage extends StatelessWidget {
         .requestLocalAuthentication(
           context,
           l10n.authToInitiateAccountDeletion,
+          useDebugAuthCache: false,
         );
     if (!context.mounted || !hasAuthenticated) {
       return;

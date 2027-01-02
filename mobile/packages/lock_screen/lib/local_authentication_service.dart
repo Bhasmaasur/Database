@@ -38,8 +38,16 @@ class LocalAuthenticationService {
         return true;
       }
     }
-    if (await isLocalAuthSupportedOnDevice() ||
-        LockScreenSettings.instance.getIsAppLockSet()) {
+    final hasLock = LockScreenSettings.instance.getIsAppLockSet();
+    bool supported = false;
+    if (!hasLock) {
+      try {
+        supported = await isLocalAuthSupportedOnDevice();
+      } on PlatformException {
+        logger.warning('Device authentication support check failed');
+      }
+    }
+    if (hasLock || supported) {
       if (!context.mounted) {
         return false;
       }
@@ -94,7 +102,10 @@ class LocalAuthenticationService {
         return true;
       }
     }
-    return true;
+    if (context.mounted) {
+      showToast(context, context.strings.toEnableAppLockPleaseSetupDevicePasscodeOrScreen);
+    }
+    return false;
   }
 
   Future<bool> requestVaultAuthForLockScreen(
