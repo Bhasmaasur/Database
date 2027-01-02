@@ -152,6 +152,11 @@ class VaultDatabase {
 
   Future<void> close() => _db.close();
 
+  Future<bool> hasIndex() async => (await _db.rawQuery(
+    'SELECT 1 FROM records UNION ALL SELECT 1 FROM segments '
+    'UNION ALL SELECT 1 FROM garbage LIMIT 1',
+  )).isNotEmpty;
+
   Future<void> clear() async {
     await _db.transaction((txn) async {
       for (final table in ['meta', 'records', 'segments', 'garbage']) {

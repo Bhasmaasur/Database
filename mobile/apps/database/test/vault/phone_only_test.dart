@@ -119,6 +119,15 @@ void main() {
     }
   }
 
+  test('creation cannot overwrite a populated phone', () async {
+    await addFiles();
+    await expectLater(
+      vault.create({'encryptedKey': 'other'}, CryptoUtil.generateKey()),
+      throwsA(isA<VaultExistsException>()),
+    );
+    expect(onPhone(), hasLength(contents.length));
+  });
+
   test('keeps everything on the phone', () async {
     final (_, files) = await addFiles();
     await vault.syncNow();

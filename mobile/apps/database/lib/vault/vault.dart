@@ -269,6 +269,9 @@ class Vault {
     if (!isPhoneOnly && await checkForVault()) {
       throw const VaultExistsException();
     }
+    if (await _db.getMeta(_keysMeta) != null || await _db.hasIndex()) {
+      throw const VaultExistsException();
+    }
     final indexKey = CryptoUtil.generateKey();
     final encrypted = CryptoUtil.encryptSync(indexKey, masterKey);
     final keys = VaultKeyRecord(
@@ -278,7 +281,6 @@ class Vault {
       indexKey: CryptoUtil.bin2base64(encrypted.encryptedData!),
       indexKeyNonce: CryptoUtil.bin2base64(encrypted.nonce!),
     ).authenticated(indexKey);
-    await _db.clear();
     if (!isPhoneOnly) await _sync.uploadKeys(keys);
     await _keep(keys, indexKey);
     await _refreshStatus(BackupState.idle);
@@ -365,7 +367,21 @@ class Vault {
     final wasHere = isUnlocked;
     _isRestoring = true;
     try {
-      if (!wasHere) await _db.clear();
+      // Resume only the same vault. Each authenticated segment and its
+      // marker are committed together, so a failed pull can be retried.
+      final saved = await _db.getMeta(_keysMeta);
+      if (saved == null) {
+        if (await _db.hasIndex()) throw const VaultKeysMissingException();
+        await _db.setMeta(_keysMeta, jsonEncode(keys.toMap()));
+      } else {
+        final prior = VaultKeyRecord.fromMap(
+          jsonDecode(saved) as Map<String, dynamic>,
+        );
+        if (!prior.sameVault(keys) || prior.revision > keys.revision) {
+          throw const WrongAccountException();
+        }
+        prior.verify(indexKey, allowLegacy: true);
+      }
       _indexKey = indexKey;
       final pulled = await _sync.pull(current: keys);
       if (pulled.keys != null) {

@@ -57,3 +57,8 @@ pages = (lib / 'pages/page_store.dart').read_text()
 assert 'if (afterDeletion) await _draftFolder()' in pages
 assert 'folder.list(followLinks: false).isEmpty' in pages
 assert 'hasDrafts: PageStore.instance.hasLocalDrafts' in account
+
+vault = (lib / 'vault/vault.dart').read_text()
+restore = vault[vault.index('Future<void> restore('):vault.index('Future<void> _keep(')]
+assert '_db.clear(' not in restore and 'prior.sameVault(keys)' in restore
+assert '_db.clear(' not in vault[vault.index('Future<int> create('):vault.index('Future<void> prepareBackup(')]
