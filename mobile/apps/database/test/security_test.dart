@@ -204,15 +204,18 @@ void main() {
       await prefs.setBool(LockScreenSettings.keyHideAppContent, false);
       final privacy = LockScreenSettings.instance;
       await privacy.init(config, hideAppContentDefault: true);
+      // The Linux test host skips device initialization. Exercise the
+      // Android channel policy directly with the stored preference.
+      await VaultScreenCover.setHidden(privacy.getShouldHideAppContent());
       expect(calls.last, 'disable');
       calls.clear();
       await VaultScreenCover.enterRecovery();
       await VaultScreenCover.enterRecovery();
-      await privacy.setHideAppContent(false);
+      await VaultScreenCover.setHidden(false);
       await VaultScreenCover.leaveRecovery();
       await VaultScreenCover.leaveRecovery();
       expect(calls, ['enable', 'enable', 'enable', 'enable', 'disable']);
-      await privacy.setHideAppContent(true);
+      await VaultScreenCover.setHidden(true);
       await VaultScreenCover.enterRecovery();
       await VaultScreenCover.leaveRecovery();
       expect(calls.last, 'enable');

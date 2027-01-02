@@ -185,7 +185,7 @@ void main() {
         await checkForUpdates(context, updates: updates, transfer: transfer);
         expect(find.byType(AppUpdateDialog), findsNothing);
         transfer.ready = true;
-        unawaited(checkForUpdates(context, updates: updates, transfer: transfer));
+        final prompt = checkForUpdates(context, updates: updates, transfer: transfer);
         await tester.pumpAndSettle();
         expect(find.text('Update ready to install'), findsOneWidget);
         await tester.tap(find.text('Install'));
@@ -196,7 +196,10 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.textContaining('discarded'), findsOneWidget);
         expect(find.text('Install'), findsNothing);
-        await tester.pumpWidget(const SizedBox());
+        await tester.tap(find.text('Later'));
+        await tester.pumpAndSettle();
+        await prompt;
+        expect(find.byType(AppUpdateDialog), findsNothing);
         expect(updateRunning.value, isFalse);
       },
     );
