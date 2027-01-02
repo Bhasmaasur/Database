@@ -625,11 +625,16 @@ class PageStore extends ChangeNotifier {
     );
     final copy = File('${target.path}.new');
     // Never truncate a pre-existing incomplete save after a crash.
+    final bytes = [...sealed.nonce!, ...sealed.encryptedData!];
     await copy.create(exclusive: true);
-    await copy.writeAsBytes([
-      ...sealed.nonce!,
-      ...sealed.encryptedData!,
-    ], flush: true);
+    try {
+      await copy.writeAsBytes(bytes, flush: true);
+    } on FileSystemException {
+      // Only discard a truncated scratch file created by this attempt.
+      // Keep complete ciphertext if the flush or the later rename failed.
+      if (await copy.length() < bytes.length) await copy.delete();
+      rethrow;
+    }
     await copy.rename(target.path);
   }
 

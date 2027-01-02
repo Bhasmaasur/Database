@@ -118,3 +118,6 @@ assert 'if (_config.remoteLogoutUnconfirmed)' in details
 
 assert 'await copy.create(exclusive: true)' in pages
 assert 'await entity.rename(destination)' in pages
+
+assert pages.index('await copy.create(exclusive: true)') < pages.index('await copy.writeAsBytes(bytes')
+assert 'if (await copy.length() < bytes.length) await copy.delete()' in pages
