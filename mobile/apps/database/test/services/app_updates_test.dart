@@ -83,7 +83,7 @@ void main() {
   });
 
   test(
-    'launches share a request and throttle across restarts, manual checks bypass',
+    'share in-flight checks, preserve unseen results and recheck on restart',
     () async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
@@ -98,14 +98,56 @@ void main() {
       );
       final first = checker();
       await Future.wait([first.check(), first.check()]);
-      expect(await checker().check(), isNull);
+      expect(await first.check(), next);
+      first.presented(next);
+      expect(await first.check(), isNull);
       expect(calls, 1);
+      expect(await checker().check(), next);
+      expect(calls, 2);
       await first.toggle();
       expect(checker().automatic, isFalse);
+      expect(await first.check(), isNull);
       expect(await first.check(manual: true), next);
-      expect(calls, 2);
+      expect(calls, 3);
     },
   );
+
+  testWidgets('a covered result waits for unlock and appears once', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'updates.next': DateTime.now().add(const Duration(hours: 23)).millisecondsSinceEpoch,
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final response = Completer<AppRelease?>();
+    var calls = 0;
+    final updates = AppUpdates(prefs, '1.10.3', fetch: (_) {
+      calls++;
+      return response.future;
+    });
+    updateScreenLocked.value = false;
+    addTearDown(() => updateScreenLocked.value = true);
+    await tester.pumpWidget(MaterialApp(
+      theme: ComponentTheme.lightTheme(app: ComponentApp.database),
+      localizationsDelegates: StringsLocalizations.localizationsDelegates,
+      home: const Scaffold(),
+    ));
+    final context = tester.element(find.byType(Scaffold));
+    final first = checkForUpdates(context, updates: updates);
+    updateScreenLocked.value = true;
+    response.complete(next);
+    await first;
+    await tester.pumpAndSettle();
+    expect(find.byType(AppUpdateDialog), findsNothing);
+    updateScreenLocked.value = false;
+    final shown = checkForUpdates(context, updates: updates);
+    await tester.pumpAndSettle();
+    expect(find.byType(AppUpdateDialog), findsOneWidget);
+    await tester.tap(find.text('Later'));
+    await tester.pumpAndSettle();
+    await shown;
+    await checkForUpdates(context, updates: updates);
+    expect(calls, 1);
+    expect(find.byType(AppUpdateDialog), findsNothing);
+  });
 
   for (final dark in [false, true]) {
     testWidgets(

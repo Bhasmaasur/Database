@@ -59,14 +59,32 @@ class _HomePageState extends UploaderPageState<HomePage>
   Timer? _checkTimer;
   AppLifecycleListener? _updatesLifecycle;
 
+  bool _current = false;
+  bool _checkDue = true;
+
+  void _onForeground() {
+    _checkDue = true;
+    _scheduleCheck();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!Platform.isAndroid) return;
+    final current = ModalRoute.isCurrentOf(context) == true;
+    if (_current == current) return;
+    _current = current;
+    _scheduleCheck();
+  }
+
   void _scheduleCheck() {
     _checkTimer?.cancel();
-    _checkTimer = Timer(const Duration(seconds: 4), () {
-      if (!mounted) return;
+    if (!_current || updateScreenLocked.value) return;
+    _checkTimer = Timer(const Duration(milliseconds: 350), () {
+      if (!mounted || !_current || updateScreenLocked.value) return;
+      if (!_checkDue && !appUpdates.hasPending) return;
+      _checkDue = false;
       unawaited(checkForUpdates(context));
-      _checkTimer = Timer.periodic(const Duration(hours: 1), (_) {
-        if (mounted) unawaited(checkForUpdates(context));
-      });
     });
   }
 
@@ -176,8 +194,9 @@ class _HomePageState extends UploaderPageState<HomePage>
   void initState() {
     super.initState();
     if (Platform.isAndroid) {
+      updateScreenLocked.addListener(_scheduleCheck);
       _updatesLifecycle = AppLifecycleListener(
-        onResume: _scheduleCheck,
+        onResume: _onForeground,
         onPause: () => _checkTimer?.cancel(),
       );
       _scheduleCheck();
@@ -228,6 +247,7 @@ class _HomePageState extends UploaderPageState<HomePage>
   @override
   void dispose() {
     _checkTimer?.cancel();
+    updateScreenLocked.removeListener(_scheduleCheck);
     _updatesLifecycle?.dispose();
     _keyboardFocusNode.dispose();
     _scrollController.dispose();

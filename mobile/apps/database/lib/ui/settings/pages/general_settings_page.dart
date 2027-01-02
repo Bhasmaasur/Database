@@ -32,7 +32,7 @@ class GeneralSettingsPage extends StatelessWidget {
               SettingsItem(
                 title: 'Automatic update checks',
                 subtitle:
-                    'Check GitHub daily while using Database. Downloads need your approval.',
+                    'Check GitHub when Home opens. Downloads need your approval.',
                 wrapText: true,
                 trailing: ToggleSwitchComponent.async(
                   value: () => appUpdates.automatic,

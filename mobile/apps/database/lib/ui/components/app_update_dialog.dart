@@ -2,6 +2,7 @@ import 'package:database/service_locator.dart';
 import 'package:database/services/app_updates.dart';
 import 'package:database/ui/components/app_logo.dart';
 import 'package:dbui_components/dbui_components.dart';
+import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vault_strings/vault_strings.dart';
@@ -12,20 +13,24 @@ final appUpdates = AppUpdates(
   ServiceLocator.instance.packageInfo.version,
 );
 
+final updateScreenLocked = ValueNotifier<bool>(true);
 bool _showing = false;
 
 Future<void> checkForUpdates(
   BuildContext context, {
   bool manual = false,
+  AppUpdates? updates,
 }) async {
+  final service = updates ?? appUpdates;
   bool visible() =>
+      !updateScreenLocked.value &&
       context.mounted &&
       ModalRoute.of(context)?.isCurrent == true &&
       WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
   if (_showing || !visible()) return;
   AppRelease? release;
   try {
-    release = await appUpdates.check(manual: manual);
+    release = await service.check(manual: manual);
   } catch (_) {
     if (context.mounted && manual && visible()) {
       showToast(context, 'Could not check for updates. Try again later.');
@@ -35,7 +40,7 @@ Future<void> checkForUpdates(
   if (!context.mounted ||
       _showing ||
       !visible() ||
-      (!manual && !appUpdates.automatic)) {
+      (!manual && !service.automatic)) {
     return;
   }
   if (release == null) {
@@ -46,12 +51,14 @@ Future<void> checkForUpdates(
   }
   _showing = true;
   try {
-    await showDialog<void>(
+    final dialog = showDialog<void>(
       context: context,
       barrierDismissible: false,
       barrierColor: Colors.black.withValues(alpha: .32),
       builder: (_) => AppUpdateDialog(release: release!),
     );
+    service.presented(release);
+    await dialog;
   } finally {
     _showing = false;
   }
@@ -148,13 +155,26 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
           child: RawGlass(
             radius: 32,
             stationary: true,
-            look: GlassLook.of(context, GlassKind.panel),
+            look: GlassLook.of(
+              context,
+              GlassKind.panel,
+              clarity: GlassClarity.clear,
+            ),
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(24, 26, 24, 12),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const AppLogo(size: 64),
+                  RawGlass(
+                    radius: 26,
+                    stationary: true,
+                    look: GlassLook.of(context, GlassKind.control,
+                        clarity: GlassClarity.clear),
+                    child: const Padding(
+                      padding: EdgeInsets.all(12),
+                      child: AppLogo(size: 52),
+                    ),
+                  ),
                   const SizedBox(height: 18),
                   Text(
                     strings.updateAvailable,

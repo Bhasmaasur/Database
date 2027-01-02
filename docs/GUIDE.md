@@ -8,7 +8,7 @@ Open [Android releases](https://github.com/Bhasmaasur/Database/releases), select
 
 ## Update
 
-From 1.11.0, Database checks GitHub for stable releases once a day when you use Home. Open **Settings → General** to disable automatic checks or select **Check for updates**. Tap **Download**, then **Install**. If Android asks for permission, allow installs from Database, return and tap **Install** again. Confirm the update in Android.
+From 1.12.5, Database checks for a newer stable release when Home opens or resumes after unlock. Rapid returns share a one-minute cooldown. On older versions, use the manual check if no prompt appears. Open **Settings → General** to disable automatic checks or select **Check for updates**. Tap **Download**, then **Install**. If Android asks for permission, allow installs from Database, return and tap **Install** again. Confirm the update in Android.
 
 Older builds need one manual update. Back up your files first. Open the new APK and choose **Update**. If Android rejects it, leave your current installation and its storage intact. Check the version, package name and signing certificate. Clearing app data can erase a local vault.
 

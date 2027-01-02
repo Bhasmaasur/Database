@@ -64,37 +64,43 @@ class AppUpdates {
   final String installed;
   final Future<AppRelease?> Function(String) fetch;
   static const _auto = 'updates.auto';
-  static const _next = 'updates.next';
-  static const _day = Duration(days: 1);
+  // Keep throttling in memory. A previous launch must never silence today's
+  // first check. Retain a result until a visible route can actually show it.
+  DateTime? _retryAt;
+  AppRelease? _pending;
   Future<AppRelease?>? _checking;
 
   bool get automatic => prefs.getBool(_auto) ?? true;
+
   Future<void> toggle() async {
     await prefs.setBool(_auto, !automatic);
+    _pending = null;
+    _retryAt = null;
+  }
+
+  bool get hasPending => _pending != null;
+
+  void presented(AppRelease release) {
+    if (identical(_pending, release)) _pending = null;
   }
 
   Future<AppRelease?> check({bool manual = false}) {
-    final now = DateTime.now().millisecondsSinceEpoch;
-    final wait = (prefs.getInt(_next) ?? 0) - now;
-    if (!manual && (!automatic || (wait > 0 && wait <= _day.inMilliseconds))) {
-      return Future.value();
+    if (!manual && !automatic) return Future.value();
+    if (!manual && (_retryAt?.isAfter(DateTime.now()) ?? false)) {
+      return Future.value(_pending);
     }
     return _checking ??= _check().whenComplete(() => _checking = null);
   }
 
   Future<AppRelease?> _check() async {
-    var delay = const Duration(hours: 1);
     try {
-      final result = await fetch(
-        installed,
-      ).timeout(const Duration(seconds: 20));
-      delay = _day;
+      final result = await fetch(installed).timeout(const Duration(seconds: 20));
+      _pending = automatic ? result : null;
+      _retryAt = DateTime.now().add(const Duration(minutes: 1));
       return result;
-    } finally {
-      await prefs.setInt(
-        _next,
-        DateTime.now().add(delay).millisecondsSinceEpoch,
-      );
+    } catch (_) {
+      _retryAt = DateTime.now().add(const Duration(seconds: 15));
+      rethrow;
     }
   }
 

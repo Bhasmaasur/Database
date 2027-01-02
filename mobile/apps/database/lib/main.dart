@@ -17,6 +17,7 @@ import 'package:database/services/files/working_copies.dart';
 import 'package:database/services/trash/trash_service.dart';
 import 'package:database/src/rust/api/log.dart';
 import 'package:database/src/rust/frb_generated.dart';
+import 'package:database/ui/components/app_update_dialog.dart' show updateScreenLocked;
 import 'package:database/ui/opening/opening_animation.dart';
 import 'package:database/ui/pages/home_page.dart';
 import 'package:database/vault/remote_store.dart';
@@ -114,6 +115,7 @@ Future<void> _runInForeground() async {
     final app = ListenableBuilder(
       listenable: AppColors.instance,
       builder: (context, _) => AppLock(
+        onLockStateChanged: (locked) => updateScreenLocked.value = locked,
         builder: (args) =>
             App(locale: locale, savedThemeMode: adaptiveThemeMode),
         lockScreen: LockScreen(Configuration.instance, visible: visible.future),
