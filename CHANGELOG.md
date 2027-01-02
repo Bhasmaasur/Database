@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.13.0 (candidate)
+## 1.13.0
 
 Android build 55
 

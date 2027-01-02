@@ -1,8 +1,8 @@
-# Database 1.12.5 for Android
+# Database 1.13.0 for Android
 
-**Stable · Build 54 · Android 8.0 or newer · ARM64 and ARMv7**
+**Stable · Build 55 · Android 8.0 or newer · ARM64 and ARMv7**
 
-[Download the signed APK](https://github.com/Bhasmaasur/Database/releases/download/v1.12.5/Database-1.12.5.apk) · [Source with offline models](https://github.com/Bhasmaasur/Database/releases/download/v1.12.5/Database-1.12.5-source.zip) · [SHA-256 checksums](https://github.com/Bhasmaasur/Database/releases/download/v1.12.5/SHA256SUMS.txt)
+[Download the signed APK](https://github.com/Bhasmaasur/Database/releases/download/v1.13.0/Database-1.13.0.apk) · [Source with offline models](https://github.com/Bhasmaasur/Database/releases/download/v1.13.0/Database-1.13.0-source.zip) · [SHA-256 checksums](https://github.com/Bhasmaasur/Database/releases/download/v1.13.0/SHA256SUMS.txt)
 
 ## Update safely
 
@@ -10,18 +10,18 @@ Verify a separate backup before updating. If the phone holds your only copy, wai
 
 ## What changed
 
-- The liquid glass prompt appears for newer stable releases when automatic checks are enabled. The app waits for Home to be visible and unlocked. Rapid returns share a one-minute cooldown.
-- Long local PDFs open after the reader measures the first four pages. This applies to documents over 32 pages. The reader also recalculates fewer page positions when page sizes change.
-- Home reads up to 24 folders per query. A local test with 240 synthetic folders returned the same 3,200 file memberships in 10 queries instead of 240. Actual speed varies by device.
+- In Settings → Security, Allow screenshots also allows screen recording throughout Database. Recovery phrase windows stay protected.
+- Choose a device lock, PIN or password for Database. Turn on Archive lock separately to require fresh fingerprint or device passcode authentication each time you enter Archive.
+- Starting with this version, Download runs in the background. Return to unlocked Home to see Install after verification. You can also use Settings → General → Check for updates.
 
 ## Verification
 
-The [release tag](https://github.com/Bhasmaasur/Database/tree/v1.12.5) points to [676f203c](https://github.com/Bhasmaasur/Database/commit/676f203c55bfc27d884e7c5472f6d54376ed1511). The [automated checks](https://github.com/Bhasmaasur/Database/actions/runs/53307321635) recorded 370 passing tests and one skipped animation export test. The APK uses the same signing certificate as 1.12.4. See [how to verify a build](../SECURITY.md#checking-a-build).
+[GitHub Actions](https://github.com/Bhasmaasur/Database/actions/runs/53316136456) tested [8ce5182d](https://github.com/Bhasmaasur/Database/commit/8ce5182dbd3c1662216e5ccab8c01fe62fc76617). The APK uses the same signing certificate as 1.12.5. See [how to verify a build](../SECURITY.md#checking-a-build).
 
 APK SHA-256
 
 ```text
-bc5bd3fd3ce9215683867a004420899ca61dfbdec5f4484ab3212307e366e13b
+4c7308c567c4f34275e7ddf7109c0b079600959a28d1574ef458767ad38a5629
 ```
 
 Physical-device upgrades, live Google Drive and Telegram restores, and 144 Hz performance remain unverified.

@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.12.5/Database-1.12.5.apk"><img src="docs/images/releases.svg" width="352" alt="Download Database v1.12.5 Stable APK for Android"></a>
+  <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.13.0/Database-1.13.0.apk"><img src="docs/images/releases.svg" width="352" alt="Download Database v1.13.0 Stable APK for Android"></a>
   <br>
   Android 8.0+ · ARM64 and ARMv7 · 273 MB<br>
-  <a href="https://github.com/Bhasmaasur/Database/releases/tag/v1.12.5">Release notes</a> · <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.12.5/SHA256SUMS.txt">Checksums</a> · <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.12.5/Database-1.12.5-source.zip">Source with offline models</a>
+  <a href="https://github.com/Bhasmaasur/Database/releases/tag/v1.13.0">Release notes</a> · <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.13.0/SHA256SUMS.txt">Checksums</a> · <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.13.0/Database-1.13.0-source.zip">Source with offline models</a>
 </p>
 
 <p align="center">
@@ -20,11 +20,11 @@
   <sub>Verify a separate backup first. Never uninstall or clear storage to force an update.</sub>
 </p>
 
-## What’s new in 1.12.5
+## What’s new in 1.13.0
 
-- **Liquid glass update prompt.** After you install this version, Home checks for newer releases when you open or resume the app after unlocking. You can turn off automatic checks in General settings.
-- **Large PDFs.** For local documents over 32 pages, the reader measures four pages up front and the rest as you read.
-- **Home screen.** Database loads folders in groups and reuses file details when a document appears in multiple folders.
+- In Settings → Security, Allow screenshots also allows screen recording throughout Database. Recovery phrase windows stay protected.
+- Choose a device lock, PIN or password for Database. Turn on Archive lock separately to require fresh fingerprint or device passcode authentication each time you enter Archive.
+- Starting with this version, Download runs in the background. Return to unlocked Home to see Install after verification. You can also use Settings → General → Check for updates.
 
 [Release checks](docs/RELEASE.md#verification) · [Archive files and folders](docs/GUIDE.md#archive) · [All changes](CHANGELOG.md)
 

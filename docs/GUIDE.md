@@ -8,9 +8,13 @@ Open [the latest Android release](https://github.com/Bhasmaasur/Database/release
 
 ## Update
 
-From 1.12.5, Database checks for a newer stable release when Home opens or resumes after unlock. Rapid returns share a one-minute cooldown. On older versions, use the manual check if no prompt appears. Open **Settings → General** to disable automatic checks or select **Check for updates**. Tap **Download**, then **Install**. If Android asks for permission, allow installs from Database, return and tap **Install** again. Confirm the update in Android.
+From 1.12.5, Database checks for a newer stable release when Home opens or resumes after unlock. Rapid returns share a one-minute cooldown. On older versions, use the manual check if no prompt appears. Open **Settings → General** to disable automatic checks or select **Check for updates**. From 1.13.0, tap **Download** and continue working. Android downloads the update in the background. Return to unlocked Home to let Database verify the APK and show **Update ready to install**. Tap **Install** or choose **Later** and use **Check for updates** when ready. If Android asks for permission, allow installs from Database, return and tap **Install** again. Confirm the update in Android.
 
 Older builds need one manual update. Back up your files first. Open the new APK and choose **Update**. If Android rejects it, leave your current installation and its storage intact. Check the version, package name and signing certificate. Clearing app data can erase a local vault.
+
+## Security
+
+**Settings → Security → App lock** supports device authentication, a private PIN or a password. With **Allow screenshots** enabled, recordings can capture documents and lock entry. Recovery phrase entry and display remain protected. Stop sharing before entering credentials or exporting sensitive content to another app.
 
 ## Archive
 
@@ -18,7 +22,7 @@ Available since 1.12.3. Touch and hold an uploaded file or a folder, select more
 
 To put an item back, touch and hold it in the main **Archive** list and choose **Unarchive**. A folder keeps its contents together. Items you archived separately stay in Archive when you restore their parent folder. Standalone pages written in Database cannot be archived individually.
 
-Archive keeps the original data in the vault and syncs the archive status with your configured backup. It does not free up storage or add a separate lock. Older versions may still show these files in Home.
+Archive keeps the original data in the vault and syncs the archive status with your configured backup. It does not free up storage. In 1.13.0, enable **Settings → Security → Archive lock** to ask for Android fingerprint or device passcode authentication each time you enter Archive. This device setting is independent of App lock. It gates the folder and does not add another encryption key. Older versions may still show these files in Home.
 
 ## Share to Database
 
