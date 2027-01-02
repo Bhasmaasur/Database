@@ -2,7 +2,6 @@ import 'package:database/service_locator.dart';
 import 'package:database/services/app_updates.dart';
 import 'package:database/ui/components/app_logo.dart';
 import 'package:dbui_components/dbui_components.dart';
-import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vault_strings/vault_strings.dart';
