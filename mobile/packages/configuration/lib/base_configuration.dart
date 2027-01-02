@@ -35,12 +35,13 @@ abstract class BaseConfiguration {
   static const userIDKey = "user_id";
   static const endPointKey = "endpoint";
   static const lastTempFolderClearTimeKey = "last_temp_folder_clear_time";
-  static const accountSecureStorageKeys = [keyKey, secretKeyKey, tokenKey];
+  static const accountSecureStorageKeys = [keyKey, secretKeyKey, tokenKey, emailKey];
 
   final kTempFolderDeletionTimeBuffer = const Duration(days: 1).inMicroseconds;
 
   static final _logger = Logger("Configuration");
 
+  String? _accountLabel;
   String? _cachedToken;
   bool _isTokenUnavailable = false;
   late SharedPreferences _preferences;
@@ -77,11 +78,15 @@ abstract class BaseConfiguration {
     );
     await _setupFolders();
     await _setupKeys();
+    _accountLabel = await _secureStorage.read(key: emailKey);
+    final legacyLabel = _preferences.getString(emailKey);
+    if (legacyLabel != null) await setEmail(_accountLabel ?? legacyLabel);
   }
 
   Future<void> logout({bool autoLogout = false}) async {
     resetVolatilePassword();
     await _clearTempFolderOnLogout();
+    _accountLabel = null;
     _cachedToken = null;
     _isTokenUnavailable = false;
     final savedEndpoint = _preferences.getString(endPointKey);
@@ -193,11 +198,18 @@ abstract class BaseConfiguration {
   }
 
   String? getEmail() {
-    return _preferences.getString(emailKey);
+    return _accountLabel;
   }
 
   Future<void> setEmail(String email) async {
-    await _preferences.setString(emailKey, email);
+    await _secureStorage.write(key: emailKey, value: email);
+    if (await _secureStorage.read(key: emailKey) != email) {
+      throw StateError('Could not save account label');
+    }
+    _accountLabel = email;
+    if (_preferences.containsKey(emailKey) && !await _preferences.remove(emailKey)) {
+      throw StateError('Could not clear old account label');
+    }
   }
 
   int? getUserID() {

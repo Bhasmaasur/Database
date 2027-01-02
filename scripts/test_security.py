@@ -88,3 +88,7 @@ assert "response.headers.value('content-range')" in drive
 telegram = (lib / 'vault/stores/telegram_store.dart').read_text()
 assert telegram.index('await onSessionChanged!(session)') < telegram.index('_savedSession = session;')
 assert '_sessionWrites.synchronized' in telegram
+
+base = (root / 'mobile/packages/configuration/lib/base_configuration.dart').read_text()
+assert base.index('read(key: emailKey) != email') < base.index('_preferences.remove(emailKey)')
+assert '_preferences.setString(emailKey,' not in base
