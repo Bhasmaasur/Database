@@ -112,3 +112,6 @@ assert 'scratch.usableSpace' in (native / 'PhoneFiles.kt').read_text()
 
 details = (root / 'mobile/packages/accounts/lib/services/user_service.dart').read_text()
 assert "details.toMap(), 'email': ''" in details and 'userDetails.toJson()' not in details
+
+assert 'remoteLogoutUnconfirmed = true' in vault
+assert 'if (_config.remoteLogoutUnconfirmed)' in details

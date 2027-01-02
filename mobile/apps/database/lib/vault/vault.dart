@@ -650,6 +650,9 @@ class Vault {
 
   Future<StoreAccount> account() => _openedStore.account();
 
+  // Kept only long enough for the sign-out screen to warn about revocation.
+  bool remoteLogoutUnconfirmed = false;
+
   // Leaving
 
   /// Deletes the backup from the cloud. The caller then has to log out.
@@ -702,9 +705,11 @@ class Vault {
     }
     await _db.clear();
     status.value = const BackupStatus(BackupState.idle);
+    remoteLogoutUnconfirmed = store == null;
     try {
       await store?.signOut();
     } catch (e, s) {
+      remoteLogoutUnconfirmed = true;
       _logger.warning('Could not end the cloud session', e, s);
     }
     store?.dispose();

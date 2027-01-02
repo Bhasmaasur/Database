@@ -1,6 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
 import 'package:vault_accounts/models/errors.dart';
 import 'package:vault_accounts/models/user_details.dart';
 import 'package:vault_base/models/accounts.dart';
@@ -10,10 +14,7 @@ import 'package:vault_events/event_bus.dart';
 import 'package:vault_events/models/signed_in_event.dart';
 import 'package:vault_ui/pages/base_home_page.dart';
 import 'package:vault_ui/utils/dialog_util.dart';
-import 'package:logging/logging.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:uuid/uuid.dart';
+import 'package:vault_ui/utils/toast_util.dart';
 
 /// Sets up, unlocks and leaves the account. The keys never leave the phone
 /// unencrypted; [AccountsClient] decides where the encrypted ones are kept.
@@ -107,6 +108,12 @@ class UserService {
       await _config.logout();
       emailValueNotifier.value = null;
       if (!context.mounted) return;
+      if (_config.remoteLogoutUnconfirmed) {
+        showToast(
+          context,
+          'Signed out here. Check active sessions in your cloud account.',
+        );
+      }
       unawaited(
         Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false),
       );

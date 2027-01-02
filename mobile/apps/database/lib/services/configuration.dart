@@ -83,6 +83,9 @@ class Configuration extends BaseConfiguration implements LockScreenHost {
       recovery.ownVerificationId(session: authenticatedSession());
 
   @override
+  bool get remoteLogoutUnconfirmed => Vault.instance.remoteLogoutUnconfirmed;
+
+  @override
   Future<void> logout({bool autoLogout = false}) async {
     final vault = Vault.instance;
     if (autoLogout ||

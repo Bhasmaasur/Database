@@ -88,6 +88,8 @@ abstract class BaseConfiguration {
     if (legacyLabel != null) await setEmail(_accountLabel ?? legacyLabel);
   }
 
+  bool get remoteLogoutUnconfirmed => false;
+
   Future<void> logout({bool autoLogout = false}) async {
     resetVolatilePassword();
     await _clearTempFolderOnLogout();
