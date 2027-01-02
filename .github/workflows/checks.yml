@@ -125,3 +125,32 @@ jobs:
           (cd packages/strings && flutter gen-l10n)
           cd apps/database
           flutter test -j 1 --dart-define=HOST_RUST_PROFILE=debug test/services/documents/document_stream_test.dart
+      - name: Package the reviewed source with the verified offline model
+        if: github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          bash scripts/prepare_model.sh
+          model=mobile/apps/database/assets/models/cleanup-20m-v2.onnx
+          archive="$RUNNER_TEMP/Database-${GITHUB_SHA}-source.zip"
+          git archive --format=zip --prefix=Database/ HEAD > "$archive"
+          python3 - "$archive" "$model" <<'PY'
+          import sys, zipfile
+          with zipfile.ZipFile(sys.argv[1], 'a') as archive:
+              name = 'Database/' + sys.argv[2]
+              if name not in archive.namelist():
+                  archive.write(sys.argv[2], name)
+          PY
+          unzip -tq "$archive"
+          cd "$RUNNER_TEMP"
+          sha256sum "$(basename "$archive")" > SOURCE-SHA256SUMS.txt
+      - name: Retain candidate source for offline review
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: database-source
+          path: |
+            ${{ runner.temp }}/Database-*-source.zip
+            ${{ runner.temp }}/SOURCE-SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
