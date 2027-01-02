@@ -1,5 +1,3 @@
-import 'package:vault_lock_screen/local_authentication_service.dart';
-import 'package:vault_lock_screen/lock_screen_settings.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -45,6 +43,8 @@ import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vault_events/event_bus.dart';
 import "package:vault_events/models/trigger_logout_event.dart";
+import 'package:vault_lock_screen/local_authentication_service.dart';
+import 'package:vault_lock_screen/lock_screen_settings.dart';
 import 'package:vault_strings/vault_strings.dart';
 
 class HomePage extends UploaderPage {
@@ -615,7 +615,9 @@ class _HomePageState extends UploaderPageState<HomePage>
         final verified = await LocalAuthenticationService.instance
             .requestLocalAuthentication(context, 'Unlock Archive', deviceOnly: true);
         if (!verified || !mounted || ModalRoute.isCurrentOf(context) != true ||
-            updateScreenLocked.value) return;
+            updateScreenLocked.value) {
+          return;
+        }
       }
       if (!mounted) return;
       await Navigator.of(context).push(

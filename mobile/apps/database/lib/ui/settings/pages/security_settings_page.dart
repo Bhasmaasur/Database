@@ -1,6 +1,5 @@
 import "dart:io" show Platform;
 
-import "package:vault_ui/utils/toast_util.dart" show showToast;
 import "package:dbui_components/dbui_components.dart";
 import "package:dbui_components/hugeicons.dart";
 import "package:material_ui/material_ui.dart";
@@ -8,6 +7,7 @@ import "package:vault_lock_screen/local_authentication_service.dart";
 import "package:vault_lock_screen/lock_screen_settings.dart";
 import "package:vault_lock_screen/ui/lock_screen_options.dart";
 import "package:vault_strings/vault_strings.dart";
+import "package:vault_ui/utils/toast_util.dart" show showToast;
 
 class SecuritySettingsPage extends StatefulWidget {
   const SecuritySettingsPage({super.key});
