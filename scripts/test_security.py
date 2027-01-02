@@ -76,3 +76,7 @@ for file in [lib / 'ui/components/recovery_key_sheet.dart', root / 'mobile/packa
 
 assert "throw StateError('Draft key unavailable')" in pages
 assert '_unsaved.add(id)' in pages and '_unsaved.remove(id)' in pages
+
+sync = (lib / 'vault/vault_sync.dart').read_text()
+assert sync.count('verify: true') >= 2
+assert 'listEquals(await _download(store, ref), bytes)' in sync

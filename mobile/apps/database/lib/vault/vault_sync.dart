@@ -363,12 +363,17 @@ class VaultSync {
   Future<String> _upload(
     RemoteStore store,
     Uint8List bytes,
-    String name,
-  ) async {
+    String name, {
+    bool verify = false,
+  }) async {
     final file = _temporaryFile();
     try {
       await file.writeAsBytes(bytes, flush: true);
-      return await store.put(file, name, offset: 0, length: bytes.length);
+      final ref = await store.put(file, name, offset: 0, length: bytes.length);
+      if (verify && !listEquals(await _download(store, ref), bytes)) {
+        throw const StoreFailure('Backup verification failed. Old copies kept.');
+      }
+      return ref;
     } finally {
       await _deleteQuietly(file);
     }
@@ -392,6 +397,7 @@ class VaultSync {
           store,
           Uint8List.fromList(utf8.encode(jsonEncode(keys.toMap()))),
           ObjectNames.key(keys.revision, const Uuid().v4()),
+          verify: true,
         );
         final outdated = existing
             .where(
@@ -443,6 +449,7 @@ class VaultSync {
       store,
       await IndexCodec.encode(records, _indexKey()),
       ObjectNames.segment(const Uuid().v4()),
+      verify: true,
     );
     await _db.write((writer) async {
       await writer.replaceSegments(segments, snapshot);

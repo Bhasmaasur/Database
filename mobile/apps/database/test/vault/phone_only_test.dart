@@ -205,8 +205,12 @@ void main() {
     await vault.prepareBackup(_cloud, FakeStore(cloud));
     // An attempt that broke off after the keys were saved can be repeated.
     cloud.uploadsUntilOffline = 1;
-    await vault.changeKeys({'encryptedKey': 'real'});
+    await expectLater(vault.changeKeys({'encryptedKey': 'real'}),
+        throwsA(isA<StoreUnreachable>()));
+    expect(vault.isPhoneOnly, isTrue);
     cloud.isOffline = false;
+    cloud.uploadsUntilOffline = null;
+    await vault.changeKeys({'encryptedKey': 'real'});
     await expectLater(
       vault.disconnect(hasDrafts: () async => true),
       throwsStateError,
