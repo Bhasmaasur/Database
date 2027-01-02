@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          ref: e5785dac30a68dd080660be33e18491d9381525c
+          ref: a8a68df57baf86c8c2f9c73450d892d1f65dd3a6
           persist-credentials: false
       - run: |
           set -euo pipefail
