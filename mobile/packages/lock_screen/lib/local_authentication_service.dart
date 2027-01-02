@@ -30,15 +30,16 @@ class LocalAuthenticationService {
     String? title,
     bool refocusWindows = true,
     bool useDebugAuthCache = true,
+    bool deviceOnly = false,
   }) async {
     final unlockReason = context.strings.unlock;
-    if (kDebugMode && useDebugAuthCache) {
+    if (!deviceOnly && kDebugMode && useDebugAuthCache) {
       if (lastAuthTime != 0 &&
           DateTime.now().millisecondsSinceEpoch - lastAuthTime < 60000) {
         return true;
       }
     }
-    final hasLock = LockScreenSettings.instance.getIsAppLockSet();
+    final hasLock = !deviceOnly && LockScreenSettings.instance.getIsAppLockSet();
     bool supported = false;
     if (!hasLock) {
       try {
@@ -62,6 +63,7 @@ class LocalAuthenticationService {
           infoMessage,
           title: title,
           macOSReason: unlockReason,
+          deviceOnly: deviceOnly,
         );
       } on WindowsLocalAuthenticationException catch (e, s) {
         windowsLocalAuthException = e;
@@ -96,7 +98,7 @@ class LocalAuthenticationService {
         }
         return false;
       } else {
-        if (useDebugAuthCache) {
+        if (!deviceOnly && useDebugAuthCache) {
           lastAuthTime = DateTime.now().millisecondsSinceEpoch;
         }
         return true;

@@ -31,16 +31,18 @@ Map<String, dynamic> release(
 
 class _Transfer extends UpdateDownload {
   final done = Completer<void>();
-  bool cancelled = false;
+  bool ready = false;
   bool invalid = false;
   @override
-  Future<void> download(AppRelease release, void Function(int) progress) {
-    progress(42);
+  Future<void> download(AppRelease release) {
     return done.future;
   }
 
   @override
-  void cancel() => cancelled = true;
+  Future<({String state, AppRelease? release})> status() async => (
+    state: ready ? 'ready' : 'running',
+    release: ready ? AppRelease.newer(release('1.11.0'), '1.10.3') : null,
+  );
   @override
   Future<String> install(AppRelease release) async {
     if (invalid) throw PlatformException(code: 'INVALID_APK');
@@ -66,20 +68,6 @@ void main() {
     final broken = release('2.0.0');
     broken['assets'][1]['digest'] = 'sha256:abcd';
     expect(() => AppRelease.newer(broken, '1.11.0'), throwsFormatException);
-    expect(
-      UpdateDownload.trusted(
-        Uri.parse('https://release-assets.githubusercontent.com/a'),
-      ),
-      isTrue,
-    );
-    for (final url in [
-      'http://github.com',
-      'https://github.com.bad.invalid',
-      'https://a@github.com',
-      'https://github.com:8080',
-    ]) {
-      expect(UpdateDownload.trusted(Uri.parse(url)), isFalse);
-    }
   });
 
   test(
@@ -169,18 +157,37 @@ void main() {
                 ? ComponentTheme.darkTheme(app: ComponentApp.database)
                 : ComponentTheme.lightTheme(app: ComponentApp.database),
             localizationsDelegates: StringsLocalizations.localizationsDelegates,
-            home: Scaffold(
-              body: AppUpdateDialog(release: next, transfer: transfer),
-            ),
+            home: const Scaffold(),
           ),
         );
+        await tester.pumpAndSettle();
+        final context = tester.element(find.byType(Scaffold));
+        updateScreenLocked.value = false;
+        addTearDown(() {
+          updateScreenLocked.value = true;
+          updateRunning.value = false;
+        });
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        unawaited(showDialog<void>(
+          context: context,
+          builder: (_) => AppUpdateDialog(release: next, transfer: transfer),
+        ));
         await tester.pumpAndSettle();
         expect(find.byType(BackdropFilter), findsWidgets);
         await tester.tap(find.text('Download update'));
         await tester.pump();
-        expect(find.text('42%'), findsOneWidget);
+        expect(find.text('Starting download…'), findsOneWidget);
         transfer.done.complete();
         await tester.pumpAndSettle();
+        expect(find.byType(AppUpdateDialog), findsNothing);
+        final prefs = await SharedPreferences.getInstance();
+        final updates = AppUpdates(prefs, '1.10.3', fetch: (_) => throw StateError('offline'));
+        await checkForUpdates(context, updates: updates, transfer: transfer);
+        expect(find.byType(AppUpdateDialog), findsNothing);
+        transfer.ready = true;
+        unawaited(checkForUpdates(context, updates: updates, transfer: transfer));
+        await tester.pumpAndSettle();
+        expect(find.text('Update ready to install'), findsOneWidget);
         await tester.tap(find.text('Install'));
         await tester.pumpAndSettle();
         expect(find.textContaining('Allow installs'), findsOneWidget);
@@ -190,7 +197,7 @@ void main() {
         expect(find.textContaining('discarded'), findsOneWidget);
         expect(find.text('Install'), findsNothing);
         await tester.pumpWidget(const SizedBox());
-        expect(transfer.cancelled, isTrue);
+        expect(updateRunning.value, isFalse);
       },
     );
   }

@@ -331,22 +331,20 @@ class LockScreenSettings extends ChangeNotifier {
     bool persist = true,
   }) async {
     if (PlatformDetector.isDesktop()) return;
-    if (defaultTargetPlatform == TargetPlatform.android || hideContent) {
-      await VaultScreenCover.enable();
-    } else {
-      await VaultScreenCover.disable();
-    }
+    await VaultScreenCover.setHidden(hideContent);
     if (persist) {
       await _preferences.setBool(keyHideAppContent, hideContent);
     }
   }
 
-  Future<void> showWelcomeScreen({required bool publicWelcome}) async {
-    if (defaultTargetPlatform != TargetPlatform.android) return;
-    if (publicWelcome && !getShouldHideAppContent()) {
-      await VaultScreenCover.disable();
-    } else {
-      await VaultScreenCover.enable();
+  static const _archiveKey = 'archive.requireDeviceAuth';
+
+  bool get archiveLocked => _preferences.getBool(_archiveKey) ?? false;
+
+  Future<void> setArchiveLocked(bool enabled) async {
+    if (!await _preferences.setBool(_archiveKey, enabled)) {
+      await _preferences.reload();
+      throw StateError('Could not save Archive lock');
     }
   }
 

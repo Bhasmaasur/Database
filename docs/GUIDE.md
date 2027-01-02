@@ -4,7 +4,7 @@ Use Database without an account to try the app with a copy of a document. Open *
 
 ## Install
 
-Open [Android releases](https://github.com/Bhasmaasur/Database/releases), select the APK and [check the build](../SECURITY.md#checking-a-build). Open the APK on an Android 8.0 or later ARM phone or tablet. Source archives are for developers.
+Open [the latest Android release](https://github.com/Bhasmaasur/Database/releases/latest), select the APK and [check the build](../SECURITY.md#checking-a-build). Open the APK on an Android 8.0 or later ARM phone or tablet. Source archives are for developers.
 
 ## Update
 
@@ -14,7 +14,7 @@ Older builds need one manual update. Back up your files first. Open the new APK 
 
 ## Archive
 
-Available in 1.12.3. Touch and hold an uploaded file or a folder, select more files or folders of the same kind if needed, and choose **Archive**. Open the box icon beside the backup button on **Home**. Tap a folder to browse it. Tap a document, photo, audio file or video to open it directly. Search works in the current view.
+Available since 1.12.3. Touch and hold an uploaded file or a folder, select more files or folders of the same kind if needed, and choose **Archive**. Open the box icon beside the backup button on **Home**. Tap a folder to browse it. Tap a document, photo, audio file or video to open it directly. Search works in the current view.
 
 To put an item back, touch and hold it in the main **Archive** list and choose **Unarchive**. A folder keeps its contents together. Items you archived separately stay in Archive when you restore their parent folder. Standalone pages written in Database cannot be archived individually.
 

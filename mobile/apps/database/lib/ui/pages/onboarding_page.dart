@@ -1,6 +1,3 @@
-import 'dart:async';
-
-import 'package:database/services/configuration.dart';
 import 'package:database/ui/components/app_logo.dart';
 import 'package:database/ui/components/system_bars.dart';
 import 'package:database/vault/remote_store.dart';
@@ -11,7 +8,6 @@ import 'package:database/vault/vault.dart';
 import 'package:dbui_components/dbui_components.dart';
 import 'package:dbui_components/hugeicons.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:vault_lock_screen/lock_screen_settings.dart';
 import 'package:vault_strings/vault_strings.dart';
 
 /// What the app is for, and how to begin.
@@ -23,43 +19,16 @@ class OnboardingPage extends StatefulWidget {
 }
 
 class _OnboardingPageState extends State<OnboardingPage> {
-  final _privacy = LockScreenSettings.instance;
   bool _entering = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final current = ModalRoute.isCurrentOf(context) == true;
-    if (!current) {
-      unawaited(_privacy.showWelcomeScreen(publicWelcome: false));
-      return;
-    }
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || _entering || ModalRoute.of(context)?.isCurrent != true) {
-        return;
-      }
-      if (Vault.instance.connection == null &&
-          !Configuration.instance.hasAccountOnDevice) {
-        unawaited(_privacy.showWelcomeScreen(publicWelcome: true));
-      }
-    });
-  }
 
   Future<void> _start(Future<void> Function(BuildContext) open) async {
     if (_entering) return;
     _entering = true;
     try {
-      await _privacy.showWelcomeScreen(publicWelcome: false);
       if (mounted) await open(context);
     } finally {
       _entering = false;
     }
-  }
-
-  @override
-  void dispose() {
-    unawaited(_privacy.showWelcomeScreen(publicWelcome: false));
-    super.dispose();
   }
 
   @override

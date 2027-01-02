@@ -4,7 +4,6 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _repository = 'Bhasmaasur/Database';
@@ -142,89 +141,27 @@ class AppUpdates {
   }
 }
 
-/// Stream into private cache with backpressure. Only the Android host can
-/// approve the complete APK for handoff to the package installer.
+/// Android owns transfers across route changes and process restarts.
 class UpdateDownload {
   static const _channel = MethodChannel('app.database.vault/updates');
-  HttpClient? _client;
-  bool _cancelled = false;
 
-  void cancel() {
-    _cancelled = true;
-    _client?.close(force: true);
-  }
+  Future<void> download(AppRelease release) =>
+      _channel.invokeMethod<void>('download', {
+        'version': release.version,
+        'sha256': release.sha256,
+        'size': release.size,
+      });
 
-  static bool trusted(Uri uri) =>
-      uri.scheme == 'https' &&
-      uri.port == 443 &&
-      uri.userInfo.isEmpty &&
-      const {
-        'github.com',
-        'release-assets.githubusercontent.com',
-        'objects.githubusercontent.com',
-      }.contains(uri.host);
-
-  Future<void> download(AppRelease release, void Function(int) progress) async {
-    final root = await getTemporaryDirectory();
-    final directory = await Directory(
-      '${root.path}/updates',
-    ).create(recursive: true);
-    final target = File('${directory.path}/${release.sha256}.apk');
-    if (await target.exists() && await target.length() == release.size) return;
-    final partial = File('${target.path}.part');
-    if (_cancelled) return;
-    final client = _client = HttpClient()
-      ..userAgent = 'Database-Android'
-      ..autoUncompress = false
-      ..connectionTimeout = const Duration(seconds: 15);
-    const timeout = Duration(seconds: 30);
-    try {
-      var uri = release.url;
-      for (var redirects = 0; redirects <= 4 && trusted(uri); ++redirects) {
-        final request = await client.getUrl(uri);
-        request.followRedirects = false;
-        final response = await request.close().timeout(timeout);
-        if (response.isRedirect) {
-          uri = uri.resolve(
-            response.headers.value(HttpHeaders.locationHeader)!,
-          );
-          await response.drain<void>().timeout(timeout);
-          continue;
-        }
-        if (response.statusCode != 200 ||
-            (response.contentLength >= 0 &&
-                response.contentLength != release.size)) {
-          throw const HttpException('Unexpected APK response');
-        }
-        final output = await partial.open(mode: FileMode.write);
-        var received = 0;
-        var percent = -1;
-        try {
-          await for (final bytes in response.timeout(timeout)) {
-            if (_cancelled) return;
-            received += bytes.length;
-            if (received > release.size) {
-              throw const FormatException('Oversized APK');
-            }
-            await output.writeFrom(bytes);
-            final next = received * 100 ~/ release.size;
-            if (percent != next) progress(percent = next);
-          }
-        } finally {
-          await output.close();
-        }
-        if (_cancelled) return;
-        if (received != release.size) {
-          throw const FormatException('Incomplete APK');
-        }
-        await partial.rename(target.path);
-        return;
-      }
-      throw const HttpException('Unexpected download redirect');
-    } finally {
-      client.close(force: true);
-      if (await partial.exists()) await partial.delete();
-    }
+  Future<({String state, AppRelease? release})> status() async {
+    final data = await _channel.invokeMapMethod<String, dynamic>('status');
+    final state = data?['state'] as String? ?? 'idle';
+    return (
+      state: state,
+      release: state == 'ready'
+          ? AppRelease._(data!['version'] as String, data['size'] as int,
+              data['sha256'] as String)
+          : null,
+    );
   }
 
   Future<String> install(AppRelease release) async =>

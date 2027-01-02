@@ -274,9 +274,10 @@ Future<bool> requestAuthentication(
   String? title,
   String? macOSReason,
   bool isOpeningApp = false,
+  bool deviceOnly = false,
 }) async {
   final l10n = context.strings;
-  final method = LockScreenSettings.instance.lockMethod;
+  final method = deviceOnly ? null : LockScreenSettings.instance.lockMethod;
   if (method == LockMethod.pin || method == LockMethod.password) {
     return await LocalAuthenticationService.instance
         .requestVaultAuthForLockScreen(

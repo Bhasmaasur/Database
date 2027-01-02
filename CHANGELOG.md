@@ -1,8 +1,16 @@
 # Changelog
 
+## 1.13.0 (candidate)
+
+Android build 55
+
+- Allow screenshots and recording throughout Database when enabled, except when entering or viewing recovery words.
+- Set an app PIN or password even without a device credential. Enable Archive lock separately to request fresh device authentication whenever Archive opens.
+- Keep downloading updates through Android after dismissing the prompt. Return to unlocked Home for the verified installation prompt.
+
 ## 1.12.5
 
-Android build 54
+Android build 54 · [Release and verification notes](docs/RELEASE.md)
 
 - Check for updates on opening or resuming unlocked Home. Keep unseen results and show a liquid glass dialog for newer stable releases.
 - Read folders in groups and reuse decoded metadata within each group.
@@ -15,7 +23,7 @@ Android build 53 · [Security and recovery](https://github.com/Bhasmaasur/Databa
 
 ## 1.12.3
 
-Android build 52 · [Stable release and verification notes](docs/RELEASE.md)
+Android build 52 · [Account and document protection](https://github.com/Bhasmaasur/Database/releases/tag/v1.12.3)
 
 - Preserve vault files if Android cannot read an account key. Check for pending edits, local files and unfinished backups before signing out.
 - Mark copied passwords sensitive and request clipboard cleanup after 30 seconds.

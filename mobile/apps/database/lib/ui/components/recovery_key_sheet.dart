@@ -1,3 +1,4 @@
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
 import 'package:database/pages/ui/page_style.dart';
 import 'package:database/services/configuration.dart';
 import 'package:dbui_components/dbui_components.dart';
@@ -18,7 +19,7 @@ class RecoveryKeySheet extends StatefulWidget {
   State<RecoveryKeySheet> createState() => _RecoveryKeySheetState();
 }
 
-class _RecoveryKeySheetState extends State<RecoveryKeySheet> {
+class _RecoveryKeySheetState extends State<RecoveryKeySheet> with RecoveryWindow<RecoveryKeySheet> {
   late final BaseConfiguration _config;
 
   @override
@@ -28,7 +29,7 @@ class _RecoveryKeySheetState extends State<RecoveryKeySheet> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget buildProtected(BuildContext context) {
     final colors = context.componentColors;
 
     final String recoveryKeyMnemonic = _config.recoveryKeyToMnemonic(

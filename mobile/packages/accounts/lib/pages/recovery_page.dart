@@ -1,3 +1,4 @@
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
 import 'package:vault_accounts/vault_accounts.dart';
 import 'package:vault_base/models/user_facing_error.dart';
 import 'package:dbui_components/dbui_components.dart';
@@ -22,7 +23,7 @@ class RecoveryPage extends StatefulWidget {
   State<RecoveryPage> createState() => _RecoveryPageState();
 }
 
-class _RecoveryPageState extends State<RecoveryPage> {
+class _RecoveryPageState extends State<RecoveryPage> with RecoveryWindow<RecoveryPage> {
   final _recoveryKey = TextEditingController();
 
   Future<void> onPressed() async {
@@ -69,7 +70,7 @@ class _RecoveryPageState extends State<RecoveryPage> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget buildProtected(BuildContext context) {
     final isKeypadOpen = MediaQuery.of(context).viewInsets.bottom > 100;
     final colorScheme = getVaultColorScheme(context);
     final textTheme = getVaultTextTheme(context);

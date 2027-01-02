@@ -3,9 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.12.3/Database-1.12.3.apk"><img src="docs/images/releases.svg" width="352" alt="Download Database v1.12.3 Stable APK for Android"></a>
+  <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.12.5/Database-1.12.5.apk"><img src="docs/images/releases.svg" width="352" alt="Download Database v1.12.5 Stable APK for Android"></a>
   <br>
-  Android 8.0+ · ARM 32/64-bit · 273 MB
+  Android 8.0+ · ARM64 and ARMv7 · 273 MB<br>
+  <a href="https://github.com/Bhasmaasur/Database/releases/tag/v1.12.5">Release notes</a> · <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.12.5/SHA256SUMS.txt">Checksums</a> · <a href="https://github.com/Bhasmaasur/Database/releases/download/v1.12.5/Database-1.12.5-source.zip">Source with offline models</a>
 </p>
 
 <p align="center">
@@ -15,18 +16,32 @@
 </p>
 
 <p align="center">
-  <strong>New in 1.12.3</strong> · <a href="docs/RELEASE.md">Account and document protection</a> · <a href="docs/GUIDE.md#archive">Archive files and folders</a> · <a href="SECURITY.md">Verify updates</a>
+  <strong>Already using Database?</strong> Open <strong>Settings → General → Check for updates</strong> if the prompt is missing.<br>
+  <sub>Verify a separate backup first. Never uninstall or clear storage to force an update.</sub>
+</p>
+
+## What’s new in 1.12.5
+
+- **Liquid glass update prompt.** After you install this version, Home checks for newer releases when you open or resume the app after unlocking. You can turn off automatic checks in General settings.
+- **Large PDFs.** For local documents over 32 pages, the reader measures four pages up front and the rest as you read.
+- **Home screen.** Database loads folders in groups and reuses file details when a document appears in multiple folders.
+
+[Release checks](docs/RELEASE.md#verification) · [Archive files and folders](docs/GUIDE.md#archive) · [All changes](CHANGELOG.md)
+
+## Back up your documents
+
+<p align="center">
+  <a href="docs/GUIDE.md#backup"><img src="docs/images/telegram-backup.webp" width="100%" alt="Back up encrypted documents to Telegram Saved Messages."></a>
 </p>
 
 <p align="center">
-  <a href="docs/GUIDE.md#backup"><img src="docs/images/telegram-backup.webp" width="100%" alt="Connect your Telegram account to back up unlimited PDFs and documents. Database encrypts your backups end to end."></a>
-</p>
-
-<p align="center">
-  Database encrypts your files on your device before sending them to Telegram Saved Messages.<br>
-  <a href="docs/GUIDE.md#backup">Set up Telegram backup</a> · <a href="PRIVACY.md#when-data-leaves-the-device">What stays private</a><br>
+  Keep files on your phone or back them up to Google Drive or Telegram Saved Messages.<br>
+  Database encrypts document content on your device before upload.<br>
+  <a href="docs/GUIDE.md#backup">Set up backups</a> · <a href="PRIVACY.md#when-data-leaves-the-device">What stays private</a><br>
   <sub>Database sets no limit on the number of documents. Telegram’s upload and rate limits apply.</sub>
 </p>
+
+## Read, scan and edit
 
 <p align="center">
   <picture>

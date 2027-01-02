@@ -1,6 +1,7 @@
 package app.database.vault
 
 import android.app.Activity
+import android.app.DownloadManager
 import android.content.Intent
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
@@ -18,7 +19,117 @@ import kotlin.concurrent.thread
 internal class UpdateInstaller(private val activity: Activity) : MethodChannel.MethodCallHandler {
     private var busy = false
 
+    private val downloads by lazy { activity.getSystemService(android.app.DownloadManager::class.java)!! }
+    private val prefs = activity.getSharedPreferences("update-transfer", Activity.MODE_PRIVATE)
+    private val id get() = prefs.getLong("id", -1L)
+
+    private fun clear() {
+        if (id >= 0) runCatching { downloads.remove(id) }
+        prefs.edit().clear().commit()
+    }
+
+    private fun enqueue(version: String, digest: String, size: Long) {
+        if (prefs.getString("digest", null) == digest) return
+        clear()
+        val url = "https://github.com/Bhasmaasur/Database/releases/download/v$version/Database-$version.apk"
+        val request = DownloadManager.Request(Uri.parse(url))
+            .setTitle("Database $version")
+            .setDescription("Downloading update")
+            .setMimeType("application/octet-stream")
+            .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
+        val key = downloads.enqueue(request)
+        if (!prefs.edit().putLong("id", key).putString("version", version)
+                .putString("digest", digest).putLong("size", size)
+                .putString("installed", activity.packageManager.getPackageInfo(activity.packageName, 0).versionName).commit()) {
+            downloads.remove(key)
+            clear()
+            error("Cannot save download")
+        }
+    }
+
+    private fun status(): Map<String, Any>? {
+        if (id < 0) return null
+        val digest = requireNotNull(prefs.getString("digest", null))
+        val apk = File(activity.cacheDir, "updates/$digest.apk")
+        if (prefs.getString("installed", null) != activity.packageManager.getPackageInfo(activity.packageName, 0).versionName) {
+            apk.delete()
+            clear()
+            return null
+        }
+        val version = requireNotNull(prefs.getString("version", null))
+        val size = prefs.getLong("size", 0L)
+        if (!prefs.getBoolean("ready", false)) {
+            val status = downloads.query(DownloadManager.Query().setFilterById(id))?.use {
+                if (it.moveToFirst()) it.getInt(it.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
+                else null
+            }
+            when (status) {
+                null, DownloadManager.STATUS_FAILED -> {
+                    clear()
+                    return mapOf("state" to "failed")
+                }
+                DownloadManager.STATUS_SUCCESSFUL -> Unit
+                else -> return mapOf("state" to "running")
+            }
+            val partial = File(activity.cacheDir, "updates/$digest.part.apk")
+            try {
+                partial.parentFile!!.mkdirs()
+                android.os.ParcelFileDescriptor.AutoCloseInputStream(downloads.openDownloadedFile(id)).use { input ->
+                    partial.outputStream().use { output ->
+                        val buffer = ByteArray(128 * 1024)
+                        var total = 0L
+                        while (true) {
+                            val count = input.read(buffer)
+                            if (count < 0) break
+                            total += count
+                            check(total <= size)
+                            output.write(buffer, 0, count)
+                        }
+                        check(total == size)
+                    }
+                }
+                check(sha256(partial) == digest && matchesInstalledApp(partial, version))
+                check(partial.renameTo(apk))
+                check(prefs.edit().putBoolean("ready", true).commit())
+                runCatching { downloads.remove(id) }
+            } catch (_: Exception) {
+                clear()
+                return mapOf("state" to "failed")
+            } finally {
+                partial.delete()
+            }
+        }
+        if (!apk.isFile || apk.length() != size) {
+            clear()
+            return mapOf("state" to "failed")
+        }
+        return mapOf("state" to "ready", "version" to version, "size" to size, "sha256" to digest)
+    }
+
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
+        if (busy) return result.error("BUSY", "Update in progress", null)
+        if (call.method == "status" || call.method == "download") {
+            busy = true
+            thread(name = "Database update transfer") {
+                val response = runCatching {
+                    if (call.method == "status") status() else {
+                        val version = requireNotNull(call.argument<String>("version"))
+                        val digest = requireNotNull(call.argument<String>("sha256"))
+                        val size = requireNotNull(call.argument<Number>("size")).toLong()
+                        require(version.matches(Regex("[0-9]{1,9}([.][0-9]{1,9}){2}")))
+                        require(digest.matches(Regex("[a-f0-9]{64}")) && size in 1L..1073741824L)
+                        enqueue(version, digest, size)
+                        null
+                    }
+                }
+                activity.runOnUiThread {
+                    busy = false
+                    if (response.isSuccess) result.success(response.getOrNull())
+                    else result.error("TRANSFER", "Update transfer unavailable", null)
+                }
+            }
+            return
+        }
         if (call.method != "install") return result.notImplemented()
         val digest = call.argument<String>("sha256")
         val version = call.argument<String>("version")
@@ -33,7 +144,10 @@ internal class UpdateInstaller(private val activity: Activity) : MethodChannel.M
             val verified = runCatching {
                 apk.isFile && apk.length() == size && sha256(apk) == digest && matchesInstalledApp(apk, version)
             }.getOrDefault(false)
-            if (!verified) apk.delete()
+            if (!verified) {
+                apk.delete()
+                if (prefs.getString("digest", null) == digest) clear()
+            }
             activity.runOnUiThread {
                 busy = false
                 when {

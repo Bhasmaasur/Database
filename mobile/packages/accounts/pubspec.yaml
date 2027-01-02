@@ -7,6 +7,8 @@ environment:
   flutter: ">=1.17.0"
 
 dependencies:
+  dbui_screen_cover:
+    path: ../screen_cover
   vault_base:
     path: ../base
   dbui_components:

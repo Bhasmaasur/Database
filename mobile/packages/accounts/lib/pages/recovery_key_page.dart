@@ -1,3 +1,4 @@
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
 import 'dart:convert';
 
 import 'package:dbui_components/dbui_components.dart';
@@ -41,11 +42,11 @@ class RecoveryKeyPage extends StatefulWidget {
   State<RecoveryKeyPage> createState() => _RecoveryKeyPageState();
 }
 
-class _RecoveryKeyPageState extends State<RecoveryKeyPage> {
+class _RecoveryKeyPageState extends State<RecoveryKeyPage> with RecoveryWindow<RecoveryKeyPage> {
   bool _hasTriedToSave = false;
 
   @override
-  Widget build(BuildContext context) {
+  Widget buildProtected(BuildContext context) {
     final String recoveryKey = widget.config.recoveryKeyToMnemonic(
       widget.recoveryKey,
     );

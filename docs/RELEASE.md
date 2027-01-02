@@ -1,29 +1,29 @@
-# Database 1.12.3 for Android
+# Database 1.12.5 for Android
 
-**Stable · Android 8.0 or newer · ARM64 and ARMv7 · Build 52**
+**Stable · Build 54 · Android 8.0 or newer · ARM64 and ARMv7**
 
-[Download Database 1.12.3 APK](https://github.com/Bhasmaasur/Database/releases/download/v1.12.3/Database-1.12.3.apk) · [Source with offline models](https://github.com/Bhasmaasur/Database/releases/download/v1.12.3/Database-1.12.3-source.zip) · [Checksums](https://github.com/Bhasmaasur/Database/releases/download/v1.12.3/SHA256SUMS.txt)
+[Download the signed APK](https://github.com/Bhasmaasur/Database/releases/download/v1.12.5/Database-1.12.5.apk) · [Source with offline models](https://github.com/Bhasmaasur/Database/releases/download/v1.12.5/Database-1.12.5-source.zip) · [SHA-256 checksums](https://github.com/Bhasmaasur/Database/releases/download/v1.12.5/SHA256SUMS.txt)
 
-### Protect your documents
+## Update safely
 
-- If Android cannot read a device key, Database stops opening the vault and preserves the local files. Sign-out now checks for unsynced changes before removing account data.
-- Android Keystore protects local account keys and sessions with AES-256-GCM. Existing encrypted backups remain compatible.
-- Private screens block screenshots. Copied passwords are marked sensitive and Database tries to clear its own copy after 30 seconds when Android allows clipboard access.
-- Web-to-PDF clears browsing data before starting a new session. HTTP links prompt you to use HTTPS. File sharing is restricted to dedicated folders.
-- The updater checks the official signing certificate in addition to the file digest, app identity and version.
+Verify a separate backup before updating. If the phone holds your only copy, wait to update. On an older version, open **Settings → General → Check for updates**. You can also open the APK above and choose **Update**. If Android refuses the update, keep the existing installation and its data intact.
 
-### Archive and PDF tools
+## What changed
 
-Archive files and folders without duplicating them. Open Archive to search or restore items. The PDF engine has been updated to MuPDF 1.28.7.
+- The liquid glass prompt appears for newer stable releases when automatic checks are enabled. The app waits for Home to be visible and unlocked. Rapid returns share a one-minute cooldown.
+- Long local PDFs open after the reader measures the first four pages. This applies to documents over 32 pages. The reader also recalculates fewer page positions when page sizes change.
+- Home reads up to 24 folders per query. A local test with 240 synthetic folders returned the same 3,200 file memberships in 10 queries instead of 240. Actual speed varies by device.
 
-### Install over your existing app
+## Verification
 
-Back up your important documents first. Use **Settings → General → Check for updates** or download the APK above and choose **Update**. Keep your existing installation and data if Android refuses the update or the vault cannot open. Avoid clearing app storage.
-
-Automated checks cover selected account, backup, document and update flows. A physical phone upgrade, biometric prompts and live provider sign-out still need device testing.
+The [release tag](https://github.com/Bhasmaasur/Database/tree/v1.12.5) points to [676f203c](https://github.com/Bhasmaasur/Database/commit/676f203c55bfc27d884e7c5472f6d54376ed1511). The [automated checks](https://github.com/Bhasmaasur/Database/actions/runs/53307321635) recorded 370 passing tests and one skipped animation export test. The APK uses the same signing certificate as 1.12.4. See [how to verify a build](../SECURITY.md#checking-a-build).
 
 APK SHA-256
 
 ```text
-e57f2cf0293b76122695ad059428525a69fefe3841bf42fc6fe84c4d3bcda3c9
+bc5bd3fd3ce9215683867a004420899ca61dfbdec5f4484ab3212307e366e13b
 ```
+
+Physical-device upgrades, live Google Drive and Telegram restores, and 144 Hz performance remain unverified.
+
+[Previous releases](https://github.com/Bhasmaasur/Database/releases) · [User guide](GUIDE.md)

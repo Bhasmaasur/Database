@@ -20,13 +20,14 @@ class DbuiScreenCoverPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
     }
 
     override fun onMethodCall(call: MethodCall, result: Result) {
+        val window = activity?.window ?: return result.error("NO_WINDOW", "Activity unavailable", null)
         when (call.method) {
             "enable" -> {
-                activity?.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
                 result.success(null)
             }
             "disable" -> {
-                activity?.window?.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
                 result.success(null)
             }
             else -> result.notImplemented()

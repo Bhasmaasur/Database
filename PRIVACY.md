@@ -23,13 +23,13 @@ The camera is used for scanning. File pickers provide access to selected files o
 
 Local-only content may be lost when app data is cleared. Trash, synced files, exported files and provider-managed copies have different lifetimes. Check backup and trash locations separately. Keep recovery information outside the app.
 
-## Android security candidate
+## Android device protection
 
 Database uses an Android Keystore key for login records, vault keys and app-lock records. It keeps the existing vault format for compatibility with encrypted backups. Android system backups and phone-to-phone transfer are excluded. Keep an independent recovery method for your documents. Removing the app or clearing its storage can permanently remove access to local-only files.
 
-Private Android screens block normal screen capture. The screenshot preference applies only to the public welcome page. To protect access while the phone is unlocked, enable App lock under Security.
+Android blocks screen capture by default. Allow screenshots also permits recording of private files and lock entry. Recovery phrase screens remain protected. Archive lock asks for Android authentication separately on each entry. To protect access while the phone is unlocked, enable App lock under Security.
 
-## Changes in the 1.12.4 candidate
+## Account and recovery changes since 1.12.4
 
 Account labels move to protected storage. The app keeps basic usage and subscription details in its preferences. Pending edits that conflict with newer records may remain in the local index until you review them in Backup. These local alternatives do not automatically follow you to another phone.
 

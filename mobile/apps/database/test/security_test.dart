@@ -1,3 +1,4 @@
+import 'package:dbui_screen_cover/dbui_screen_cover.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -189,7 +190,7 @@ void main() {
         expect(prefs.containsKey('token'), isFalse);
       },
     );
-    testWidgets('screenshot opt-in applies only to public welcome', (
+    testWidgets('capture follows preference except during overlapping recovery windows', (
       tester,
     ) async {
       const cover = MethodChannel('dbui_screen_cover');
@@ -203,12 +204,23 @@ void main() {
       await prefs.setBool(LockScreenSettings.keyHideAppContent, false);
       final privacy = LockScreenSettings.instance;
       await privacy.init(config, hideAppContentDefault: true);
+      expect(calls.last, 'disable');
       calls.clear();
-      await privacy.showWelcomeScreen(publicWelcome: true);
-      await privacy.showWelcomeScreen(publicWelcome: false);
-      await prefs.setBool(LockScreenSettings.keyHideAppContent, true);
-      await privacy.showWelcomeScreen(publicWelcome: true);
-      expect(calls, ['disable', 'enable', 'enable']);
+      await VaultScreenCover.enterRecovery();
+      await VaultScreenCover.enterRecovery();
+      await privacy.setHideAppContent(false);
+      await VaultScreenCover.leaveRecovery();
+      await VaultScreenCover.leaveRecovery();
+      expect(calls, ['enable', 'enable', 'enable', 'enable', 'disable']);
+      await privacy.setHideAppContent(true);
+      await VaultScreenCover.enterRecovery();
+      await VaultScreenCover.leaveRecovery();
+      expect(calls.last, 'enable');
+      await privacy.setArchiveLocked(true);
+      await privacy.init(config, hideAppContentDefault: true);
+      expect(privacy.archiveLocked, isTrue);
+      await privacy.setArchiveLocked(false);
+      expect(privacy.archiveLocked, isFalse);
     });
   });
   test('late Google authorization is discarded after logout', () async {

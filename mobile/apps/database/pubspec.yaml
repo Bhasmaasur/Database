@@ -1,13 +1,15 @@
 name: database
 description: "Database – a safe space for your important documents, backed up to your own cloud"
 publish_to: "none"
-version: 1.12.5+54
+version: 1.13.0+55
 
 resolution: workspace
 environment:
   sdk: ">=3.10.0 <4.0.0"
 
 dependencies:
+  dbui_screen_cover:
+    path: ../../packages/screen_cover
   html: 0.15.6
   ffi: 2.2.0
   archive: 4.0.9

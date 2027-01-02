@@ -1,3 +1,5 @@
+import 'package:vault_lock_screen/local_authentication_service.dart';
+import 'package:vault_lock_screen/lock_screen_settings.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -82,9 +84,15 @@ class _HomePageState extends UploaderPageState<HomePage>
     if (!_current || updateScreenLocked.value) return;
     _checkTimer = Timer(const Duration(milliseconds: 350), () {
       if (!mounted || !_current || updateScreenLocked.value) return;
-      if (!_checkDue && !appUpdates.hasPending) return;
+      if (!_checkDue && !appUpdates.hasPending && !updateRunning.value) return;
       _checkDue = false;
-      unawaited(checkForUpdates(context));
+      unawaited(checkForUpdates(context).whenComplete(() {
+        if (mounted && _current && updateRunning.value &&
+            WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+          _checkTimer?.cancel();
+          _checkTimer = Timer(const Duration(seconds: 3), _scheduleCheck);
+        }
+      }));
     });
   }
 
@@ -194,6 +202,7 @@ class _HomePageState extends UploaderPageState<HomePage>
   void initState() {
     super.initState();
     if (Platform.isAndroid) {
+      updateRunning.addListener(_onForeground);
       updateScreenLocked.addListener(_scheduleCheck);
       _updatesLifecycle = AppLifecycleListener(
         onResume: _onForeground,
@@ -247,6 +256,7 @@ class _HomePageState extends UploaderPageState<HomePage>
   @override
   void dispose() {
     _checkTimer?.cancel();
+    updateRunning.removeListener(_onForeground);
     updateScreenLocked.removeListener(_scheduleCheck);
     _updatesLifecycle?.dispose();
     _keyboardFocusNode.dispose();
@@ -595,6 +605,27 @@ class _HomePageState extends UploaderPageState<HomePage>
     );
   }
 
+  bool _openingArchive = false;
+
+  Future<void> _openArchive() async {
+    if (_openingArchive) return;
+    _openingArchive = true;
+    try {
+      if (LockScreenSettings.instance.archiveLocked) {
+        final verified = await LocalAuthenticationService.instance
+            .requestLocalAuthentication(context, 'Unlock Archive', deviceOnly: true);
+        if (!verified || !mounted || ModalRoute.isCurrentOf(context) != true ||
+            updateScreenLocked.value) return;
+      }
+      if (!mounted) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const ArchivePage()),
+      );
+    } finally {
+      _openingArchive = false;
+    }
+  }
+
   Widget _homePage() => AppBarComponent(
     title: "Database",
     isMainPage: true,
@@ -604,9 +635,7 @@ class _HomePageState extends UploaderPageState<HomePage>
       RoundButtonComponent(
         tooltip: 'Archive',
         icon: const HugeIcon(icon: HugeIcons.strokeRoundedArchive01),
-        onTap: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => const ArchivePage())),
+        onTap: _openArchive,
       ),
       _backupButton(),
     ],

@@ -15,11 +15,16 @@ final appUpdates = AppUpdates(
 
 final updateScreenLocked = ValueNotifier<bool>(true);
 bool _showing = false;
+final updateRunning = ValueNotifier<bool>(false);
+String? _deferredDigest;
+Future<({String state, AppRelease? release})>? _reading;
+
 
 Future<void> checkForUpdates(
   BuildContext context, {
   bool manual = false,
   AppUpdates? updates,
+  UpdateDownload? transfer,
 }) async {
   final service = updates ?? appUpdates;
   bool visible() =>
@@ -29,8 +34,26 @@ Future<void> checkForUpdates(
       WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
   if (_showing || !visible()) return;
   AppRelease? release;
+  var ready = false;
   try {
-    release = await service.check(manual: manual);
+    if (updates == null || transfer != null) {
+      final status = await (_reading ??= (transfer ?? UpdateDownload())
+          .status().whenComplete(() => _reading = null));
+      updateRunning.value = status.state == 'running';
+      if (!context.mounted || !visible() || _showing) return;
+      if (updateRunning.value) {
+        if (manual) showToast(context, 'Update downloading in the background.');
+        return;
+      }
+      if (status.state == 'failed') {
+        showToast(context, 'Update download or verification failed. Please retry.');
+        manual = true;
+      }
+      release = status.release;
+      ready = release != null;
+      if (release != null && !manual && _deferredDigest == release.sha256) return;
+    }
+    release ??= await service.check(manual: manual);
   } catch (_) {
     if (context.mounted && manual && visible()) {
       showToast(context, 'Could not check for updates. Try again later.');
@@ -40,7 +63,7 @@ Future<void> checkForUpdates(
   if (!context.mounted ||
       _showing ||
       !visible() ||
-      (!manual && !service.automatic)) {
+      (!ready && !manual && !service.automatic)) {
     return;
   }
   if (release == null) {
@@ -55,8 +78,11 @@ Future<void> checkForUpdates(
       context: context,
       barrierDismissible: false,
       barrierColor: Colors.black.withValues(alpha: .32),
-      builder: (_) => AppUpdateDialog(release: release!),
+      builder: (_) => AppUpdateDialog(
+        release: release!, ready: ready, transfer: transfer,
+      ),
     );
+    if (ready) _deferredDigest = release.sha256;
     service.presented(release);
     await dialog;
   } finally {
@@ -65,9 +91,10 @@ Future<void> checkForUpdates(
 }
 
 class AppUpdateDialog extends StatefulWidget {
-  const AppUpdateDialog({super.key, required this.release, this.transfer});
+  const AppUpdateDialog({super.key, required this.release, this.transfer, this.ready = false});
   final AppRelease release;
   final UpdateDownload? transfer;
+  final bool ready;
 
   @override
   State<AppUpdateDialog> createState() => _AppUpdateDialogState();
@@ -75,37 +102,29 @@ class AppUpdateDialog extends StatefulWidget {
 
 class _AppUpdateDialogState extends State<AppUpdateDialog> {
   late final _transfer = widget.transfer ?? UpdateDownload();
-  int? _percent;
-  bool _ready = false;
+  bool _starting = false;
+  late bool _ready = widget.ready;
   bool _verifying = false;
   String? _notice;
 
-  @override
-  void dispose() {
-    _transfer.cancel();
-    super.dispose();
-  }
-
   Future<void> _download() async {
-    if (_percent != null) return;
+    if (_starting) return;
     setState(() {
       _notice = null;
-      _percent = 0;
+      _starting = true;
     });
     try {
-      await _transfer.download(widget.release, (value) {
-        if (mounted) setState(() => _percent = value);
-      });
-      if (mounted) setState(() => _ready = true);
+      await _transfer.download(widget.release);
+      _deferredDigest = null;
+      updateRunning.value = true;
+      if (mounted) Navigator.pop(context);
     } catch (_) {
       if (mounted) {
-        setState(
-          () => _notice =
-              'Download failed. Check your connection and available storage.',
-        );
+        setState(() {
+          _starting = false;
+          _notice = 'Could not start the download. Check Android Download Manager.';
+        });
       }
-    } finally {
-      if (mounted) setState(() => _percent = null);
     }
   }
 
@@ -140,11 +159,10 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
   Widget build(BuildContext context) {
     final colors = context.componentColors;
     final strings = context.strings;
-    final percent = _percent;
     final release = widget.release;
     final size = (release.size / 1000000).toStringAsFixed(1);
     return PopScope(
-      canPop: !_verifying,
+      canPop: !_verifying && !_starting,
       child: Dialog(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
@@ -177,7 +195,7 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
                   ),
                   const SizedBox(height: 18),
                   Text(
-                    strings.updateAvailable,
+                    _ready ? 'Update ready to install' : strings.updateAvailable,
                     textAlign: TextAlign.center,
                     style: TextStyles.display2.copyWith(color: colors.textBase),
                   ),
@@ -197,16 +215,15 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
                         style: TextStyles.body.copyWith(color: colors.textBase),
                       ),
                     ),
-                  if (percent != null || _verifying) ...[
+                  if (_starting || _verifying) ...[
                     LinearProgressIndicator(
-                      value: percent == null ? null : percent / 100,
                       color: colors.primary,
                       borderRadius: BorderRadius.circular(5),
                       minHeight: 6,
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      _verifying ? 'Verifying update…' : '$percent%',
+                      _verifying ? 'Verifying update…' : 'Starting download…',
                       style: TextStyles.bodyBold.copyWith(
                         color: colors.textBase,
                       ),
@@ -219,14 +236,13 @@ class _AppUpdateDialogState extends State<AppUpdateDialog> {
                       shouldSurfaceExecutionStates: false,
                       onTap: _ready ? _install : _download,
                     ),
-                  if (!_verifying)
+                  if (!_verifying && !_starting)
                     TextButton(
                       onPressed: () {
-                        _transfer.cancel();
                         Navigator.pop(context);
                       },
                       child: Text(
-                        percent != null ? strings.cancel : 'Later',
+                        'Later',
                         style: TextStyles.large.copyWith(
                           color: colors.textBase,
                         ),

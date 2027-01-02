@@ -1,6 +1,6 @@
 import "dart:io" show Platform;
 
-import "package:database/utils/bottom_sheet_illustration.dart";
+import "package:vault_ui/utils/toast_util.dart" show showToast;
 import "package:dbui_components/dbui_components.dart";
 import "package:dbui_components/hugeicons.dart";
 import "package:material_ui/material_ui.dart";
@@ -36,9 +36,20 @@ class _SecuritySettingsPageState extends State<SecuritySettingsPage> {
           items: [
             _buildAppLockItem(context),
             SettingsItem(
+              title: "Archive lock",
+              subtitle: "Ask for your fingerprint or device passcode every time you open Archive.",
+              wrapText: true,
+              icon: HugeIcons.strokeRoundedArchive01,
+              tint: context.componentColors.green,
+              trailing: ToggleSwitchComponent.async(
+                value: () => _settings.archiveLocked,
+                onChanged: _toggleArchive,
+              ),
+            ),
+            SettingsItem(
               title: l10n.allowScreenshots,
               subtitle: Platform.isAndroid
-                  ? "Only on the signed-out welcome screen. Private screens always stay protected."
+                  ? "Allow recording and screenshots everywhere except recovery phrase screens."
                   : l10n.allowScreenshotsDetails,
               wrapText: true,
               icon: HugeIcons.strokeRoundedSmartPhone01,
@@ -58,6 +69,8 @@ class _SecuritySettingsPageState extends State<SecuritySettingsPage> {
     final l10n = context.strings;
     return SettingsItem(
       title: l10n.appLock,
+      subtitle: "Fingerprint, device passcode, PIN or password",
+      wrapText: true,
       icon: HugeIcons.strokeRoundedSquareLock02,
       tint: context.componentColors.green,
       showOnlyLoadingState: true,
@@ -65,46 +78,36 @@ class _SecuritySettingsPageState extends State<SecuritySettingsPage> {
     );
   }
 
-  Future<void> _onAppLockTapped(BuildContext context) async {
-    final l10n = context.strings;
-    final isDeviceSupported = await LockScreenSettings.instance
-        .isDeviceSupported();
-    if (!context.mounted) {
-      return;
+  Future<void> _toggleArchive() async {
+    final enable = !_settings.archiveLocked;
+    try {
+      final verified = await LocalAuthenticationService.instance
+          .requestLocalAuthentication(context, "Change Archive lock", deviceOnly: true);
+      if (!mounted || !verified) return;
+      await _settings.setArchiveLocked(enable);
+    } catch (_) {
+      if (mounted) showToast(context, "Could not change Archive lock.");
     }
-    if (isDeviceSupported) {
-      final hasAuthenticated = await LocalAuthenticationService.instance
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _onAppLockTapped(BuildContext context) async {
+    // A device without enrolled credentials can still set a private PIN.
+    final requiresAuth = _settings.getIsAppLockSet() ||
+        await LocalAuthenticationService.instance.isLocalAuthSupportedOnDevice();
+    if (!context.mounted) return;
+    if (requiresAuth) {
+      final verified = await LocalAuthenticationService.instance
           .requestLocalAuthentication(
             context,
-            l10n.authToChangeLockscreenSetting,
+            context.strings.authToChangeLockscreenSetting,
+            useDebugAuthCache: false,
           );
-      if (!context.mounted || !hasAuthenticated) {
-        return;
-      }
-      await Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (BuildContext context) {
-            return const LockScreenOptions();
-          },
-        ),
-      );
-      // "Hide content" may have been changed there.
-      if (mounted) setState(() {});
-    } else {
-      await showBottomSheetComponent<void>(
-        context: context,
-        builder: (sheetContext) => BottomSheetComponent(
-          title: l10n.noSystemLockFound,
-          message: l10n.toEnableAppLockPleaseSetupDevicePasscodeOrScreen,
-          illustration: DatabaseBottomSheetIllustration.notice(),
-          actions: [
-            ButtonComponent(
-              label: l10n.ok,
-              onTap: () => Navigator.of(sheetContext).pop(),
-            ),
-          ],
-        ),
-      );
+      if (!context.mounted || !verified) return;
     }
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const LockScreenOptions()),
+    );
+    if (mounted) setState(() {});
   }
 }

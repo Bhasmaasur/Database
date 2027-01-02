@@ -79,6 +79,13 @@ class SettingsSearchRegistry {
           routeBuilder: (_) => const SecuritySettingsPage(),
         ),
         SettingsSearchItem(
+          title: 'Archive lock',
+          sectionPath: l10n.security,
+          icon: HugeIcons.strokeRoundedArchive01,
+          tint: colors.green,
+          routeBuilder: (_) => const SecuritySettingsPage(),
+        ),
+        SettingsSearchItem(
           title: l10n.allowScreenshots,
           sectionPath: l10n.security,
           icon: HugeIcons.strokeRoundedSmartPhone01,
