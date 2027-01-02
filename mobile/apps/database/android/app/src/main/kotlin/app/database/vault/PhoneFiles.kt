@@ -247,7 +247,7 @@ class PhoneFiles(private val activity: ComponentActivity) : MethodChannel.Method
         target.parentFile?.mkdirs()
         try {
             val input = resolver.openInputStream(source) ?: throw FileNotFoundException("$source")
-            input.use { from -> target.outputStream().use { copy(from, it) } }
+            input.use { from -> target.outputStream().use { copy(from, it, target) } }
         } catch (e: Exception) {
             target.delete()
             throw e
@@ -295,11 +295,21 @@ class PhoneFiles(private val activity: ComponentActivity) : MethodChannel.Method
         return true
     }
 
-    private fun copy(from: InputStream, to: OutputStream) {
+    private fun copy(from: InputStream, to: OutputStream, scratch: File? = null) {
+        var untilSpaceCheck = 0
         val buffer = ByteArray(256 * 1024)
         while (true) {
             val count = from.read(buffer)
             if (count < 0) break
+            if (scratch != null && untilSpaceCheck <= 0) {
+                // Reserve space for vault transactions and draft writes.
+                val free = scratch.usableSpace
+                if (free in 1L..(16L * 1024 * 1024)) {
+                    throw java.io.IOException("Insufficient storage for import")
+                }
+                untilSpaceCheck = 4 * 1024 * 1024
+            }
+            untilSpaceCheck -= count
             to.write(buffer, 0, count)
         }
         to.flush()

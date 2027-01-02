@@ -202,9 +202,14 @@ abstract final class IndexCodec {
         gzip.encode(utf8.encode(jsonEncode({'v': 1, 'records': records}))),
       );
 
-  static List<Map<String, dynamic>> _unpack(Uint8List plain) {
-    final map =
-        jsonDecode(utf8.decode(gzip.decode(plain))) as Map<String, dynamic>;
+  static Future<List<Map<String, dynamic>>> _unpack(Uint8List plain) async {
+    // Decode incrementally in the worker isolate. Avoid retaining both a
+    // full uncompressed byte buffer and a second full UTF-8 string.
+    final map = await Stream<List<int>>.fromIterable([
+      for (var i = 0; i < plain.length; i += 65536)
+        Uint8List.sublistView(plain, i, min(i + 65536, plain.length)),
+    ]).transform(gzip.decoder).transform(utf8.decoder)
+        .transform(json.decoder).single as Map<String, dynamic>;
     if (map['v'] != 1) throw const FormatException('Unknown index format');
     return (map['records'] as List).cast<Map<String, dynamic>>();
   }
@@ -330,7 +335,13 @@ class VaultSync {
             ),
           );
     for (final object in candidates) {
-      final bytes = await _download(from ?? _store(), object.ref);
+      // A key envelope contains only account keys, never document data.
+      const maxEnvelope = 1024 * 1024;
+      if (object.size > maxEnvelope) {
+        throw const StoreFailure('Unexpected backup key record size');
+      }
+      final bytes = await _download(from ?? _store(), object.ref,
+          maxBytes: maxEnvelope);
       if (bytes == null) continue;
       try {
         final keys = VaultKeyRecord.fromMap(
@@ -348,10 +359,13 @@ class VaultSync {
     return null;
   }
 
-  Future<Uint8List?> _download(RemoteStore store, String ref) async {
+  Future<Uint8List?> _download(RemoteStore store, String ref, {int? maxBytes}) async {
     final file = _temporaryFile();
     try {
       await store.get(ref, file);
+      if (maxBytes != null && await file.length() > maxBytes) {
+        throw const StoreFailure('Unexpected backup key record size');
+      }
       return await file.readAsBytes();
     } on ObjectMissing {
       return null;

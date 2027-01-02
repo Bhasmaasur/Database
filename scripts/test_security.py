@@ -106,3 +106,6 @@ assert hashlib.sha256((android / 'gradle/wrapper/gradle-wrapper.jar').read_bytes
 assert hashlib.sha256((android / 'app/libs/tesseract4android-4.8.jar').read_bytes()).hexdigest() == 'b0c04b87a5b760fe449ba686071a859d275a4d806cbe6268700c5a117ff6106a'
 verification = ET.parse(android / 'gradle/verification-metadata.xml')
 assert len(verification.findall('.//{*}sha256')) >= 4
+
+assert 'maxBytes: maxEnvelope' in sync and 'gzip.decode(plain)' not in sync
+assert 'scratch.usableSpace' in (native / 'PhoneFiles.kt').read_text()
