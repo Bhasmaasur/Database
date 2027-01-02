@@ -124,10 +124,10 @@ class VaultAccountsClient implements AccountsClient {
   @override
   Future<void> logout({required String token}) async {
     final pending = await _vault.flush();
-    if (pending > 0 && _vault.status.value.state != BackupState.signedOut) {
+    if (pending > 0) {
       throw PendingChangesException(pending);
     }
-    await _vault.disconnect();
+    // Configuration performs the single final disconnect after checking drafts.
   }
 
   @override

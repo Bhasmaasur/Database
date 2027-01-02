@@ -291,7 +291,17 @@ class _PasswordReentryPageState extends State<PasswordReentryPage> {
                                 context.strings.pleaseWait,
                               );
                               await dialog.show();
-                              await widget.config.logout();
+                              try {
+                                await widget.config.logout();
+                              } catch (_) {
+                                await dialog.hide();
+                                if (mounted) {
+                                  ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+                                    const SnackBar(content: Text('Back up changes before signing out.')),
+                                  );
+                                }
+                                return;
+                              }
                               UserService.instance.emailValueNotifier.value =
                                   null;
                               await dialog.hide();

@@ -42,3 +42,13 @@ assert 'com.artifex.mupdf:fitz:' not in gradle
 assert "new File(fitz, 'Android.mk')" in gradle
 assert "sourceSets.main.java.srcDir new File(fitz, 'src')" in gradle
 print('Android source configuration checks passed')
+
+host = (native / 'MainActivity.kt').read_text()
+assert 'android.content.extra.IS_SENSITIVE' in host
+assert 'primaryClipDescription?.label?.toString() == label' in host
+assert 'clipboard.clearPrimaryClip()' in host
+lib = main.parents[3] / 'lib'
+account = (lib / 'services/configuration.dart').read_text()
+assert account.index('vault.flush()') < account.index('Vault.instance.disconnect()')
+assert 'if (pending > 0) throw PendingChangesException' in account
+assert 'await _vault.disconnect()' not in (lib / 'vault/vault_accounts_client.dart').read_text()

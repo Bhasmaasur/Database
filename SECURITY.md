@@ -4,7 +4,7 @@ Please keep sensitive reports private. Use the repository's **Security** tab to 
 
 Include the app build, Android version, affected feature and a minimal example using made-up data. Exclude documents, login codes, passwords, API credentials, signing keys, recovery keys and account identifiers.
 
-The current test target is Database 1.12.2 for Android. Device testing and an independent security review are still pending.
+The current test target is Database 1.12.3 for Android. Device testing and an independent security review are still pending.
 
 ## Checking a build
 
@@ -25,7 +25,7 @@ sha256sum Database-1.12.0.apk
 
 For phone troubleshooting, include build number 49 and the Android version. Keep your current installation intact if the signature differs.
 
-## Android security checks for 1.12.2, build 51
+## Android security checks for 1.12.3, build 52
 
 This source needs a full native build and device testing. Never replace only the Flutter bundle. The Android host must provide the protected-storage channel. Do not test the first migration on a phone holding the only copy of a vault.
 

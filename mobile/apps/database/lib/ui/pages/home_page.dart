@@ -263,8 +263,18 @@ class _HomePageState extends UploaderPageState<HomePage>
                 context,
                 l10n.pleaseWait,
               );
-              await Configuration.instance.logout();
-              await dialog.hide();
+              try {
+                await Configuration.instance.logout();
+              } catch (_) {
+                if (mounted) {
+                  ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+                    const SnackBar(content: Text('Sign-out paused. Back up your changes first.')),
+                  );
+                }
+                return;
+              } finally {
+                await dialog.hide();
+              }
               navigator.popUntil((route) => route.isFirst);
             },
           ),

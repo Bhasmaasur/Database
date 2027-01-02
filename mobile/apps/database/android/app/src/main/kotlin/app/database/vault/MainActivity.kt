@@ -1,5 +1,12 @@
 package app.database.vault
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.os.PersistableBundle
+import java.util.UUID
 import android.content.Intent
 import android.os.Bundle
 import app.database.vault.pdf.PdfChannel
@@ -60,6 +67,32 @@ class MainActivity: FlutterFragmentActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(messenger, "app.database.vault/private_clipboard")
+            .setMethodCallHandler { call, result ->
+                if (call.method != "copy") return@setMethodCallHandler result.notImplemented()
+                try {
+                    val text = requireNotNull(call.arguments as? String)
+                    val clipboard = requireNotNull(applicationContext.getSystemService(ClipboardManager::class.java))
+                    val label = UUID.randomUUID().toString()
+                    val clip = ClipData.newPlainText(label, text)
+                    clip.description.extras = PersistableBundle().apply {
+                        putBoolean("android.content.extra.IS_SENSITIVE", true)
+                    }
+                    clipboard.setPrimaryClip(clip)
+                    // Keep only the random label. Never erase a subsequent copy.
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        runCatching {
+                            if (clipboard.primaryClipDescription?.label?.toString() == label) {
+                                if (Build.VERSION.SDK_INT >= 28) clipboard.clearPrimaryClip()
+                                else clipboard.setPrimaryClip(ClipData.newPlainText("", ""))
+                            }
+                        }
+                    }, 30000L)
+                    result.success(null)
+                } catch (_: Exception) {
+                    result.error("CLIPBOARD", "Clipboard unavailable", null)
+                }
+            }
         val secrets = DeviceSecrets(applicationContext)
         MethodChannel(
             messenger, "app.database.vault/device_secrets",

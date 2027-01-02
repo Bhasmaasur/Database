@@ -415,6 +415,8 @@ class PageStore extends ChangeNotifier {
     }
   }
 
+  int get pendingDraftCount => _drafts.length;
+
   Future<void> uploadAll() async {
     for (final id in [..._drafts.keys]) {
       await upload(id);

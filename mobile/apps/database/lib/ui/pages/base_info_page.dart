@@ -507,8 +507,19 @@ abstract class BaseInfoPageState<T extends InfoData, W extends BaseInfoPage<T>>
     });
   }
 
-  void _copyToClipboard(String text, String fieldName) {
-    Clipboard.setData(ClipboardData(text: text));
+  Future<void> _copyToClipboard(String text, String fieldName, bool secret) async {
+    try {
+      if (secret && Platform.isAndroid) {
+        await const MethodChannel('app.database.vault/private_clipboard')
+            .invokeMethod<void>('copy', text);
+      } else {
+        await Clipboard.setData(ClipboardData(text: text));
+      }
+    } on PlatformException {
+      if (mounted) showToast(context, 'Clipboard unavailable');
+      return;
+    }
+    if (!mounted) return;
     showToast(
       context,
       context.strings.fieldCopiedToClipboard(fieldName: fieldName),
@@ -560,7 +571,7 @@ abstract class BaseInfoPageState<T extends InfoData, W extends BaseInfoPage<T>>
       isSecret: isSecret,
       maxLines: maxLines,
       minLines: minLines,
-      onCopy: () => _copyToClipboard(value, label),
+      onCopy: () => _copyToClipboard(value, label, isSecret),
     );
   }
 

@@ -81,6 +81,7 @@ abstract class BaseConfiguration {
 
   Future<void> logout({bool autoLogout = false}) async {
     resetVolatilePassword();
+    resetVolatilePassword();
     await _clearTempFolderOnLogout();
     _cachedToken = null;
     _isTokenUnavailable = false;

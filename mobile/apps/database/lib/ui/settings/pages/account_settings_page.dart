@@ -167,8 +167,7 @@ class AccountSettingsPage extends StatelessWidget {
       l10n.deletingEverything,
     );
     try {
-      await Vault.instance.deleteEverything();
-      await Configuration.instance.logout();
+      await Configuration.instance.deleteAccountAndLogout();
       await dialog.hide();
       if (context.mounted) {
         unawaited(

@@ -110,6 +110,15 @@ void main() {
         '${root.path}/temp_root/cache/open_handoff',
       );
     });
+    test('a missing device key leaves the protected login intact', () async {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('has_secure_token', true);
+      FlutterSecureStorage.setMockInitialValues({'token': 'preserve'});
+      await expectLater(Configuration.instance.init([]), throwsStateError);
+      expect(prefs.getBool('has_secure_token'), isTrue);
+      expect(await const FlutterSecureStorage().read(key: 'token'), 'preserve');
+    });
+
     test(
       'a stale plain preference cannot overwrite a protected session',
       () async {

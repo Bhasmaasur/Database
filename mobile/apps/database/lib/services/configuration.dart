@@ -12,6 +12,7 @@ import 'package:database/src/rust/third_party/vault_frb_lib/lock.dart' as lock;
 import 'package:database/src/rust/third_party/vault_frb_lib/recovery.dart'
     as recovery;
 import 'package:database/vault/vault.dart';
+import 'package:database/vault/vault_accounts_client.dart';
 import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter/widgets.dart';
 import 'package:logging/logging.dart';
@@ -83,6 +84,25 @@ class Configuration extends BaseConfiguration implements LockScreenHost {
 
   @override
   Future<void> logout({bool autoLogout = false}) async {
+    final vault = Vault.instance;
+    if (autoLogout || vault.isPhoneOnly ||
+        (vault.connection != null && !vault.isUnlocked)) {
+      throw StateError('Back up and unlock this vault before signing out.');
+    }
+    final pages = PageStore.instance;
+    if (pages.pendingDraftCount > 0) await pages.uploadAll();
+    final pending = await vault.flush() + pages.pendingDraftCount;
+    if (pending > 0) throw PendingChangesException(pending);
+    await _finishLogout();
+  }
+
+  /// Only called from the separately confirmed Delete Everything action.
+  Future<void> deleteAccountAndLogout() async {
+    await Vault.instance.deleteEverything();
+    await _finishLogout();
+  }
+
+  Future<void> _finishLogout() async {
     if (Platform.isAndroid) {
       try {
         await const MethodChannel('app.database.vault/file_opener')
