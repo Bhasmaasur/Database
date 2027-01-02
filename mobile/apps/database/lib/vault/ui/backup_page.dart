@@ -143,6 +143,11 @@ class BackupPage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: Spacing.xl),
+                if (status.conflicts > 0)
+                  ButtonComponent(
+                    label: 'Review conflicting edits (${status.conflicts})',
+                    onTap: () => _review(context),
+                  ),
                 if (status.state == BackupState.signedOut)
                   ButtonComponent(
                     label: l10n.connectAgain,
@@ -171,10 +176,42 @@ class BackupPage extends StatelessWidget {
     );
   }
 
+  static Future<void> _review(BuildContext context) async {
+    final pair = await Vault.instance.nextConflict();
+    if (pair == null || !context.mounted) return;
+    final (local, current) = pair;
+    final kind = switch (local.kind) {
+      'f' => 'Document', 'c' => 'Folder', 'm' => 'Folder membership',
+      _ => 'Trash record',
+    };
+    String time(int v) => DateFormat.yMd().add_jms().format(
+        DateTime.fromMicrosecondsSinceEpoch(v));
+    final choice = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Conflicting edits'),
+        content: Text('$kind ${local.key}\nThis phone: ${time(local.version)}'
+            '\nCurrent: ${time(current.version)}\n\n'
+            'Choosing a version replaces the other edit. If unsure, keep both '
+            'on this phone and review later. Resolve before signing out.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Later')),
+          if (!local.isDeleted && !current.isDeleted)
+            TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Use phone edit')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Keep current')),
+        ],
+      ),
+    );
+    if (choice != null && context.mounted) {
+      await Vault.instance.resolveConflict(local, current, useLocal: choice);
+    }
+  }
+
   static String _details(BuildContext context, BackupStatus status) {
     final l10n = context.strings;
     final last = status.lastSynced;
     return [
+      if (status.conflicts > 0) 'Conflicting edits saved on this phone',
       if (status.pending > 0) l10n.backupPending(count: status.pending),
       if (last == null)
         l10n.neverBackedUp

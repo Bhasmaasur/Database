@@ -290,6 +290,12 @@ void main() {
         await a.exchange();
         expect((await a.collections()).single['encryptedName'], 'second');
         expect((await b.collections()).single['encryptedName'], 'second');
+        final pending = (await b.db.conflicts()).single;
+        expect(pending.data['encryptedName'], 'first');
+        final current = await b.db.read((r) => r.get(pending.kind, pending.key));
+        await b.db.write((w) => w.resolveConflict(pending, current!, useLocal: true));
+        expect(await b.db.conflictCount(), 0);
+        expect((await b.collections()).single['encryptedName'], 'first');
       });
 
       test('index files are merged, and phones that slept catch up', () async {

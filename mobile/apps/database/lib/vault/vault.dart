@@ -78,9 +78,10 @@ class BackupStatus {
 
   /// Changes that only exist on this phone.
   final int pending;
+  final int conflicts;
   final DateTime? lastSynced;
 
-  const BackupStatus(this.state, {this.pending = 0, this.lastSynced});
+  const BackupStatus(this.state, {this.pending = 0, this.conflicts = 0, this.lastSynced});
 }
 
 typedef StoreFactory =
@@ -510,9 +511,29 @@ class Vault {
     status.value = BackupStatus(
       isPhoneOnly ? BackupState.phoneOnly : state,
       pending: isPhoneOnly ? 0 : await _db.dirtyCount(),
+      conflicts: await _db.conflictCount(),
       lastSynced: lastSynced == null ? null : DateTime.tryParse(lastSynced),
     );
   }
+
+  Future<(VaultRecord, VaultRecord)?> nextConflict() async {
+    final local = (await _db.conflicts()).firstOrNull;
+    if (local == null) return null;
+    final current = await _db.read((reader) => reader.get(local.kind, local.key));
+    return current == null ? null : (local, current);
+  }
+
+  Future<void> resolveConflict(VaultRecord local, VaultRecord current,
+      {required bool useLocal}) => _lock.synchronized(() async {
+    if (!isUnlocked) throw StateError('Vault locked');
+    await _db.write((writer) =>
+        writer.resolveConflict(local, current, useLocal: useLocal));
+    await _refreshStatus(status.value.state);
+    if (useLocal) {
+      onRemoteChange?.call();
+      _schedulePush();
+    }
+  });
 
   // Files
 
@@ -650,6 +671,7 @@ class Vault {
       await _sync.settle();
       if (isPhoneOnly || _target != null ||
           (_connection != null && !isUnlocked) ||
+          await _db.conflictCount() > 0 ||
           await _db.dirtyCount() > 0 ||
           (await _db.localFiles()).isNotEmpty ||
           (hasDrafts != null && await hasDrafts())) {

@@ -430,7 +430,8 @@ class VaultSync {
       _logger.info('Saved ${records.length} index entries');
     }
     await _compact(store);
-    await _collectGarbage(store, pending);
+    // Pending alternatives may still reference files queued for collection.
+    if (await _db.conflictCount() == 0) await _collectGarbage(store, pending);
     return records.length;
   });
 
