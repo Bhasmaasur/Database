@@ -467,6 +467,12 @@ class VaultWriter extends VaultReader {
         current.device != expected.device) {
       throw StateError('The record changed. Review it again.');
     }
+    if (useLocal) {
+      final versions = await _versionsOf([current]);
+      if (versions[(current.kind, current.key)]!.dirty) {
+        throw StateError('Back up the current edit before replacing it.');
+      }
+    }
     final removed = await _db.delete(
       'meta',
       where: 'name = ? AND value = ?',

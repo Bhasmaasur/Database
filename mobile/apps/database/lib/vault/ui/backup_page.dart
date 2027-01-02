@@ -217,7 +217,15 @@ class BackupPage extends StatelessWidget {
       ),
     );
     if (choice != null && context.mounted) {
-      await Vault.instance.resolveConflict(local, current, useLocal: choice);
+      try {
+        await Vault.instance.resolveConflict(local, current, useLocal: choice);
+      } on StateError {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Sync and review the edits again.')),
+          );
+        }
+      }
     }
   }
 

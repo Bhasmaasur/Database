@@ -295,6 +295,16 @@ void main() {
         final current = await b.db.read(
           (r) => r.get(pending.kind, pending.key),
         );
+        await b.db.write((w) => w.startOver());
+        await expectLater(
+          b.db.write(
+            (w) => w.resolveConflict(pending, current!, useLocal: true),
+          ),
+          throwsStateError,
+        );
+        expect(await b.db.conflictCount(), 1);
+        expect((await b.collections()).single['encryptedName'], 'second');
+        await b.db.write((w) => w.markUploaded([current!]));
         await b.db.write(
           (w) => w.resolveConflict(pending, current!, useLocal: true),
         );
